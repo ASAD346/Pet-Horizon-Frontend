@@ -25,6 +25,8 @@ export type ExpenseTransaction = {
   bg: string;
   expenseDate?: string;
   createdAt?: string;
+  /** Original API record, used when opening the edit sheet. */
+  raw?: ApiExpense;
 };
 
 export function getExpenseTimestamp(transaction: ExpenseTransaction): number {
@@ -126,6 +128,7 @@ export function mapExpenseToTransaction(expense: ApiExpense, timezone = 'UTC', c
     bg: style.bg,
     expenseDate: dateIso,
     createdAt: expense.createdAt,
+    raw: expense,
   };
 }
 

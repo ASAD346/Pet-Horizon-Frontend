@@ -34,6 +34,8 @@ interface RecentTransactionsSectionProps {
   loading?: boolean;
   isPremium?: boolean;
   onAddExpensePress?: () => void;
+  onEditExpense?: (item: ExpenseTransaction) => void;
+  onDeleteExpense?: (item: ExpenseTransaction) => void;
   refreshControl?: React.ReactElement<any>;
   contentPaddingBottom?: number;
 }
@@ -92,6 +94,8 @@ export function RecentTransactionsSection({
   loading,
   isPremium = false,
   onAddExpensePress,
+  onEditExpense,
+  onDeleteExpense,
   refreshControl,
   contentPaddingBottom = 100,
 }: RecentTransactionsSectionProps) {
@@ -210,6 +214,8 @@ export function RecentTransactionsSection({
           <SkeletonList count={3} cardStyle={homePillCard.card} />
         ) : filtered.length === 0 ? (
           <EmptyState
+            mascot="expense"
+            mascotSize="compact"
             icon="receipt-outline"
             title={emptyTitle}
             description={emptyDescription}
@@ -227,30 +233,48 @@ export function RecentTransactionsSection({
                 distance={24}
               >
                 <View style={[styles.transactionRow, { borderWidth: 1, borderColor: cardBorderColor }]}>
-                  {/* Category Icon Badge */}
-                  <ColorIconBadge
-                    color={item.color}
-                    backgroundColor={item.bg}
-                    materialIcon={item.materialIcon}
-                    size={38}
-                    iconSize={18}
-                    shape="circle"
-                  />
+                  <TouchableOpacity
+                    style={styles.transactionMain}
+                    activeOpacity={onEditExpense ? 0.8 : 1}
+                    disabled={!onEditExpense}
+                    onPress={() => onEditExpense?.(item)}
+                  >
+                    {/* Category Icon Badge */}
+                    <ColorIconBadge
+                      color={item.color}
+                      backgroundColor={item.bg}
+                      materialIcon={item.materialIcon}
+                      size={38}
+                      iconSize={18}
+                      shape="circle"
+                    />
 
-                  {/* Info */}
-                  <View style={styles.textBlock}>
-                    <AppText variant="bodySmall" weight="800" color={HomeTheme.text} style={styles.title}>
-                      {item.title}
-                    </AppText>
-                    <AppText variant="caption" color={HomeTheme.textMuted} style={styles.subtitle}>
-                      {item.subtitle}
-                    </AppText>
-                  </View>
+                    {/* Info */}
+                    <View style={styles.textBlock}>
+                      <AppText variant="bodySmall" weight="800" color={HomeTheme.text} style={styles.title}>
+                        {item.title}
+                      </AppText>
+                      <AppText variant="caption" color={HomeTheme.textMuted} style={styles.subtitle}>
+                        {item.subtitle}
+                      </AppText>
+                    </View>
 
-                  {/* Amount */}
-                  <AppText variant="bodySmall" weight="800" color="#C62828" style={styles.amount}>
-                    -{formatCurrency(item.amountVal)}
-                  </AppText>
+                    {/* Amount */}
+                    <AppText variant="bodySmall" weight="800" color="#C62828" style={styles.amount}>
+                      -{formatCurrency(item.amountVal)}
+                    </AppText>
+                  </TouchableOpacity>
+
+                  {onDeleteExpense ? (
+                    <TouchableOpacity
+                      onPress={() => onDeleteExpense(item)}
+                      hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+                      style={styles.deleteBtn}
+                      accessibilityLabel="Delete expense"
+                    >
+                      <Ionicons name="trash-outline" size={16} color="#EF4444" />
+                    </TouchableOpacity>
+                  ) : null}
                 </View>
               </AnimatedStackItem>
             ))}
@@ -383,6 +407,16 @@ const styles = StyleSheet.create({
       },
       android: { elevation: 2 },
     }),
+  },
+  transactionMain: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+    flex: 1,
+  },
+  deleteBtn: {
+    paddingHorizontal: 4,
+    paddingVertical: 4,
   },
   textBlock: {
     flex: 1,

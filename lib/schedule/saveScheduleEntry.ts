@@ -61,7 +61,7 @@ export async function saveScheduleEntry(
     if (gDate) timeDate = new Date(gDate);
   }
 
-  const isEdit = Boolean((entry as any).scheduleId);
+  const isEdit = Boolean((entry as any).scheduleId || (entry as any).recordId);
   const futureError = validateFutureSchedule(
     scheduleDateState,
     timeDate,
@@ -123,20 +123,14 @@ async function saveFeedingEntry(
     ...buildScheduleDatePayload(entry.scheduleDate),
   };
 
-  const notificationIds = await scheduleLocalNotificationsForEntry(entry, 'feeding', petId);
-  const bodyWithMetadata = {
-    ...body,
-    metadata: {
-      notificationIds,
-    },
-  };
-
   if (entry.scheduleId) {
-    await updateFeedingSchedule(token, entry.scheduleId, bodyWithMetadata);
+    const saved = await updateFeedingSchedule(token, entry.scheduleId, body);
+    await scheduleLocalNotificationsForEntry({ ...entry, scheduleId: saved._id }, 'feeding', petId);
     return;
   }
 
-  await createFeedingSchedule(token, { petId, ...bodyWithMetadata });
+  const saved = await createFeedingSchedule(token, { petId, ...body });
+  await scheduleLocalNotificationsForEntry({ ...entry, scheduleId: saved._id }, 'feeding', petId);
 }
 
 async function saveWalkEntry(token: string, petId: string, entry: WalkEntryState) {
@@ -159,24 +153,18 @@ async function saveWalkEntry(token: string, petId: string, entry: WalkEntryState
     ...buildScheduleDatePayload(entry.scheduleDate),
   };
 
-  const notificationIds = await scheduleLocalNotificationsForEntry(entry, 'walk', petId);
-  const bodyWithMetadata = {
-    ...body,
-    metadata: {
-      notificationIds,
-    },
-  };
-
   if (entry.scheduleId) {
-    await updateWalkSchedule(token, entry.scheduleId, bodyWithMetadata);
+    const saved = await updateWalkSchedule(token, entry.scheduleId, body);
+    await scheduleLocalNotificationsForEntry({ ...entry, scheduleId: saved._id }, 'walk', petId);
     return;
   }
 
-  await createWalkSchedule(token, {
+  const saved = await createWalkSchedule(token, {
     petId,
     walkTime: entry.walkTime,
-    ...bodyWithMetadata,
+    ...body,
   });
+  await scheduleLocalNotificationsForEntry({ ...entry, scheduleId: saved._id }, 'walk', petId);
 }
 
 async function saveMedicineEntry(token: string, petId: string, entry: MedicineEntryState) {
@@ -193,19 +181,18 @@ async function saveMedicineEntry(token: string, petId: string, entry: MedicineEn
   const timeHHmm = dateToTimeHHmm(entry.medicineTime);
   const noteText = entry.notes.trim();
   const datePayload = buildScheduleDatePayload(entry.scheduleDate);
+  const totalPills = parseTotalPills(entry.totalPills ?? '') ?? 0;
 
   const reminderTime = entry.reminderOn
     ? addMinutesToTimeHHmm(timeHHmm, entry.reminderMinutes)
     : undefined;
-
-  const notificationIds = await scheduleLocalNotificationsForEntry(entry, 'medicine', petId);
 
   const isSingle = entry.scheduleDate?.mode === 'single';
   const frequency = isSingle ? undefined : entry.frequency;
   const daysOfWeek = (!isSingle && entry.frequency === 'weekly') ? entry.daysOfWeek : undefined;
 
   if (entry.scheduleId) {
-    await updateMedicineSchedule(token, entry.scheduleId, {
+    const saved = await updateMedicineSchedule(token, entry.scheduleId, {
       dose,
       time: timeHHmm,
       doseForm: entry.doseForm,
@@ -216,14 +203,13 @@ async function saveMedicineEntry(token: string, petId: string, entry: MedicineEn
       reminder: entry.reminderOn,
       reminderMinutes: entry.reminderOn ? entry.reminderMinutes : undefined,
       reminderTime,
-      metadata: {
-        notificationIds,
-      },
+      metadata: { totalPills },
     } as any);
+    await scheduleLocalNotificationsForEntry({ ...entry, scheduleId: saved._id }, 'medicine', petId);
     return;
   }
 
-  await createMedicineSchedule(token, {
+  const saved = await createMedicineSchedule(token, {
     petId,
     medicineName: name,
     dose,
@@ -236,10 +222,9 @@ async function saveMedicineEntry(token: string, petId: string, entry: MedicineEn
     reminder: entry.reminderOn,
     reminderMinutes: entry.reminderOn ? entry.reminderMinutes : undefined,
     reminderTime,
-    metadata: {
-      notificationIds,
-    },
+    totalPills,
   } as any);
+  await scheduleLocalNotificationsForEntry({ ...entry, scheduleId: saved._id }, 'medicine', petId);
 }
 
 async function saveVaccinationEntry(token: string, petId: string, entry: VaccinationEntryState) {
@@ -251,10 +236,8 @@ async function saveVaccinationEntry(token: string, petId: string, entry: Vaccina
   const reminderTime = dateToTimeHHmm(entry.reminderTime);
   const datePayload = buildVaccinationDatePayload(entry.scheduleDate);
 
-  const notificationIds = await scheduleLocalNotificationsForEntry(entry, 'vaccination', petId);
-
   if (entry.scheduleId) {
-    await updateVaccinationSchedule(token, entry.scheduleId, {
+    const saved = await updateVaccinationSchedule(token, entry.scheduleId, {
       ...datePayload,
       reminder: entry.reminderOn,
       frequency: entry.frequency,
@@ -262,10 +245,8 @@ async function saveVaccinationEntry(token: string, petId: string, entry: Vaccina
       isRecurring: entry.isRecurring,
       recurrenceInterval: entry.isRecurring ? entry.recurrenceInterval : undefined,
       notes: noteText || undefined,
-      metadata: {
-        notificationIds,
-      },
     } as any);
+    await scheduleLocalNotificationsForEntry({ ...entry, scheduleId: saved._id }, 'vaccination', petId);
     return;
   }
 
@@ -273,7 +254,7 @@ async function saveVaccinationEntry(token: string, petId: string, entry: Vaccina
     throw new Error('Select a due date.');
   }
 
-  await createVaccinationSchedule(token, {
+  const saved = await createVaccinationSchedule(token, {
     petId,
     vaccineName: entry.vaccineName.trim(),
     dueDate: datePayload.dueDate ?? datePayload.date ?? datePayload.startDate ?? '',
@@ -284,10 +265,8 @@ async function saveVaccinationEntry(token: string, petId: string, entry: Vaccina
     isRecurring: entry.isRecurring,
     recurrenceInterval: entry.isRecurring ? entry.recurrenceInterval : undefined,
     notes: noteText || undefined,
-    metadata: {
-      notificationIds,
-    },
   } as any);
+  await scheduleLocalNotificationsForEntry({ ...entry, scheduleId: saved._id }, 'vaccination', petId);
 }
 
 async function saveGroomingEntry(
@@ -312,12 +291,12 @@ async function saveGroomingEntry(
     notes: noteText || undefined,
   };
 
-  await scheduleLocalNotificationsForEntry(entry, 'grooming', petId);
-
   if (entry.recordId) {
-    await updateGroomingRecord(token, entry.recordId, body);
+    const saved = await updateGroomingRecord(token, entry.recordId, body);
+    await scheduleLocalNotificationsForEntry({ ...entry, recordId: saved._id }, 'grooming', petId);
     return;
   }
 
-  await createGroomingRecord(token, { petId, ...body });
+  const saved = await createGroomingRecord(token, { petId, ...body });
+  await scheduleLocalNotificationsForEntry({ ...entry, recordId: saved._id }, 'grooming', petId);
 }

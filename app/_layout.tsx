@@ -12,7 +12,7 @@ import { UpgradePromptHost } from '@/components/ui/UpgradePromptHost';
 import { ensureNotificationHandler } from '@/lib/push/notificationSetup';
 import { store } from '@/redux/store';
 import { useColorScheme } from '../hooks/use-color-scheme';
-import { AppState } from 'react-native';
+import { AppState, LogBox } from 'react-native';
 import React, { useEffect } from 'react';
 import { NotificationProvider, useNotificationStore } from '@/context/NotificationContext';
 import { useAuth } from '@/hooks/useAuth';
@@ -25,6 +25,9 @@ import { runSecurityGuards } from '@/lib/security/guards';
 
 runSecurityGuards();
 void ensureNotificationHandler();
+
+// Expo Go cannot do remote push; hide the noisy dev warning (and its overlay).
+LogBox.ignoreLogs(['expo-notifications: Android Push notifications']);
 
 // Prevent the native splash screen from automatically hiding
 void SplashScreen.preventAutoHideAsync();

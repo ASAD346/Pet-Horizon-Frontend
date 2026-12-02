@@ -11,7 +11,7 @@ const SCOPE = 'Push';
  * Obtain the native device push token (FCM on Android) and register it with the backend.
  * Requires a development or production build — not supported in Expo Go for FCM.
  */
-export async function registerPushToken(authToken: string): Promise<string | null> {
+export async function registerPushToken(authToken: string, requestIfMissing = false): Promise<string | null> {
   if (isExpoGo()) {
     log.info(SCOPE, 'Push skipped in Expo Go');
     return null;
@@ -27,7 +27,7 @@ export async function registerPushToken(authToken: string): Promise<string | nul
     return null;
   }
 
-  const fcmToken = await acquireDevicePushToken();
+  const fcmToken = await acquireDevicePushToken(requestIfMissing);
   if (!fcmToken) {
     return null;
   }

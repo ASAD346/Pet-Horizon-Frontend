@@ -26,6 +26,11 @@ import { AddExpenseView } from './AddExpenseView';
 import { EditBudgetSheet } from './EditBudgetSheet';
 import { ExpenseCategoryTiles } from './ExpenseCategoryTiles';
 import type { ExpenseTrackerCategory } from './expenseTrackerData';
+import type { ExpenseTransaction } from './expenseTrackerData';
+import { deleteExpense } from '@/services/expense/expenseApi';
+import { getErrorMessage } from '@/lib/api/errors';
+import { AppConfirmModal } from '@/components/ui/AppConfirmModal';
+import type { ApiExpense } from '@/types/expense';
 import { ExpenseTrackerHeader } from './ExpenseTrackerHeader';
 import { RecentTransactionsSection } from './RecentTransactionsSection';
 import { WeeklySpendingCard } from './WeeklySpendingCard';
@@ -86,6 +91,7 @@ export function ExpenseTrackerView({
   const { budget, loading: budgetLoading, periodType, setPeriodType, reload: reloadBudget } = useBudget(
     token,
     pet?._id,
+    selectedMonth,
   );
   const { showErrorToast } = useToast();
 
@@ -104,6 +110,37 @@ export function ExpenseTrackerView({
   const [budgetSheetVisible, setBudgetSheetVisible] = useState(false);
   const [isNewBudget, setIsNewBudget] = useState(false);
   const [addExpenseVisible, setAddExpenseVisible] = useState(false);
+  const [editingExpense, setEditingExpense] = useState<ApiExpense | null>(null);
+  const [deleteTarget, setDeleteTarget] = useState<ExpenseTransaction | null>(null);
+  const [deleting, setDeleting] = useState(false);
+
+  const handleEditExpense = useCallback((item: ExpenseTransaction) => {
+    const raw = item.raw ?? ({
+      _id: item.id,
+      petId: pet?._id ?? '',
+      userId: '',
+      category: item.category,
+      amount: item.amountVal,
+      note: item.title,
+      expenseDate: item.expenseDate ?? '',
+    } as ApiExpense);
+    setEditingExpense(raw);
+    setAddExpenseVisible(true);
+  }, [pet?._id]);
+
+  const handleConfirmDelete = useCallback(async () => {
+    if (!token || !deleteTarget) return;
+    setDeleting(true);
+    try {
+      await deleteExpense(token, deleteTarget.id);
+      setDeleteTarget(null);
+      await Promise.all([reloadExpenses(), reloadBudget()]);
+    } catch (err) {
+      showErrorToast(getErrorMessage(err));
+    } finally {
+      setDeleting(false);
+    }
+  }, [token, deleteTarget, reloadExpenses, reloadBudget, showErrorToast]);
 
   const handleRefresh = async () => {
     setRefreshing(true);
@@ -168,7 +205,12 @@ export function ExpenseTrackerView({
               transactions={expenses}
               loading={expensesLoading || isInitialLoading}
               isPremium={isPremium}
-              onAddExpensePress={() => setAddExpenseVisible(true)}
+              onAddExpensePress={() => {
+                setEditingExpense(null);
+                setAddExpenseVisible(true);
+              }}
+              onEditExpense={canEditExpenses ? handleEditExpense : undefined}
+              onDeleteExpense={canEditExpenses ? setDeleteTarget : undefined}
               refreshControl={
                 <RefreshControl refreshing={refreshing} onRefresh={handleRefresh} tintColor={HomeTheme.cardGreen} />
               }
@@ -182,7 +224,10 @@ export function ExpenseTrackerView({
         <TouchableOpacity
           style={[styles.fab, { backgroundColor: brandColor, bottom: fabBottom }]}
           activeOpacity={0.95}
-          onPress={() => setAddExpenseVisible(true)}
+          onPress={() => {
+            setEditingExpense(null);
+            setAddExpenseVisible(true);
+          }}
         >
           <Ionicons name="add" size={28} color={HomeTheme.white} />
         </TouchableOpacity>
@@ -217,9 +262,14 @@ export function ExpenseTrackerView({
           petId={pet?._id ?? null}
           token={token}
           isPremium={isPremium}
-          onClose={() => setAddExpenseVisible(false)}
+          initialExpense={editingExpense}
+          onClose={() => {
+            setAddExpenseVisible(false);
+            setEditingExpense(null);
+          }}
           onSaved={() => {
             setAddExpenseVisible(false);
+            setEditingExpense(null);
             void reloadExpenses();
             void reloadBudget();
           }}
@@ -235,6 +285,18 @@ export function ExpenseTrackerView({
         onSelect={(value) => {
           setSelectedMonth(value);
         }}
+      />
+
+      <AppConfirmModal
+        visible={Boolean(deleteTarget)}
+        title="Delete Expense?"
+        message={`Remove "${deleteTarget?.title ?? 'this expense'}"? Totals and budget remaining will update.`}
+        confirmLabel="Delete"
+        cancelLabel="Cancel"
+        variant="danger"
+        loading={deleting}
+        onConfirm={handleConfirmDelete}
+        onCancel={() => setDeleteTarget(null)}
       />
     </View>
   );

@@ -195,10 +195,11 @@ export function ActiveWalkOverlay() {
         queryClient.invalidateQueries({ queryKey: ['dashboard'] });
         queryClient.invalidateQueries({ queryKey: ['schedules'] });
         queryClient.invalidateQueries({ queryKey: ['activity-timeline'] });
-      } catch (err: any) {
-        showToast(err?.message || 'Failed to complete walk.');
-      } finally {
         await stopWalk().catch(() => {});
+      } catch (err: any) {
+        // Keep the walk active so the completion can be retried when back online.
+        showToast(err?.message || 'Failed to complete walk. Please try again.');
+      } finally {
         setBusy(false);
       }
     } else {

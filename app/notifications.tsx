@@ -15,6 +15,7 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import Swipeable from 'react-native-gesture-handler/Swipeable';
 import { AppText } from '@/components/ui/AppText';
 import { AnimatedStackItem } from '@/components/ui/AnimatedStackItem';
+import { MascotView } from '@/components/ui/MascotView';
 import { useAuth } from '@/hooks/useAuth';
 import { useToast } from '@/hooks/useToast';
 import { useNotifications } from '@/hooks/useNotifications';
@@ -254,6 +255,16 @@ export default function NotificationsScreen() {
     setRefreshing(false);
   }, [reload]);
 
+  const handleNotificationPress = useCallback(
+    (item: any) => {
+      void markRead(item._id);
+      if (item?.relatedScheduleItemId || item?.petId) {
+        router.navigate('/(tabs)/explore' as any);
+      }
+    },
+    [markRead, router],
+  );
+
   const renderRightActions = (id: string) => {
     const RightActions = () => (
       <TouchableOpacity
@@ -357,9 +368,7 @@ export default function NotificationsScreen() {
         >
           {items.length === 0 ? (
             <View style={styles.emptyWrap}>
-              <View style={[styles.emptyCircle, { backgroundColor: emptyCircleBg }]}>
-                <Ionicons name="notifications-off-outline" size={32} color={iconColor} />
-              </View>
+              <MascotView mascot="notifications" size="large" />
               <AppText variant="h3" weight="800" color={HomeTheme.text} style={styles.emptyTitle}>
                 No Notifications Yet
               </AppText>
@@ -468,7 +477,7 @@ export default function NotificationsScreen() {
                             styles.card,
                             isUnread && styles.unreadCard,
                           ]}
-                          onPress={() => markRead(item._id)}
+                          onPress={() => handleNotificationPress(item)}
                           activeOpacity={0.7}
                         >
                           <View style={styles.iconContainer}>

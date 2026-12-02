@@ -100,9 +100,7 @@ export function useStaleFocusLoader<T>({
     }
   }, [scopeKey, enabled, reload, reset]);
 
-  if (focusReload) {
-    useFocusReload(reload, enabled);
-  }
+  useFocusReload(reload, enabled && focusReload);
 
   return reload;
 }

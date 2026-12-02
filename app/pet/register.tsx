@@ -258,7 +258,14 @@ export default function RegisterPetScreen() {
     }
 
     if (isAddMode) {
-      const existingPets = await fetchPets(token);
+      let existingPets: Awaited<ReturnType<typeof fetchPets>> = [];
+      try {
+        existingPets = await fetchPets(token);
+      } catch (err) {
+        isSubmitting.current = false;
+        showErrorToast(getErrorMessage(err, 'Unable to verify your pets. Please try again.'));
+        return;
+      }
       const isPremium = user?.premiumStatus === 'premium';
       if (!canAddAnotherPet(existingPets.length, isPremium)) {
         dispatch(
@@ -286,6 +293,7 @@ export default function RegisterPetScreen() {
     try {
       const weightNum = weight.trim() ? Number(weight) : undefined;
       const apiWeightUnit = weightUnit === 'lbs' ? 'lbs' : 'kg';
+      const isLocalPhoto = Boolean(photoUri && !/^https?:\/\//i.test(photoUri));
       const payload = {
         name: petName.trim(),
         species,
@@ -294,13 +302,14 @@ export default function RegisterPetScreen() {
         birthday: birthday ? dateToApiDateString(birthday) : undefined,
         weight: weightNum,
         weightUnit: apiWeightUnit,
+        ...(isEditMode && !photoUri ? { image: null, imagePublicId: null } : {}),
       };
 
       let pet = isEditMode && editPetId
         ? await updatePet(token, editPetId, payload)
         : await createAndActivatePet(token, payload);
 
-      if (photoUri) {
+      if (isLocalPhoto && photoUri) {
         try {
           pet = await uploadPetImage(token, pet._id, photoUri);
         } catch (uploadError) {

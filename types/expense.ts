@@ -35,6 +35,8 @@ export interface UpdateExpenseRequest {
   amount?: number;
   note?: string;
   date?: string;
+  category?: ExpenseCategory | string;
+  paymentMethod?: string;
   receiptImage?: string | null;
 }
 

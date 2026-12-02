@@ -165,11 +165,11 @@ export function isScheduleActiveOnDate(
     const singleStr =
       s.scheduleDate?.singleDate ||
       s.singleDate ||
+      s.startDate ||
       s.date ||
       s.dateTime ||
       s.scheduledDate ||
       s.dueDate ||
-      s.startDate ||
       s.metadata?.date ||
       s.metadata?.dueDate ||
       s.metadata?.scheduledDate;

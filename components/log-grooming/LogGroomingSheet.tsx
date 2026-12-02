@@ -12,7 +12,7 @@ import {
 } from '@/lib/schedule/scheduleDate';
 import { createGroomingRecord, fetchGroomingTypes, groomingTypesCache } from '@/services/grooming/groomingApi';
 import type { GroomingTypeOption } from '@/types/grooming';
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { useToast } from '@/hooks/useToast';
 import { SkeletonChipGrid } from '@/components/ui/skeletons';
 import { FormSheetShell } from '../sheets';
@@ -58,7 +58,10 @@ export function LogGroomingSheet({
 }: LogGroomingSheetProps) {
   const reduxPet = useAppSelector(selectActivePet);
   const resolvedSpecies = species || (petId === reduxPet?._id ? reduxPet?.species : undefined);
-  const localDefaultTypes = getGroomingTypeOptions(resolvedSpecies);
+  const localDefaultTypes = useMemo(
+    () => getGroomingTypeOptions(resolvedSpecies),
+    [resolvedSpecies],
+  );
   const localGroomingVisible = isGroomingVisibleForSpecies(resolvedSpecies);
 
   const { canEdit, loading: permissionsLoading } = usePermissionGuard(petId, 'grooming');
@@ -207,7 +210,7 @@ export function LogGroomingSheet({
       log.ok('LogGrooming', isEdit ? 'Grooming record updated' : 'Grooming record saved', {
         type: entry.groomingType,
       });
-      showToast(isEdit ? 'Grooming schedule updated successfully!' : 'Grooming logged successfully!');
+      showToast(isEdit ? 'Grooming schedule updated successfully!' : 'Grooming schedule created successfully!');
       setSaving(false);
       onSaved?.();
       onClose();

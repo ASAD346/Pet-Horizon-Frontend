@@ -3,6 +3,7 @@ import { StyleSheet, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { AppText } from '@/components/ui/AppText';
 import { useToast } from '@/hooks/useToast';
+import { useAuth } from '@/hooks/useAuth';
 import { Spacing } from '@/constants/theme';
 import { submitFeedback } from '@/services/feedback/feedbackApi';
 import { CustomButton } from '@/components/ui/AppButton';
@@ -18,6 +19,7 @@ interface FeedbackSheetProps {
 
 export function FeedbackSheet({ visible, onClose, token }: FeedbackSheetProps) {
   const { showToast } = useToast();
+  const { user } = useAuth();
   const [rating, setRating] = useState<number>(5);
   const [comment, setComment] = useState<string>('');
   const [submitting, setSubmitting] = useState<boolean>(false);
@@ -26,7 +28,12 @@ export function FeedbackSheet({ visible, onClose, token }: FeedbackSheetProps) {
     if (rating === 0) { showToast('Please select a rating'); return; }
     setSubmitting(true);
     try {
-      const response = await submitFeedback(token, { rating, comment });
+      const response = await submitFeedback(token, {
+        rating,
+        comment,
+        name: user?.fullName,
+        email: user?.email,
+      });
       if (response.success) {
         showToast('Thank you for your feedback!');
         setComment('');
@@ -35,8 +42,8 @@ export function FeedbackSheet({ visible, onClose, token }: FeedbackSheetProps) {
       } else {
         showToast(response.message || 'Submission failed');
       }
-    } catch {
-      showToast('Failed to submit feedback');
+    } catch (err) {
+      showToast(err instanceof Error ? err.message : 'Failed to submit feedback');
     } finally {
       setSubmitting(false);
     }

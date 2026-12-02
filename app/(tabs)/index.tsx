@@ -18,7 +18,6 @@ import {
     HomeHeader,
     PetProfileCard,
     QuickActionsSection,
-    RecentActivitySection,
     PetBirthdayBanner,
     TodaysScheduleSection,
     EmptyPetStateCard,
@@ -445,7 +444,7 @@ export default function HomeScreen() {
         scheduleId: entry.relatedScheduleId || entry.scheduleId || entry.metadata?.scheduleId || entry.referenceId || entry.metadata?.referenceId || entry.scheduleRef || entry.sourceScheduleId,
       };
     });
-  }, [dashboardData?.recentActivities, user]);
+  }, [effectiveDashboardData?.recentActivities, user]);
 
 
 
@@ -716,12 +715,6 @@ export default function HomeScreen() {
               token={token ?? undefined}
             />
 
-            <RecentActivitySection
-              activities={recentActivities}
-              isPremium={isPremium}
-              todayOnly={false}
-              onReopenTask={handleReopenTask}
-            />
           </>
         )}
       </ScrollView>

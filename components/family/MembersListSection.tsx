@@ -3,6 +3,7 @@ import { View, StyleSheet, TouchableOpacity, Platform } from 'react-native';
 import { Image } from 'expo-image';
 import { Ionicons } from '@expo/vector-icons';
 import { AppText } from '@/components/ui/AppText';
+import { MascotView } from '@/components/ui/MascotView';
 import { SkeletonList } from '@/components/ui/skeletons';
 import { HomeTheme, Radius, Spacing } from '@/constants/theme';
 import type { FamilyMemberDisplay } from '@/types/family';
@@ -88,7 +89,7 @@ export function MembersListSection({
         <SkeletonList count={3} cardStyle={styles.memberCard} />
       ) : members.length === 0 ? (
         <View style={styles.emptyMembersCard}>
-          <Ionicons name="people-outline" size={28} color={themeGreen} style={{ opacity: 0.6 }} />
+          <MascotView mascot="family" size="compact" />
           <AppText variant="bodySmall" weight="700" color={HomeTheme.text} style={styles.emptyMembersTitle}>
             No members yet
           </AppText>

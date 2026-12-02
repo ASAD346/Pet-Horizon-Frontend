@@ -9,8 +9,10 @@ import { completeMedicineSchedule, reopenMedicineSchedule } from '@/services/sch
 import { completeGroomingRecord, reopenGroomingRecord } from '@/services/grooming/groomingApi';
 import { completeVaccinationSchedule, reopenVaccinationSchedule } from '@/services/schedules/vaccinationApi';
 import { useToast } from '@/hooks/useToast';
+import { getErrorMessage } from '@/lib/api/errors';
 import { deduplicateSchedules as globalDeduplicate } from '@/lib/schedule/scheduleUtils';
 import { cancelTaskNotifications, cleanupPendingNotifications } from '@/lib/push/notificationSetup';
+import { computeNextDueDate, dateToApiDateString } from '@/lib/vaccination/vaccinationForm';
 
 const deduplicateSchedules = (schedulesObj: any) => {
   if (!schedulesObj) return schedulesObj;
@@ -26,7 +28,7 @@ const deduplicateSchedules = (schedulesObj: any) => {
 
 export function useDashboardQuery(token: string | null, petId: string | null | undefined, isSwitching: boolean = false) {
   const queryClient = useQueryClient();
-  const { showToast } = useToast();
+  const { showToast, showErrorToast } = useToast();
   const [cachedData, setCachedData] = useState<UnifiedDashboardData | undefined>(undefined);
   const [cachedPetId, setCachedPetId] = useState<string | null>(null);
 
@@ -115,7 +117,11 @@ export function useDashboardQuery(token: string | null, petId: string | null | u
   }, [query.data, petId]);
 
   if (query.error) {
-    console.error('[useDashboardQuery] Query error:', query.error);
+    // Network hiccups are expected (e.g. server restart); log without raising a dev error overlay.
+    console.log(
+      '[useDashboardQuery] Query error (will retry):',
+      (query.error as any)?.message ?? query.error,
+    );
   }
 
   const currentCachedData = cachedPetId === petId ? cachedData : undefined;
@@ -255,6 +261,7 @@ export function useDashboardQuery(token: string | null, petId: string | null | u
       return { previousDashboard };
     },
     onError: (err, scheduleId, context) => {
+      showErrorToast(getErrorMessage(err));
       if (context?.previousDashboard) {
         queryClient.setQueryData(['dashboard', petId, localDateStr], context.previousDashboard);
       }
@@ -293,6 +300,7 @@ export function useDashboardQuery(token: string | null, petId: string | null | u
       return { previousDashboard };
     },
     onError: (err, scheduleId, context) => {
+      showErrorToast(getErrorMessage(err));
       if (context?.previousDashboard) {
         queryClient.setQueryData(['dashboard', petId, localDateStr], context.previousDashboard);
       }
@@ -332,6 +340,7 @@ export function useDashboardQuery(token: string | null, petId: string | null | u
       return { previousDashboard };
     },
     onError: (err, { scheduleId }, context) => {
+      showErrorToast(getErrorMessage(err));
       if (context?.previousDashboard) {
         queryClient.setQueryData(['dashboard', petId, localDateStr], context.previousDashboard);
       }
@@ -370,6 +379,7 @@ export function useDashboardQuery(token: string | null, petId: string | null | u
       return { previousDashboard };
     },
     onError: (err, scheduleId, context) => {
+      showErrorToast(getErrorMessage(err));
       if (context?.previousDashboard) {
         queryClient.setQueryData(['dashboard', petId, localDateStr], context.previousDashboard);
       }
@@ -404,6 +414,7 @@ export function useDashboardQuery(token: string | null, petId: string | null | u
       return { previousDashboard };
     },
     onError: (err, recordId, context) => {
+      showErrorToast(getErrorMessage(err));
       if (context?.previousDashboard) {
         queryClient.setQueryData(['dashboard', petId, localDateStr], context.previousDashboard);
       }
@@ -420,10 +431,21 @@ export function useDashboardQuery(token: string | null, petId: string | null | u
     mutationFn: async (scheduleId: string) => {
       const cached = queryClient.getQueryData<UnifiedDashboardData>(['dashboard', petId, localDateStr]);
       const scheduleItem = cached?.todaySchedules?.vaccination?.find((s: any) => s._id === scheduleId || s.id === scheduleId);
+      let nextDueDate: string | undefined;
+      if (scheduleItem?.metadata?.isRecurring && scheduleItem.metadata.recurrenceInterval) {
+        const baseDate = scheduleItem.metadata.dueDate
+          ? new Date(scheduleItem.metadata.dueDate)
+          : new Date();
+        nextDueDate = dateToApiDateString(
+          computeNextDueDate(baseDate, scheduleItem.metadata.recurrenceInterval as any),
+        );
+      }
       const res = await completeVaccinationSchedule(token!, scheduleId, {
         status: 'done',
         date: localDateStr,
         completedAt: new Date().toISOString(),
+        administeredDate: localDateStr,
+        ...(nextDueDate ? { nextDueDate } : {}),
       });
       await cancelTaskNotifications(scheduleId, scheduleItem?.metadata);
       return res;
@@ -442,6 +464,7 @@ export function useDashboardQuery(token: string | null, petId: string | null | u
       return { previousDashboard };
     },
     onError: (err, scheduleId, context) => {
+      showErrorToast(getErrorMessage(err));
       if (context?.previousDashboard) {
         queryClient.setQueryData(['dashboard', petId, localDateStr], context.previousDashboard);
       }
@@ -480,6 +503,7 @@ export function useDashboardQuery(token: string | null, petId: string | null | u
       return { previousDashboard };
     },
     onError: (err, scheduleId, context) => {
+      showErrorToast(getErrorMessage(err));
       if (context?.previousDashboard) {
         queryClient.setQueryData(['dashboard', petId, localDateStr], context.previousDashboard);
       }
@@ -518,6 +542,7 @@ export function useDashboardQuery(token: string | null, petId: string | null | u
       return { previousDashboard };
     },
     onError: (err, scheduleId, context) => {
+      showErrorToast(getErrorMessage(err));
       if (context?.previousDashboard) {
         queryClient.setQueryData(['dashboard', petId, localDateStr], context.previousDashboard);
       }
@@ -546,6 +571,7 @@ export function useDashboardQuery(token: string | null, petId: string | null | u
       return { previousDashboard };
     },
     onError: (err, scheduleId, context) => {
+      showErrorToast(getErrorMessage(err));
       if (context?.previousDashboard) {
         queryClient.setQueryData(['dashboard', petId, localDateStr], context.previousDashboard);
       }
@@ -574,6 +600,7 @@ export function useDashboardQuery(token: string | null, petId: string | null | u
       return { previousDashboard };
     },
     onError: (err, scheduleId, context) => {
+      showErrorToast(getErrorMessage(err));
       if (context?.previousDashboard) {
         queryClient.setQueryData(['dashboard', petId, localDateStr], context.previousDashboard);
       }
@@ -602,6 +629,7 @@ export function useDashboardQuery(token: string | null, petId: string | null | u
       return { previousDashboard };
     },
     onError: (err, scheduleId, context) => {
+      showErrorToast(getErrorMessage(err));
       if (context?.previousDashboard) {
         queryClient.setQueryData(['dashboard', petId, localDateStr], context.previousDashboard);
       }
@@ -630,6 +658,7 @@ export function useDashboardQuery(token: string | null, petId: string | null | u
       return { previousDashboard };
     },
     onError: (err, recordId, context) => {
+      showErrorToast(getErrorMessage(err));
       if (context?.previousDashboard) {
         queryClient.setQueryData(['dashboard', petId, localDateStr], context.previousDashboard);
       }
@@ -658,6 +687,7 @@ export function useDashboardQuery(token: string | null, petId: string | null | u
       return { previousDashboard };
     },
     onError: (err, scheduleId, context) => {
+      showErrorToast(getErrorMessage(err));
       if (context?.previousDashboard) {
         queryClient.setQueryData(['dashboard', petId, localDateStr], context.previousDashboard);
       }

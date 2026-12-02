@@ -5,8 +5,12 @@ import { mapBudgetDisplay } from '@/lib/expense/expenseMappers';
 import { fetchRemainingBudget } from '@/services/expense/expenseApi';
 import type { BudgetRemainingItem } from '@/types/expense';
 
-export function useBudget(token: string | null, petId: string | null | undefined) {
-  const queryKey = ['budget', petId];
+export function useBudget(
+  token: string | null,
+  petId: string | null | undefined,
+  month?: string,
+) {
+  const queryKey = ['budget', petId, month ?? 'current'];
 
   const [periodType, setPeriodType] = useState<'weekly' | 'monthly'>('weekly');
 
@@ -17,7 +21,9 @@ export function useBudget(token: string | null, petId: string | null | undefined
       
       const now = new Date();
       const pad = (n: number) => String(n).padStart(2, '0');
-      const clientDate = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+      const clientDate = month
+        ? `${month}-15`
+        : `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
 
       const data = await fetchRemainingBudget(token, petId, clientDate);
       const rows = data.budgets ?? [];

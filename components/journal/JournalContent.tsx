@@ -12,6 +12,7 @@ import { Ionicons } from '@expo/vector-icons';
 import * as ImagePicker from 'expo-image-picker';
 import { useRouter } from 'expo-router';
 import { AuthInfoBanner } from '@/components/auth/AuthInfoBanner';
+import { AppText } from '@/components/ui/AppText';
 import { useToast } from '@/hooks/useToast';
 import { useAuth } from '@/hooks/useAuth';
 import { useActivePet } from '@/hooks/useActivePet';
@@ -43,6 +44,7 @@ import { createJournalEntry, deleteJournalEntry, updateJournalEntry } from '@/se
 import { uploadJournalImage } from '@/services/journal/uploadJournalImage';
 import { ActivityTimelineSection } from './ActivityTimelineSection';
 import { JournalEntryEditSheet } from './JournalEntryEditSheet';
+import { JournalEntryCreateSheet } from './JournalEntryCreateSheet';
 import { JournalCategoryChips } from './JournalCategoryChips';
 import { JournalDateStrip } from './JournalDateStrip';
 import { JournalMonthHeader } from './JournalMonthHeader';
@@ -91,6 +93,7 @@ export function JournalContent({ active = true, onClose }: JournalContentProps) 
   const [refreshing, setRefreshing] = useState(false);
   const [uploadingPhoto, setUploadingPhoto] = useState(false);
   const [editEntryId, setEditEntryId] = useState<string | null>(null);
+  const [createVisible, setCreateVisible] = useState(false);
   const [activePhoto, setActivePhoto] = useState<JournalPhoto | null>(null);
   const [deleteConfirmPhoto, setDeleteConfirmPhoto] = useState<JournalPhoto | null>(null);
 
@@ -224,6 +227,7 @@ export function JournalContent({ active = true, onClose }: JournalContentProps) 
       }
       await uploadJournalImage(token, target._id, result.assets[0].uri);
       await queryClient.invalidateQueries({ queryKey: ['journalEntries', pet?._id] });
+      await queryClient.invalidateQueries({ queryKey: ['dashboard', pet?._id] });
     } catch (err) {
       showErrorToast(getErrorMessage(err));
     } finally {
@@ -273,6 +277,19 @@ export function JournalContent({ active = true, onClose }: JournalContentProps) 
         </View>
       ) : null}
 
+      {canEditJournal ? (
+        <TouchableOpacity
+          style={styles.addUpdateBtn}
+          activeOpacity={0.85}
+          onPress={() => setCreateVisible(true)}
+        >
+          <Ionicons name="add-circle-outline" size={17} color="#FFFFFF" />
+          <AppText variant="caption" weight="800" color="#FFFFFF">
+            Add Daily Update
+          </AppText>
+        </TouchableOpacity>
+      ) : null}
+
       <JournalMonthHeader
         monthLabel={monthLabel}
         onPrevious={handlePreviousWeek}
@@ -312,7 +329,20 @@ export function JournalContent({ active = true, onClose }: JournalContentProps) 
       entry={editEntry}
       token={token}
       onClose={() => setEditEntryId(null)}
-      onSaved={() => queryClient.invalidateQueries({ queryKey: ['journalEntries', pet?._id] })}
+      onSaved={() => {
+        queryClient.invalidateQueries({ queryKey: ['journalEntries', pet?._id] });
+        queryClient.invalidateQueries({ queryKey: ['dashboard', pet?._id] });
+      }}
+    />
+    <JournalEntryCreateSheet
+      visible={createVisible}
+      petId={pet?._id ?? null}
+      token={token}
+      onClose={() => setCreateVisible(false)}
+      onSaved={() => {
+        queryClient.invalidateQueries({ queryKey: ['journalEntries', pet?._id] });
+        queryClient.invalidateQueries({ queryKey: ['dashboard', pet?._id] });
+      }}
     />
     <Modal
       visible={Boolean(activePhoto)}
@@ -361,6 +391,7 @@ export function JournalContent({ active = true, onClose }: JournalContentProps) 
           setDeleteConfirmPhoto(null);
           setActivePhoto(null);
           await queryClient.invalidateQueries({ queryKey: ['journalEntries', pet?._id] });
+          await queryClient.invalidateQueries({ queryKey: ['dashboard', pet?._id] });
         } catch (err) {
           showErrorToast(getErrorMessage(err));
         }
@@ -372,6 +403,18 @@ export function JournalContent({ active = true, onClose }: JournalContentProps) 
 }
 
 const styles = StyleSheet.create({
+  addUpdateBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    alignSelf: 'flex-start',
+    gap: 6,
+    backgroundColor: '#2E7D32',
+    paddingHorizontal: 14,
+    paddingVertical: 8,
+    borderRadius: 999,
+    marginBottom: 10,
+  },
   content: {
     paddingBottom: Spacing.md,
   },

@@ -130,7 +130,9 @@ export function ActivityTimelineSection({
     const rawFiltered = filterEvents(events, categoryFilter);
     const seen = new Set<string>();
     return rawFiltered.filter((event) => {
-      const key = `${event.time || ''}-${event.title || ''}-${event.status || ''}-${event.category || ''}`;
+      const key =
+        event.id ||
+        `${event.time || ''}-${event.title || ''}-${event.status || ''}-${event.category || ''}-${event.notes || ''}`;
       if (seen.has(key)) return false;
       seen.add(key);
       return true;

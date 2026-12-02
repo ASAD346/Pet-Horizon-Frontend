@@ -61,13 +61,18 @@ export function useNotifications(token: string | null) {
   const markRead = useCallback(
     async (id: string) => {
       if (!token) return;
+      const current = queryClient
+        .getQueryData<ApiNotification[]>(notificationsKey(token))
+        ?.find((item) => item._id === id);
       // Optimistic update
-      decrementUnreadCount();
+      if (!current?.isRead) decrementUnreadCount();
       queryClient.setQueryData<ApiNotification[]>(notificationsKey(token), (prev) =>
         prev ? prev.map((item) => (item._id === id ? { ...item, isRead: true } : item)) : prev,
       );
       // Non-blocking background API update then revalidate
-      void markNotificationRead(token, id).then(() => reload(false));
+      void markNotificationRead(token, id)
+        .then(() => reload(false))
+        .catch(() => reload(false));
     },
     [token, queryClient, decrementUnreadCount, reload],
   );
@@ -79,7 +84,9 @@ export function useNotifications(token: string | null) {
     queryClient.setQueryData<ApiNotification[]>(notificationsKey(token), (prev) =>
       prev ? prev.map((item) => ({ ...item, isRead: true })) : prev,
     );
-    void markAllNotificationsRead(token).then(() => reload(false));
+    void markAllNotificationsRead(token)
+      .then(() => reload(false))
+      .catch(() => reload(false));
   }, [token, queryClient, clearBadge, reload]);
 
   const remove = useCallback(
@@ -89,7 +96,9 @@ export function useNotifications(token: string | null) {
       queryClient.setQueryData<ApiNotification[]>(notificationsKey(token), (prev) =>
         prev ? prev.filter((item) => item._id !== id) : prev,
       );
-      void deleteNotification(token, id).then(() => reload(false));
+      void deleteNotification(token, id)
+        .then(() => reload(false))
+        .catch(() => reload(false));
     },
     [token, queryClient, reload],
   );

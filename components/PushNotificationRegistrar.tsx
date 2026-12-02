@@ -3,7 +3,7 @@ import { AppState, type AppStateStatus } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useAuth } from '@/hooks/useAuth';
 import { isExpoGo } from '@/lib/runtime/isExpoGo';
-import { ensureNotificationHandler } from '@/lib/push/notificationSetup';
+import { ensureNotificationHandler, preparePushNotifications } from '@/lib/push/notificationSetup';
 import { useAppDispatch } from '@/redux/store';
 import { showToastAction } from '@/redux/action';
 
@@ -24,7 +24,8 @@ export function PushNotificationRegistrar() {
 
     if (isExpoGo()) return;
 
-    import('@/lib/push/registerPushToken')
+    void preparePushNotifications()
+      .then(() => import('@/lib/push/registerPushToken'))
       .then(({ ensureNativePushTokenRegistered }) => ensureNativePushTokenRegistered())
       .then((fcmToken) => {
         if (fcmToken) nativeTokenRef.current = fcmToken;
@@ -39,7 +40,7 @@ export function PushNotificationRegistrar() {
     if (lastRegisteredAuthTokenRef.current === token) return;
 
     import('@/lib/push/registerPushToken')
-      .then(({ registerPushToken }) => registerPushToken(token))
+      .then(({ registerPushToken }) => registerPushToken(token, true))
       .then((fcmToken) => {
         if (fcmToken) {
           nativeTokenRef.current = fcmToken;

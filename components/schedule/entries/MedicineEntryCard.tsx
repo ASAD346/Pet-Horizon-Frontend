@@ -176,6 +176,14 @@ export function MedicineEntryCard({
           unit={getDoseUnitLabel(entry.doseForm)}
           accentColor={accentColor}
         />
+
+        <FormNumberInput
+          label="Pills in stock (optional)"
+          value={entry.totalPills ?? ''}
+          onChangeText={(totalPills) => onChange({ ...entry, totalPills })}
+          placeholder="e.g. 30"
+          accentColor={accentColor}
+        />
       </View>
 
       {/* Schedule & Timing Card */}

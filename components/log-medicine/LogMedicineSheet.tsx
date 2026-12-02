@@ -141,7 +141,7 @@ export function LogMedicineSheet({
         time: timeHHmm,
         frequency: entry.frequency,
       });
-      showToast(isEdit ? 'Medicine schedule updated successfully!' : 'Medicine logged successfully!');
+      showToast(isEdit ? 'Medicine schedule updated successfully!' : 'Medicine schedule created successfully!');
       setSaving(false);
       onSaved?.();
       onClose();

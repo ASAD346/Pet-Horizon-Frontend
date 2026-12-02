@@ -1,14 +1,23 @@
 import React from 'react';
-import { Platform, StyleSheet, TouchableOpacity, View } from 'react-native';
+import { ImageSourcePropType, Platform, StyleSheet, TouchableOpacity, View } from 'react-native';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Colors } from '@/constants/colors';
 import { Spacing } from '@/constants/spacing';
 import { Radius } from '@/constants/radius';
+import { Palette } from '@/constants/theme';
+import { useAuth } from '@/hooks/useAuth';
 import { AppText } from './AppText';
+import { MascotView, MascotSize } from './MascotView';
+import { MascotKey } from '@/constants/mascots';
 
 interface EmptyStateProps {
-  icon: React.ComponentProps<typeof MaterialCommunityIcons>['name'];
+  /** Optional icon for fallback / legacy support */
+  icon?: React.ComponentProps<typeof MaterialCommunityIcons>['name'];
+  /** Contextual 3D Pet Mascot key or image source */
+  mascot?: MascotKey | ImageSourcePropType;
+  /** Size for the 3D pet mascot */
+  mascotSize?: MascotSize;
   title: string;
   description: string;
   /** Legacy prop support — use buttonLabel instead */
@@ -21,12 +30,10 @@ interface EmptyStateProps {
   compact?: boolean;
 }
 
-import { Palette } from '@/constants/theme';
-
-import { useAuth } from '@/hooks/useAuth';
-
 export function EmptyState({
-  icon,
+  icon = 'calendar-check-outline',
+  mascot,
+  mascotSize,
   title,
   description,
   actionLabel,
@@ -38,7 +45,7 @@ export function EmptyState({
 }: EmptyStateProps) {
   const { user } = useAuth();
   const isPremium = user?.premiumStatus === 'premium';
-  
+
   const resolvedLabel = buttonLabel ?? actionLabel;
   const resolvedPress = onButtonPress ?? onActionPress;
 
@@ -55,15 +62,23 @@ export function EmptyState({
 
   return (
     <View style={[styles.container, compact && styles.containerCompact]}>
-      {/* Icon with gradient background */}
-      <LinearGradient
-        colors={['#E8F5ED', '#F0FAF4']}
-        style={styles.iconCircle}
-      >
-        <MaterialCommunityIcons name={icon} size={32} color="#1E5838" />
-      </LinearGradient>
+      {/* 3D Mascot Character or Legacy Icon */}
+      {mascot ? (
+        <View style={styles.mascotContainer}>
+          <MascotView
+            mascot={mascot}
+            size={mascotSize ?? (compact ? 'compact' : 'standard')}
+            floating
+            showShadow
+          />
+        </View>
+      ) : (
+        <LinearGradient colors={['#E8F5ED', '#F0FAF4']} style={styles.iconCircle}>
+          <MaterialCommunityIcons name={icon} size={32} color="#1E5838" />
+        </LinearGradient>
+      )}
 
-      <AppText variant="h3" weight="700" color={Colors.text} style={styles.title}>
+      <AppText variant="h3" weight="800" color={Colors.text} style={styles.title}>
         {title}
       </AppText>
       <AppText variant="bodySmall" color={Colors.textMuted} align="center" style={styles.description}>
@@ -105,45 +120,50 @@ const styles = StyleSheet.create({
     backgroundColor: 'transparent',
   },
   containerCompact: {
-    padding: Spacing.lg,
+    padding: Spacing.md,
+  },
+  mascotContainer: {
+    marginBottom: Spacing.md,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   iconCircle: {
-    width: 72,
-    height: 72,
-    borderRadius: 36,
+    width: 68,
+    height: 68,
+    borderRadius: 34,
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: Spacing.md,
-    borderWidth: 1,
-    borderColor: 'rgba(30,88,56,0.12)',
     ...Platform.select({
-      ios: { shadowColor: '#1E5838', shadowOffset: { width: 0, height: 4 }, shadowOpacity: 0.08, shadowRadius: 8 },
-      android: { elevation: 2 },
+      ios: {
+        shadowColor: '#1E5838',
+        shadowOffset: { width: 0, height: 4 },
+        shadowOpacity: 0.12,
+        shadowRadius: 8,
+      },
+      android: {
+        elevation: 3,
+      },
     }),
   },
   title: {
     marginBottom: Spacing.xs,
     textAlign: 'center',
-    fontSize: 17,
   },
   description: {
+    maxWidth: 290,
     lineHeight: 20,
-    marginBottom: Spacing.md,
-    maxWidth: 270,
-    fontSize: 13,
+    marginBottom: Spacing.lg,
   },
   button: {
     paddingHorizontal: Spacing.xl,
-    paddingVertical: 12,
+    paddingVertical: Spacing.md - 2,
     borderRadius: Radius.full,
-    minWidth: 160,
     alignItems: 'center',
-    ...Platform.select({
-      ios: { shadowColor: Palette.primary.base, shadowOffset: { width: 0, height: 4 }, shadowOpacity: 0.15, shadowRadius: 8 },
-      android: { elevation: 3 },
-    }),
+    justifyContent: 'center',
+    minWidth: 150,
   },
   buttonText: {
-    fontSize: 14,
+    letterSpacing: 0.3,
   },
 });

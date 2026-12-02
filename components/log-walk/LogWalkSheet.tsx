@@ -118,7 +118,7 @@ export function LogWalkSheet({
       await saveScheduleEntry(token, petId, 'walk', entry);
       const isEdit = Boolean(entry.scheduleId);
       log.ok('LogWalk', isEdit ? 'Walk schedule updated' : 'Walk schedule saved', { walkTime: entry.walkTime, time: timeHHmm, duration: durationMinutes });
-      showToast(isEdit ? 'Walk schedule updated successfully!' : 'Walk logged successfully!');
+      showToast(isEdit ? 'Walk schedule updated successfully!' : 'Walk schedule created successfully!');
       setSaving(false);
       onSaved?.();
       onClose();

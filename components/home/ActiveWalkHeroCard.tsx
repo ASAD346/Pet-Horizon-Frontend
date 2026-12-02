@@ -36,6 +36,7 @@ export function ActiveWalkHeroCard({ onComplete, onSkip, onCancelWalk }: ActiveW
   const [elapsedSeconds, setElapsedSeconds] = useState(0);
   const [busy, setBusy] = useState(false);
   const [forceHidden, setForceHidden] = useState(false);
+  const [confirmCancelVisible, setConfirmCancelVisible] = useState(false);
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
   // Subtle pulsing glow for live indicator
@@ -149,6 +150,7 @@ export function ActiveWalkHeroCard({ onComplete, onSkip, onCancelWalk }: ActiveW
     try {
       if (onComplete) {
         await onComplete(scheduleId, minutes);
+        await stopWalk().catch(() => {});
       } else if (token) {
         if (activePetId) {
           const now = new Date();
@@ -198,17 +200,19 @@ export function ActiveWalkHeroCard({ onComplete, onSkip, onCancelWalk }: ActiveW
         queryClient.invalidateQueries({ queryKey: ['dashboard'] });
         queryClient.invalidateQueries({ queryKey: ['schedules'] });
         queryClient.invalidateQueries({ queryKey: ['activity-timeline'] });
+        await stopWalk().catch(() => {});
       }
     } catch (err: any) {
-      showToast(err?.message || 'Failed to complete walk.');
+      // Keep the walk active so the completion can be retried when back online.
+      setForceHidden(false);
+      showToast(err?.message || 'Failed to complete walk. Please try again.');
     } finally {
-      await stopWalk().catch(() => {});
       setBusy(false);
       busyRef.current = false;
     }
   };
-  const [confirmCancelVisible, setConfirmCancelVisible] = useState(false);
-
+  // Keep the timer's auto-complete callback pointing at the latest render's handler.
+  handleCompleteRef.current = handleComplete;
   const handleCancel = () => {
     if (busy) return;
     setConfirmCancelVisible(true);

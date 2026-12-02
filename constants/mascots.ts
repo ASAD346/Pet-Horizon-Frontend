@@ -1,25 +1,43 @@
 import { ImageSourcePropType } from 'react-native';
 
+// All mascot art is transparent PNG — no background, frame, shadow or border.
 export const MascotImages = {
-  schedule_empty: require('@/assets/images/mascots/schedule_empty.jpg'),
-  detective: require('@/assets/images/mascots/detective.jpg'),
-  expense: require('@/assets/images/mascots/expense.jpg'),
+  schedule_empty: require('@/assets/images/mascots/calendar_empty.png'),
+  grooming: require('@/assets/images/mascots/grooming.png'),
+  walk: require('@/assets/images/mascots/walk.png'),
+  welcome: require('@/assets/images/mascots/welcome.png'),
+  welcome_box: require('@/assets/images/mascots/welcome_box.png'),
+  family_duo: require('@/assets/images/mascots/family_duo.png'),
+  warning: require('@/assets/images/mascots/warning.png'),
+  services: require('@/assets/images/mascots/services.png'),
+  reminders: require('@/assets/images/mascots/reminders.png'),
+  expense: require('@/assets/images/mascots/expense.png'),
+  detective: require('@/assets/images/mascots/search.png'),
+  directions: require('@/assets/images/mascots/directions.png'),
+  offline: require('@/assets/images/mascots/offline.png'),
+  journal_notes: require('@/assets/images/mascots/journal_notes.png'),
   pets_duo: require('@/assets/images/mascots/pets_duo.png'),
-  species_dog: require('@/assets/images/mascots/species_dog.jpg'),
-  species_cat: require('@/assets/images/mascots/species_cat.jpg'),
-  species_rabbit: require('@/assets/images/mascots/species_rabbit.jpg'),
-  species_bird: require('@/assets/images/mascots/species_bird.jpg'),
-  species_fish: require('@/assets/images/mascots/species_fish.jpg'),
+  species_dog: require('@/assets/images/mascots/species_dog.png'),
+  species_cat: require('@/assets/images/mascots/species_cat.png'),
+  species_rabbit: require('@/assets/images/mascots/species_rabbit.png'),
+  species_bird: require('@/assets/images/mascots/species_bird.png'),
+  species_fish: require('@/assets/images/mascots/species_fish.png'),
 } as const;
 
 export type MascotKey =
   | 'schedule_empty'
+  | 'grooming'
+  | 'walk'
+  | 'welcome'
+  | 'family'
+  | 'services'
+  | 'notifications'
   | 'detective'
+  | 'directions'
+  | 'search'
   | 'expense'
   | 'care_schedule'
-  | 'notifications'
   | 'journal'
-  | 'welcome'
   | 'danger'
   | 'warning'
   | 'success'
@@ -38,25 +56,38 @@ export type MascotKey =
 export function getMascotSource(key: MascotKey): ImageSourcePropType {
   switch (key) {
     case 'schedule_empty':
+    case 'care_schedule':
       return MascotImages.schedule_empty;
+    case 'grooming':
+      return MascotImages.grooming;
+    case 'walk':
+      return MascotImages.walk;
+    case 'welcome':
+      return MascotImages.welcome_box;
+    case 'success':
+      return MascotImages.welcome;
+    case 'family':
+    case 'premium':
+      return MascotImages.family_duo;
+    case 'services':
+      return MascotImages.services;
+    case 'notifications':
+      return MascotImages.reminders;
+    case 'journal':
+      return MascotImages.journal_notes;
     case 'detective':
+    case 'search':
       return MascotImages.detective;
+    case 'directions':
+    case 'invite':
+      return MascotImages.directions;
     case 'expense':
       return MascotImages.expense;
-    case 'care_schedule':
-    case 'journal':
-    case 'welcome':
-    case 'invite':
-    case 'premium':
-      return MascotImages.pets_duo;
     case 'danger':
     case 'warning':
+      return MascotImages.warning;
     case 'offline':
-      return MascotImages.detective;
-    case 'notifications':
-      return MascotImages.species_dog;
-    case 'success':
-      return MascotImages.species_dog;
+      return MascotImages.offline;
     case 'species_dog':
       return MascotImages.species_dog;
     case 'species_cat':
@@ -68,7 +99,7 @@ export function getMascotSource(key: MascotKey): ImageSourcePropType {
     case 'species_fish':
       return MascotImages.species_fish;
     default:
-      return MascotImages.pets_duo;
+      return MascotImages.family_duo;
   }
 }
 

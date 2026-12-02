@@ -141,7 +141,7 @@ export const API_ENDPOINTS = {
     byId: (id: string) => `/budget/${id}`,
   },
   feedback: {
-    submit: '/feedback',
+    submit: '/contact/send',
   },
   delegation: {
     caretakers: (petId: string) => `/pets/${petId}/delegation/caretakers`,

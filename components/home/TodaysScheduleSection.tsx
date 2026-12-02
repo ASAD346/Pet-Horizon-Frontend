@@ -702,6 +702,7 @@ export function TodaysScheduleSection({
         hasActiveWalkToday ? null : (
           <View style={{ marginVertical: Spacing.xs }}>
             <EmptyState
+              mascot="schedule_empty"
               icon="calendar-check-outline"
               title="No tasks scheduled today"
               description="Your pet's care schedule is clear for today."

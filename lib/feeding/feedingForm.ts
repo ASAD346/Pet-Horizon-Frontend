@@ -135,9 +135,14 @@ export function timeHHmmToDate(hhmm: string): Date {
 /** Parse API YYYY-MM-DD to local Date. */
 export function apiDateStringToDate(value: string | undefined | null): Date | null {
   if (!value) return null;
-  const parts = value.split('-').map(Number);
-  if (parts.length !== 3 || parts.some((n) => Number.isNaN(n))) return null;
-  return new Date(parts[0], parts[1] - 1, parts[2]);
+  const str = String(value).trim();
+  const pureDate = str.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (pureDate) {
+    return new Date(Number(pureDate[1]), Number(pureDate[2]) - 1, Number(pureDate[3]));
+  }
+  const parsed = new Date(str);
+  if (Number.isNaN(parsed.getTime())) return null;
+  return new Date(parsed.getFullYear(), parsed.getMonth(), parsed.getDate());
 }
 
 /** Convert backend HH:mm to 12-hour display label. */

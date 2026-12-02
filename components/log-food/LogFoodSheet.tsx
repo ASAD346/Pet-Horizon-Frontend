@@ -41,6 +41,8 @@ interface LogFoodSheetProps {
   mealTypeOptions?: { value: string; label: string }[];
   unitOptions?: { value: string; label: string }[];
   hasPermission?: boolean;
+  /** 'log' records a meal now; 'schedule' only creates/updates a feeding schedule. */
+  mode?: 'log' | 'schedule';
 }
 
 export function LogFoodSheet({
@@ -53,9 +55,11 @@ export function LogFoodSheet({
   mealTypeOptions: propsMealTypeOptions,
   unitOptions: propsUnitOptions,
   hasPermission = true,
+  mode = 'log',
 }: LogFoodSheetProps) {
   const { canEdit, loading: permissionsLoading } = usePermissionGuard(petId, 'feeding');
   const resolvedReadOnly = !hasPermission || !canEdit;
+  const isScheduleMode = mode === 'schedule';
 
   const [mealTypeOptions, setMealTypeOptions] = useState<{ value: string; label: string }[]>([]);
   const [unitOptions, setUnitOptions] = useState<{ value: string; label: string }[]>([]);
@@ -204,7 +208,7 @@ export function LogFoodSheet({
       return;
     }
     const isEdit = Boolean(entry.scheduleId);
-    const allowPastOrPresent = !isEdit;
+    const allowPastOrPresent = isScheduleMode ? false : !isEdit;
     const dateError = validateFutureSchedule(entry.scheduleDate, entry.feedingTime, isEdit, allowPastOrPresent);
     if (dateError) {
       showErrorToast(dateError);
@@ -219,14 +223,23 @@ export function LogFoodSheet({
         ...entry,
         scheduleDate: isEdit
           ? entry.scheduleDate
-          : (repeatDaily ? createDefaultScheduleDate('ongoing') : createDefaultScheduleDate('single')),
+          : (isScheduleMode
+            ? entry.scheduleDate
+            : (repeatDaily ? createDefaultScheduleDate('ongoing') : createDefaultScheduleDate('single'))),
       };
+      const shouldComplete = !isScheduleMode && !isEdit;
       await saveScheduleEntry(token, petId, 'feeding', entryToSave, {
-        isCompleted: !isEdit,
-        allowPastOrPresent,
+        isCompleted: shouldComplete,
+        allowPastOrPresent: isScheduleMode ? false : (allowPastOrPresent || shouldComplete),
       });
-      log.ok('LogFood', isEdit ? 'Feeding schedule updated' : 'Feeding logged', { mealType: entry.mealType, time: timeHHmm, unit: entry.unit });
-      showToast(isEdit ? 'Feeding schedule updated successfully!' : (repeatDaily ? 'Meal logged & daily schedule created!' : 'Meal logged successfully!'));
+      log.ok('LogFood', isEdit ? 'Feeding schedule updated' : (isScheduleMode ? 'Feeding schedule created' : 'Feeding logged'), { mealType: entry.mealType, time: timeHHmm, unit: entry.unit });
+      showToast(
+        isEdit
+          ? 'Feeding schedule updated successfully!'
+          : isScheduleMode
+          ? 'Feeding schedule created successfully!'
+          : (repeatDaily ? 'Meal logged & daily schedule created!' : 'Meal logged successfully!'),
+      );
       setSaving(false);
       onSaved?.();
       onClose();
@@ -270,8 +283,14 @@ export function LogFoodSheet({
     <FormSheetShell
       visible={visible}
       onClose={onClose}
-      title={entry.scheduleId ? 'Edit Feeding' : 'Log Food'}
-      subtitle={entry.scheduleId ? 'Update scheduled meal & reminders' : 'Log pet meal & optionally repeat daily'}
+      title={entry.scheduleId ? 'Edit Feeding' : isScheduleMode ? 'Add Feeding Schedule' : 'Log Food'}
+      subtitle={
+        entry.scheduleId
+          ? 'Update scheduled meal & reminders'
+          : isScheduleMode
+          ? 'Choose meal, portion, time and schedule dates'
+          : 'Log pet meal & optionally repeat daily'
+      }
       icon={FOOD_THEME.icon}
       accentColor={FOOD_THEME.color}
       accentBg={FOOD_THEME.bg}
@@ -280,6 +299,8 @@ export function LogFoodSheet({
           ? undefined
           : entry.scheduleId
           ? 'Save Changes'
+          : isScheduleMode
+          ? 'Create Schedule'
           : repeatDaily
           ? 'Log & Schedule Daily'
           : 'Log Meal Now'
@@ -303,12 +324,12 @@ export function LogFoodSheet({
             unitOptions={unitOptions}
             canRemove={false}
             embeddedInSheet
-            hideScheduleDate={!entry.scheduleId}
+            hideScheduleDate={!entry.scheduleId && !isScheduleMode}
             onChange={setEntry}
             onRemove={() => {}}
           />
 
-          {!entry.scheduleId ? (
+          {!entry.scheduleId && !isScheduleMode ? (
             <View style={styles.scheduleOptionCard}>
               <View style={styles.scheduleOptionText}>
                 <AppText variant="body" weight="700" color="#1E293B">

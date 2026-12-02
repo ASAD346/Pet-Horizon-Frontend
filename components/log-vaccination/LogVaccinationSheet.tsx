@@ -142,7 +142,7 @@ export function LogVaccinationSheet({
       log.ok('LogVaccination', isEdit ? 'Vaccination schedule updated' : 'Vaccination schedule saved', {
         vaccineName: entry.vaccineName.trim(),
       });
-      showToast(isEdit ? 'Vaccination schedule updated successfully!' : 'Vaccination logged successfully!');
+      showToast(isEdit ? 'Vaccination schedule updated successfully!' : 'Vaccination schedule created successfully!');
       setSaving(false);
       onSaved?.();
       void loadHistory();

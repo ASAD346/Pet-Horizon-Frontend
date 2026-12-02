@@ -296,10 +296,11 @@ export async function cancelTaskNotifications(scheduleId: string, metadata?: any
       }
     }
 
-    // 2. Query all scheduled notifications to find any identifier that contains the scheduleId
+    // 2. Query all scheduled notifications to find any identifier or payload that matches the scheduleId
     const scheduled = await Notifications.getAllScheduledNotificationsAsync();
     for (const n of scheduled) {
-      if (n.identifier === scheduleId || n.identifier.includes(scheduleId)) {
+      const related = (n as any).content?.data?.relatedScheduleItemId;
+      if (n.identifier === scheduleId || n.identifier.includes(scheduleId) || related === scheduleId) {
         await Notifications.cancelScheduledNotificationAsync(n.identifier).catch(() => {});
         await Notifications.dismissNotificationAsync(n.identifier).catch(() => {});
       }
@@ -379,14 +380,17 @@ export async function scheduleLocalNotificationsForEntry(
     const notificationIds: string[] = [];
 
     if (mode === 'single') {
-      const singleDateStr = scheduleDateState?.singleDate;
+      const singleDateVal = scheduleDateState?.singleDate;
       const finalTrigger = new Date(triggerTime);
-      if (singleDateStr) {
-        const [year, month, day] = singleDateStr.split('-').map(Number);
-        finalTrigger.setFullYear(year, month - 1, day);
+      if (singleDateVal) {
+        const d = new Date(singleDateVal as any);
+        if (!Number.isNaN(d.getTime())) {
+          finalTrigger.setFullYear(d.getFullYear(), d.getMonth(), d.getDate());
+        }
       }
       if (finalTrigger > new Date()) {
         const notifId = await Notifications.scheduleNotificationAsync({
+          identifier: `${key}-${scheduleId}-${notificationIds.length}`,
           content: {
             title,
             body,
@@ -398,21 +402,49 @@ export async function scheduleLocalNotificationsForEntry(
         notificationIds.push(notifId);
       }
     } else if (mode === 'ongoing') {
-      // Recurring daily
-      const notifId = await Notifications.scheduleNotificationAsync({
-        content: {
-          title,
-          body,
-          data: { relatedScheduleItemId: scheduleId, id: scheduleId, petId, type: key },
-          categoryIdentifier: 'care-alert',
-        },
-        trigger: {
-          type: Notifications.SchedulableTriggerInputTypes.DAILY,
-          hour: triggerTime.getHours(),
-          minute: triggerTime.getMinutes(),
-        },
-      });
-      notificationIds.push(notifId);
+      const startDateVal = scheduleDateState?.startDate;
+      const startDay = startDateVal ? new Date(startDateVal as any) : null;
+      const todayMidnight = new Date();
+      todayMidnight.setHours(0, 0, 0, 0);
+      if (
+        startDay &&
+        !Number.isNaN(startDay.getTime()) &&
+        startDay.getTime() > todayMidnight.getTime()
+      ) {
+        // Schedule starts in the future — do not turn on a daily trigger yet.
+        const firstTrigger = new Date(triggerTime);
+        firstTrigger.setFullYear(startDay.getFullYear(), startDay.getMonth(), startDay.getDate());
+        if (firstTrigger > new Date()) {
+          const notifId = await Notifications.scheduleNotificationAsync({
+            identifier: `${key}-${scheduleId}-start`,
+            content: {
+              title,
+              body,
+              data: { relatedScheduleItemId: scheduleId, id: scheduleId, petId, type: key },
+              categoryIdentifier: 'care-alert',
+            },
+            trigger: firstTrigger as any,
+          });
+          notificationIds.push(notifId);
+        }
+      } else {
+        // Recurring daily (already started)
+        const notifId = await Notifications.scheduleNotificationAsync({
+          identifier: `${key}-${scheduleId}-daily`,
+          content: {
+            title,
+            body,
+            data: { relatedScheduleItemId: scheduleId, id: scheduleId, petId, type: key },
+            categoryIdentifier: 'care-alert',
+          },
+          trigger: {
+            type: Notifications.SchedulableTriggerInputTypes.DAILY,
+            hour: triggerTime.getHours(),
+            minute: triggerTime.getMinutes(),
+          },
+        });
+        notificationIds.push(notifId);
+      }
     } else if (mode === 'range') {
       const startDateStr = scheduleDateState?.startDate;
       const endDateStr = scheduleDateState?.endDate;
@@ -427,6 +459,7 @@ export async function scheduleLocalNotificationsForEntry(
           finalTrigger.setFullYear(current.getFullYear(), current.getMonth(), current.getDate());
           if (finalTrigger > new Date()) {
             const notifId = await Notifications.scheduleNotificationAsync({
+              identifier: `${key}-${scheduleId}-${notificationIds.length}`,
               content: {
                 title,
                 body,
@@ -478,19 +511,23 @@ export async function cleanupPendingNotifications(activeScheduleIds: string[]): 
 
     for (const n of scheduled) {
       const identifier = n.identifier;
-      // Extract scheduleId
-      let scheduleId = identifier;
-      if (identifier.startsWith('walk-done-')) {
-        scheduleId = identifier.replace('walk-done-', '');
-      } else if (identifier.startsWith('feeding-')) {
-        scheduleId = identifier.replace('feeding-', '');
-      } else if (identifier.startsWith('medicine-')) {
-        scheduleId = identifier.replace('medicine-', '');
-      } else if (identifier.startsWith('vaccination-')) {
-        scheduleId = identifier.replace('vaccination-', '');
+      // Derive the schedule id from the payload first (authoritative), then fall back to the identifier.
+      let scheduleId = (n as any).content?.data?.relatedScheduleItemId || '';
+      if (!scheduleId) {
+        if (identifier.startsWith('walk-done-')) {
+          scheduleId = identifier.replace('walk-done-', '');
+        } else if (identifier.startsWith('feeding-')) {
+          scheduleId = identifier.replace('feeding-', '');
+        } else if (identifier.startsWith('medicine-')) {
+          scheduleId = identifier.replace('medicine-', '');
+        } else if (identifier.startsWith('vaccination-')) {
+          scheduleId = identifier.replace('vaccination-', '');
+        } else {
+          scheduleId = identifier;
+        }
       }
 
-      if (!activeSet.has(scheduleId)) {
+      if (scheduleId && !activeSet.has(scheduleId)) {
         await Notifications.cancelScheduledNotificationAsync(identifier).catch(() => {});
         cancelledCount++;
       }

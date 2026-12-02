@@ -943,6 +943,14 @@ export function ScheduleSetupView({
                 <ScheduleEntriesSkeleton />
               ) : timelineItems.length === 0 ? (
                 <EmptyState
+                  mascot={
+                    selectedCategory === 'walk'
+                      ? 'walk'
+                      : selectedCategory === 'grooming'
+                        ? 'grooming'
+                        : 'schedule_empty'
+                  }
+                  mascotSize="large"
                   icon={
                     selectedCategory === 'all'
                       ? 'calendar-clock-outline'
@@ -1087,6 +1095,7 @@ export function ScheduleSetupView({
           visible
           petId={pet?._id ?? null}
           token={token}
+          mode="schedule"
           mealTypeOptions={mealTypeOptions}
           unitOptions={unitOptions}
           initialEntry={editor.entry as FeedingEntryState}

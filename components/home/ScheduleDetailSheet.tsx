@@ -265,6 +265,8 @@ export function ScheduleDetailSheet({
   const [completeBusy, setCompleteBusy] = useState(false);
   const [skipBusy, setSkipBusy] = useState(false);
   const [reopenBusy, setReopenBusy] = useState(false);
+  const [reopenConfirmVisible, setReopenConfirmVisible] = useState(false);
+  const [cancelWalkConfirmVisible, setCancelWalkConfirmVisible] = useState(false);
 
   // ── Walk-specific timer state ────────────────────────────────────────────────
   const [walkElapsedSeconds, setWalkElapsedSeconds] = useState(0);
@@ -351,9 +353,6 @@ export function ScheduleDetailSheet({
       setSkipBusy(false);
     }
   };
-
-  const [reopenConfirmVisible, setReopenConfirmVisible] = useState(false);
-  const [cancelWalkConfirmVisible, setCancelWalkConfirmVisible] = useState(false);
 
   const handleReopen = () => {
     if (!onReopen || reopenBusy) return;

@@ -43,8 +43,6 @@ export function WeeklySpendingCard({
   const gradientColors = isPremium ? PREM_GRAD : FREE_GRAD;
   const accentColor = isPremium ? '#D4A017' : '#81C784';
 
-  const isExpired = periodEnd ? parseSafeDate(periodEnd).getTime() < Date.now() : false;
-
   const formattedEnd = periodEnd
     ? parseSafeDate(periodEnd).toLocaleDateString(undefined, { month: '2-digit', day: '2-digit' })
     : '00/00';
@@ -97,7 +95,7 @@ export function WeeklySpendingCard({
               <TouchableOpacity
                 style={styles.actionBtn}
                 activeOpacity={0.8}
-                onPress={() => onEditPress(isExpired || isOver)}
+                onPress={() => onEditPress(!hasBudget)}
               >
                 <Ionicons name="ellipsis-horizontal" size={14} color="rgba(255,255,255,0.7)" />
               </TouchableOpacity>

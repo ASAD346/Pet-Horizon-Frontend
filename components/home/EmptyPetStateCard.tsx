@@ -1,7 +1,8 @@
 import React from 'react';
 import { View, StyleSheet, TouchableOpacity } from 'react-native';
-import { MaterialCommunityIcons, Ionicons } from '@expo/vector-icons';
+import { Ionicons } from '@expo/vector-icons';
 import { AppText } from '@/components/ui/AppText';
+import { MascotView } from '@/components/ui/MascotView';
 import { Palette, Spacing, Radius } from '@/constants/theme';
 import { useDebouncedCallback } from '@/hooks/useDebounce';
 
@@ -22,9 +23,7 @@ export function EmptyPetStateCard({
 
   return (
     <View style={styles.card}>
-      <View style={[styles.iconCircle, { backgroundColor: isPremium ? '#E8F5E9' : '#F0F9F0' }]}>
-        <MaterialCommunityIcons name="paw-outline" size={48} color={brandColor} />
-      </View>
+      <MascotView mascot="directions" size="large" style={{ marginBottom: Spacing.md }} />
 
       <AppText variant="h2" style={styles.title}>
         No Active Pet Found

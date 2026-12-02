@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { CustomButton } from '@/components/ui/AppButton';
+import { AppConfirmModal } from '@/components/ui/AppConfirmModal';
 import {
   FormSheetShell,
   FormTextInput,
@@ -35,6 +36,7 @@ export function JournalEntryEditSheet({
   const [saving, setSaving] = useState(false);
   const [deleting, setDeleting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [confirmDeleteVisible, setConfirmDeleteVisible] = useState(false);
   const { showToast } = useToast();
 
   useEffect(() => {
@@ -155,7 +157,7 @@ export function JournalEntryEditSheet({
         <View style={styles.deleteSection}>
           <CustomButton
             title="Delete Journal Entry"
-            onPress={handleDelete}
+            onPress={() => setConfirmDeleteVisible(true)}
             isLoading={deleting}
             disabled={saving}
             variant="outline"
@@ -164,6 +166,21 @@ export function JournalEntryEditSheet({
           />
         </View>
       ) : null}
+
+      <AppConfirmModal
+        visible={confirmDeleteVisible}
+        title="Delete Journal Entry?"
+        message="This permanently removes the entry from your pet's journal."
+        confirmLabel="Delete"
+        cancelLabel="Cancel"
+        variant="danger"
+        loading={deleting}
+        onConfirm={() => {
+          setConfirmDeleteVisible(false);
+          void handleDelete();
+        }}
+        onCancel={() => setConfirmDeleteVisible(false)}
+      />
     </FormSheetShell>
   );
 }

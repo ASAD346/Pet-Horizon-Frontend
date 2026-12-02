@@ -129,6 +129,7 @@ export function MemberPermissionsSheet({
   const [removing, setRemoving] = useState(false);
   const [deleteConfirmVisible, setDeleteConfirmVisible] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [accessLevel, setAccessLevel] = useState<'edit' | 'readonly'>('edit');
 
   const { members: membersList } = usePetMembers(token, petId, !isReadOnly);
 
@@ -180,6 +181,7 @@ export function MemberPermissionsSheet({
       };
 
       setLocalPermissions(initialPerms);
+      setAccessLevel((rec as any).accessLevel === 'readonly' ? 'readonly' : 'edit');
       setError(null);
       setDeleteConfirmVisible(false);
     }
@@ -205,7 +207,7 @@ export function MemberPermissionsSheet({
         'expenses',
       ];
       return await updatePetMemberPermissions(token, petId, targetUserId, {
-        accessLevel: 'edit',
+        accessLevel,
         allowedModules,
         permissions: { ...permsObj, journal: true, expenses: true },
       } as any);
@@ -228,7 +230,7 @@ export function MemberPermissionsSheet({
         if (!old || !Array.isArray(old)) return old;
         return old.map((m: any) =>
           String(m._id || m.id || m.userId?._id) === String(targetUserId)
-            ? { ...m, permissions: { ...permsObj, journal: true, expenses: true }, allowedModules, accessLevel: 'edit' }
+            ? { ...m, permissions: { ...permsObj, journal: true, expenses: true }, allowedModules, accessLevel }
             : m,
         );
       });
@@ -268,14 +270,14 @@ export function MemberPermissionsSheet({
         if (!old || !Array.isArray(old)) return old;
         return old.map((m: any) =>
           String(m._id || m.id || m.userId?._id) === String(targetUserId)
-            ? { ...m, permissions: sp, allowedModules, accessLevel: 'edit' }
+            ? { ...m, permissions: sp, allowedModules, accessLevel }
             : m,
         );
       });
       queryClient.invalidateQueries({ queryKey: ['petMembers', petId] });
       queryClient.invalidateQueries({ queryKey: ['activePetWorkspace'] });
       showSuccessToast('Permissions saved successfully.');
-      onUpdated({ ...member, accessLevel: 'edit', allowedModules, permissions: sp } as any);
+      onUpdated({ ...member, accessLevel, allowedModules, permissions: sp } as any);
       onClose();
     },
   });
@@ -360,6 +362,33 @@ export function MemberPermissionsSheet({
               <Ionicons name="trash-outline" size={15} color="#EF4444" />
             </TouchableOpacity>
           )}
+        </View>
+
+        {/* 2. Section Header */}
+        <View style={styles.sectionHeaderRow}>
+          <View style={styles.sectionHeaderIconWrap}>
+            <MaterialCommunityIcons name="shield-account-outline" size={14} color="#166534" />
+          </View>
+          <AppText style={styles.sectionHeaderTitle}>ACCESS LEVEL</AppText>
+        </View>
+
+        <View style={styles.accessLevelRow}>
+          {(['edit', 'readonly'] as const).map((level) => {
+            const active = accessLevel === level;
+            return (
+              <TouchableOpacity
+                key={level}
+                onPress={() => !isReadOnly && setAccessLevel(level)}
+                disabled={isReadOnly}
+                style={[styles.accessLevelChip, active && styles.accessLevelChipActive]}
+                activeOpacity={0.8}
+              >
+                <AppText variant="caption" weight="700" color={active ? '#FFFFFF' : '#475569'}>
+                  {level === 'edit' ? 'Editor' : 'Read-only'}
+                </AppText>
+              </TouchableOpacity>
+            );
+          })}
         </View>
 
         {/* 2. Section Header */}
@@ -454,6 +483,24 @@ export function MemberPermissionsSheet({
 
 // ─── Styles ────────────────────────────────────────────────────────────────────
 const styles = StyleSheet.create({
+  accessLevelRow: {
+    flexDirection: 'row',
+    gap: 8,
+    marginBottom: 12,
+  },
+  accessLevelChip: {
+    flex: 1,
+    alignItems: 'center',
+    paddingVertical: 8,
+    borderRadius: 10,
+    backgroundColor: '#F8FAFC',
+    borderWidth: 1,
+    borderColor: '#E2E8F0',
+  },
+  accessLevelChipActive: {
+    backgroundColor: '#166534',
+    borderColor: '#166534',
+  },
   unifiedCard: {
     backgroundColor: '#FFFFFF',
     borderRadius: Radius.lg,

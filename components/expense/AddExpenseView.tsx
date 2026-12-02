@@ -13,7 +13,7 @@ import { SheetColors } from '../sheets/sheetUi';
 import { Radius, Spacing, HomeTheme } from '../../constants/theme';
 import { API_EXPENSE_CATEGORIES } from '@/lib/expense/expenseMappers';
 import { getErrorMessage } from '@/lib/api/errors';
-import { createExpense } from '@/services/expense/expenseApi';
+import { createExpense, updateExpense } from '@/services/expense/expenseApi';
 import { useLocalization } from '@/hooks/useLocalization';
 import { FormSheetShell, FormTextInput, useAppThemeColor, FormSheetColors } from '../sheets';
 import { useToast } from '@/hooks/useToast';
@@ -29,6 +29,7 @@ interface AddExpenseViewProps {
   onClose: () => void;
   onSaved?: (expense: ApiExpense, budgetStatus?: any) => void;
   isPremium?: boolean;
+  initialExpense?: ApiExpense | null;
 }
 
 const CATEGORY_ITEMS: {
@@ -55,9 +56,11 @@ export function AddExpenseView({
   onClose,
   onSaved,
   isPremium = false,
+  initialExpense = null,
 }: AddExpenseViewProps) {
   const { currency } = useLocalization();
   const { showToast } = useToast();
+  const isEdit = Boolean(initialExpense?._id);
 
   const { canEdit, loading: permissionsLoading } = usePermissionGuard(petId, 'expenses');
   const resolvedReadOnly = !canEdit;
@@ -96,7 +99,7 @@ export function AddExpenseView({
       setError('Select a category.');
       return;
     }
-    const value = Number(amount);
+    const value = Number(amount.replace(',', '.'));
     if (!value || Number.isNaN(value) || value <= 0) {
       setError('Enter a valid amount.');
       return;
@@ -109,22 +112,35 @@ export function AddExpenseView({
       const pad = (n: number) => String(n).padStart(2, '0');
       const localDate = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
 
-      const data = await createExpense(token, {
-        petId,
-        category: category ?? 'other',
-        amount: value,
-        note: [merchant.trim(), note.trim()].filter(Boolean).join(' — ') || undefined,
-        date: localDate,
-      });
-      showToast('Expense added successfully!');
+      const data = isEdit && initialExpense?._id
+        ? null
+        : await createExpense(token, {
+            petId,
+            category: category ?? 'other',
+            amount: value,
+            note: [merchant.trim(), note.trim()].filter(Boolean).join(' — ') || undefined,
+            date: localDate,
+          });
+
+      if (isEdit && initialExpense?._id) {
+        const saved = await updateExpense(token, initialExpense._id, {
+          amount: value,
+          category: category ?? 'other',
+          note: [merchant.trim(), note.trim()].filter(Boolean).join(' — '),
+          date: localDate,
+        });
+        showToast('Expense updated successfully!');
+        onSaved?.(saved);
+      } else if (data) {
+        showToast('Expense added successfully!');
+        onSaved?.(data.expense, data.budgetStatus);
+      }
 
       setAmount('');
       setMerchant('');
       setNote('');
       setCategory('food');
       setError(null);
-
-      onSaved?.(data.expense, data.budgetStatus);
     } catch (err) {
       const errMsg = getErrorMessage(err);
       setError(errMsg);
@@ -135,14 +151,21 @@ export function AddExpenseView({
   };
 
   React.useEffect(() => {
-    if (!visible) {
+    if (!visible) return;
+    if (initialExpense) {
+      setAmount(initialExpense.amount != null ? String(initialExpense.amount) : '');
+      setCategory(initialExpense.category || 'food');
+      setNote(initialExpense.note || '');
+      setMerchant('');
+      setError(null);
+    } else {
       setAmount('');
       setMerchant('');
       setNote('');
       setCategory('food');
       setError(null);
     }
-  }, [visible]);
+  }, [visible, initialExpense]);
 
   if (permissionsLoading) {
     return (
@@ -174,10 +197,10 @@ export function AddExpenseView({
     <FormSheetShell
       visible={visible}
       onClose={onClose}
-      title="Add Expense"
-      subtitle="Track your pet's daily spending"
+      title={isEdit ? 'Edit Expense' : 'Add Expense'}
+      subtitle={isEdit ? 'Update this expense' : "Track your pet's daily spending"}
       icon="wallet-outline"
-      saveLabel={resolvedReadOnly ? undefined : 'Save Expense'}
+      saveLabel={resolvedReadOnly ? undefined : isEdit ? 'Save Changes' : 'Save Expense'}
       onSave={handleSubmit}
       saving={saving}
       saveDisabled={saving || !amount || resolvedReadOnly}
