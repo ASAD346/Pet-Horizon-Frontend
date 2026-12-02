@@ -176,7 +176,7 @@ const styles = StyleSheet.create({
     borderRadius: 48,
     borderWidth: 3,
     borderColor: '#FFFFFF',
-    backgroundColor: '#F1F5F9',
+    backgroundColor: '#EFE7DA',
     alignItems: 'center',
     justifyContent: 'center',
     overflow: 'hidden',
@@ -193,11 +193,11 @@ const styles = StyleSheet.create({
     }),
   },
   circleReadOnly: {
-    borderColor: '#10B981', // Emerald green border
+    borderColor: '#1E4D35', // Emerald green border
     borderWidth: 3.5,
     ...Platform.select({
       ios: {
-        shadowColor: '#10B981',
+        shadowColor: '#1E4D35',
         shadowOffset: { width: 0, height: 6 },
         shadowOpacity: 0.22,
         shadowRadius: 10,
@@ -218,7 +218,7 @@ const styles = StyleSheet.create({
     width: 26,
     height: 26,
     borderRadius: 13,
-    backgroundColor: '#5CB35D',
+    backgroundColor: '#1E4D35',
     justifyContent: 'center',
     alignItems: 'center',
     borderWidth: 2,
@@ -229,7 +229,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     width: '100%',
     height: '100%',
-    backgroundColor: '#E8F5E9',
+    backgroundColor: '#E3EFE6',
   },
   placeholderCamera: {
     position: 'absolute',

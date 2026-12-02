@@ -22,12 +22,12 @@ export function WeightInput({ value, unit, onValueChange, onUnitChange, readOnly
     const displayWeight = value ? `${value} ${unit.toUpperCase()}` : '—';
     return (
       <View style={styles.wrapper}>
-        <AppText variant="bodySmall" weight="700" color="#1A2B4E" style={styles.label}>
+        <AppText variant="bodySmall" weight="700" color="#2B2A28" style={styles.label}>
           Weight
           {required ? <AppText variant="bodySmall" weight="700" color="#EF4444"> *</AppText> : null}
         </AppText>
         <View style={styles.readOnlyCard}>
-          <AppText variant="body" color="#1A2B4E" weight="600" style={styles.readOnlyText}>
+          <AppText variant="body" color="#2B2A28" weight="600" style={styles.readOnlyText}>
             {displayWeight}
           </AppText>
         </View>
@@ -52,7 +52,7 @@ export function WeightInput({ value, unit, onValueChange, onUnitChange, readOnly
 
   return (
     <View style={styles.wrapper}>
-      <AppText variant="bodySmall" weight="700" color="#1A2B4E" style={styles.label}>
+      <AppText variant="bodySmall" weight="700" color="#2B2A28" style={styles.label}>
         Weight
         {required ? <AppText variant="bodySmall" weight="700" color="#EF4444"> *</AppText> : null}
       </AppText>
@@ -83,7 +83,7 @@ export function WeightInput({ value, unit, onValueChange, onUnitChange, readOnly
             <AppText
               variant="bodySmall"
               weight="700"
-              color={unit === 'kg' ? Palette.white : Palette.gray[500]}
+              color={unit === 'kg' ? '#1E4D35' : '#8A8178'}
             >
               KG
             </AppText>
@@ -96,7 +96,7 @@ export function WeightInput({ value, unit, onValueChange, onUnitChange, readOnly
             <AppText
               variant="bodySmall"
               weight="700"
-              color={unit === 'lbs' ? Palette.white : Palette.gray[500]}
+              color={unit === 'lbs' ? '#1E4D35' : '#8A8178'}
             >
               LBS
             </AppText>
@@ -124,26 +124,20 @@ const styles = StyleSheet.create({
   valueInputContainer: {
     flex: 1,
     height: 52,
-    backgroundColor: '#FCFCFD',
-    borderRadius: 14,
-    borderWidth: 1.5,
-    borderColor: '#EFEFEF',
+    backgroundColor: 'transparent',
+    borderBottomWidth: 1,
+    borderBottomColor: '#D8CDBC',
     paddingHorizontal: Spacing.md,
     justifyContent: 'center',
-    shadowColor: '#1A2B4E',
+    shadowColor: '#2B2A28',
     shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.01,
+    shadowOpacity: 0,
     shadowRadius: 4,
-    elevation: 1,
+    elevation: 0,
   },
   containerFocused: {
-    borderColor: '#5CB35D',
-    backgroundColor: Palette.white,
-    shadowColor: '#5CB35D',
-    shadowOffset: { width: 0, height: 6 },
-    shadowOpacity: 0.08,
-    shadowRadius: 10,
-    elevation: 3,
+    borderBottomColor: '#1E4D35',
+    backgroundColor: 'transparent',
   },
   valueInput: {
     flex: 1,
@@ -154,45 +148,33 @@ const styles = StyleSheet.create({
   },
   unitToggle: {
     flexDirection: 'row',
-    backgroundColor: '#FCFCFD',
-    borderRadius: 14,
-    borderWidth: 1.5,
-    borderColor: '#EFEFEF',
-    padding: 3,
+    backgroundColor: 'transparent',
     height: 52,
     alignItems: 'center',
-    width: 120,
-    justifyContent: 'space-between',
+    width: 96,
+    justifyContent: 'flex-end',
+    gap: 10,
   },
   unitBtn: {
-    flex: 1,
-    height: '100%',
-    borderRadius: 11,
+    paddingHorizontal: 4,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  unitBtnActive: {
-    backgroundColor: '#5CB35D',
-    shadowColor: '#5CB35D',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.15,
-    shadowRadius: 4,
-    elevation: 2,
-  },
+  unitBtnActive: {},
   // ── Read-only info card ──────────────────────────────────────
   readOnlyCard: {
     height: 52,
     backgroundColor: '#FFFFFF',
     borderRadius: 14,
     borderWidth: 1.5,
-    borderColor: '#D1FAE5',
+    borderColor: '#E4DACA',
     borderLeftWidth: 3,
-    borderLeftColor: '#5CB35D',
+    borderLeftColor: '#1E4D35',
     paddingHorizontal: Spacing.md,
     justifyContent: 'center',
     ...Platform.select({
       ios: {
-        shadowColor: '#5CB35D',
+        shadowColor: '#1E4D35',
         shadowOffset: { width: 0, height: 1 },
         shadowOpacity: 0.06,
         shadowRadius: 4,

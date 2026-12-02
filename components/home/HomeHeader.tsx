@@ -1,12 +1,10 @@
 import React from 'react';
-import { View, StyleSheet, Platform } from 'react-native';
-import { LinearGradient } from 'expo-linear-gradient';
+import { View, StyleSheet, Pressable } from 'react-native';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { AppText } from '../ui/AppText';
 import { HeaderActionButtons } from '../ui/HeaderActionButtons';
 import { Spacing } from '../../constants/theme';
-import { Pressable } from 'react-native';
 import { Image } from 'expo-image';
 import { useDebouncedRouter } from '@/hooks/useDebounce';
 import { useAuth } from '@/hooks/useAuth';
@@ -21,18 +19,26 @@ interface HomeHeaderProps {
   onHealthCardPress?: () => void;
   showJournal?: boolean;
   showHealthCard?: boolean;
-  /** Status bar height — header extends behind the status bar */
   topInset?: number;
   isPremium?: boolean;
 }
 
-
 function getGreeting(userName: string): string {
   const name = userName.trim();
-  if (!name || name.toLowerCase() === 'there' || name.toLowerCase() === 'friend') {
-    return 'Hey, Friend! 👋';
-  }
-  return `Hey, ${name}! 👋`;
+  const displayName =
+    !name || name.toLowerCase() === 'there' || name.toLowerCase() === 'friend' ? '' : `, ${name}`;
+
+  const hour = new Date().getHours();
+  const part =
+    hour >= 5 && hour < 12
+      ? 'Good morning'
+      : hour >= 12 && hour < 17
+        ? 'Good afternoon'
+        : hour >= 17 && hour < 22
+          ? 'Good evening'
+          : 'Hello';
+
+  return `${part}${displayName}`;
 }
 
 export function HomeHeader({
@@ -45,7 +51,6 @@ export function HomeHeader({
   showJournal = true,
   showHealthCard = true,
   topInset = 0,
-  isPremium = false,
 }: HomeHeaderProps) {
   const { user } = useAuth();
   const router = useDebouncedRouter();
@@ -55,15 +60,10 @@ export function HomeHeader({
   const greeting = getGreeting(userName);
   const insets = useSafeAreaInsets();
 
-  const gradientColors = isPremium
-    ? (['#0E3821', '#184F2E', '#267343'] as const)
-    : (['#3A8F3B', '#5CB35D'] as const);
-
-  const shadowColor = isPremium ? '#082113' : '#1B5E20';
   const safeLeft = Math.max(insets.left, Spacing.lg);
   const safeRight = Math.max(insets.right, Spacing.lg);
 
-  const userInitial = userName.trim().charAt(0).toUpperCase();
+  const userInitial = userName.trim().charAt(0).toUpperCase() || 'P';
   const lastAvatarPressRef = React.useRef<number>(0);
   const handleAvatarPress = () => {
     const now = Date.now();
@@ -73,92 +73,56 @@ export function HomeHeader({
   };
 
   return (
-    <View style={[styles.wrapper, { shadowColor }]}>
-      <View style={styles.curveClipper}>
-        <LinearGradient
-          colors={gradientColors}
-          start={{ x: 0, y: 0 }}
-          end={{ x: 1, y: 1 }}
-          style={[
-            styles.gradient,
-            {
-              paddingTop: topInset + 14,
-              paddingLeft: safeLeft,
-              paddingRight: safeRight,
-            },
-          ]}
-        >
-          {/* Decorative background rings */}
-          <View style={StyleSheet.absoluteFill} pointerEvents="none">
-            <View style={styles.bgRing1} />
-            <View style={styles.bgRing2} />
+    <View
+      style={[
+        styles.wrapper,
+        { paddingTop: topInset + 10, paddingLeft: safeLeft, paddingRight: safeRight },
+      ]}
+    >
+      <View style={styles.row}>
+        <Pressable onPress={handleAvatarPress} style={styles.avatarOuter}>
+          <View style={styles.avatarInner}>
+            <AppText weight="700" style={styles.avatarText}>
+              {userInitial}
+            </AppText>
+            {userImage ? (
+              <Image
+                source={{ uri: userImage }}
+                style={[StyleSheet.absoluteFill, styles.avatarImage]}
+                contentFit="cover"
+                transition={150}
+                cachePolicy="memory-disk"
+              />
+            ) : null}
           </View>
+        </Pressable>
 
-          <View style={styles.row}>
-            <View style={styles.leftContainer}>
-              {/* User Avatar Action */}
-              <Pressable
-                onPress={handleAvatarPress}
-                style={[styles.avatarOuterRing, isPremium ? { borderColor: '#D4A017' } : { borderColor: 'rgba(255,255,255,0.45)' }]}
-              >
-                <View style={[styles.avatarInnerContainer, isPremium ? { backgroundColor: 'rgba(212, 160, 23, 0.18)' } : { backgroundColor: 'rgba(255,255,255,0.22)' }, userImage ? { backgroundColor: 'transparent' } : {}]}>
-                  {userImage ? (
-                    <Image
-                      source={{ uri: userImage }}
-                      style={styles.avatarImage}
-                      contentFit="cover"
-                      transition={200}
-                      cachePolicy="memory-disk"
-                    />
-                  ) : (
-                    <AppText weight="800" style={[styles.avatarText, isPremium ? { color: '#FFF176' } : { color: '#FFFFFF' }]}>
-                      {userInitial}
-                    </AppText>
-                  )}
-                </View>
-              </Pressable>
-
-              {/* Left: greeting + date chip */}
-              <View style={styles.textBlock}>
-                <AppText
-                  variant="bodySmall"
-                  weight="800"
-                  color="#FFFFFF"
-                  style={styles.greetingText}
-                  numberOfLines={1}
-                >
-                  {greeting}
-                </AppText>
-                <View style={[styles.dateChip, isPremium ? { borderColor: 'rgba(212, 160, 23, 0.35)', backgroundColor: 'rgba(255, 255, 255, 0.08)' } : { borderColor: 'rgba(255,255,255,0.2)', backgroundColor: 'rgba(255,255,255,0.12)' }]}>
-                  <MaterialCommunityIcons name="calendar-today" size={10} color={isPremium ? '#FFF176' : '#FFFFFF'} />
-                  <AppText
-                    variant="caption"
-                    weight="800"
-                    color="#FFFFFF"
-                    style={styles.dateText}
-                    numberOfLines={1}
-                  >
-                    {'  '}{dateLabel}
-                  </AppText>
-                </View>
-              </View>
-            </View>
-
-            {/* Right: action buttons */}
-            <HeaderActionButtons
-              notificationCount={notificationCount}
-              onJournalPress={onJournalPress}
-              onNotificationsPress={onNotificationsPress}
-              onHealthCardPress={onHealthCardPress}
-              showJournal={showJournal}
-              showHealthCard={showHealthCard}
-              dark
+        <View style={styles.textBlock}>
+          <AppText style={styles.greetingText} weight="700" color="#FFFFFF" numberOfLines={1}>
+            {greeting}
+          </AppText>
+          <View style={styles.dateRow}>
+            <MaterialCommunityIcons
+              name="calendar-blank-outline"
+              size={11}
+              color="rgba(255,255,255,0.6)"
             />
+            <AppText style={styles.dateText} weight="500" color="rgba(255,255,255,0.75)">
+              {dateLabel}
+            </AppText>
           </View>
+        </View>
 
-          {/* Ultra-thin bottom accent line */}
-          <View style={[styles.divider, isPremium ? { backgroundColor: 'rgba(212, 160, 23, 0.3)' } : { backgroundColor: 'rgba(255,255,255,0.15)' }]} />
-        </LinearGradient>
+        <HeaderActionButtons
+          notificationCount={notificationCount}
+          onJournalPress={onJournalPress}
+          onNotificationsPress={onNotificationsPress}
+          onHealthCardPress={onHealthCardPress}
+          showJournal={showJournal}
+          showHealthCard={showHealthCard}
+          plain
+          dark
+        />
       </View>
     </View>
   );
@@ -167,110 +131,56 @@ export function HomeHeader({
 const styles = StyleSheet.create({
   wrapper: {
     width: '100%',
-    borderBottomLeftRadius: 26,
-    borderBottomRightRadius: 26,
-    overflow: Platform.OS === 'android' ? 'hidden' : 'visible',
-    ...Platform.select({
-      ios: {
-        shadowOffset: { width: 0, height: 6 },
-        shadowOpacity: 0.15,
-        shadowRadius: 10,
-      },
-      android: { elevation: 6 },
-    }),
-  },
-  curveClipper: {
-    borderBottomLeftRadius: 26,
-    borderBottomRightRadius: 26,
+    backgroundColor: '#1E4D35',
+    borderBottomLeftRadius: 18,
+    borderBottomRightRadius: 18,
+    paddingBottom: 12,
     overflow: 'hidden',
-    backgroundColor: '#F1F7F1',
-  },
-  gradient: {
-    paddingBottom: 0,
-    borderBottomLeftRadius: 26,
-    borderBottomRightRadius: 26,
-    overflow: 'hidden',
-  },
-  bgRing1: {
-    position: 'absolute',
-    width: 180,
-    height: 180,
-    borderRadius: 90,
-    backgroundColor: 'rgba(255,255,255,0.04)',
-    top: -60,
-    right: -40,
-  },
-  bgRing2: {
-    position: 'absolute',
-    width: 120,
-    height: 120,
-    borderRadius: 60,
-    backgroundColor: 'rgba(255,255,255,0.03)',
-    bottom: -40,
-    left: -20,
   },
   row: {
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'space-between',
-    paddingBottom: 16,
+    gap: 11,
   },
-  leftContainer: {
-    flex: 1,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 12,
-  },
-  avatarOuterRing: {
-    width: 44,
-    height: 44,
-    borderRadius: 22,
-    borderWidth: 1.5,
+  avatarOuter: {
     alignItems: 'center',
     justifyContent: 'center',
   },
-  avatarInnerContainer: {
-    width: 36,
-    height: 36,
-    borderRadius: 18,
+  avatarInner: {
+    width: 38,
+    height: 38,
+    borderRadius: 19,
+    backgroundColor: 'rgba(255,255,255,0.16)',
     alignItems: 'center',
     justifyContent: 'center',
+    overflow: 'hidden',
   },
   avatarImage: {
     width: '100%',
     height: '100%',
-    borderRadius: 18,
   },
   avatarText: {
-    fontSize: 16,
-    lineHeight: 20,
+    fontSize: 15,
+    lineHeight: 18,
+    color: '#FFFFFF',
   },
   textBlock: {
     flex: 1,
-    paddingRight: Spacing.sm,
-    gap: 1,
+    gap: 2,
   },
   greetingText: {
-    fontSize: 17,
-    lineHeight: 22,
-    letterSpacing: 0.1,
+    fontSize: 20,
+    lineHeight: 24,
+    letterSpacing: -0.3,
   },
-  dateChip: {
+  dateRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingHorizontal: 8,
-    paddingVertical: 3,
-    borderRadius: 12,
-    borderWidth: 1,
-    alignSelf: 'flex-start',
-    marginTop: 3,
+    gap: 5,
   },
   dateText: {
-    fontSize: 10,
-    lineHeight: 12,
-    letterSpacing: 0.5,
-  },
-  divider: {
-    height: 1,
+    fontSize: 11.5,
+    lineHeight: 15,
+    letterSpacing: 0.1,
   },
 });

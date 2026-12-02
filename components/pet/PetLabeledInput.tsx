@@ -21,12 +21,12 @@ export function PetLabeledInput({ label, value, onChangeText, placeholder, keybo
   if (readOnly) {
     return (
       <View style={styles.wrapper}>
-        <AppText variant="bodySmall" weight="700" color="#1A2B4E" style={styles.label}>
+        <AppText variant="bodySmall" weight="700" color="#2B2A28" style={styles.label}>
           {label}
           {required ? <AppText variant="bodySmall" weight="700" color="#EF4444"> *</AppText> : null}
         </AppText>
         <View style={styles.readOnlyCard}>
-          <AppText variant="body" color="#1A2B4E" weight="600" style={styles.readOnlyText}>
+          <AppText variant="body" color="#2B2A28" weight="600" style={styles.readOnlyText}>
             {value || '—'}
           </AppText>
         </View>
@@ -36,7 +36,7 @@ export function PetLabeledInput({ label, value, onChangeText, placeholder, keybo
 
   return (
     <View style={styles.wrapper}>
-      <AppText variant="bodySmall" weight="700" color="#1A2B4E" style={styles.label}>
+      <AppText variant="bodySmall" weight="700" color="#2B2A28" style={styles.label}>
         {label}
         {required ? <AppText variant="bodySmall" weight="700" color="#EF4444"> *</AppText> : null}
       </AppText>
@@ -72,26 +72,20 @@ const styles = StyleSheet.create({
   // ── Editable input ───────────────────────────────────────────
   inputContainer: {
     height: 52,
-    backgroundColor: '#FCFCFD',
-    borderRadius: 14,
-    borderWidth: 1.5,
-    borderColor: '#EFEFEF',
+    backgroundColor: 'transparent',
+    borderBottomWidth: 1,
+    borderBottomColor: '#D8CDBC',
     paddingHorizontal: Spacing.md,
     justifyContent: 'center',
-    shadowColor: '#1A2B4E',
+    shadowColor: '#2B2A28',
     shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.01,
+    shadowOpacity: 0,
     shadowRadius: 4,
-    elevation: 1,
+    elevation: 0,
   },
   containerFocused: {
-    borderColor: '#5CB35D',
-    backgroundColor: Palette.white,
-    shadowColor: '#5CB35D',
-    shadowOffset: { width: 0, height: 6 },
-    shadowOpacity: 0.08,
-    shadowRadius: 10,
-    elevation: 3,
+    borderBottomColor: '#1E4D35',
+    backgroundColor: 'transparent',
   },
   input: {
     flex: 1,
@@ -108,12 +102,12 @@ const styles = StyleSheet.create({
     borderWidth: 1.5,
     borderColor: '#D1FAE5',
     borderLeftWidth: 3,
-    borderLeftColor: '#5CB35D',
+    borderLeftColor: '#1E4D35',
     paddingHorizontal: Spacing.md,
     justifyContent: 'center',
     ...Platform.select({
       ios: {
-        shadowColor: '#5CB35D',
+        shadowColor: '#1E4D35',
         shadowOffset: { width: 0, height: 1 },
         shadowOpacity: 0.06,
         shadowRadius: 4,

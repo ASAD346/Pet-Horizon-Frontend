@@ -27,12 +27,12 @@ export function GenderSelect({ value, onChange, readOnly, required }: GenderSele
   if (readOnly) {
     return (
       <View style={styles.wrapper}>
-        <AppText variant="bodySmall" weight="700" color="#1A2B4E" style={styles.label}>
+        <AppText variant="bodySmall" weight="700" color="#2B2A28" style={styles.label}>
           Gender
           {required ? <AppText variant="bodySmall" weight="700" color="#EF4444"> *</AppText> : null}
         </AppText>
         <View style={styles.readOnlyCard}>
-          <AppText variant="body" color="#1A2B4E" weight="600" style={styles.readOnlyText}>
+          <AppText variant="body" color="#2B2A28" weight="600" style={styles.readOnlyText}>
             {value || '—'}
           </AppText>
         </View>
@@ -42,7 +42,7 @@ export function GenderSelect({ value, onChange, readOnly, required }: GenderSele
 
   return (
     <View style={styles.wrapper}>
-      <AppText variant="bodySmall" weight="700" color="#1A2B4E" style={styles.label}>
+      <AppText variant="bodySmall" weight="700" color="#2B2A28" style={styles.label}>
         Gender
         {required ? <AppText variant="bodySmall" weight="700" color="#EF4444"> *</AppText> : null}
       </AppText>
@@ -54,7 +54,7 @@ export function GenderSelect({ value, onChange, readOnly, required }: GenderSele
         <AppText variant="body" color={Palette.gray[800]} weight="600">
           {value}
         </AppText>
-        <Ionicons name="chevron-down" size={18} color="#5CB35D" />
+        <Ionicons name="chevron-down" size={18} color="#1E4D35" />
       </TouchableOpacity>
 
       <Modal visible={open} transparent animationType="fade" onRequestClose={() => setOpen(false)}>
@@ -72,12 +72,12 @@ export function GenderSelect({ value, onChange, readOnly, required }: GenderSele
                 <AppText
                   variant="body"
                   weight={value === option ? '700' : '600'}
-                  color={value === option ? '#5CB35D' : Palette.gray[800]}
+                  color={value === option ? '#1E4D35' : Palette.gray[800]}
                 >
                   {option}
                 </AppText>
                 {value === option && (
-                  <Ionicons name="checkmark" size={18} color="#5CB35D" />
+                  <Ionicons name="checkmark" size={18} color="#1E4D35" />
                 )}
               </TouchableOpacity>
             ))}
@@ -99,22 +99,21 @@ const styles = StyleSheet.create({
   // ── Editable field ──────────────────────────────────────────
   field: {
     height: 52,
-    backgroundColor: '#FCFCFD',
-    borderRadius: 14,
-    borderWidth: 1.5,
-    borderColor: '#EFEFEF',
+    backgroundColor: 'transparent',
+    borderBottomWidth: 1,
+    borderBottomColor: '#D8CDBC',
     paddingHorizontal: Spacing.md,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    shadowColor: '#1A2B4E',
+    shadowColor: '#2B2A28',
     shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.01,
+    shadowOpacity: 0,
     shadowRadius: 4,
-    elevation: 1,
+    elevation: 0,
   },
   fieldActive: {
-    borderColor: '#5CB35D',
+    borderColor: '#1E4D35',
     backgroundColor: Palette.white,
   },
   overlay: {
@@ -124,11 +123,11 @@ const styles = StyleSheet.create({
     paddingHorizontal: Spacing.xl,
   },
   sheet: {
-    backgroundColor: '#F1F7F1',
+    backgroundColor: '#FFFDF9',
     borderRadius: 18,
     overflow: 'hidden',
     borderWidth: 1.5,
-    borderColor: '#EFEFEF',
+    borderColor: '#E4DACA',
     paddingVertical: Spacing.sm,
   },
   option: {
@@ -139,7 +138,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: Spacing.lg,
   },
   optionActive: {
-    backgroundColor: 'rgba(92, 179, 93, 0.08)',
+    backgroundColor: 'rgba(30, 77, 53, 0.08)',
   },
   // ── Read-only info card ──────────────────────────────────────
   readOnlyCard: {
@@ -149,12 +148,12 @@ const styles = StyleSheet.create({
     borderWidth: 1.5,
     borderColor: '#D1FAE5',
     borderLeftWidth: 3,
-    borderLeftColor: '#5CB35D',
+    borderLeftColor: '#1E4D35',
     paddingHorizontal: Spacing.md,
     justifyContent: 'center',
     ...Platform.select({
       ios: {
-        shadowColor: '#5CB35D',
+        shadowColor: '#1E4D35',
         shadowOffset: { width: 0, height: 1 },
         shadowOpacity: 0.06,
         shadowRadius: 4,

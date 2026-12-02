@@ -10,6 +10,8 @@ import { Ionicons } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
 import { AppText } from '../ui/AppText';
 import { SkeletonChipGrid } from '@/components/ui/skeletons';
+import { Image } from 'expo-image';
+import { getSpeciesMascot } from '@/constants/mascots';
 import { SpeciesIcon, getSpeciesTheme } from './SpeciesIcon';
 import { Palette, Radius, Spacing } from '../../constants/theme';
 
@@ -71,25 +73,21 @@ export function SpeciesSelector({
     const theme = getSpeciesTheme(value);
     return (
       <View style={styles.wrapper}>
-        <AppText variant="bodySmall" weight="700" color="#1A2B4E" style={styles.label}>
+        <AppText variant="bodySmall" weight="700" color="#2B2A28" style={styles.label}>
           Species
           {required ? <AppText variant="bodySmall" weight="700" color="#EF4444"> *</AppText> : null}
         </AppText>
         <View style={styles.readOnlyRow}>
           {value ? (
-            <View
-              style={[
-                styles.readOnlyBadge,
-                {
-                  backgroundColor: theme.bgLight,
-                  borderColor: theme.borderSelected,
-                },
-              ]}
-            >
-              <SpeciesIcon species={value} size={26} />
+            <View style={styles.readOnlySpecies}>
+              <Image
+                source={getSpeciesMascot(value)}
+                style={styles.readOnlySpeciesImage}
+                contentFit="contain"
+              />
               <AppText
                 variant="body"
-                color={theme.selectedTextColor}
+                color="#2B2A28"
                 weight="700"
                 style={styles.readOnlyBadgeLabel}
                 numberOfLines={1}
@@ -109,7 +107,7 @@ export function SpeciesSelector({
 
   return (
     <View style={styles.wrapper}>
-      <AppText variant="bodySmall" weight="700" color="#1A2B4E" style={styles.label}>
+      <AppText variant="bodySmall" weight="700" color="#2B2A28" style={styles.label}>
         Species
         {required ? <AppText variant="bodySmall" weight="700" color="#EF4444"> *</AppText> : null}
       </AppText>
@@ -124,47 +122,34 @@ export function SpeciesSelector({
         >
           {sortedList.map((species) => {
             const isSelected = value?.trim().toLowerCase() === species.trim().toLowerCase();
-            const theme = getSpeciesTheme(species);
 
             return (
               <TouchableOpacity
                 key={species}
-                style={[
-                  styles.tile,
-                  {
-                    backgroundColor: isSelected ? theme.bgSelected : theme.bgLight,
-                    borderColor: isSelected ? theme.borderSelected : theme.borderLight,
-                  },
-                  isSelected && styles.tileSelected,
-                  disabled && styles.tileDisabled,
-                ]}
+                style={[styles.speciesItem, disabled && styles.tileDisabled]}
                 onPress={() => handleSelect(species)}
-                activeOpacity={disabled ? 1 : 0.8}
+                activeOpacity={disabled ? 1 : 0.75}
                 disabled={disabled}
               >
-                {/* Selection Check Badge */}
-                {isSelected ? (
-                  <View
-                    style={[
-                      styles.checkBadge,
-                      { backgroundColor: theme.borderSelected },
-                    ]}
-                  >
-                    <Ionicons name="checkmark-sharp" size={11} color="#FFFFFF" />
-                  </View>
-                ) : null}
-
-                {/* Vector Species Illustration */}
-                <View style={styles.iconWrapper}>
-                  <SpeciesIcon species={species} size={36} selected={isSelected} />
+                <View
+                  style={[
+                    styles.speciesImageWrap,
+                    isSelected && styles.speciesImageWrapSelected,
+                  ]}
+                >
+                  <Image
+                    source={getSpeciesMascot(species)}
+                    style={styles.speciesImage}
+                    contentFit="contain"
+                    transition={100}
+                  />
                 </View>
 
-                {/* Capitalized Label */}
                 <AppText
                   variant="caption"
-                  color={isSelected ? theme.selectedTextColor : theme.textColor}
-                  weight={isSelected ? '700' : '600'}
-                  style={styles.tileLabel}
+                  color={isSelected ? '#1E4D35' : '#6B6257'}
+                  weight={isSelected ? '700' : '500'}
+                  style={styles.speciesLabel}
                   numberOfLines={1}
                 >
                   {species}
@@ -237,8 +222,43 @@ const styles = StyleSheet.create({
   },
   tileDisabled: {
     opacity: 0.55,
-    backgroundColor: '#F8FAFC',
-    borderColor: '#E2E8F0',
+    backgroundColor: '#FFFDF9',
+    borderColor: '#E4DACA',
+  },
+  speciesItem: {
+    alignItems: 'center',
+    gap: 6,
+    width: 78,
+    marginRight: 6,
+  },
+  speciesImageWrap: {
+    width: 68,
+    height: 68,
+    borderRadius: 34,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderWidth: 2,
+    borderColor: 'transparent',
+  },
+  speciesImageWrapSelected: {
+    borderColor: '#1E4D35',
+  },
+  speciesImage: {
+    width: 58,
+    height: 58,
+  },
+  speciesLabel: {
+    fontSize: 11.5,
+    textAlign: 'center',
+  },
+  readOnlySpecies: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+  },
+  readOnlySpeciesImage: {
+    width: 40,
+    height: 40,
   },
   checkBadge: {
     position: 'absolute',

@@ -28,12 +28,12 @@ export function BirthdayField({ value, onChange, error, readOnly, required }: Bi
   if (readOnly) {
     return (
       <View style={styles.wrapper}>
-        <AppText variant="bodySmall" weight="700" color="#1A2B4E" style={styles.label}>
+        <AppText variant="bodySmall" weight="700" color="#2B2A28" style={styles.label}>
           Birthday
           {required ? <AppText variant="bodySmall" weight="700" color="#EF4444"> *</AppText> : null}
         </AppText>
         <View style={styles.readOnlyCard}>
-          <AppText variant="body" color="#1A2B4E" weight="600" style={styles.readOnlyText}>
+          <AppText variant="body" color="#2B2A28" weight="600" style={styles.readOnlyText}>
             {value ? formatDate(value) : '—'}
           </AppText>
           <Ionicons name="lock-closed-outline" size={16} color="#A3C8A4" />
@@ -44,7 +44,7 @@ export function BirthdayField({ value, onChange, error, readOnly, required }: Bi
 
   return (
     <View style={styles.wrapper}>
-      <AppText variant="bodySmall" weight="700" color="#1A2B4E" style={styles.label}>
+      <AppText variant="bodySmall" weight="700" color="#2B2A28" style={styles.label}>
         Birthday
         {required ? <AppText variant="bodySmall" weight="700" color="#EF4444"> *</AppText> : null}
       </AppText>
@@ -60,7 +60,7 @@ export function BirthdayField({ value, onChange, error, readOnly, required }: Bi
         >
           {value ? formatDate(value) : 'Select Birthday'}
         </AppText>
-        <Ionicons name="calendar-outline" size={20} color="#5CB35D" />
+        <Ionicons name="calendar-outline" size={20} color="#1E4D35" />
       </TouchableOpacity>
 
       {error ? (
@@ -94,22 +94,21 @@ const styles = StyleSheet.create({
   // ── Editable field ──────────────────────────────────────────
   field: {
     height: 52,
-    backgroundColor: '#FCFCFD',
-    borderRadius: 14,
-    borderWidth: 1.5,
-    borderColor: '#EFEFEF',
+    backgroundColor: 'transparent',
+    borderBottomWidth: 1,
+    borderBottomColor: '#D8CDBC',
     paddingHorizontal: Spacing.md,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    shadowColor: '#1A2B4E',
+    shadowColor: '#2B2A28',
     shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.01,
+    shadowOpacity: 0,
     shadowRadius: 4,
-    elevation: 1,
+        elevation: 0,
   },
   fieldActive: {
-    borderColor: '#5CB35D',
+    borderColor: '#1E4D35',
     backgroundColor: Palette.white,
   },
   fieldError: {
@@ -125,16 +124,16 @@ const styles = StyleSheet.create({
     backgroundColor: '#FFFFFF',
     borderRadius: 14,
     borderWidth: 1.5,
-    borderColor: '#D1FAE5',
+    borderColor: '#E4DACA',
     borderLeftWidth: 3,
-    borderLeftColor: '#5CB35D',
+    borderLeftColor: '#1E4D35',
     paddingHorizontal: Spacing.md,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
     ...Platform.select({
       ios: {
-        shadowColor: '#5CB35D',
+        shadowColor: '#1E4D35',
         shadowOffset: { width: 0, height: 1 },
         shadowOpacity: 0.06,
         shadowRadius: 4,

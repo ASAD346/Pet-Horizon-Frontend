@@ -61,6 +61,16 @@ export function LogFoodSheet({
   const resolvedReadOnly = !hasPermission || !canEdit;
   const isScheduleMode = mode === 'schedule';
 
+  // In schedule mode the backend requires a future time. Default to the next
+  // full hour instead of "now" so creating a schedule never fails validation.
+  const defaultFeedingTimeForMode = () => {
+    if (!isScheduleMode) return defaultFeedingTimeDate();
+    const next = new Date();
+    next.setMinutes(0, 0, 0);
+    next.setHours(next.getHours() + 1);
+    return next;
+  };
+
   const [mealTypeOptions, setMealTypeOptions] = useState<{ value: string; label: string }[]>([]);
   const [unitOptions, setUnitOptions] = useState<{ value: string; label: string }[]>([]);
   const [featuresLoading, setFeaturesLoading] = useState(false);
@@ -73,7 +83,7 @@ export function LogFoodSheet({
     mealType: '',
     amount: '2',
     unit: '',
-    feedingTime: defaultFeedingTimeDate(),
+    feedingTime: defaultFeedingTimeForMode(),
     scheduleDate: createDefaultScheduleDate('single'),
     reminderMinutes: DEFAULT_REMINDER_MINUTES,
     notificationsOn: true,
@@ -90,14 +100,14 @@ export function LogFoodSheet({
         mealType: '',
         amount: '2',
         unit: '',
-        feedingTime: defaultFeedingTimeDate(),
+        feedingTime: defaultFeedingTimeForMode(),
         scheduleDate: createDefaultScheduleDate('single'),
         reminderMinutes: DEFAULT_REMINDER_MINUTES,
         notificationsOn: true,
         notes: '',
       });
     }
-  }, [initialEntry]);
+  }, [initialEntry, isScheduleMode]);
 
   const loadSpeciesFeatures = useCallback(async () => {
     if (propsMealTypeOptions?.length && propsUnitOptions?.length) {

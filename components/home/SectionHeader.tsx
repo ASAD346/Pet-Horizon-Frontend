@@ -1,7 +1,7 @@
 import React from 'react';
 import { View, StyleSheet, TouchableOpacity } from 'react-native';
 import { AppText } from '../ui/AppText';
-import { HomeTheme, Spacing } from '../../constants/theme';
+import { Spacing } from '../../constants/theme';
 
 interface SectionHeaderProps {
   title: string;
@@ -12,12 +12,12 @@ interface SectionHeaderProps {
 export function SectionHeader({ title, actionLabel, onActionPress }: SectionHeaderProps) {
   return (
     <View style={styles.row}>
-      <AppText variant="body" weight="800" color={HomeTheme.text} style={styles.title}>
+      <AppText style={styles.title} weight="700" color="#23201C">
         {title}
       </AppText>
       {actionLabel && onActionPress ? (
         <TouchableOpacity onPress={onActionPress} hitSlop={8}>
-          <AppText variant="bodySmall" weight="700" color={HomeTheme.green} style={styles.action}>
+          <AppText style={styles.action} weight="600" color="#5B7A65">
             {actionLabel}
           </AppText>
         </TouchableOpacity>
@@ -29,16 +29,19 @@ export function SectionHeader({ title, actionLabel, onActionPress }: SectionHead
 const styles = StyleSheet.create({
   row: {
     flexDirection: 'row',
-    alignItems: 'center',
+    alignItems: 'flex-end',
     justifyContent: 'space-between',
     marginBottom: Spacing.sm,
+    paddingHorizontal: 2,
   },
   title: {
-    fontSize: 17,
+    fontSize: 19,
+    lineHeight: 24,
+    letterSpacing: -0.2,
   },
   action: {
     fontSize: 12,
-    letterSpacing: 0.5,
-    textTransform: 'uppercase',
+    letterSpacing: 0.1,
+    marginBottom: 2,
   },
 });

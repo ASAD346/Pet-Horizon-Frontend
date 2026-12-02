@@ -15,6 +15,8 @@ interface HeaderActionButtonsProps {
   showHealthCard?: boolean;
   /** When true, renders icon buttons as dark-themed (white icons on navy) */
   dark?: boolean;
+  /** Borderless, background-free icons (for light editorial headers) */
+  plain?: boolean;
 }
 
 export function HeaderActionButtons({
@@ -26,10 +28,24 @@ export function HeaderActionButtons({
   showJournal = true,
   showHealthCard = true,
   dark = false,
+  plain = false,
 }: HeaderActionButtonsProps) {
   const badgeLabel = notificationCount > 99 ? '99+' : String(notificationCount);
-  const btnStyle = dark ? styles.iconBtnDark : styles.iconBtnLight;
-  const iconColor = dark ? '#FFFFFF' : HomeTheme.text;
+  const btnStyle = plain ? styles.iconBtnPlain : dark ? styles.iconBtnDark : styles.iconBtnLight;
+  const iconColor = plain
+    ? dark
+      ? '#FFFFFF'
+      : '#3B352F'
+    : dark
+      ? '#FFFFFF'
+      : HomeTheme.text;
+
+  // Solid glyphs read better on the deep-green header than thin outlines.
+  const journalIcon = plain ? 'notebook' : 'notebook-outline';
+  const healthIcon = plain ? 'card-account-details' : 'card-account-details-outline';
+  const bellIcon = plain ? 'notifications' : 'notifications-outline';
+  const qrIcon = plain ? 'qr-code' : 'qr-code-outline';
+  const actionIconSize = plain ? 21 : 20;
 
   const lastPressTimeRef = React.useRef<number>(0);
   const [isLocked, setIsLocked] = useState(false);
@@ -53,7 +69,7 @@ export function HeaderActionButtons({
   };
 
   return (
-    <View style={styles.actions} pointerEvents={isLocked ? 'none' : 'auto'}>
+    <View style={[styles.actions, plain && styles.actionsPlain]} pointerEvents={isLocked ? 'none' : 'auto'}>
       {onQrScanPress ? (
         <TouchableOpacity
           style={[styles.iconBtn, btnStyle]}
@@ -62,7 +78,7 @@ export function HeaderActionButtons({
           disabled={isLocked}
           accessibilityLabel="Scan invite QR code"
         >
-          <Ionicons name="qr-code-outline" size={18} color={iconColor} />
+          <Ionicons name={qrIcon as any} size={plain ? 19 : 18} color={iconColor} />
         </TouchableOpacity>
       ) : null}
 
@@ -74,7 +90,7 @@ export function HeaderActionButtons({
           disabled={isLocked}
           accessibilityLabel="Open pet journal"
         >
-          <MaterialCommunityIcons name="notebook-outline" size={20} color={iconColor} />
+          <MaterialCommunityIcons name={journalIcon as any} size={actionIconSize} color={iconColor} />
         </TouchableOpacity>
       ) : null}
 
@@ -86,7 +102,7 @@ export function HeaderActionButtons({
           disabled={isLocked}
           accessibilityLabel="Open pet health card"
         >
-          <MaterialCommunityIcons name="card-account-details-outline" size={20} color={iconColor} />
+          <MaterialCommunityIcons name={healthIcon as any} size={actionIconSize} color={iconColor} />
         </TouchableOpacity>
       ) : null}
 
@@ -97,13 +113,17 @@ export function HeaderActionButtons({
         accessibilityLabel="Open notifications"
         disabled={!onNotificationsPress || isLocked}
       >
-        <Ionicons name="notifications-outline" size={20} color={iconColor} />
+        <Ionicons name={bellIcon as any} size={actionIconSize} color={iconColor} />
         {notificationCount > 0 ? (
-          <View style={styles.badge}>
-            <AppText variant="caption" weight="700" color={HomeTheme.white} style={styles.badgeText}>
-              {badgeLabel}
-            </AppText>
-          </View>
+          plain ? (
+            <View style={styles.dot} />
+          ) : (
+            <View style={styles.badge}>
+              <AppText variant="caption" weight="700" color={HomeTheme.white} style={styles.badgeText}>
+                {badgeLabel}
+              </AppText>
+            </View>
+          )
         ) : null}
       </TouchableOpacity>
     </View>
@@ -124,8 +144,14 @@ const styles = StyleSheet.create({
     gap: Spacing.sm,
     alignItems: 'center',
   },
+  actionsPlain: {
+    gap: 2,
+  },
   iconBtn: {
     ...baseIconBtn,
+  },
+  iconBtnPlain: {
+    backgroundColor: 'transparent',
   },
   // Light mode: white card with border
   iconBtnLight: {
@@ -147,6 +173,15 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(255, 255, 255, 0.15)',
     borderWidth: 1,
     borderColor: 'rgba(255, 255, 255, 0.2)',
+  },
+  dot: {
+    position: 'absolute',
+    top: 9,
+    right: 9,
+    width: 7,
+    height: 7,
+    borderRadius: 3.5,
+    backgroundColor: '#F0B45A',
   },
   badge: {
     position: 'absolute',

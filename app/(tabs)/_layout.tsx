@@ -1,6 +1,7 @@
 import { Tabs } from 'expo-router';
 import React from 'react';
 import { StyleSheet, View, Text, Platform, TouchableOpacity } from 'react-native';
+import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { BottomTabBarProps } from '@react-navigation/bottom-tabs';
@@ -47,20 +48,27 @@ function MyCustomTabBar({ state, descriptors, navigation }: BottomTabBarProps) {
   const { user } = useAuth();
   const isPremium = user?.premiumStatus === 'premium';
 
-  const activeColor = isPremium ? '#D4A017' : '#2E7D32';
-  const inactiveColor = '#94A3B8';
-  const barBgColor = '#FFFFFF';
-  const borderColor = isPremium ? 'rgba(212, 160, 23, 0.2)' : 'rgba(0, 0, 0, 0.05)';
+  const activeColor = '#1E4D35';
+  const inactiveColor = '#8A958C';
+  const barBgColor = '#EDF2EA';
+  const borderColor = 'rgba(30, 77, 53, 0.10)';
 
   return (
-    <View style={[
-      styles.tabBarContainer,
-      {
-        backgroundColor: barBgColor,
-        borderColor: borderColor,
-        paddingBottom: insets.bottom || 12,
-      }
-    ]}>
+    <>
+      <LinearGradient
+        colors={['rgba(237, 242, 234, 0)', '#EDF2EA', '#EDF2EA']}
+        locations={[0, 0.55, 1]}
+        style={styles.bottomFade}
+        pointerEvents="none"
+      />
+      <View style={[
+        styles.tabBarContainer,
+        {
+          backgroundColor: '#FFFDF9',
+          borderColor,
+          bottom: Math.max(insets.bottom, 10),
+        }
+      ]}>
       <View style={styles.tabBarInner}>
         {state.routes.map((route, index) => {
           const { options } = descriptors[route.key];
@@ -90,44 +98,6 @@ function MyCustomTabBar({ state, descriptors, navigation }: BottomTabBarProps) {
             });
           };
 
-          // Center FAB Tab
-          if (route.name === 'community') {
-            const outerBg = isPremium ? 'rgba(212, 160, 23, 0.12)' : 'rgba(46, 125, 50, 0.12)';
-            const innerBg = activeColor;
-
-            return (
-              <View key={route.key} style={styles.fabWrapper}>
-                <TouchableOpacity
-                  accessibilityRole="button"
-                  accessibilityState={isFocused ? { selected: true } : {}}
-                  accessibilityLabel={options.tabBarAccessibilityLabel}
-                  onPress={onPress}
-                  onLongPress={onLongPress}
-                  activeOpacity={0.9}
-                  style={[styles.fabOuter, { backgroundColor: outerBg }]}
-                >
-                  <View style={[styles.fabInner, { backgroundColor: innerBg }]}>
-                    <Ionicons
-                      name={isFocused ? config.activeIcon : config.inactiveIcon}
-                      size={26}
-                      color="#FFFFFF"
-                    />
-                  </View>
-                </TouchableOpacity>
-                <Text style={[
-                  styles.tabLabel,
-                  styles.fabLabel,
-                  {
-                    color: isFocused ? activeColor : inactiveColor,
-                    fontWeight: isFocused ? '700' : '500',
-                  }
-                ]}>
-                  {config.label}
-                </Text>
-              </View>
-            );
-          }
-
           // Standard tabs
           return (
             <TouchableOpacity
@@ -140,20 +110,17 @@ function MyCustomTabBar({ state, descriptors, navigation }: BottomTabBarProps) {
               activeOpacity={0.7}
               style={styles.tabButton}
             >
-              <View style={styles.iconContainer}>
+              <View style={[styles.iconCircle, isFocused && styles.iconCircleActive]}>
                 <Ionicons
                   name={isFocused ? config.activeIcon : config.inactiveIcon}
-                  size={23}
-                  color={isFocused ? activeColor : inactiveColor}
+                  size={19}
+                  color={isFocused ? '#F4EBDD' : inactiveColor}
                 />
-                {isFocused && (
-                  <View style={[styles.activeDot, { backgroundColor: activeColor }]} />
-                )}
               </View>
               <Text style={[
                 styles.tabLabel,
                 {
-                  color: isFocused ? activeColor : inactiveColor,
+                  color: isFocused ? '#1E4D35' : inactiveColor,
                   fontWeight: isFocused ? '700' : '500',
                 }
               ]}>
@@ -163,14 +130,15 @@ function MyCustomTabBar({ state, descriptors, navigation }: BottomTabBarProps) {
           );
         })}
       </View>
-    </View>
+      </View>
+    </>
   );
 }
 
 export default function TabLayout() {
   const { user } = useAuth();
   const isPremium = user?.premiumStatus === 'premium';
-  const barBgColor = '#FFFFFF';
+  const barBgColor = '#EDF2EA';
 
   return (
     <ContextGuard>
@@ -195,47 +163,53 @@ export default function TabLayout() {
 }
 
 const styles = StyleSheet.create({
-  tabBarContainer: {
+  bottomFade: {
     position: 'absolute',
-    bottom: 0,
     left: 0,
     right: 0,
-    borderTopLeftRadius: 28,
-    borderTopRightRadius: 28,
-    borderWidth: 1,
-    borderBottomWidth: 0,
+    bottom: 0,
+    height: 150,
+  },
+  tabBarContainer: {
+    position: 'absolute',
+    left: 14,
+    right: 14,
+    bottom: 10,
+    borderRadius: 22,
+    borderWidth: 0,
     overflow: 'visible',
     ...Platform.select({
       ios: {
-        shadowColor: '#1A2B4E',
-        shadowOffset: { width: 0, height: -8 },
-        shadowOpacity: 0.08,
-        shadowRadius: 20,
+        shadowColor: '#2B241C',
+        shadowOffset: { width: 0, height: 8 },
+        shadowOpacity: 0.14,
+        shadowRadius: 16,
       },
-      android: {
-        elevation: 20,
-      },
+      android: { elevation: 8 },
     }),
   },
   tabBarInner: {
     flexDirection: 'row',
-    height: 72,
+    height: 58,
     alignItems: 'center',
     justifyContent: 'space-evenly',
-    paddingHorizontal: 12,
+    paddingHorizontal: 6,
   },
   tabButton: {
     flex: 1,
     height: '100%',
     alignItems: 'center',
     justifyContent: 'center',
-    paddingTop: 8,
   },
-  iconContainer: {
+  iconCircle: {
+    width: 30,
+    height: 30,
+    borderRadius: 15,
     alignItems: 'center',
     justifyContent: 'center',
-    height: 32,
-    position: 'relative',
+  },
+  iconCircleActive: {
+    backgroundColor: '#1E4D35',
   },
   activeDot: {
     position: 'absolute',
@@ -245,8 +219,8 @@ const styles = StyleSheet.create({
     borderRadius: 2.5,
   },
   tabLabel: {
-    fontSize: 11,
-    marginTop: 6,
+    fontSize: 9.5,
+    marginTop: 2,
     letterSpacing: 0.1,
   },
   fabWrapper: {

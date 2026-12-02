@@ -49,6 +49,7 @@ import { ActivityIndicator, Alert, Platform, StyleSheet, Pressable, TouchableOpa
 import { HomeTheme, Radius, Spacing } from '../../constants/theme';
 import { AppText } from '../ui/AppText';
 import { EmptyState } from '../ui/EmptyState';
+import { MascotView } from '../ui/MascotView';
 import { AnimatedStackItem } from '../ui/AnimatedStackItem';
 import { ColorIconBadge } from './ColorIconBadge';
 import { WalkTimer } from './WalkTimer';
@@ -60,7 +61,6 @@ import { useAppDispatch, useAppSelector } from '@/redux/store';
 import { selectActivePetId } from '@/redux/reducer';
 import { showToastAction } from '@/redux/action';
 import { getErrorMessage } from '@/lib/api/errors';
-import { homePillCard } from './homeStyles';
 
 type ScheduleRow =
   | { kind: 'feeding'; item: FeedingScheduleItem }
@@ -237,10 +237,6 @@ const ScheduleRowCard = React.memo(function ScheduleRowCard({
   const isSkipped = rowIsSkipped(row);
   const colors = rowColors(row);
 
-  const cardBorderColor = isPremium
-    ? 'rgba(212, 160, 23, 0.35)'  // Gold trim for premium
-    : 'rgba(46, 125, 50, 0.12)';  // Soft green border
-
   const onComplete = rowOnComplete(
     row,
     onCompleteFeeding,
@@ -293,26 +289,30 @@ const ScheduleRowCard = React.memo(function ScheduleRowCard({
   const iconBg = activeColors.bg;
 
   return (
-    <View style={[homePillCard.card, { borderWidth: 1, borderColor: cardBorderColor }]}>
+    <View style={[styles.timelineRow, (isDone || isSkipped) && styles.timelineRowClosed]}>
       <Pressable
         style={styles.cardContentPressable}
         onPress={() => onOpenDetail?.(row)}
       >
-        {isDone ? (
-          <ColorIconBadge color={iconColor} completed size={36} iconSize={18} shape="circle" />
+        {isSkipped ? (
+          <View style={styles.skippedBadge}>
+            <Ionicons name="close" size={15} color="#8A8178" />
+          </View>
+        ) : isDone ? (
+          <ColorIconBadge color={iconColor} completed size={32} iconSize={16} shape="circle" />
         ) : (
           <ColorIconBadge
             color={iconColor}
             backgroundColor={iconBg}
             materialIcon={rowIcon(row)}
-            size={36}
-            iconSize={18}
+            size={32}
+            iconSize={16}
           />
         )}
         <View style={styles.textBlock}>
           <AppText
             style={styles.cardTitle}
-            weight="800"
+            weight="600"
             color={HomeTheme.text}
             numberOfLines={1}
           >
@@ -320,7 +320,7 @@ const ScheduleRowCard = React.memo(function ScheduleRowCard({
           </AppText>
           <AppText
             style={styles.cardSubtitle}
-            weight="500"
+            weight="400"
             color={HomeTheme.textMuted}
             numberOfLines={2}
           >
@@ -328,15 +328,12 @@ const ScheduleRowCard = React.memo(function ScheduleRowCard({
           </AppText>
         </View>
       </Pressable>
-      {isDone ? (
-        <View style={styles.checks}>
-          <Ionicons name="checkmark" size={16} color={HomeTheme.cardGreen} />
-          <Ionicons name="checkmark" size={16} color={HomeTheme.cardGreen} style={styles.checkOverlap} />
-        </View>
-      ) : isSkipped ? (
-        <AppText variant="caption" weight="600" color={HomeTheme.textMuted}>
+      {isSkipped ? (
+        <AppText variant="caption" weight="600" color="#8A8178">
           Skipped
         </AppText>
+      ) : isDone ? (
+        <Ionicons name="checkmark" size={16} color={HomeTheme.cardGreen} />
       ) : row.kind === 'walk' && (onCompleteWalk || onSkipWalk) ? (
         <WalkTimer
           scheduleId={rowId(row)}
@@ -379,9 +376,9 @@ const ScheduleRowCard = React.memo(function ScheduleRowCard({
               }
             >
               {skipBusy ? (
-                <ActivityIndicator size="small" color="#4B5563" />
+                <ActivityIndicator size="small" color="#8A8178" />
               ) : (
-                <AppText variant="caption" weight="800" color="#4B5563">
+                <AppText variant="caption" weight="600" color="#8A8178">
                   Skip
                 </AppText>
               )}
@@ -389,21 +386,14 @@ const ScheduleRowCard = React.memo(function ScheduleRowCard({
           ) : null}
           {onComplete ? (
             <Pressable
-              style={({ pressed }) => [
-                styles.doneBtn,
-                {
-                  backgroundColor: isPremium ? '#D4A017' : '#3A8F3B',
-                  borderColor: isPremium ? '#D4A017' : '#3A8F3B',
-                },
-                pressed && styles.pressedBtn
-              ]}
+              style={({ pressed }) => [styles.doneBtn, pressed && styles.pressedBtn]}
               disabled={busy}
               onPress={handleComplete}
             >
               {completeBusy ? (
-                <ActivityIndicator size="small" color="#FFFFFF" />
+                <ActivityIndicator size="small" color="#2F6B4F" />
               ) : (
-                <AppText variant="caption" weight="800" color="#FFFFFF">
+                <AppText variant="caption" weight="700" color="#2F6B4F">
                   Done
                 </AppText>
               )}
@@ -425,21 +415,14 @@ const ScheduleRowCard = React.memo(function ScheduleRowCard({
           ) : null}
           {onComplete ? (
             <Pressable
-              style={({ pressed }) => [
-                styles.doneBtn,
-                {
-                  backgroundColor: isPremium ? '#D4A017' : '#3A8F3B',
-                  borderColor: isPremium ? '#D4A017' : '#3A8F3B',
-                },
-                pressed && styles.pressedBtn
-              ]}
+              style={({ pressed }) => [styles.doneBtn, pressed && styles.pressedBtn]}
               disabled={busy}
               onPress={handleComplete}
             >
               {completeBusy ? (
-                <ActivityIndicator size="small" color="#FFFFFF" />
+                <ActivityIndicator size="small" color="#2F6B4F" />
               ) : (
-                <AppText variant="caption" weight="800" color="#FFFFFF">
+                <AppText variant="caption" weight="700" color="#2F6B4F">
                   Done
                 </AppText>
               )}
@@ -460,9 +443,9 @@ const ScheduleRowCard = React.memo(function ScheduleRowCard({
           onPress={handleComplete}
         >
           {completeBusy ? (
-            <ActivityIndicator size="small" color="#FFFFFF" />
+            <ActivityIndicator size="small" color="#2F6B4F" />
           ) : (
-            <AppText variant="caption" weight="800" color="#FFFFFF">
+            <AppText variant="caption" weight="700" color="#2F6B4F">
               Done
             </AppText>
           )}
@@ -634,7 +617,7 @@ export function TodaysScheduleSection({
     activeWalk && (!activeWalk.petId || !activePetId || activeWalk.petId === activePetId)
   );
 
-  const [showCompleted, setShowCompleted] = useState(true);
+  const [showAllCompleted, setShowAllCompleted] = useState(false);
 
   const { pendingItems, completedItems } = useMemo(() => {
     const merged = mergeScheduleRows(
@@ -670,7 +653,17 @@ export function TodaysScheduleSection({
     }
 
     pending.sort((a, b) => rowSortKey(a) - rowSortKey(b));
-    completed.sort((a, b) => rowSortKey(a) - rowSortKey(b));
+
+    // Newest completions first (by actual completion timestamp, not just the
+    // scheduled time) so a task you just completed is always visible in the
+    // 3-item preview instead of being hidden behind "Show all".
+    const completedTime = (row: ScheduleRow) => {
+      const item = row.item as any;
+      const timestamp = item.completedAt || item.updatedAt || item.createdAt;
+      const parsed = timestamp ? new Date(timestamp).getTime() : NaN;
+      return Number.isFinite(parsed) ? parsed : rowSortKey(row);
+    };
+    completed.sort((a, b) => completedTime(b) - completedTime(a));
 
     return { pendingItems: pending, completedItems: completed };
   }, [
@@ -682,17 +675,18 @@ export function TodaysScheduleSection({
     activeWalk,
   ]);
 
-  const cardBorderColor = isPremium
-    ? 'rgba(212, 160, 23, 0.35)'
-    : 'rgba(46, 125, 50, 0.12)';
-
   const MAX_HOME_ITEMS = 5;
   const visibleItems = pendingItems.slice(0, MAX_HOME_ITEMS);
   const overflowCount = pendingItems.length - MAX_HOME_ITEMS;
 
+  const COMPLETED_PREVIEW = 3;
+  const visibleCompletedItems = showAllCompleted
+    ? completedItems
+    : completedItems.slice(0, COMPLETED_PREVIEW);
+
   return (
     <View style={styles.section}>
-      <SectionHeader title="Today's Schedule" actionLabel="VIEW ALL" onActionPress={onViewAll} />
+      <SectionHeader title="Today" actionLabel="View all" onActionPress={onViewAll} />
 
       <ActiveWalkHeroCard onComplete={onCompleteWalk} onSkip={onSkipWalk} onCancelWalk={onCancelWalk} />
 
@@ -704,9 +698,9 @@ export function TodaysScheduleSection({
             <EmptyState
               mascot="schedule_empty"
               icon="calendar-check-outline"
-              title="No tasks scheduled today"
-              description="Your pet's care schedule is clear for today."
-              buttonLabel="Set Up Schedule"
+              title="A quiet day"
+              description="No care tasks scheduled for today. Add one whenever you're ready."
+              buttonLabel="Set up a schedule"
               onButtonPress={onSetUpSchedule ?? onViewAll}
               buttonVariant="success"
             />
@@ -715,10 +709,13 @@ export function TodaysScheduleSection({
       ) : (
         <>
           {pendingItems.length === 0 && completedItems.length > 0 ? (
-            <View style={styles.allDoneBanner}>
-              <Ionicons name="checkmark-circle" size={18} color="#16A34A" />
-              <AppText style={styles.allDoneText} weight="700">
-                All scheduled tasks completed for today! Tap any task below to view details or reopen.
+            <View style={styles.allDoneBlock}>
+              <MascotView mascot="success" size="standard" />
+              <AppText style={styles.allDoneTitle} weight="700" color="#23201C">
+                All done for today
+              </AppText>
+              <AppText style={styles.allDoneSubtitle} weight="400" color="#6B6257">
+                {completedItems.length} task{completedItems.length === 1 ? '' : 's'} completed. Nicely done.
               </AppText>
             </View>
           ) : null}
@@ -764,57 +761,54 @@ export function TodaysScheduleSection({
 
           {completedItems.length > 0 ? (
             <View style={styles.completedSection}>
-              <TouchableOpacity
-                style={styles.completedHeader}
-                onPress={() => setShowCompleted((prev) => !prev)}
-                activeOpacity={0.7}
-              >
-                <View style={styles.completedHeaderLeft}>
-                  <Ionicons name="checkmark-done-circle" size={17} color={HomeTheme.cardGreen} />
-                  <AppText variant="caption" weight="800" color="#334155" style={{ marginLeft: 6 }}>
-                    Completed Today ({completedItems.length})
-                  </AppText>
-                </View>
-                <View style={styles.completedToggleBadge}>
-                  <AppText variant="caption" weight="700" color="#64748B" style={{ marginRight: 4 }}>
-                    {showCompleted ? 'Hide' : 'Show'}
-                  </AppText>
-                  <Ionicons
-                    name={showCompleted ? 'chevron-up' : 'chevron-down'}
-                    size={14}
-                    color="#64748B"
-                  />
-                </View>
-              </TouchableOpacity>
+              <View style={styles.completedHeader}>
+                <AppText style={styles.completedTitle} weight="700" color="#3B352F">
+                  Completed today
+                </AppText>
+                <AppText style={styles.completedCount} weight="500" color="#8A8178">
+                  {completedItems.length}
+                </AppText>
+              </View>
 
-              {showCompleted &&
-                completedItems.map((row, index) => (
-                  <AnimatedStackItem
-                    key={`completed-${row.kind}-${rowId(row)}`}
-                    index={index}
-                    direction="up"
-                    staggerMs={40}
-                    distance={16}
-                  >
-                    <ScheduleRowCard
-                      row={row}
-                      onOpenDetail={setSelectedDetailRow}
-                      onCompleteFeeding={onCompleteFeeding}
-                      onSkipFeeding={onSkipFeeding}
-                      onCompleteWalk={onCompleteWalk}
-                      onSkipWalk={onSkipWalk}
-                      onCompleteMedicine={onCompleteMedicine}
-                      onSkipMedicine={onSkipMedicine}
-                      onCompleteGrooming={onCompleteGrooming}
-                      onManageGrooming={onManageGrooming}
-                      onCompleteVaccination={onCompleteVaccination}
-                      onCancelWalk={onCancelWalk}
-                      isPremium={isPremium}
-                      currentUserId={currentUserId}
-                      token={token}
-                    />
-                  </AnimatedStackItem>
-                ))}
+              {visibleCompletedItems.map((row, index) => (
+                <AnimatedStackItem
+                  key={`completed-${row.kind}-${rowId(row)}`}
+                  index={index}
+                  direction="up"
+                  staggerMs={40}
+                  distance={16}
+                >
+                  <ScheduleRowCard
+                    row={row}
+                    onOpenDetail={setSelectedDetailRow}
+                    onCompleteFeeding={onCompleteFeeding}
+                    onSkipFeeding={onSkipFeeding}
+                    onCompleteWalk={onCompleteWalk}
+                    onSkipWalk={onSkipWalk}
+                    onCompleteMedicine={onCompleteMedicine}
+                    onSkipMedicine={onSkipMedicine}
+                    onCompleteGrooming={onCompleteGrooming}
+                    onManageGrooming={onManageGrooming}
+                    onCompleteVaccination={onCompleteVaccination}
+                    onCancelWalk={onCancelWalk}
+                    isPremium={isPremium}
+                    currentUserId={currentUserId}
+                    token={token}
+                  />
+                </AnimatedStackItem>
+              ))}
+
+              {completedItems.length > COMPLETED_PREVIEW ? (
+                <TouchableOpacity
+                  onPress={() => setShowAllCompleted((prev) => !prev)}
+                  style={styles.showAllBtn}
+                  activeOpacity={0.7}
+                >
+                  <AppText style={styles.showAllText} weight="600" color="#5B7A65">
+                    {showAllCompleted ? 'Show less' : `Show all (${completedItems.length})`}
+                  </AppText>
+                </TouchableOpacity>
+              ) : null}
             </View>
           ) : null}
         </>
@@ -838,7 +832,26 @@ export function TodaysScheduleSection({
 
 const styles = StyleSheet.create({
   section: {
-    marginBottom: Spacing.md,
+    marginBottom: Spacing.lg,
+  },
+  timelineRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingVertical: 12,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderBottomColor: '#E6DCCD',
+    backgroundColor: 'transparent',
+  },
+  timelineRowClosed: {
+    opacity: 0.85,
+  },
+  skippedBadge: {
+    width: 32,
+    height: 32,
+    borderRadius: 16,
+    backgroundColor: '#EFE6D8',
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   loader: {
     marginVertical: Spacing.md,
@@ -859,13 +872,13 @@ const styles = StyleSheet.create({
     gap: 2,
   },
   cardTitle: {
-    fontSize: 14.5,
-    lineHeight: 19,
+    fontSize: 15,
+    lineHeight: 20,
     letterSpacing: -0.2,
   },
   cardSubtitle: {
-    fontSize: 12,
-    lineHeight: 16,
+    fontSize: 12.5,
+    lineHeight: 17,
     letterSpacing: 0,
   },
   titleRow: {
@@ -887,24 +900,11 @@ const styles = StyleSheet.create({
     marginLeft: -8,
   },
   doneBtn: {
-    paddingHorizontal: 16,
-    paddingVertical: 7,
-    borderRadius: 100,
-    borderWidth: 1,
+    paddingHorizontal: 10,
+    paddingVertical: 6,
     alignItems: 'center',
     justifyContent: 'center',
-    minWidth: 64,
-    ...Platform.select({
-      ios: {
-        shadowColor: '#1A2B4E',
-        shadowOffset: { width: 0, height: 3 },
-        shadowOpacity: 0.12,
-        shadowRadius: 4,
-      },
-      android: {
-        elevation: 3,
-      },
-    }),
+    minWidth: 42,
   },
   actionRow: {
     flexDirection: 'row',
@@ -912,110 +912,60 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   skipBtn: {
-    paddingHorizontal: 16,
-    paddingVertical: 7,
-    borderRadius: 100,
-    backgroundColor: '#F3F4F6', // Clean light gray tint
-    borderColor: '#E5E7EB', // Crisp contrast gray border
-    borderWidth: 1,
+    paddingHorizontal: 8,
+    paddingVertical: 6,
     alignItems: 'center',
     justifyContent: 'center',
-    minWidth: 60,
-    ...Platform.select({
-      ios: {
-        shadowColor: '#1A2B4E',
-        shadowOffset: { width: 0, height: 3 },
-        shadowOpacity: 0.12,
-        shadowRadius: 4,
-      },
-      android: {
-        elevation: 3,
-      },
-    }),
   },
   settingsBtn: {
-    paddingHorizontal: 12,
-    paddingVertical: 7,
-    borderRadius: 100,
-    backgroundColor: '#F3F4F6',
-    borderColor: '#E5E7EB',
-    borderWidth: 1,
+    paddingHorizontal: 8,
+    paddingVertical: 6,
     alignItems: 'center',
     justifyContent: 'center',
-    minWidth: 44,
-    ...Platform.select({
-      ios: {
-        shadowColor: '#1A2B4E',
-        shadowOffset: { width: 0, height: 3 },
-        shadowOpacity: 0.12,
-        shadowRadius: 4,
-      },
-      android: {
-        elevation: 3,
-      },
-    }),
   },
   pressedBtn: {
-    transform: [{ scale: 0.96 }, { translateY: 2 }],
-    opacity: 0.95,
-    ...Platform.select({
-      ios: {
-        shadowOffset: { width: 0, height: 1 },
-        shadowOpacity: 0.05,
-        shadowRadius: 1,
-      },
-      android: {
-        elevation: 1,
-      },
-    }),
+    opacity: 0.65,
   },
   moreBtn: {
     alignItems: 'center',
     paddingVertical: 10,
     marginTop: 2,
-    borderRadius: Radius.md,
-    backgroundColor: 'rgba(46, 125, 50, 0.05)',
-    borderWidth: 1,
-    borderColor: 'rgba(46, 125, 50, 0.12)',
   },
   completedSection: {
-    marginTop: Spacing.sm,
+    marginTop: Spacing.lg,
   },
   completedHeader: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
     paddingVertical: 8,
-    paddingHorizontal: 4,
-    marginBottom: 6,
+    paddingHorizontal: 2,
+    marginBottom: 2,
   },
-  completedHeaderLeft: {
-    flexDirection: 'row',
-    alignItems: 'center',
+  completedTitle: {
+    fontSize: 14,
   },
-  completedToggleBadge: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: '#F1F5F9',
-    paddingHorizontal: 8,
-    paddingVertical: 3,
-    borderRadius: 12,
+  completedCount: {
+    fontSize: 12,
   },
-  allDoneBanner: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: '#F0FDF4',
-    borderWidth: 1,
-    borderColor: '#BBF7D0',
-    borderRadius: 12,
-    paddingHorizontal: 14,
+  showAllBtn: {
     paddingVertical: 10,
-    marginBottom: Spacing.xs,
-    gap: 8,
+    alignItems: 'center',
   },
-  allDoneText: {
-    fontSize: 13,
-    color: '#15803D',
-    flex: 1,
+  showAllText: {
+    fontSize: 12.5,
+  },
+  allDoneBlock: {
+    alignItems: 'center',
+    paddingVertical: Spacing.md,
+  },
+  allDoneTitle: {
+    fontSize: 18,
+    marginTop: 6,
+  },
+  allDoneSubtitle: {
+    fontSize: 12.5,
+    marginTop: 3,
+    textAlign: 'center',
   },
 });

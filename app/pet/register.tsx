@@ -54,13 +54,14 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
+import { StatusBar } from 'expo-status-bar';
 
-import { LoginHeaderDecor } from '@/components/auth/login';
 
 const DEFAULT_BIRTHDAY = new Date(2021, 4, 15);
 
 export default function RegisterPetScreen() {
+  const insets = useSafeAreaInsets();
   const dispatch = useAppDispatch();
   const router = useDebouncedRouter();
   const params = useLocalSearchParams<{ mode?: string; petId?: string }>();
@@ -410,7 +411,7 @@ export default function RegisterPetScreen() {
 
   return (
     <View style={styles.root}>
-      <LoginHeaderDecor />
+      <StatusBar style={chosenTrack === 'none' ? 'dark' : 'light'} />
 
       {/* QR Scanner modal — shown from either entry track */}
       <QrScannerModal
@@ -449,17 +450,17 @@ export default function RegisterPetScreen() {
                     router.replace('/(tabs)');
                   }
                 }}
-                style={styles.backButton}
+                style={styles.backButtonOnLight}
                 hitSlop={{ top: 12, bottom: 12, left: 12, right: 12 }}
                 accessibilityLabel="Go back"
               >
-                <Ionicons name="chevron-back" size={16} color="#0E3821" />
+                <Ionicons name="chevron-back" size={16} color="#1E4D35" />
               </TouchableOpacity>
             </View>
           )}
           <View style={styles.trackContainer}>
             <View style={styles.trackHeader}>
-              <AppText variant="h2" weight="800" align="center" color="#1A2B4E" style={styles.trackTitle}>
+              <AppText variant="h2" weight="800" align="center" color="#2B2A28" style={styles.trackTitle}>
                 Welcome! 🐾
               </AppText>
               <AppText variant="bodySmall" align="center" color="#64748B" style={styles.trackSubtitle}>
@@ -474,10 +475,10 @@ export default function RegisterPetScreen() {
                 activeOpacity={0.88}
                 onPress={() => setChosenTrack('add')}
               >
-                <View style={[styles.trackIconBg, { backgroundColor: '#EDFDF2' }]}>
-                  <Ionicons name="paw" size={32} color="#2E7D32" />
+                <View style={[styles.trackIconBg, { backgroundColor: '#E3EFE6' }]}>
+                  <Ionicons name="paw" size={32} color="#1E4D35" />
                 </View>
-                <AppText variant="body" weight="800" color="#1A2B4E" style={styles.trackCardTitle}>
+                <AppText variant="body" weight="800" color="#2B2A28" style={styles.trackCardTitle}>
                   Add New Pet
                 </AppText>
                 <AppText variant="caption" color="#64748B" align="center" style={styles.trackCardDesc}>
@@ -491,10 +492,10 @@ export default function RegisterPetScreen() {
                 activeOpacity={0.88}
                 onPress={() => setScannerVisible(true)}
               >
-                <View style={[styles.trackIconBg, { backgroundColor: '#EEF2FF' }]}>
-                  <Ionicons name="qr-code-outline" size={32} color="#4F46E5" />
+                <View style={[styles.trackIconBg, { backgroundColor: '#F0E9DC' }]}>
+                  <Ionicons name="qr-code-outline" size={32} color="#8A5A2B" />
                 </View>
-                <AppText variant="body" weight="800" color="#1A2B4E" style={styles.trackCardTitle}>
+                <AppText variant="body" weight="800" color="#2B2A28" style={styles.trackCardTitle}>
                   Join a Pet Family
                 </AppText>
                 <AppText variant="caption" color="#64748B" align="center" style={styles.trackCardDesc}>
@@ -506,8 +507,8 @@ export default function RegisterPetScreen() {
         </SafeAreaView>
       ) : !dataLoaded ? (
         /* Clean hydration skeleton loader to prevent flashes */
-        <SafeAreaView style={styles.safeArea} edges={['top', 'bottom']}>
-          <View style={styles.headerOuter}>
+        <SafeAreaView style={styles.safeArea} edges={['bottom']}>
+          <View style={[styles.headerOuter, { paddingTop: insets.top + 10 }]}>
             <View style={styles.headerRow}>
               <TouchableOpacity
                 onPress={() => {
@@ -523,10 +524,10 @@ export default function RegisterPetScreen() {
                 hitSlop={{ top: 12, bottom: 12, left: 12, right: 12 }}
                 accessibilityLabel="Go back"
               >
-                <Ionicons name="chevron-back" size={16} color="#0E3821" />
+                <Ionicons name="chevron-back" size={16} color="#FFFFFF" />
               </TouchableOpacity>
               <View style={styles.headerTextContainer}>
-                <AppText variant="h3" weight="800" color="#1A2B4E" style={styles.title}>
+                <AppText variant="h3" weight="800" color="#FFFFFF" style={styles.title}>
                   Loading pet profile...
                 </AppText>
               </View>
@@ -537,13 +538,13 @@ export default function RegisterPetScreen() {
           </View>
         </SafeAreaView>
       ) : (
-        <SafeAreaView style={styles.safeArea} edges={['top', 'bottom']}>
+        <SafeAreaView style={styles.safeArea} edges={['bottom']}>
           <KeyboardAvoidingView
             behavior={Platform.OS === 'ios' ? 'padding' : undefined}
             style={styles.flex}
           >
             {/* Fixed Top Header */}
-            <View style={styles.headerOuter}>
+            <View style={[styles.headerOuter, { paddingTop: insets.top + 10 }]}>
               <View style={styles.headerRow}>
                 {(isEditMode || isAddMode || !hasEditPermission || chosenTrack === 'add' || router.canGoBack()) && (
                   <TouchableOpacity
@@ -560,16 +561,16 @@ export default function RegisterPetScreen() {
                     hitSlop={{ top: 12, bottom: 12, left: 12, right: 12 }}
                     accessibilityLabel="Go back"
                   >
-                    <Ionicons name="chevron-back" size={16} color="#0E3821" />
+                    <Ionicons name="chevron-back" size={16} color="#FFFFFF" />
                   </TouchableOpacity>
                 )}
                 <View style={styles.headerTextContainer}>
-                  <AppText variant="h3" weight="800" color="#1A2B4E" style={styles.title}>
+                  <AppText variant="h3" weight="800" color="#FFFFFF" style={styles.title}>
                     {!hasEditPermission
                       ? (petName ? `${petName}'s Profile` : 'Companion Details')
                       : (isEditMode ? 'Edit Pet Profile' : isAddMode ? 'Add Another Pet' : 'Tell us about your furry friend!')}
                   </AppText>
-                  <AppText variant="bodySmall" color={Palette.gray[500]} style={styles.subtitle}>
+                  <AppText variant="bodySmall" color="rgba(255,255,255,0.72)" style={styles.subtitle}>
                     {!hasEditPermission
                       ? 'Verified Companion Information'
                       : "Let's create a profile to help you track their healthy lifestyle."}
@@ -604,7 +605,7 @@ export default function RegisterPetScreen() {
                         <View style={[styles.fieldIconWrapper, { backgroundColor: '#F0FDF4' }]}>
                           <Ionicons name="paw-outline" size={18} color="#16A34A" />
                         </View>
-                        <AppText style={styles.fieldValue} weight="600" color="#1A2B4E">
+                        <AppText style={styles.fieldValue} weight="600" color="#2B2A28">
                           {petName || '—'}
                         </AppText>
                         <Ionicons name="lock-closed-outline" size={14} color="#94A3B8" style={{ marginLeft: 'auto' }} />
@@ -620,7 +621,7 @@ export default function RegisterPetScreen() {
                         <View style={[styles.fieldIconWrapper, { backgroundColor: '#EFF6FF' }]}>
                           <Ionicons name="transgender-outline" size={18} color="#2563EB" />
                         </View>
-                        <AppText style={styles.fieldValue} weight="600" color="#1A2B4E">
+                        <AppText style={styles.fieldValue} weight="600" color="#2B2A28">
                           {gender || '—'}
                         </AppText>
                         <Ionicons name="lock-closed-outline" size={14} color="#94A3B8" style={{ marginLeft: 'auto' }} />
@@ -636,7 +637,7 @@ export default function RegisterPetScreen() {
                         <View style={[styles.fieldIconWrapper, { backgroundColor: getSpeciesTheme(species).bgLight }]}>
                           <SpeciesIcon species={species || 'other'} size={20} />
                         </View>
-                        <AppText style={[styles.fieldValue, { textTransform: 'capitalize' }]} weight="600" color="#1A2B4E">
+                        <AppText style={[styles.fieldValue, { textTransform: 'capitalize' }]} weight="600" color="#2B2A28">
                           {species || '—'}
                         </AppText>
                         <Ionicons name="lock-closed-outline" size={14} color="#94A3B8" style={{ marginLeft: 'auto' }} />
@@ -652,7 +653,7 @@ export default function RegisterPetScreen() {
                         <View style={[styles.fieldIconWrapper, { backgroundColor: '#FFF7ED' }]}>
                           <Ionicons name="git-branch-outline" size={18} color="#D97706" />
                         </View>
-                        <AppText style={styles.fieldValue} weight="600" color="#1A2B4E">
+                        <AppText style={styles.fieldValue} weight="600" color="#2B2A28">
                           {breed || '—'}
                         </AppText>
                         <Ionicons name="lock-closed-outline" size={14} color="#94A3B8" style={{ marginLeft: 'auto' }} />
@@ -668,7 +669,7 @@ export default function RegisterPetScreen() {
                         <View style={[styles.fieldIconWrapper, { backgroundColor: '#FFF1F2' }]}>
                           <Ionicons name="calendar-outline" size={18} color="#E11D48" />
                         </View>
-                        <AppText style={styles.fieldValue} weight="600" color="#1A2B4E">
+                        <AppText style={styles.fieldValue} weight="600" color="#2B2A28">
                           {birthday ? birthday.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) : '—'}
                         </AppText>
                         <Ionicons name="lock-closed-outline" size={14} color="#94A3B8" style={{ marginLeft: 'auto' }} />
@@ -684,7 +685,7 @@ export default function RegisterPetScreen() {
                         <View style={[styles.fieldIconWrapper, { backgroundColor: '#F0FDFA' }]}>
                           <Ionicons name="scale-outline" size={18} color="#0D9488" />
                         </View>
-                        <AppText style={styles.fieldValue} weight="600" color="#1A2B4E">
+                        <AppText style={styles.fieldValue} weight="600" color="#2B2A28">
                           {weight ? `${weight} ${weightUnit.toUpperCase()}` : '—'}
                         </AppText>
                         <Ionicons name="lock-closed-outline" size={14} color="#94A3B8" style={{ marginLeft: 'auto' }} />
@@ -827,7 +828,7 @@ export default function RegisterPetScreen() {
 const styles = StyleSheet.create({
   root: {
     flex: 1,
-    backgroundColor: '#F1F7F1',
+    backgroundColor: '#EDF2EA',
   },
   safeArea: {
     flex: 1,
@@ -848,9 +849,11 @@ const styles = StyleSheet.create({
   },
   headerOuter: {
     paddingHorizontal: Spacing.md,
-    paddingTop: Platform.OS === 'ios' ? 12 : 24,
-    paddingBottom: Spacing.sm,
-    backgroundColor: 'transparent',
+    paddingTop: Platform.OS === 'ios' ? 12 : 18,
+    paddingBottom: 12,
+    backgroundColor: '#1E4D35',
+    borderBottomLeftRadius: 18,
+    borderBottomRightRadius: 18,
     zIndex: 10,
   },
   headerRow: {
@@ -863,28 +866,32 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   backButton: {
-    width: 30,
-    height: 30,
-    borderRadius: 15,
-    backgroundColor: '#FFFFFF',
+    width: 32,
+    height: 32,
+    borderRadius: 16,
+    backgroundColor: 'rgba(255,255,255,0.16)',
     alignItems: 'center',
     justifyContent: 'center',
+  },
+  backButtonOnLight: {
+    width: 32,
+    height: 32,
+    borderRadius: 16,
+    backgroundColor: '#FFFDF9',
     borderWidth: 1,
-    borderColor: '#E2EBE2',
-    ...Platform.select({
-      ios: { shadowColor: '#0E3821', shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.05, shadowRadius: 4 },
-      android: { elevation: 2 },
-    }),
+    borderColor: '#E4DACA',
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   title: {
     fontSize: 20,
     lineHeight: 24,
-    color: '#1A2B4E',
+    color: '#FFFFFF',
     marginBottom: 2,
   },
   subtitle: {
     lineHeight: 16,
-    color: Palette.gray[500],
+    color: 'rgba(255,255,255,0.72)',
     fontSize: 12,
   },
   inlineError: {
@@ -902,11 +909,7 @@ const styles = StyleSheet.create({
   addButton: {
     width: '100%',
     height: 52,
-    borderRadius: 14,
-    shadowOffset: { width: 0, height: 8 },
-    shadowOpacity: 0.3,
-    shadowRadius: 12,
-    elevation: 5,
+    borderRadius: 16,
     borderWidth: 0,
   },
   addButtonText: {
@@ -983,23 +986,14 @@ const styles = StyleSheet.create({
   },
   fieldContainer: {
     height: 52,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: '#FFFDF9',
     borderRadius: 14,
     borderWidth: 1,
-    borderColor: '#E2E8F0',
+    borderColor: '#E4DACA',
     paddingHorizontal: Spacing.md,
     flexDirection: 'row',
     alignItems: 'center',
     gap: 12,
-    ...Platform.select({
-      ios: {
-        shadowColor: '#0F172A',
-        shadowOffset: { width: 0, height: 2 },
-        shadowOpacity: 0.02,
-        shadowRadius: 4,
-      },
-      android: { elevation: 1 },
-    }),
   },
   fieldIconWrapper: {
     width: 32,
@@ -1010,7 +1004,7 @@ const styles = StyleSheet.create({
   },
   fieldValue: {
     fontSize: 14,
-    color: '#1A2B4E',
+    color: '#2B2A28',
   },
   readOnlyAvatarSection: {
     alignItems: 'center',
@@ -1032,17 +1026,12 @@ const styles = StyleSheet.create({
     fontSize: 11,
   },
   premiumDeckCard: {
-    backgroundColor: '#FFFFFF',
-    borderRadius: 24,
+    backgroundColor: '#FFFDF9',
+    borderRadius: 20,
     paddingVertical: Spacing.lg,
     paddingHorizontal: Spacing.md,
     borderWidth: 1,
-    borderColor: '#E2E8F0',
-    shadowColor: '#0F172A',
-    shadowOffset: { width: 0, height: 10 },
-    shadowOpacity: 0.05,
-    shadowRadius: 15,
-    elevation: 3,
+    borderColor: '#E4DACA',
     gap: Spacing.sm,
   },
   deckItem: {
@@ -1111,22 +1100,16 @@ const styles = StyleSheet.create({
     gap: Spacing.md,
   },
   trackCard: {
-    backgroundColor: '#FFFFFF',
-    borderRadius: 20,
+    backgroundColor: '#FFFDF9',
+    borderRadius: 18,
     padding: Spacing.lg,
     alignItems: 'center',
     gap: Spacing.sm,
-    borderWidth: 1.5,
-    borderColor: '#E8F5E9',
-    shadowColor: '#2E7D32',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.08,
-    shadowRadius: 12,
-    elevation: 3,
+    borderWidth: 1,
+    borderColor: '#E4DACA',
   },
   trackCardJoin: {
-    borderColor: '#E8EAF6',
-    shadowColor: '#4F46E5',
+    borderColor: '#E4DACA',
   },
   trackIconBg: {
     width: 72,

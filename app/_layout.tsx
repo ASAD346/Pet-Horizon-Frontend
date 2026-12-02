@@ -7,12 +7,13 @@ import { AppStatusBar } from '@/components/ui/AppStatusBar';
 import 'react-native-reanimated';
 import { AuthBootstrap } from '@/components/auth/AuthBootstrap';
 import { PushNotificationRegistrar } from '@/components/PushNotificationRegistrar';
+import * as NavigationBar from 'expo-navigation-bar';
 import { ToastHost } from '@/components/ui/ToastHost';
 import { UpgradePromptHost } from '@/components/ui/UpgradePromptHost';
 import { ensureNotificationHandler } from '@/lib/push/notificationSetup';
 import { store } from '@/redux/store';
 import { useColorScheme } from '../hooks/use-color-scheme';
-import { AppState, LogBox } from 'react-native';
+import { AppState, LogBox, Platform } from 'react-native';
 import React, { useEffect } from 'react';
 import { NotificationProvider, useNotificationStore } from '@/context/NotificationContext';
 import { useAuth } from '@/hooks/useAuth';
@@ -47,6 +48,13 @@ function InnerLayout() {
   const colorScheme = useColorScheme();
   const { token, isBootstrapping } = useAuth();
   const { syncWithServer } = useNotificationStore();
+
+  useEffect(() => {
+    if (Platform.OS === 'android') {
+      // Edge-to-edge: keep the system nav icons dark so they stay visible on the sage UI.
+      NavigationBar.setButtonStyleAsync('dark').catch(() => {});
+    }
+  }, []);
 
   useEffect(() => {
     // Initial sync

@@ -217,34 +217,31 @@ export default function HomeScreen() {
 
   const rawFeeding = (effectiveDashboardData?.todaySchedules?.feeding ?? []).filter(isDateWithinRange);
   const feedingSchedules = useMemo(() => 
-    deduplicateByIdOrProps(rawFeeding, (s: any) => `${s.timeOfDay || s.time || ''}-${s.mealType || s.metadata?.mealType || ''}-${s.amount || s.metadata?.amount || ''}-${s.unit || s.metadata?.unit || ''}`),
+    deduplicateByIdOrProps(rawFeeding, () => ''),
     [rawFeeding]
   );
 
   const rawWalk = (effectiveDashboardData?.todaySchedules?.walk ?? []).filter(isDateWithinRange);
   const walkSchedules = useMemo(() => 
-    deduplicateByIdOrProps(rawWalk, (s: any) => `${s.timeOfDay || s.time || ''}-${s.duration || s.metadata?.duration || ''}`),
+    deduplicateByIdOrProps(rawWalk, () => ''),
     [rawWalk]
   );
 
   const rawMedicine = (effectiveDashboardData?.todaySchedules?.medicine ?? []).filter(isDateWithinRange);
   const medicineSchedules = useMemo(() => 
-    deduplicateByIdOrProps(
-      rawMedicine,
-      (s: any) => `${s.timeOfDay || s.time || s.metadata?.time || ''}-${s.metadata?.medicineName || s.medicineName || s.title || ''}-${s.metadata?.dose || s.dose || ''}`
-    ),
+    deduplicateByIdOrProps(rawMedicine, () => ''),
     [rawMedicine]
   );
 
   const rawGrooming = (effectiveDashboardData?.todaySchedules?.grooming ?? []).filter(isDateWithinRange);
   const groomingRecords = useMemo(() => 
-    deduplicateByIdOrProps(rawGrooming, (s: any) => `${s.time || ''}-${s.groomingType || ''}`),
+    deduplicateByIdOrProps(rawGrooming, () => ''),
     [rawGrooming]
   );
 
   const rawVaccination = (effectiveDashboardData?.todaySchedules?.vaccination ?? []).filter(isDateWithinRange);
   const vaccinationSchedules = useMemo(() => 
-    deduplicateByIdOrProps(rawVaccination, (s: any) => `${s.dueDate || s.date || ''}-${s.vaccineName || ''}`),
+    deduplicateByIdOrProps(rawVaccination, () => ''),
     [rawVaccination]
   );
 
@@ -591,7 +588,7 @@ export default function HomeScreen() {
   if (petCardLoading && !effectivePet) {
     return (
       <View style={styles.root}>
-        <StatusBar style={isFocused ? "light" : "dark"} />
+        <StatusBar style="light" />
         <HomeHeader
           userName={userName}
           dateLabel={formatDateLabel(new Date(), timezone)}
@@ -611,7 +608,7 @@ export default function HomeScreen() {
 
   return (
     <View style={styles.root}>
-      <StatusBar style={isFocused ? "light" : "dark"} />
+      <StatusBar style="light" />
 
       {/* Sticky header — lives outside ScrollView, extends behind status bar */}
       <HomeHeader
@@ -724,6 +721,7 @@ export default function HomeScreen() {
           onClose={() => setLogFoodVisible(false)}
           petId={effectivePet?._id ?? null}
           token={token}
+          mode="schedule"
           onSaved={() => {
             void refetchDashboard();
           }}
@@ -830,11 +828,11 @@ export default function HomeScreen() {
 const styles = StyleSheet.create({
   root: {
     flex: 1,
-    backgroundColor: '#F1F7F1',   // Matches the ScrollView soft green background so curved header corners are visible
+    backgroundColor: '#EDF2EA',
   },
   scroll: {
     flex: 1,
-    backgroundColor: '#F1F7F1',
+    backgroundColor: '#EDF2EA',
   },
   content: {
     paddingHorizontal: Spacing.lg,
@@ -842,11 +840,11 @@ const styles = StyleSheet.create({
   },
   skeletonArea: {
     flex: 1,
-    backgroundColor: '#F1F7F1',
+    backgroundColor: '#EDF2EA',
   },
   centeredLoadingArea: {
     flex: 1,
-    backgroundColor: '#F1F7F1',
+    backgroundColor: '#EDF2EA',
     alignItems: 'center',
     justifyContent: 'center',
     paddingVertical: 60,
