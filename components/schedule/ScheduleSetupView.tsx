@@ -13,6 +13,7 @@ import {
 } from 'react-native';
 import { SafeModal } from '@/components/ui/SafeModal';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { StatusBar } from 'expo-status-bar';
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { AppText } from '@/components/ui/AppText';
 import { HomeTheme, Radius, Spacing, Palette } from '@/constants/theme';
@@ -810,6 +811,7 @@ export function ScheduleSetupView({
   if (awaitingPet) {
     return (
       <View style={styles.container}>
+        <StatusBar style="light" />
         <ScheduleScreenHeader
           notificationCount={unreadCount}
           onNotificationsPress={onNotificationsPress}
@@ -825,6 +827,7 @@ export function ScheduleSetupView({
 
   return (
     <View style={styles.container}>
+      <StatusBar style="light" />
       <ScheduleScreenHeader
         notificationCount={unreadCount}
         onNotificationsPress={onNotificationsPress}
@@ -968,7 +971,7 @@ export function ScheduleSetupView({
       {/* Floating Action Button (FAB) */}
       {pet && canViewAnySchedule && visibleSections.some((s) => canEditSchedule(s.key)) && (
         <TouchableOpacity
-          style={[styles.fab, { backgroundColor: brandColor, bottom: fabBottom }]}
+          style={[styles.fab, { backgroundColor: '#1E4D35', bottom: fabBottom }]}
           onPress={() => {
             if (selectedCategory !== 'all') {
               const meta = SCHEDULE_SECTIONS.find((s) => s.key === selectedCategory);
@@ -1167,7 +1170,7 @@ export function ScheduleSetupView({
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#F1F7F1',
+    backgroundColor: '#EDF2EA',
   },
   flex: {
     flex: 1,
