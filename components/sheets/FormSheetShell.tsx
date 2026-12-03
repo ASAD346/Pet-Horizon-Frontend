@@ -8,7 +8,6 @@ import {
   View,
 } from 'react-native';
 import { SafeModal } from '@/components/ui/SafeModal';
-import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -70,8 +69,7 @@ export function FormSheetShell({
   children,
 }: FormSheetShellProps) {
   const insets = useSafeAreaInsets();
-  const { accentColor, accentBg, gradientColors } = useAppThemeColor();
-  const activeGradient = headerGradientColors ?? gradientColors;
+  const { accentColor, accentBg } = useAppThemeColor();
   const [overlays, setOverlays] = useState<Record<string, ReactNode>>({});
   const dispatch = useAppDispatch();
 
@@ -111,37 +109,25 @@ export function FormSheetShell({
                   : null,
               ]}
             >
-              {/* Curved linear gradient header */}
-              <LinearGradient
-                colors={activeGradient}
-                start={{ x: 0, y: 0 }}
-                end={{ x: 1, y: 0 }}
-                style={formSheetStyles.gradientHeader}
-              >
-                {/* Drag handle inside the header */}
+              <View style={formSheetStyles.gradientHeader}>
                 <View style={formSheetStyles.handle} />
 
                 <View style={formSheetStyles.headerContent}>
-                  <View style={formSheetStyles.headerLeft}>
-                    <View style={formSheetStyles.headerIconBadge}>
-                      <MaterialCommunityIcons name={icon} size={20} color="#FFFFFF" />
-                    </View>
-                    <View style={{ flex: 1 }}>
-                      <AppText variant="h3" weight="800" color="#FFFFFF" style={formSheetStyles.headerTitle}>
-                        {title}
+                  <View style={{ flex: 1, paddingRight: 8 }}>
+                    <AppText variant="h3" weight="700" color="#2B2A28" style={formSheetStyles.headerTitle}>
+                      {title}
+                    </AppText>
+                    {subtitle ? (
+                      <AppText variant="caption" weight="500" color="#8A8178" numberOfLines={1}>
+                        {subtitle}
                       </AppText>
-                      {subtitle ? (
-                        <AppText variant="caption" color="rgba(255,255,255,0.75)" numberOfLines={1}>
-                          {subtitle}
-                        </AppText>
-                      ) : null}
-                    </View>
+                    ) : null}
                   </View>
                   <Pressable style={formSheetStyles.closeButton} onPress={onClose} hitSlop={12}>
-                    <Ionicons name="close" size={20} color="rgba(255,255,255,0.9)" />
+                    <Ionicons name="close" size={22} color="#8A8178" />
                   </Pressable>
                 </View>
-              </LinearGradient>
+              </View>
 
               <ScrollView
                 style={{ flexShrink: 1, width: '100%' }}
@@ -167,13 +153,13 @@ export function FormSheetShell({
 
                 {isReadOnly && blockIfReadOnly && !isLoading ? (
                   <View style={{ paddingVertical: 20, paddingHorizontal: 20, alignItems: 'center', justifyContent: 'center' }}>
-                    <View style={{ width: 64, height: 64, borderRadius: 32, backgroundColor: '#FEE2E2', alignItems: 'center', justifyContent: 'center', marginBottom: 16 }}>
-                      <MaterialCommunityIcons name="lock" size={32} color="#DC2626" />
+                    <View style={{ width: 56, height: 56, borderRadius: 28, backgroundColor: '#F1E9DC', alignItems: 'center', justifyContent: 'center', marginBottom: 16 }}>
+                      <MaterialCommunityIcons name="lock" size={26} color="#8A8178" />
                     </View>
-                    <AppText variant="h3" weight="800" color="#1E293B" style={{ marginBottom: 8, textAlign: 'center' }}>
+                    <AppText variant="h3" weight="700" color="#2B2A28" style={{ marginBottom: 8, textAlign: 'center' }}>
                       Access Restricted
                     </AppText>
-                    <AppText variant="bodySmall" color="#64748B" style={{ textAlign: 'center', lineHeight: 18, marginBottom: 24 }}>
+                    <AppText variant="bodySmall" color="#8A8178" style={{ textAlign: 'center', lineHeight: 18, marginBottom: 24 }}>
                       {"You don't have permission to edit or create this schedule. Please request access from an admin."}
                     </AppText>
                     

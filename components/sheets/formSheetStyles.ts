@@ -2,23 +2,23 @@ import { Platform, StyleSheet } from 'react-native';
 import { Radius, Spacing, Palette } from '@/constants/theme';
 
 export const FormSheetColors = {
-  sheetBg: '#FFFFFF',
-  overlay: 'rgba(10, 15, 30, 0.55)', // Deeper frosted-glass tint
-  pageBg: '#F7F8FA', // Slightly warmer off-white
-  sectionBg: '#FFFFFF',
-  sectionBorder: '#ECEEF2', // Softer, cooler border
-  label: '#5C6470', // Charcoal grey label
-  text: '#1C1F24', // Premium dark neutral
-  placeholder: '#A0A7B5',
-  inputBg: '#F8F9FB', // Slightly cooler input background
-  inputBorder: '#E2E5EA', // Softer border
-  inputFocusBorder: '#5CB35D', // Green focus ring
-  chipBg: '#F3F5F7',
-  chipBorder: '#E6E8EB',
-  divider: '#ECEEF2',
-  handle: '#D8DBE0', // Slightly more visible handle
-  footerBg: '#FFFFFF',
-  footerBorder: '#F0F2F5',
+  sheetBg: '#FFFDF9',
+  overlay: 'rgba(20, 35, 28, 0.38)',
+  pageBg: '#FFFDF9',
+  sectionBg: 'transparent',
+  sectionBorder: '#EFE6D8',
+  label: '#8A8178',
+  text: '#2B2A28',
+  placeholder: '#B9AFA2',
+  inputBg: 'transparent',
+  inputBorder: '#D8CDBC',
+  inputFocusBorder: '#1E4D35',
+  chipBg: 'transparent',
+  chipBorder: '#E3DED4',
+  divider: '#EFE6D8',
+  handle: '#E6DCCD',
+  footerBg: '#FFFDF9',
+  footerBorder: '#EFE6D8',
 } as const;
 
 export const formSheetStyles = StyleSheet.create({
@@ -32,29 +32,18 @@ export const formSheetStyles = StyleSheet.create({
   },
   sheet: {
     backgroundColor: FormSheetColors.sheetBg,
-    borderTopLeftRadius: 28, // Premium roundness
-    borderTopRightRadius: 28,
+    borderTopLeftRadius: 22,
+    borderTopRightRadius: 22,
     maxHeight: '92%',
     flexShrink: 1,
     overflow: 'hidden',
-    ...Platform.select({
-      ios: {
-        shadowColor: '#000',
-        shadowOffset: { width: 0, height: -12 },
-        shadowOpacity: 0.10,
-        shadowRadius: 20,
-      },
-      android: {
-        elevation: 28,
-      },
-    }),
   },
   handle: {
     alignSelf: 'center',
-    width: 44,
-    height: 5,
-    borderRadius: Radius.full,
-    backgroundColor: 'rgba(255, 255, 255, 0.45)',
+    width: 40,
+    height: 4,
+    borderRadius: 2,
+    backgroundColor: FormSheetColors.handle,
     marginTop: 10,
     marginBottom: 6,
   },
@@ -103,21 +92,6 @@ export const formSheetStyles = StyleSheet.create({
   section: {
     marginBottom: 20,
     backgroundColor: FormSheetColors.sectionBg,
-    borderRadius: 16,
-    borderWidth: 1,
-    borderColor: FormSheetColors.sectionBorder,
-    padding: 16,
-    ...Platform.select({
-      ios: {
-        shadowColor: '#0F172A',
-        shadowOffset: { width: 0, height: 2 },
-        shadowOpacity: 0.04,
-        shadowRadius: 8,
-      },
-      android: {
-        elevation: 2,
-      },
-    }),
   },
   sectionHeader: {
     flexDirection: 'row',
@@ -152,11 +126,10 @@ export const formSheetStyles = StyleSheet.create({
     borderWidth: 1,
   },
   textInput: {
-    backgroundColor: FormSheetColors.inputBg,
-    borderRadius: Radius.md,
-    borderWidth: 1,
+    backgroundColor: 'transparent',
+    borderBottomWidth: 1,
     borderColor: FormSheetColors.inputBorder,
-    paddingHorizontal: 14,
+    paddingHorizontal: 2,
     paddingVertical: 8,
     height: 44,
     fontSize: 15,
@@ -170,12 +143,10 @@ export const formSheetStyles = StyleSheet.create({
   suffixInputWrap: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: FormSheetColors.inputBg,
-    borderRadius: Radius.md,
-    borderWidth: 1,
-    borderStyle: 'solid',
+    backgroundColor: 'transparent',
+    borderBottomWidth: 1,
     borderColor: FormSheetColors.inputBorder,
-    paddingHorizontal: 14,
+    paddingHorizontal: 2,
     height: 44,
   },
   suffixInput: {
@@ -199,11 +170,10 @@ export const formSheetStyles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    backgroundColor: FormSheetColors.inputBg,
-    borderRadius: Radius.md,
-    borderWidth: 1,
+    backgroundColor: 'transparent',
+    borderBottomWidth: 1,
     borderColor: FormSheetColors.inputBorder,
-    paddingHorizontal: 14,
+    paddingHorizontal: 2,
     paddingVertical: 8,
     height: 44,
   },
@@ -211,11 +181,10 @@ export const formSheetStyles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    backgroundColor: FormSheetColors.inputBg,
-    borderRadius: Radius.md,
-    borderWidth: 1,
+    backgroundColor: 'transparent',
+    borderBottomWidth: 1,
     borderColor: FormSheetColors.inputBorder,
-    paddingHorizontal: 14,
+    paddingHorizontal: 2,
     paddingVertical: 4,
     height: 48,
   },
@@ -250,19 +219,16 @@ export const formSheetStyles = StyleSheet.create({
     fontWeight: '700',
   },
   historyRow: {
-    backgroundColor: FormSheetColors.pageBg,
-    borderRadius: Radius.md,
-    borderWidth: 1,
-    borderColor: FormSheetColors.sectionBorder,
-    padding: Spacing.md,
-    marginBottom: Spacing.sm,
+    backgroundColor: 'transparent',
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderBottomColor: FormSheetColors.sectionBorder,
+    paddingVertical: Spacing.sm,
+    marginBottom: Spacing.xs,
     gap: 4,
   },
   gradientHeader: {
-    borderTopLeftRadius: 28,
-    borderTopRightRadius: 28,
     paddingHorizontal: 20,
-    paddingBottom: 16,
+    paddingBottom: 8,
   },
   headerContent: {
     flexDirection: 'row',
@@ -292,11 +258,8 @@ export const formSheetStyles = StyleSheet.create({
   closeButton: {
     width: 34,
     height: 34,
-    borderRadius: 17,
-    backgroundColor: 'rgba(255,255,255,0.15)',
-    borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.12)',
     alignItems: 'center',
     justifyContent: 'center',
+    backgroundColor: 'transparent',
   },
 });

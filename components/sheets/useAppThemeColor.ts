@@ -4,12 +4,9 @@ export function useAppThemeColor() {
   const { user } = useAuth();
   const isPremium = user?.premiumStatus === 'premium';
   
-  // Vibrant brand green for Free, luxurious dark emerald green for Premium
-  const accentColor = isPremium ? '#184F2E' : '#5CB35D';
-  const accentBg = isPremium ? '#E1EFE6' : '#F1F8F1';
-  const gradientColors = isPremium
-    ? (['#0E3821', '#184F2E', '#267343'] as const)
-    : (['#3A8F3B', '#5CB35D'] as const);
+  const accentColor = '#1E4D35';
+  const accentBg = '#E3EFE6';
+  const gradientColors = ['#1E4D35', '#1E4D35'] as const;
 
   return {
     isPremium,

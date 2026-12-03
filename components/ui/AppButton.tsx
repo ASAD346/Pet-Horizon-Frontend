@@ -227,11 +227,11 @@ export interface CustomButtonProps {
 
 // ── Tier color constants ────────────────────────────────────────────────────
 /** Free tier: solid brand green */
-const FREE_GREEN = '#5CB35D';
-/** Premium tier: deep emerald gradient (dark forest → rich emerald) */
-const PREMIUM_GRADIENT: readonly [string, string, string] = ['#0A2419', '#114227', '#1A5C35'];
+const FREE_GREEN = '#1E4D35';
+/** Premium tier: same deep green, no tier split */
+const PREMIUM_GRADIENT: readonly [string, string, string] = ['#1E4D35', '#1E4D35', '#1E4D35'];
 /** Shared accent for outline/text variants */
-const ACCENT_GREEN = '#114227';
+const ACCENT_GREEN = '#1E4D35';
 
 export function CustomButton({
   title,
