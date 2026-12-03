@@ -11,7 +11,7 @@ import {
 import { Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { AppText } from '@/components/ui/AppText';
-import { Palette, Spacing } from '@/constants/theme';
+import { Spacing } from '@/constants/theme';
 import { SkeletonPetSwitcherList } from '@/components/ui/skeletons';
 import { resolveMediaUrl } from '@/lib/mediaUrl';
 import type { ApiPet } from '@/types/pet';
@@ -69,15 +69,15 @@ export function PetSwitcherSheet({
           
           <View style={styles.header}>
             <View style={styles.headerTitleContainer}>
-              <AppText variant="h3" weight="800" color="#1A2B4E">
+              <AppText variant="h3" weight="700" color="#2B2A28">
                 Switch Profile
               </AppText>
-              <AppText variant="caption" color={Palette.gray[500]} style={styles.subtitle}>
+              <AppText variant="caption" color="#8A8178" style={styles.subtitle}>
                 Choose a pet to manage their schedule
               </AppText>
             </View>
             <TouchableOpacity onPress={onClose} hitSlop={12} style={styles.closeBtn}>
-              <Ionicons name="close" size={24} color="#1A2B4E" />
+              <Ionicons name="close" size={22} color="#2B2A28" />
             </TouchableOpacity>
           </View>
 
@@ -92,7 +92,7 @@ export function PetSwitcherSheet({
                   return (
                     <TouchableOpacity
                       key={pet._id}
-                      style={[styles.row, active && styles.rowActive]}
+                      style={styles.row}
                       onPress={() => onSelectPet(pet._id, pet)}
                       disabled={busy || active}
                     >
@@ -104,25 +104,25 @@ export function PetSwitcherSheet({
                         />
                       ) : (
                         <View style={[styles.avatar, styles.placeholderAvatar]}>
-                          <Ionicons name="paw" size={20} color="#5CB35D" />
+                          <Ionicons name="paw" size={20} color="#1E4D35" />
                         </View>
                       )}
                       <View style={styles.info}>
-                        <AppText variant="body" weight="700" color="#1A2B4E">
+                        <AppText variant="body" weight="700" color={active ? '#1E4D35' : '#2B2A28'}>
                           {pet.name}
                         </AppText>
-                        <AppText variant="caption" color={Palette.gray[500]}>
+                        <AppText variant="caption" color="#8A8178">
                           {pet.ownerUserId && currentUserId && pet.ownerUserId !== currentUserId
                             ? 'Shared with you'
                             : pet.breed || pet.species || 'Pet'}
                         </AppText>
                       </View>
                       {busy ? (
-                        <ActivityIndicator size="small" color="#5CB35D" />
+                        <ActivityIndicator size="small" color="#1E4D35" />
                       ) : active ? (
-                        <Ionicons name="checkmark-circle" size={24} color="#5CB35D" />
+                        <Ionicons name="checkmark-circle" size={22} color="#1E4D35" />
                       ) : (
-                        <Ionicons name="chevron-forward" size={18} color={Palette.gray[400]} />
+                        <Ionicons name="chevron-forward" size={18} color="#B9AFA2" />
                       )}
                     </TouchableOpacity>
                   );
@@ -132,8 +132,8 @@ export function PetSwitcherSheet({
               <View style={styles.actionBlock}>
                 {onAddPet ? (
                   <TouchableOpacity style={styles.addBtn} onPress={onAddPet}>
-                    <Ionicons name="add" size={22} color={Palette.white} />
-                    <AppText variant="body" weight="800" color={Palette.white}>
+                    <Ionicons name="add" size={20} color="#FFFFFF" />
+                    <AppText variant="body" weight="700" color="#FFFFFF">
                       Add Another Pet
                     </AppText>
                   </TouchableOpacity>
@@ -150,25 +150,23 @@ export function PetSwitcherSheet({
 const styles = StyleSheet.create({
   overlay: {
     flex: 1,
-    backgroundColor: 'rgba(26, 43, 78, 0.4)',
+    backgroundColor: 'rgba(20, 35, 28, 0.38)',
     justifyContent: 'flex-end',
   },
   sheet: {
-    backgroundColor: '#F1F7F1',
-    borderTopLeftRadius: 24,
-    borderTopRightRadius: 24,
+    backgroundColor: '#FFFDF9',
+    borderTopLeftRadius: 22,
+    borderTopRightRadius: 22,
     paddingHorizontal: Spacing.lg,
     paddingTop: Spacing.sm,
     maxHeight: '80%',
-    borderWidth: 1.5,
-    borderColor: '#EFEFEF',
   },
   handle: {
     alignSelf: 'center',
     width: 40,
     height: 4,
     borderRadius: 2,
-    backgroundColor: '#E5E5E5',
+    backgroundColor: '#E6DCCD',
     marginBottom: Spacing.sm,
   },
   header: {
@@ -189,22 +187,19 @@ const styles = StyleSheet.create({
     padding: 2,
   },
   list: {
-    maxHeight: 250,
+    maxHeight: 280,
   },
   row: {
     flexDirection: 'row',
     alignItems: 'center',
     paddingVertical: 12,
-    paddingHorizontal: Spacing.sm,
-    borderRadius: 14,
-    marginBottom: Spacing.sm,
-    backgroundColor: '#FCFCFD',
-    borderWidth: 1.5,
-    borderColor: '#EFEFEF',
+    paddingHorizontal: 0,
+    backgroundColor: 'transparent',
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderBottomColor: '#EFE6D8',
   },
   rowActive: {
-    backgroundColor: 'rgba(92, 179, 93, 0.08)',
-    borderColor: '#5CB35D',
+    backgroundColor: 'transparent',
   },
   avatar: {
     width: 46,
@@ -213,9 +208,7 @@ const styles = StyleSheet.create({
     marginRight: Spacing.sm,
   },
   placeholderAvatar: {
-    backgroundColor: 'rgba(92, 179, 93, 0.08)',
-    borderColor: 'rgba(92, 179, 93, 0.2)',
-    borderWidth: 1,
+    backgroundColor: '#E3EFE6',
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -231,13 +224,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     gap: Spacing.xs,
-    height: 52,
+    height: 50,
     borderRadius: 14,
-    backgroundColor: '#5CB35D',
-    shadowColor: '#5CB35D',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.15,
-    shadowRadius: 6,
-    elevation: 3,
+    backgroundColor: '#1E4D35',
   },
 });

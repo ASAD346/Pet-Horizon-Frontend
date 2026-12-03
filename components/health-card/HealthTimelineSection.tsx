@@ -132,7 +132,7 @@ export function HealthTimelineSection({
       {/* Timeline Event Feed */}
       {filteredEvents.length === 0 ? (
         <View style={styles.emptyCard}>
-          <MascotView mascot="journal" size="medium" />
+          <MascotView mascot="journal" size={112} />
           <AppText variant="bodySmall" weight="700" color="#2B2A28" style={styles.emptyTitle}>
             No Clinical Records Found
           </AppText>
