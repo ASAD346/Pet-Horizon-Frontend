@@ -10,12 +10,12 @@ import {
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { AppText } from '../ui/AppText';
 import { SheetColors } from '../sheets/sheetUi';
-import { Radius, Spacing, HomeTheme } from '../../constants/theme';
+import { Spacing } from '../../constants/theme';
 import { API_EXPENSE_CATEGORIES } from '@/lib/expense/expenseMappers';
 import { getErrorMessage } from '@/lib/api/errors';
 import { createExpense, updateExpense } from '@/services/expense/expenseApi';
 import { useLocalization } from '@/hooks/useLocalization';
-import { FormSheetShell, FormTextInput, useAppThemeColor, FormSheetColors } from '../sheets';
+import { FormSheetShell, FormTextInput, useAppThemeColor } from '../sheets';
 import { useToast } from '@/hooks/useToast';
 import { usePermissionGuard } from '@/hooks/usePermissionGuard';
 import { Skeleton } from '@/components/ui/Skeleton';
@@ -211,8 +211,8 @@ export function AddExpenseView({
       <View style={styles.formContainer}>
         {/* Category Card */}
         <View style={styles.sectionCard}>
-          <AppText variant="caption" weight="700" color="#64748B" style={styles.sectionHeader}>
-            CATEGORY <AppText variant="caption" weight="700" color="#EF4444">*</AppText>
+          <AppText variant="caption" weight="600" color="#8A8178" style={styles.sectionHeader}>
+            Category <AppText variant="caption" weight="600" color="#C07A72">*</AppText>
           </AppText>
           <View style={styles.categoryGrid}>
             {CATEGORY_ITEMS.map((item) => {
@@ -220,26 +220,20 @@ export function AddExpenseView({
               return (
                 <TouchableOpacity
                   key={item.value}
-                  style={[
-                    styles.chipCard,
-                    isSelected && {
-                      borderColor: item.color,
-                      backgroundColor: item.bg,
-                    },
-                  ]}
+                  style={[styles.chipCard, isSelected && styles.chipCardActive]}
                   onPress={() => setCategory(item.value)}
                   activeOpacity={0.7}
                   disabled={resolvedReadOnly}
                 >
                   <MaterialCommunityIcons
                     name={item.icon}
-                    size={20}
-                    color={isSelected ? item.color : '#64748B'}
+                    size={18}
+                    color={isSelected ? '#1E4D35' : '#8A8178'}
                   />
                   <AppText
                     variant="caption"
-                    weight={isSelected ? '700' : '600'}
-                    color={isSelected ? item.color : '#334155'}
+                    weight={isSelected ? '700' : '500'}
+                    color={isSelected ? '#1E4D35' : '#6B6257'}
                     style={styles.chipText}
                   >
                     {item.label}
@@ -252,20 +246,20 @@ export function AddExpenseView({
 
         {/* Amount Card */}
         <View style={styles.sectionCard}>
-          <AppText variant="caption" weight="700" color="#64748B" style={styles.sectionHeader}>
-            AMOUNT <AppText variant="caption" weight="700" color="#EF4444">*</AppText>
+          <AppText variant="caption" weight="600" color="#8A8178" style={styles.sectionHeader}>
+            Amount <AppText variant="caption" weight="600" color="#C07A72">*</AppText>
           </AppText>
           <Pressable
             onPress={() => amountRef.current?.focus()}
             style={[
               styles.amountField,
-              activeField === 'amount' && { borderColor: '#16A34A', borderWidth: 1.5 },
+              activeField === 'amount' && { borderBottomColor: '#1E4D35' },
             ]}
           >
             <AppText
               variant="h2"
-              weight="800"
-              color={activeField === 'amount' ? '#16A34A' : '#64748B'}
+              weight="700"
+              color={activeField === 'amount' ? '#1E4D35' : '#8A8178'}
               style={styles.currency}
             >
               {currencySymbol}
@@ -287,8 +281,8 @@ export function AddExpenseView({
 
         {/* Merchant & Notes Card */}
         <View style={styles.sectionCard}>
-          <AppText variant="caption" weight="700" color="#64748B" style={styles.sectionHeader}>
-            DETAILS & NOTES
+          <AppText variant="caption" weight="600" color="#8A8178" style={styles.sectionHeader}>
+            Details & notes
           </AppText>
 
           <FormTextInput
@@ -316,15 +310,10 @@ const styles = StyleSheet.create({
     gap: 14,
   },
   sectionCard: {
-    backgroundColor: '#FFFFFF',
-    borderRadius: 14,
-    borderWidth: 1,
-    borderColor: '#E2E8F0',
-    padding: 14,
-    gap: 12,
+    backgroundColor: 'transparent',
+    gap: 10,
   },
   sectionHeader: {
-    letterSpacing: 0.6,
     marginBottom: -2,
   },
   categoryGrid: {
@@ -338,13 +327,14 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    gap: 8,
+    gap: 6,
     paddingVertical: 10,
     paddingHorizontal: 8,
-    borderRadius: 10,
-    borderWidth: 1.5,
-    borderColor: '#E2E8F0',
-    backgroundColor: '#F8FAFC',
+    borderRadius: 12,
+    backgroundColor: 'transparent',
+  },
+  chipCardActive: {
+    backgroundColor: 'rgba(30, 77, 53, 0.10)',
   },
   chipText: {
     fontSize: 12,
@@ -352,11 +342,10 @@ const styles = StyleSheet.create({
   amountField: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: FormSheetColors.inputBg,
-    borderRadius: Radius.md,
-    borderWidth: 1,
-    borderColor: FormSheetColors.inputBorder,
-    paddingHorizontal: Spacing.md,
+    backgroundColor: 'transparent',
+    borderBottomWidth: 1,
+    borderBottomColor: '#D8CDBC',
+    paddingHorizontal: 2,
     paddingVertical: Platform.OS === 'ios' ? 12 : 8,
     gap: Spacing.xs,
   },
@@ -367,8 +356,8 @@ const styles = StyleSheet.create({
   amountInput: {
     flex: 1,
     fontSize: 22,
-    fontWeight: '800',
-    color: '#1A1A1A',
+    fontWeight: '700',
+    color: '#2B2A28',
     padding: 0,
   },
 });
