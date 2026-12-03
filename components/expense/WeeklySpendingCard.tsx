@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, StyleSheet, TouchableOpacity, Platform } from 'react-native';
+import { View, StyleSheet, TouchableOpacity } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { AppText } from '../ui/AppText';
@@ -7,8 +7,7 @@ import { Skeleton } from '@/components/ui/skeletons';
 import { Radius, Spacing } from '../../constants/theme';
 import { parseSafeDate } from '@/lib/timezone';
 
-const FREE_GRAD: readonly [string, string] = ['#2E7D32', '#1B5E20']; // Rich emerald green gradient
-const PREM_GRAD: readonly [string, string, string] = ['#0A2617', '#144026', '#1D5A37']; // Deep premium forest/emerald green gradient
+const CARD_GRAD: readonly [string, string] = ['#1E4D35', '#1E4D35'];
 
 interface WeeklySpendingCardProps {
   periodLabel: string;
@@ -32,7 +31,6 @@ export function WeeklySpendingCard({
   status,
   hasBudget = false,
   loading,
-  isPremium = false,
   onEditPress,
   periodStart,
   periodEnd,
@@ -40,8 +38,8 @@ export function WeeklySpendingCard({
   const isOver = status === 'Over budget';
   const clampedPercent = Math.min(Number(spentPercent) || 0, 100);
 
-  const gradientColors = isPremium ? PREM_GRAD : FREE_GRAD;
-  const accentColor = isPremium ? '#D4A017' : '#81C784';
+  const gradientColors = CARD_GRAD;
+  const accentColor = '#D8E8DA';
 
   const formattedEnd = periodEnd
     ? parseSafeDate(periodEnd).toLocaleDateString(undefined, { month: '2-digit', day: '2-digit' })
@@ -55,39 +53,27 @@ export function WeeklySpendingCard({
   }, [periodLabel]);
 
   return (
-    <View style={[
-      styles.wrapper,
-      {
-        borderColor: isPremium ? '#D4A017' : 'rgba(255, 255, 255, 0.08)',
-        borderWidth: isPremium ? 1.5 : 0.5,
-        backgroundColor: isPremium ? '#0A2617' : '#1B5E20',
-      }
-    ]}>
+    <View style={styles.wrapper}>
       <LinearGradient
         colors={gradientColors as any}
         start={{ x: 0, y: 0 }}
         end={{ x: 1, y: 1 }}
         style={styles.card}
       >
-        {/* Soft, premium background radial ambient light */}
-        <View style={StyleSheet.absoluteFill} pointerEvents="none">
-          <View style={[styles.ambientGlow, { backgroundColor: isPremium ? 'rgba(212, 160, 23, 0.03)' : 'rgba(255, 255, 255, 0.03)' }]} />
-        </View>
-
         {/* Card Header */}
         <View style={styles.topRow}>
           <View style={styles.logoContainer}>
-            <MaterialCommunityIcons name="paw" size={18} color={accentColor} />
-            <AppText variant="caption" weight="800" color="#FFFFFF" style={styles.logoText}>
-              PET HORIZON
+            <MaterialCommunityIcons name="paw" size={16} color={accentColor} />
+            <AppText variant="caption" weight="600" color="rgba(255,255,255,0.72)" style={styles.logoText}>
+              Spending
             </AppText>
           </View>
           <View style={styles.topRight}>
             {hasBudget && (
-              <View style={[styles.statusTag, isOver && styles.statusTagOver]}>
+              <View style={styles.statusTag}>
                 <View style={[styles.statusDot, { backgroundColor: isOver ? '#F87171' : accentColor }]} />
-                <AppText variant="caption" weight="800" color={isOver ? '#F87171' : '#FFFFFF'} style={styles.statusText}>
-                  {isOver ? 'OVER BUDGET' : `${spentPercent}% SPENT`}
+                <AppText variant="caption" weight="600" color={isOver ? '#FCA5A5' : 'rgba(255,255,255,0.72)'} style={styles.statusText}>
+                  {isOver ? 'over budget' : `${spentPercent}% spent`}
                 </AppText>
               </View>
             )}
@@ -135,8 +121,8 @@ export function WeeklySpendingCard({
           <>
             {/* Main Balance Display */}
             <View style={styles.balanceContainer}>
-              <AppText variant="caption" weight="600" color="rgba(255,255,255,0.5)" style={styles.balanceLabel}>
-                AVAILABLE BALANCE
+              <AppText variant="caption" weight="500" color="rgba(255,255,255,0.6)" style={styles.balanceLabel}>
+                Available balance
               </AppText>
               <AppText variant="h1" weight="800" color="#FFFFFF" style={styles.balanceText}>
                 {remainingLabel}
@@ -158,8 +144,8 @@ export function WeeklySpendingCard({
             {/* Bottom Metadata Info */}
             <View style={styles.bottomRow}>
               <View style={styles.metaCol}>
-                <AppText variant="caption" weight="600" color="rgba(255,255,255,0.4)" style={styles.metaHeader}>
-                  LIMIT PERIOD
+                <AppText variant="caption" weight="500" color="rgba(255,255,255,0.55)" style={styles.metaHeader}>
+                  Period
                 </AppText>
                 <AppText variant="bodySmall" weight="700" color="#FFFFFF" style={styles.metaVal}>
                   {cleanPeriodLabel}
@@ -167,8 +153,8 @@ export function WeeklySpendingCard({
               </View>
 
               <View style={styles.metaCol}>
-                <AppText variant="caption" weight="600" color="rgba(255,255,255,0.4)" style={styles.metaHeader}>
-                  SPENDING LIMIT
+                <AppText variant="caption" weight="500" color="rgba(255,255,255,0.55)" style={styles.metaHeader}>
+                  Limit
                 </AppText>
                 <AppText variant="bodySmall" weight="700" color="#FFFFFF" style={styles.metaVal}>
                   {limitLabel}
@@ -176,8 +162,8 @@ export function WeeklySpendingCard({
               </View>
 
               <View style={[styles.metaCol, { alignItems: 'flex-end' }]}>
-                <AppText variant="caption" weight="600" color="rgba(255,255,255,0.4)" style={styles.metaHeader}>
-                  EXPIRY
+                <AppText variant="caption" weight="500" color="rgba(255,255,255,0.55)" style={styles.metaHeader}>
+                  Expiry
                 </AppText>
                 <AppText variant="bodySmall" weight="700" color="#FFFFFF" style={styles.metaVal}>
                   {formattedEnd}
@@ -197,12 +183,12 @@ export function WeeklySpendingCard({
               Take control of your pet expenses. Configure a spending limit to start tracking.
             </AppText>
             <TouchableOpacity
-              style={[styles.setupBtn, isPremium && styles.setupBtnPremium]}
+              style={styles.setupBtn}
               activeOpacity={0.8}
               onPress={() => onEditPress?.(true)}
             >
-              <Ionicons name="add-circle" size={15} color={isPremium ? '#FFF176' : '#FFFFFF'} />
-              <AppText variant="bodySmall" weight="800" color={isPremium ? '#FFF176' : '#FFFFFF'}>
+              <Ionicons name="add-circle" size={15} color="#1E4D35" />
+              <AppText variant="bodySmall" weight="700" color="#1E4D35">
                 Configure Spending Budget
               </AppText>
             </TouchableOpacity>
@@ -215,35 +201,16 @@ export function WeeklySpendingCard({
 
 const styles = StyleSheet.create({
   wrapper: {
-    borderRadius: 16,
+    borderRadius: 18,
     marginBottom: Spacing.md,
     overflow: 'hidden',
-    backgroundColor: '#1E1E21',
-    ...Platform.select({
-      ios: {
-        shadowColor: '#000000',
-        shadowOffset: { width: 0, height: 4 },
-        shadowOpacity: 0.1,
-        shadowRadius: 8,
-      },
-      android: {
-        elevation: 4,
-      },
-    }),
+    backgroundColor: '#1E4D35',
   },
   card: {
-    padding: 16,
-    borderRadius: 16,
-    minHeight: 172,
+    padding: 18,
+    borderRadius: 18,
+    minHeight: 168,
     justifyContent: 'space-between',
-  },
-  ambientGlow: {
-    position: 'absolute',
-    width: 240,
-    height: 240,
-    borderRadius: 120,
-    top: -110,
-    right: -50,
   },
   topRow: {
     flexDirection: 'row',
@@ -257,9 +224,8 @@ const styles = StyleSheet.create({
     gap: 6,
   },
   logoText: {
-    letterSpacing: 1.5,
-    fontSize: 9,
-    opacity: 0.9,
+    letterSpacing: 0.2,
+    fontSize: 11,
   },
   topRight: {
     flexDirection: 'row',
@@ -269,25 +235,13 @@ const styles = StyleSheet.create({
   actionBtn: {
     width: 24,
     height: 24,
-    borderRadius: 12,
-    backgroundColor: 'rgba(255,255,255,0.06)',
     alignItems: 'center',
     justifyContent: 'center',
   },
   statusTag: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 4,
-    backgroundColor: 'rgba(255,255,255,0.06)',
-    paddingHorizontal: 8,
-    paddingVertical: 3,
-    borderRadius: Radius.sm || 4,
-    borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.1)',
-  },
-  statusTagOver: {
-    backgroundColor: 'rgba(239, 68, 68, 0.12)',
-    borderColor: 'rgba(239, 68, 68, 0.25)',
+    gap: 5,
   },
   statusDot: {
     width: 4,
@@ -295,16 +249,14 @@ const styles = StyleSheet.create({
     borderRadius: 2,
   },
   statusText: {
-    fontSize: 8,
-    letterSpacing: 0.5,
+    fontSize: 11,
   },
   balanceContainer: {
     marginBottom: 10,
   },
   balanceLabel: {
-    letterSpacing: 0.5,
-    fontSize: 8,
-    marginBottom: 2,
+    fontSize: 11,
+    marginBottom: 3,
   },
   balanceText: {
     fontSize: 26,
@@ -333,8 +285,7 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   metaHeader: {
-    fontSize: 8,
-    letterSpacing: 0.5,
+    fontSize: 10,
     marginBottom: 2,
   },
   metaVal: {
@@ -344,18 +295,12 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 6,
-    backgroundColor: 'rgba(255,255,255,0.08)',
+    backgroundColor: '#FFFDF9',
     paddingVertical: 10,
-    borderRadius: 10,
+    borderRadius: 14,
     width: '100%',
     justifyContent: 'center',
-    borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.1)',
     marginTop: 8,
-  },
-  setupBtnPremium: {
-    backgroundColor: 'rgba(212, 160, 23, 0.08)',
-    borderColor: 'rgba(212, 160, 23, 0.15)',
   },
   skeletonContainer: {
     width: '100%',

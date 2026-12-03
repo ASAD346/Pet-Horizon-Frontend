@@ -114,11 +114,7 @@ export function RecentTransactionsSection({
   const visibleItems = expanded ? filtered : filtered.slice(0, INITIAL_LIMIT);
   const overflowCount = filtered.length - INITIAL_LIMIT;
 
-  const cardBorderColor = isPremium
-    ? 'rgba(212, 160, 23, 0.35)' // Gold trim for premium
-    : 'rgba(46, 125, 50, 0.12)'; // Soft green border
-
-  const brandColor = isPremium ? '#B8860B' : BRAND_GREEN;
+  const brandColor = '#1E4D35';
 
   const handleTimeFilterSelect = (tabId: TimeFilter) => {
     if (Platform.OS !== 'web') {
@@ -155,12 +151,12 @@ export function RecentTransactionsSection({
       <View style={styles.headerContainer}>
         <View style={styles.sectionHeader}>
           <View style={styles.labelRow}>
-            <AppText variant="body" weight="800" color={HomeTheme.text} style={styles.sectionTitle}>
+            <AppText variant="body" weight="700" color="#2B2A28" style={styles.sectionTitle}>
               Recent Transactions
             </AppText>
             {filtered.length > 0 && (
-              <View style={[styles.countBadge, isPremium && styles.countBadgePremium]}>
-                <AppText variant="caption" weight="700" color={brandColor} style={styles.countText}>
+              <View style={styles.countBadge}>
+                <AppText variant="caption" weight="500" color="#8A8178" style={styles.countText}>
                   {filtered.length}
                 </AppText>
               </View>
@@ -176,21 +172,15 @@ export function RecentTransactionsSection({
               <TouchableOpacity
                 key={tab.id}
                 onPress={() => handleTimeFilterSelect(tab.id)}
-                style={[
-                  styles.timePill,
-                  active && (isPremium ? styles.timePillActivePremium : styles.timePillActive),
-                ]}
+                style={[styles.timePill, active && styles.timePillActive]}
                 activeOpacity={0.8}
               >
                 <AppText
                   variant="caption"
-                  weight={active ? '800' : '600'}
-                  color={active ? '#FFFFFF' : HomeTheme.textMuted}
+                  weight={active ? '700' : '500'}
+                  color={active ? '#1E4D35' : '#8A8178'}
                   numberOfLines={1}
-                  style={[
-                    styles.timePillText,
-                    active && { color: '#FFFFFF' },
-                  ]}
+                  style={styles.timePillText}
                 >
                   {tab.label}
                 </AppText>
@@ -232,7 +222,7 @@ export function RecentTransactionsSection({
                 staggerMs={55}
                 distance={24}
               >
-                <View style={[styles.transactionRow, { borderWidth: 1, borderColor: cardBorderColor }]}>
+                <View style={styles.transactionRow}>
                   <TouchableOpacity
                     style={styles.transactionMain}
                     activeOpacity={onEditExpense ? 0.8 : 1}
@@ -251,16 +241,16 @@ export function RecentTransactionsSection({
 
                     {/* Info */}
                     <View style={styles.textBlock}>
-                      <AppText variant="bodySmall" weight="800" color={HomeTheme.text} style={styles.title}>
+                      <AppText variant="bodySmall" weight="700" color="#2B2A28" style={styles.title}>
                         {item.title}
                       </AppText>
-                      <AppText variant="caption" color={HomeTheme.textMuted} style={styles.subtitle}>
+                      <AppText variant="caption" color="#8A8178" style={styles.subtitle}>
                         {item.subtitle}
                       </AppText>
                     </View>
 
                     {/* Amount */}
-                    <AppText variant="bodySmall" weight="800" color="#C62828" style={styles.amount}>
+                    <AppText variant="bodySmall" weight="700" color="#B4534B" style={styles.amount}>
                       -{formatCurrency(item.amountVal)}
                     </AppText>
                   </TouchableOpacity>
@@ -283,16 +273,13 @@ export function RecentTransactionsSection({
             {filtered.length > INITIAL_LIMIT && (
               <TouchableOpacity
                 onPress={handleToggleExpand}
-                style={[
-                  styles.moreBtn,
-                  isPremium && styles.moreBtnPremium,
-                ]}
+                style={styles.moreBtn}
                 activeOpacity={0.75}
               >
                 <View style={styles.moreBtnContent}>
                   <AppText
                     variant="caption"
-                    weight="700"
+                    weight="600"
                     color={brandColor}
                   >
                     {expanded
@@ -336,16 +323,9 @@ const styles = StyleSheet.create({
     fontSize: 16,
   },
   countBadge: {
-    backgroundColor: 'rgba(46,125,50,0.08)',
-    paddingHorizontal: 8,
-    paddingVertical: 2,
-    borderRadius: Radius.full,
-    borderWidth: 1,
-    borderColor: 'rgba(46,125,50,0.15)',
-  },
-  countBadgePremium: {
-    backgroundColor: 'rgba(212, 160, 23, 0.08)',
-    borderColor: 'rgba(212, 160, 23, 0.2)',
+    backgroundColor: 'transparent',
+    paddingHorizontal: 0,
+    paddingVertical: 0,
   },
   countText: {
     fontSize: 11,
@@ -356,23 +336,16 @@ const styles = StyleSheet.create({
     gap: 6,
   },
   timePill: {
-    paddingHorizontal: 13,
-    paddingVertical: 5.5,
-    borderRadius: Radius.full,
-    backgroundColor: '#FFFFFF',
-    borderWidth: 1,
-    borderColor: 'rgba(0, 0, 0, 0.08)',
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    borderRadius: 14,
+    backgroundColor: 'transparent',
     alignItems: 'center',
     justifyContent: 'center',
     flexShrink: 0,
   },
   timePillActive: {
-    backgroundColor: BRAND_GREEN,
-    borderColor: BRAND_GREEN,
-  },
-  timePillActivePremium: {
-    backgroundColor: '#0A2617',
-    borderColor: '#D4A017',
+    backgroundColor: 'rgba(30, 77, 53, 0.10)',
   },
   timePillText: {
     fontSize: 11.5,
@@ -390,23 +363,13 @@ const styles = StyleSheet.create({
   transactionRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#FFFFFF',
-    borderRadius: 14,
-    paddingHorizontal: 12,
-    paddingVertical: 8.5,
-    marginBottom: 6,
-    marginHorizontal: 2,
+    backgroundColor: 'transparent',
+    paddingHorizontal: 2,
+    paddingVertical: 10,
     gap: 10,
     minHeight: 52,
-    ...Platform.select({
-      ios: {
-        shadowColor: '#1A2B4E',
-        shadowOffset: { width: 0, height: 3 },
-        shadowOpacity: 0.05,
-        shadowRadius: 6,
-      },
-      android: { elevation: 2 },
-    }),
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderBottomColor: '#E1D7C7',
   },
   transactionMain: {
     flexDirection: 'row',
@@ -437,18 +400,9 @@ const styles = StyleSheet.create({
   moreBtn: {
     alignItems: 'center',
     justifyContent: 'center',
-    paddingVertical: 9,
+    paddingVertical: 12,
     marginTop: 2,
     marginBottom: 8,
-    marginHorizontal: 2,
-    borderRadius: Radius.md,
-    backgroundColor: 'rgba(46, 125, 50, 0.05)',
-    borderWidth: 1,
-    borderColor: 'rgba(46, 125, 50, 0.12)',
-  },
-  moreBtnPremium: {
-    backgroundColor: 'rgba(212, 160, 23, 0.06)',
-    borderColor: 'rgba(212, 160, 23, 0.2)',
   },
   moreBtnContent: {
     flexDirection: 'row',

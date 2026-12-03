@@ -1,8 +1,8 @@
 import React from 'react';
-import { ScrollView, StyleSheet, TouchableOpacity, View, Platform } from 'react-native';
+import { ScrollView, StyleSheet, TouchableOpacity, View } from 'react-native';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { AppText } from '../ui/AppText';
-import { HomeTheme, Radius, Spacing } from '../../constants/theme';
+import { Spacing } from '../../constants/theme';
 import { AnimatedStackItem } from '../ui/AnimatedStackItem';
 import { EXPENSE_TRACKER_CATEGORIES, type ExpenseTrackerCategory } from './expenseTrackerData';
 
@@ -27,7 +27,7 @@ export function ExpenseCategoryTiles({ selected, onSelect }: ExpenseCategoryTile
   return (
     <View style={styles.section}>
       <View style={styles.labelRow}>
-        <AppText variant="body" weight="800" color={HomeTheme.text} style={styles.title}>
+        <AppText variant="body" weight="700" color="#2B2A28" style={styles.title}>
           Categories
         </AppText>
       </View>
@@ -50,32 +50,17 @@ export function ExpenseCategoryTiles({ selected, onSelect }: ExpenseCategoryTile
               <TouchableOpacity
                 activeOpacity={0.85}
                 onPress={() => onSelect(item.id)}
-                style={[
-                  styles.tile,
-                  { backgroundColor: active ? item.color : item.bg },
-                  active
-                    ? {
-                        shadowColor: item.color,
-                        shadowOffset: { width: 0, height: 4 },
-                        shadowOpacity: 0.3,
-                        shadowRadius: 8,
-                        elevation: 4,
-                      }
-                    : styles.tileInactive,
-                ]}
+                style={[styles.tile, active && styles.tileActive]}
               >
-                {/* Small active indicator ring */}
-                {active && <View style={styles.activeRing} />}
-
                 <MaterialCommunityIcons
                   name={item.materialIcon}
-                  size={18}
-                  color={active ? '#FFFFFF' : item.color}
+                  size={16}
+                  color={active ? '#1E4D35' : '#8A8178'}
                 />
                 <AppText
                   variant="caption"
-                  weight="700"
-                  color={active ? '#FFFFFF' : HomeTheme.text}
+                  weight={active ? '700' : '500'}
+                  color={active ? '#1E4D35' : '#8A8178'}
                   style={styles.label}
                   numberOfLines={1}
                   ellipsizeMode="tail"
@@ -111,44 +96,24 @@ const styles = StyleSheet.create({
     fontSize: 16,
   },
   scrollContent: {
-    gap: Spacing.sm,
+    gap: 4,
     paddingRight: Spacing.sm,
-    paddingBottom: 4, // allow shadow to show
+    paddingBottom: 2,
   },
   tile: {
-    width: 64,
-    height: 64,
-    borderRadius: Radius.md,
+    flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    gap: 4,
-    overflow: 'visible',
+    gap: 5,
+    paddingHorizontal: 12,
+    paddingVertical: 8,
+    borderRadius: 14,
   },
-  tileInactive: {
-    ...Platform.select({
-      ios: {
-        shadowColor: '#1A2B4E',
-        shadowOffset: { width: 0, height: 3 },
-        shadowOpacity: 0.06,
-        shadowRadius: 6,
-      },
-      android: { elevation: 2 },
-    }),
-  },
-  activeRing: {
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    right: 0,
-    bottom: 0,
-    borderRadius: Radius.md + 2,
-    borderWidth: 2,
-    borderColor: 'rgba(255,255,255,0.3)',
+  tileActive: {
+    backgroundColor: 'rgba(30, 77, 53, 0.10)',
   },
   label: {
-    fontSize: 11,
-    textAlign: 'center',
-    paddingHorizontal: 4,
+    fontSize: 12,
   },
   activeDot: {
     position: 'absolute',

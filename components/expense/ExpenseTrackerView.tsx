@@ -13,7 +13,6 @@ import { Ionicons } from '@expo/vector-icons';
 import { useFocusEffect, useRouter } from 'expo-router';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
-  Platform,
   RefreshControl,
   ScrollView,
   StyleSheet,
@@ -21,7 +20,7 @@ import {
   View,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { HomeTheme, Radius, Spacing, Palette } from '../../constants/theme';
+import { HomeTheme, Radius, Spacing } from '../../constants/theme';
 import { AddExpenseView } from './AddExpenseView';
 import { EditBudgetSheet } from './EditBudgetSheet';
 import { ExpenseCategoryTiles } from './ExpenseCategoryTiles';
@@ -103,7 +102,7 @@ export function ExpenseTrackerView({
 
   const { unreadCount } = useNotifications(token);
   const isPremium = user?.premiumStatus === 'premium';
-  const brandColor = isPremium ? Palette.premium.emerald : Palette.success;
+  const brandColor = '#1E4D35';
 
   const [category, setCategory] = useState<ExpenseTrackerCategory>('all');
   const [refreshing, setRefreshing] = useState(false);
@@ -305,7 +304,7 @@ export function ExpenseTrackerView({
 const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
-    backgroundColor: '#F1F7F1', // Matches ProfileTheme.background
+    backgroundColor: '#EDF2EA',
   },
   mainContainer: {
     flex: 1,
@@ -340,14 +339,5 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     zIndex: 999,
-    ...Platform.select({
-      ios: {
-        shadowColor: '#000',
-        shadowOffset: { width: 0, height: 4 },
-        shadowOpacity: 0.22,
-        shadowRadius: 5.5,
-      },
-      android: { elevation: 8 },
-    }),
   },
 });
