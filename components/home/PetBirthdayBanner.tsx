@@ -1,10 +1,10 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { StyleSheet, View, Pressable, Modal, Dimensions, Animated } from 'react-native';
+import React, { useState } from 'react';
+import { StyleSheet, View, Pressable, Modal, Dimensions } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { LinearGradient } from 'expo-linear-gradient';
 import { AppText } from '@/components/ui/AppText';
+import { MascotView } from '@/components/ui/MascotView';
 import { getBirthdayTurningAge } from '@/lib/pet/birthdayUtils';
-import { Radius, Spacing, Palette } from '@/constants/theme';
+import { Spacing } from '@/constants/theme';
 
 interface PetBirthdayBannerProps {
   petName: string;
@@ -13,90 +13,7 @@ interface PetBirthdayBannerProps {
   isPremium?: boolean;
 }
 
-const { width: SCREEN_WIDTH, height: SCREEN_HEIGHT } = Dimensions.get('window');
-
-function ConfettiFlake({ index }: { index: number }) {
-  const fallAnim = useRef(new Animated.Value(-50)).current;
-  const slideAnim = useRef(new Animated.Value(Math.random() * SCREEN_WIDTH)).current;
-  const rotateAnim = useRef(new Animated.Value(0)).current;
-
-  const colors = ['#FFD700', '#FF5733', '#33FF57', '#3357FF', '#F333FF', '#33FFF3'];
-  const flakeColor = colors[index % colors.length];
-  const size = Math.random() * 8 + 6;
-
-  useEffect(() => {
-    const duration = Math.random() * 3000 + 2000;
-    const delay = Math.random() * 1500;
-
-    const startAnimation = () => {
-      fallAnim.setValue(-50);
-      const baseSlide = Math.random() * SCREEN_WIDTH;
-      slideAnim.setValue(baseSlide);
-      rotateAnim.setValue(0);
-
-      Animated.parallel([
-        Animated.timing(fallAnim, {
-          toValue: SCREEN_HEIGHT + 50,
-          duration: duration,
-          useNativeDriver: true,
-        }),
-        Animated.timing(rotateAnim, {
-          toValue: 360,
-          duration: duration,
-          useNativeDriver: true,
-        }),
-        Animated.sequence([
-          Animated.timing(slideAnim, {
-            toValue: baseSlide + (Math.random() * 120 - 60),
-            duration: duration / 2,
-            useNativeDriver: true,
-          }),
-          Animated.timing(slideAnim, {
-            toValue: baseSlide - (Math.random() * 120 - 60),
-            duration: duration / 2,
-            useNativeDriver: true,
-          }),
-        ]),
-      ]).start(() => {
-        startAnimation();
-      });
-    };
-
-    const timer = setTimeout(() => {
-      startAnimation();
-    }, delay);
-
-    return () => {
-      clearTimeout(timer);
-      fallAnim.stopAnimation();
-      slideAnim.stopAnimation();
-      rotateAnim.stopAnimation();
-    };
-  }, []);
-
-  const spin = rotateAnim.interpolate({
-    inputRange: [0, 360],
-    outputRange: ['0deg', '360deg'],
-  });
-
-  return (
-    <Animated.View
-      style={[
-        styles.flake,
-        {
-          width: size,
-          height: size,
-          backgroundColor: flakeColor,
-          transform: [
-            { translateY: fallAnim },
-            { translateX: slideAnim },
-            { rotate: spin },
-          ],
-        },
-      ]}
-    />
-  );
-}
+const { width: SCREEN_WIDTH } = Dimensions.get('window');
 
 function getSpeciesWish(petName: string, species?: string) {
   const cleanSpecies = (species || '').toLowerCase().trim();
@@ -172,24 +89,20 @@ export function PetBirthdayBanner({ petName, birthday, species, isPremium = fals
   };
 
   const bannerContent = (
-    <LinearGradient
-      colors={['#FFFDF0', '#FFF9E6']}
-      start={{ x: 0, y: 0 }}
-      end={{ x: 1, y: 1 }}
-      style={styles.banner}
-    >
+    <View style={styles.banner}>
       <View style={styles.iconWrap}>
-        <Ionicons name="gift" size={20} color={Palette.premium.gold} />
+        <Ionicons name="gift" size={18} color="#1E4D35" />
       </View>
       <View style={styles.textWrap}>
-        <AppText variant="body" weight="800" color="#856404">
+        <AppText variant="bodySmall" weight="700" color="#2B2A28">
           Happy Birthday, {petName}! 🎉
         </AppText>
-        <AppText variant="caption" weight="600" color="#9E802B">
-          It&apos;s {ageLabel}. Give them extra love today.
+        <AppText variant="caption" weight="500" color="#8A8178">
+          {ageLabel[0].toUpperCase() + ageLabel.slice(1)}. Give them extra love today.
         </AppText>
       </View>
-    </LinearGradient>
+      {isPremium ? <Ionicons name="chevron-forward" size={16} color="#B9AFA2" /> : null}
+    </View>
   );
 
   return (
@@ -209,35 +122,21 @@ export function PetBirthdayBanner({ petName, birthday, species, isPremium = fals
         onRequestClose={() => setModalVisible(false)}
       >
         <View style={styles.overlay}>
-          {modalVisible && (
-            <View style={StyleSheet.absoluteFill} pointerEvents="none">
-              {Array.from({ length: 45 }).map((_, i) => (
-                <ConfettiFlake key={i} index={i} />
-              ))}
-            </View>
-          )}
+          <View style={styles.modalCard}>
+            <Pressable style={styles.closeBtn} onPress={() => setModalVisible(false)}>
+              <Ionicons name="close" size={22} color="#8A8178" />
+            </Pressable>
 
-          <LinearGradient
-            colors={['#FFFDF9', '#FFF5E0']}
-            style={styles.modalCard}
-          >
-            <View style={styles.modalHeader}>
-              <View style={styles.largeIconWrap}>
-                <Ionicons name="gift" size={32} color={Palette.premium.gold} />
-              </View>
-              <Pressable style={styles.closeBtn} onPress={() => setModalVisible(false)}>
-                <Ionicons name="close" size={24} color="#A1A1AA" />
-              </Pressable>
-            </View>
+            <MascotView mascot="welcome" size={128} style={styles.mascot} />
 
             <View style={styles.modalBody}>
-              <AppText variant="h1" weight="800" color="#856404" style={styles.modalTitle}>
-                Happy Birthday, {petName}! 🥳
+              <AppText variant="h2" weight="700" color="#2B2A28" style={styles.modalTitle}>
+                Happy Birthday, {petName}!
               </AppText>
-              <AppText variant="body" weight="600" color="#9E802B" style={styles.modalSubtitle}>
+              <AppText variant="bodySmall" weight="500" color="#6B6257" style={styles.modalSubtitle}>
                 {getSpeciesWish(petName, species)}
               </AppText>
-              <AppText variant="caption" weight="700" color="#B58900" style={styles.modalFootnote}>
+              <AppText variant="caption" weight="500" color="#A39A8E" style={styles.modalFootnote}>
                 Celebrating {ageLabel} with extra love.
               </AppText>
             </View>
@@ -246,11 +145,11 @@ export function PetBirthdayBanner({ petName, birthday, species, isPremium = fals
               style={styles.celebrateBtn}
               onPress={() => setModalVisible(false)}
             >
-              <AppText variant="bodySmall" weight="800" color="#FFFFFF">
+              <AppText variant="bodySmall" weight="700" color="#FFFFFF">
                 {"Let's Celebrate!"}
               </AppText>
             </Pressable>
-          </LinearGradient>
+          </View>
         </View>
       </Modal>
     </>
@@ -261,23 +160,20 @@ const styles = StyleSheet.create({
   banner: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: Spacing.md,
-    borderRadius: Radius.md,
-    borderWidth: 1,
-    borderColor: 'rgba(212, 160, 23, 0.25)',
+    gap: Spacing.sm + 2,
+    borderRadius: 16,
+    backgroundColor: '#FBF3E5',
     paddingHorizontal: Spacing.md,
-    paddingVertical: Spacing.md - 2,
+    paddingVertical: 12,
     marginBottom: Spacing.md,
   },
   iconWrap: {
-    width: 38,
-    height: 38,
-    borderRadius: 19,
-    backgroundColor: '#FFF3CD',
+    width: 34,
+    height: 34,
+    borderRadius: 17,
+    backgroundColor: '#E3EFE6',
     alignItems: 'center',
     justifyContent: 'center',
-    borderWidth: 1,
-    borderColor: 'rgba(212, 160, 23, 0.15)',
   },
   textWrap: {
     flex: 1,
@@ -285,50 +181,28 @@ const styles = StyleSheet.create({
   },
   overlay: {
     flex: 1,
-    backgroundColor: 'rgba(0, 0, 0, 0.45)',
+    backgroundColor: 'rgba(20, 35, 28, 0.42)',
     justifyContent: 'center',
     alignItems: 'center',
-  },
-  flake: {
-    position: 'absolute',
-    borderRadius: 1,
   },
   modalCard: {
     width: SCREEN_WIDTH - 48,
-    borderRadius: Radius.lg,
-    borderWidth: 1,
-    borderColor: 'rgba(212, 160, 23, 0.35)',
-    padding: Spacing.lg,
+    borderRadius: 22,
+    backgroundColor: '#FFFDF9',
+    paddingHorizontal: Spacing.lg,
+    paddingTop: Spacing.md,
+    paddingBottom: Spacing.lg,
     alignItems: 'center',
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 10 },
-    shadowOpacity: 0.15,
-    shadowRadius: 15,
-    elevation: 8,
   },
-  modalHeader: {
-    width: '100%',
-    flexDirection: 'row',
-    justifyContent: 'center',
-    alignItems: 'center',
-    position: 'relative',
-    marginBottom: Spacing.md,
-  },
-  largeIconWrap: {
-    width: 64,
-    height: 64,
-    borderRadius: 32,
-    backgroundColor: '#FFF3CD',
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderWidth: 1.5,
-    borderColor: 'rgba(212, 160, 23, 0.25)',
+  mascot: {
+    marginTop: -4,
   },
   closeBtn: {
     position: 'absolute',
-    right: 0,
-    top: 0,
+    right: 14,
+    top: 12,
     padding: 4,
+    zIndex: 2,
   },
   modalBody: {
     alignItems: 'center',
@@ -341,25 +215,19 @@ const styles = StyleSheet.create({
   },
   modalSubtitle: {
     textAlign: 'center',
-    lineHeight: 20,
+    lineHeight: 21,
     paddingHorizontal: Spacing.xs,
   },
   modalFootnote: {
     textAlign: 'center',
     marginTop: Spacing.sm,
-    fontStyle: 'italic',
   },
   celebrateBtn: {
     width: '100%',
     height: 48,
-    borderRadius: Radius.md,
-    backgroundColor: '#D4A017',
+    borderRadius: 14,
+    backgroundColor: '#1E4D35',
     alignItems: 'center',
     justifyContent: 'center',
-    shadowColor: '#D4A017',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.3,
-    shadowRadius: 6,
-    elevation: 3,
   },
 });
