@@ -490,7 +490,7 @@ const styles = StyleSheet.create({
     paddingVertical: 4,
     borderRadius: 12,
     backgroundColor: '#F6F1E7',
-    borderWidth: 1.5,
+    
     borderColor: '#E2E8F0',
   },
   timeSegmentButtonActive: {
@@ -531,7 +531,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
     paddingVertical: 6,
     borderRadius: 14,
-    borderWidth: 1,
+    
     borderColor: '#E2E8F0',
   },
   presetChipActive: {
@@ -571,7 +571,7 @@ const styles = StyleSheet.create({
     height: 42,
     borderRadius: 12,
     backgroundColor: '#F6F1E7',
-    borderWidth: 1,
+    
     borderColor: '#E2E8F0',
     justifyContent: 'center',
     alignItems: 'center',
@@ -616,7 +616,7 @@ const styles = StyleSheet.create({
     paddingVertical: 5,
     backgroundColor: '#E8F5E9',
     borderRadius: 8,
-    borderWidth: 1,
+    
     borderColor: '#C8E6C9',
   },
   footer: {

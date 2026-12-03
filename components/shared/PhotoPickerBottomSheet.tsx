@@ -189,7 +189,7 @@ const styles = StyleSheet.create({
     borderRadius: 16,
     overflow: 'hidden',
     backgroundColor: '#FAFAFA',
-    borderWidth: 1,
+    
     borderColor: '#F1F5F9',
     marginBottom: 12,
   },
@@ -222,7 +222,7 @@ const styles = StyleSheet.create({
     paddingVertical: 14,
     borderRadius: 14,
     backgroundColor: '#F6F1E7',
-    borderWidth: 1,
+    
     borderColor: '#E2E8F0',
   },
 });

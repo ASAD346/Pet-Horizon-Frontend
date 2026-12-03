@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { StyleSheet, View } from 'react-native';
 import { HomeTheme, JournalTheme, Radius, Spacing } from '@/constants/theme';
 import { Skeleton, SkeletonCircle, SkeletonList } from '@/components/ui/Skeleton';
@@ -35,7 +35,7 @@ export function SkeletonPetProfileCard() {
   return (
     <View style={styles.profileCardEmerald}>
       <View style={styles.profileTop}>
-        <SkeletonCircle size={56} tone="dark" style={{ borderWidth: 1.5, borderColor: 'rgba(255, 255, 255, 0.2)' }} />
+        <SkeletonCircle size={56} tone="dark" style={{  borderColor: 'rgba(255, 255, 255, 0.2)' }} />
         <View style={styles.profileInfo}>
           <Skeleton width="55%" height={18} tone="dark" />
           <Skeleton width="40%" height={12} tone="dark" style={styles.gapSm} />
@@ -351,7 +351,7 @@ const styles = StyleSheet.create({
     borderRadius: Radius.lg,
     padding: Spacing.md,
     marginBottom: Spacing.sm,
-    borderWidth: 1,
+    
     borderColor: HomeTheme.surfaceMuted,
   },
   profileCard: {
@@ -363,7 +363,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#236527',
     borderRadius: Radius.xl,
     padding: 16,
-    borderWidth: 1,
+    
     borderColor: 'rgba(255, 255, 255, 0.15)',
   },
   profileTop: {
@@ -430,7 +430,7 @@ const styles = StyleSheet.create({
     borderRadius: Radius.lg,
     padding: Spacing.md,
     marginBottom: Spacing.md,
-    borderWidth: 1,
+    
     borderColor: HomeTheme.surfaceMuted,
   },
   scheduleHeader: {

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import {
   View,
   TouchableOpacity,
@@ -106,8 +106,8 @@ export function DateFilterBar({
   const handleApply = () => {
     const s = parseSimpleDate(startInput);
     const e = parseSimpleDate(endInput);
-    if (!s) { setError('Invalid start date — use YYYY-MM-DD'); return; }
-    if (!e) { setError('Invalid end date — use YYYY-MM-DD'); return; }
+    if (!s) { setError('Invalid start date â€” use YYYY-MM-DD'); return; }
+    if (!e) { setError('Invalid end date â€” use YYYY-MM-DD'); return; }
     if (s > e) { setError('Start date must be before end date'); return; }
     s.setHours(0, 0, 0, 0);
     e.setHours(23, 59, 59, 999);
@@ -118,7 +118,7 @@ export function DateFilterBar({
   const customLabel = () => {
     if (!customRange) return 'Custom';
     const fmt = (d: Date) => d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
-    return `${fmt(customRange.startDate)}–${fmt(customRange.endDate)}`;
+    return `${fmt(customRange.startDate)}â€“${fmt(customRange.endDate)}`;
   };
 
   return (
@@ -207,7 +207,7 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row', gap: 6, paddingBottom: 2, paddingHorizontal: 2 },
   chip: {
     paddingHorizontal: 14, paddingVertical: 7,
-    borderRadius: Radius.full, borderWidth: 1.5,
+    borderRadius: Radius.full, 
     alignItems: 'center', justifyContent: 'center',
   },
   inactive: { backgroundColor: Palette.gray[50], borderColor: Palette.gray[200] },
@@ -229,7 +229,7 @@ const styles = StyleSheet.create({
   inputLabel: { marginBottom: 4, textTransform: 'uppercase', letterSpacing: 0.5 },
   input: {
     backgroundColor: '#F5F6F8', borderRadius: Radius.sm,
-    borderWidth: 1, borderColor: '#E0E0E0',
+     borderColor: '#E0E0E0',
     paddingHorizontal: Spacing.sm, paddingVertical: 10,
     fontSize: 14, color: '#212121',
   },

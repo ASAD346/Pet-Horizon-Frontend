@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { StyleSheet, View, ViewProps } from 'react-native';
 import { Colors } from '@/constants/colors';
 import { Spacing } from '@/constants/spacing';
@@ -37,11 +37,11 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.surface,
   },
   flat: {
-    borderWidth: 1,
+    
     borderColor: Colors.border,
   },
   outlined: {
-    borderWidth: 1.5,
+    
     borderColor: Colors.border,
   },
   elevated: {

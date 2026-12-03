@@ -283,7 +283,7 @@ export function CustomButton({
           {
             backgroundColor: 'transparent',
             borderColor: accentColor,
-            borderWidth: 1.5,
+            
             opacity: disabled ? 0.5 : 1,
           },
           animatedStyle,

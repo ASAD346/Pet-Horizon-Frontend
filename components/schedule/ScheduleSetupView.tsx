@@ -270,7 +270,7 @@ function ScheduleEntriesSkeleton() {
             backgroundColor: '#FFFDF9',
             borderRadius: Radius.lg,
             padding: 12,
-            borderWidth: 1,
+            
             borderColor: '#F1F5F9',
             gap: 12,
           }}

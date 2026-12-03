@@ -150,7 +150,7 @@ const styles = StyleSheet.create({
     paddingTop: Spacing.xl,
     paddingBottom: Spacing.lg,
     alignItems: 'center',
-    borderWidth: 1,
+    
     borderColor: 'rgba(212, 160, 23, 0.25)',
     shadowColor: '#000000',
     shadowOffset: { width: 0, height: 8 },
@@ -167,7 +167,7 @@ const styles = StyleSheet.create({
     height: 68,
     borderRadius: 34,
     backgroundColor: '#FFF9E6',
-    borderWidth: 1.5,
+    
     borderColor: 'rgba(212, 160, 23, 0.4)',
     alignItems: 'center',
     justifyContent: 'center',

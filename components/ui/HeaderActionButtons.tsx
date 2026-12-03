@@ -156,7 +156,7 @@ const styles = StyleSheet.create({
   // Light mode: white card with border
   iconBtnLight: {
     backgroundColor: '#FFFDF9',
-    borderWidth: 1.5,
+    
     borderColor: '#EFEFEF',
     ...Platform.select({
       ios: {
@@ -171,7 +171,7 @@ const styles = StyleSheet.create({
   // Dark mode: translucent white on navy
   iconBtnDark: {
     backgroundColor: 'rgba(255, 255, 255, 0.15)',
-    borderWidth: 1,
+    
     borderColor: 'rgba(255, 255, 255, 0.2)',
   },
   dot: {

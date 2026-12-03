@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+﻿import React, { useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { CustomButton } from '@/components/ui/AppButton';
 import { AppConfirmModal } from '@/components/ui/AppConfirmModal';
@@ -193,7 +193,7 @@ const styles = StyleSheet.create({
   deleteBtn: {
     width: '100%',
     borderColor: '#E53935',
-    borderWidth: 1.5,
+    
   },
   deleteText: {
     color: '#E53935',

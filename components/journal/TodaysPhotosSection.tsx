@@ -234,14 +234,14 @@ const styles = StyleSheet.create({
     height: '100%',
     borderRadius: Radius.md,
     backgroundColor: JournalTheme.photoPlaceholder,
-    borderWidth: 1,
+    
     borderColor: '#E2E8F0',
   },
   uploadingPhotoCard: {
     width: 100,
     height: 100,
     borderRadius: Radius.md,
-    borderWidth: 1.5,
+    
     borderColor: '#CBD5E1',
     backgroundColor: '#F6F1E7',
     alignItems: 'center',
@@ -257,7 +257,7 @@ const styles = StyleSheet.create({
     width: 100,
     height: 100,
     borderRadius: Radius.md,
-    borderWidth: 1.5,
+    
     borderStyle: 'dashed',
     backgroundColor: '#F6F1E7',
     alignItems: 'center',
@@ -285,7 +285,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     paddingVertical: Spacing.lg,
     paddingHorizontal: Spacing.md,
-    borderWidth: 1.5,
+    
     borderStyle: 'dashed',
   },
   uploadingContainer: {
@@ -331,7 +331,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     padding: Spacing.md,
-    borderWidth: 1,
+    
     borderStyle: 'dashed',
     borderColor: '#CBD5E1',
   },

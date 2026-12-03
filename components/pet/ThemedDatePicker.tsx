@@ -529,7 +529,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
     paddingVertical: 6,
     borderRadius: 16,
-    borderWidth: 1,
+    
     borderColor: '#C8E6C9',
   },
   navigationBar: {
@@ -546,7 +546,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 14,
     paddingVertical: 8,
     borderRadius: 12,
-    borderWidth: 1,
+    
     borderColor: '#E2E8F0',
   },
   arrowButtonsGroup: {
@@ -609,7 +609,7 @@ const styles = StyleSheet.create({
   },
   dayCellToday: {
     backgroundColor: '#E8F5E9',
-    borderWidth: 1.5,
+    
     borderColor: '#81C784',
   },
   todayDot: {
@@ -627,7 +627,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#F6F1E7',
     borderRadius: 16,
     padding: 12,
-    borderWidth: 1,
+    
     borderColor: '#E2E8F0',
   },
   yearMonthColumn: {
@@ -653,7 +653,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#FFFDF9',
     borderRadius: 10,
     alignItems: 'center',
-    borderWidth: 1,
+    
     borderColor: '#E2E8F0',
     marginBottom: 4,
   },

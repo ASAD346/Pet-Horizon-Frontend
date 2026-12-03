@@ -136,7 +136,7 @@ const styles = StyleSheet.create({
     paddingVertical: 7,
     borderRadius: 999,
     backgroundColor: '#F6F1E7',
-    borderWidth: 1,
+    
     borderColor: '#E2E8F0',
   },
   chipActive: {

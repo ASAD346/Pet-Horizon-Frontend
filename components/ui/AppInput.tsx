@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import { 
   View, 
   TextInput, 
@@ -118,7 +118,7 @@ const styles = StyleSheet.create({
   inputContainer: {
     height: 48, // Sized compact and premium instead of oversized 56px
     borderRadius: Radius.md,
-    borderWidth: 1,
+    
     paddingHorizontal: Spacing.md,
     flexDirection: 'row',
     alignItems: 'center',

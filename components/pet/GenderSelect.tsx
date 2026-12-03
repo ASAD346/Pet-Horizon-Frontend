@@ -126,7 +126,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#FFFDF9',
     borderRadius: 18,
     overflow: 'hidden',
-    borderWidth: 1.5,
+    
     borderColor: '#E4DACA',
     paddingVertical: Spacing.sm,
   },
@@ -142,24 +142,12 @@ const styles = StyleSheet.create({
   },
   // â”€â”€ Read-only info card â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   readOnlyCard: {
-    height: 52,
-    backgroundColor: '#FFFDF9',
-    borderRadius: 14,
-    borderWidth: 1.5,
-    borderColor: '#D1FAE5',
-    borderLeftWidth: 3,
-    borderLeftColor: '#1E4D35',
-    paddingHorizontal: Spacing.md,
+    height: 48,
+    backgroundColor: 'transparent',
+    borderBottomWidth: 1,
+    borderBottomColor: '#D8CDBC',
+    paddingHorizontal: 2,
     justifyContent: 'center',
-    ...Platform.select({
-      ios: {
-        shadowColor: '#1E4D35',
-        shadowOffset: { width: 0, height: 1 },
-        shadowOpacity: 0.06,
-        shadowRadius: 4,
-      },
-      android: { elevation: 1 },
-    }),
   },
   readOnlyText: {
     fontSize: 14,

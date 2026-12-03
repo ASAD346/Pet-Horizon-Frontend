@@ -356,23 +356,14 @@ const styles = StyleSheet.create({
   },
   backdrop: {
     ...StyleSheet.absoluteFillObject,
-    backgroundColor: 'rgba(0, 0, 0, 0.48)',
+    backgroundColor: 'rgba(20, 35, 28, 0.40)',
   },
   sheet: {
-    backgroundColor: '#F8FAF9',
-    borderTopLeftRadius: 28,
-    borderTopRightRadius: 28,
+    backgroundColor: '#FFFDF9',
+    borderTopLeftRadius: 22,
+    borderTopRightRadius: 22,
     maxHeight: '90%',
     width: '100%',
-    ...Platform.select({
-      ios: {
-        shadowColor: '#000',
-        shadowOffset: { width: 0, height: -4 },
-        shadowOpacity: 0.15,
-        shadowRadius: 12,
-      },
-      android: { elevation: 12 },
-    }),
   },
   handleRow: {
     alignItems: 'center',
@@ -380,10 +371,10 @@ const styles = StyleSheet.create({
     paddingBottom: 4,
   },
   handle: {
-    width: 48,
-    height: 5,
-    borderRadius: 3,
-    backgroundColor: '#CBD5E1',
+    width: 40,
+    height: 4,
+    borderRadius: 2,
+    backgroundColor: '#E6DCCD',
   },
   header: {
     flexDirection: 'row',
@@ -429,11 +420,10 @@ const styles = StyleSheet.create({
   patientCard: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#FFFDF9',
-    borderRadius: Radius.xl,
-    padding: Spacing.md,
-    borderWidth: 1,
-    borderColor: '#E2E8F0',
+    backgroundColor: 'transparent',
+    paddingVertical: Spacing.sm,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderBottomColor: '#E1D7C7',
   },
   patientAvatarWrapper: {
     marginRight: Spacing.md,
@@ -442,7 +432,7 @@ const styles = StyleSheet.create({
     width: 58,
     height: 58,
     borderRadius: 29,
-    borderWidth: 1.5,
+    
     borderColor: '#E2E8F0',
   },
   patientAvatarFallback: {
@@ -452,7 +442,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#E8F5E9',
     alignItems: 'center',
     justifyContent: 'center',
-    borderWidth: 1.5,
+    
     borderColor: '#C8E6C9',
   },
   patientDetails: {
@@ -486,11 +476,10 @@ const styles = StyleSheet.create({
     backgroundColor: '#CBD5E1',
   },
   advisoryCard: {
-    backgroundColor: '#FFF8F8',
-    borderRadius: Radius.xl,
-    padding: Spacing.md,
-    borderWidth: 1,
-    borderColor: '#FFCDD2',
+    backgroundColor: 'transparent',
+    paddingVertical: Spacing.sm,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderBottomColor: '#E1D7C7',
   },
   sectionHeaderRow: {
     flexDirection: 'row',
@@ -510,18 +499,16 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   sectionCard: {
-    backgroundColor: '#FFFDF9',
-    borderRadius: Radius.xl,
-    padding: Spacing.md,
-    borderWidth: 1,
-    borderColor: '#E2E8F0',
+    backgroundColor: 'transparent',
+    paddingVertical: Spacing.sm,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderBottomColor: '#E1D7C7',
   },
   emergencyCard: {
-    backgroundColor: '#FFF5F5',
-    borderRadius: Radius.xl,
-    padding: Spacing.md,
-    borderWidth: 1,
-    borderColor: '#FFCDD2',
+    backgroundColor: 'transparent',
+    paddingVertical: Spacing.sm,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderBottomColor: '#E1D7C7',
   },
   emergencyRow: {
     flexDirection: 'row',

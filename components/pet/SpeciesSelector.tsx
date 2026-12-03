@@ -270,7 +270,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     zIndex: 10,
-    borderWidth: 1.5,
+    
     borderColor: '#FFFDF9',
   },
   iconWrapper: {
