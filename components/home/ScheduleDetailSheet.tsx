@@ -785,14 +785,14 @@ export function ScheduleDetailSheet({
         <View style={styles.grid}>
           {fields.map((field, idx) => (
             <View key={idx} style={styles.gridItem}>
-              <View style={[styles.gridIconWrap, { backgroundColor: meta.bg }]}>
+              <View style={styles.gridIconWrap}>
                 <Ionicons name={field.icon} size={16} color={meta.color} />
               </View>
               <View style={styles.gridTextWrap}>
-                <AppText style={styles.fieldLabel} weight="600" color="#6B7280">
+                <AppText style={styles.fieldLabel} weight="500" color="#8A8178">
                   {field.label}
                 </AppText>
-                <AppText style={styles.fieldValue} weight="700" color="#111827">
+                <AppText style={styles.fieldValue} weight="600" color="#2B2A28">
                   {field.value}
                 </AppText>
               </View>
@@ -804,11 +804,11 @@ export function ScheduleDetailSheet({
           <View style={styles.notesBox}>
             <View style={styles.notesHeader}>
               <Ionicons name="document-text-outline" size={16} color={meta.color} />
-              <AppText style={styles.notesLabel} weight="700" color="#1F2937">
+              <AppText style={styles.notesLabel} weight="600" color="#2B2A28">
                 Notes & Instructions
               </AppText>
             </View>
-            <AppText style={styles.notesText} weight="500" color="#4B5563">
+            <AppText style={styles.notesText} weight="400" color="#6B6257">
               {notes}
             </AppText>
           </View>
@@ -844,29 +844,18 @@ export function ScheduleDetailSheet({
 
             <View style={styles.headerTextWrap}>
               <View style={styles.titleRow}>
-                <AppText style={styles.headerTitle} weight="800" color="#111827" numberOfLines={1}>
+                <AppText style={styles.headerTitle} weight="700" color="#2B2A28" numberOfLines={1}>
                   {title}
                 </AppText>
               </View>
 
               <View style={styles.metaRow}>
-                <AppText style={styles.headerCategory} weight="600" color={meta.color}>
+                <AppText style={styles.headerCategory} weight="500" color="#8A8178">
                   {meta.label}
                 </AppText>
                 <AppText style={styles.metaDot} color="#9CA3AF">·</AppText>
                 {/* Status Pill */}
-                <View
-                  style={[
-                    styles.statusPill,
-                    {
-                      backgroundColor: isDone
-                        ? '#DCFCE7'
-                        : isSkipped
-                        ? '#F3F4F6'
-                        : '#FEF3C7',
-                    },
-                  ]}
-                >
+                <View style={styles.statusPill}>
                   <View
                     style={[
                       styles.statusDot,
@@ -926,13 +915,13 @@ export function ScheduleDetailSheet({
                       disabled={walkBusy}
                       onPress={handleWalkSkip}
                     >
-                      <AppText style={styles.skipBtnText} weight="700" color="#4B5563">Skip</AppText>
+                      <AppText style={styles.skipBtnText} weight="600" color="#8A8178">Skip</AppText>
                     </Pressable>
                   ) : null}
                   <Pressable
                     style={({ pressed }) => [
                       styles.completeBtn,
-                      { backgroundColor: '#2563EB' },
+                      { backgroundColor: '#1E4D35' },
                       pressed && styles.btnPressed,
                     ]}
                     disabled={walkBusy}
@@ -963,7 +952,7 @@ export function ScheduleDetailSheet({
                     <AppText
                       style={styles.walkTimerText}
                       weight="800"
-                      color={walkElapsedSeconds >= walkTargetDuration * 60 ? '#16A34A' : '#2563EB'}
+                      color={walkElapsedSeconds >= walkTargetDuration * 60 ? '#16A34A' : '#1E4D35'}
                     >
                       {formatWalkTime(walkElapsedSeconds)}
                     </AppText>
@@ -971,7 +960,7 @@ export function ScheduleDetailSheet({
                   <Pressable
                     style={({ pressed }) => [
                       styles.completeBtn,
-                      { backgroundColor: isPremium ? '#D4A017' : '#2E7D32' },
+                      { backgroundColor: '#1E4D35' },
                       pressed && styles.btnPressed,
                     ]}
                     disabled={walkBusy}
@@ -1001,9 +990,9 @@ export function ScheduleDetailSheet({
                   onPress={handleSkip}
                 >
                   {skipBusy ? (
-                    <ActivityIndicator size="small" color="#4B5563" />
+                    <ActivityIndicator size="small" color="#8A8178" />
                   ) : (
-                    <AppText style={styles.skipBtnText} weight="700" color="#4B5563">
+                    <AppText style={styles.skipBtnText} weight="600" color="#8A8178">
                       Skip
                     </AppText>
                   )}
@@ -1015,7 +1004,7 @@ export function ScheduleDetailSheet({
                   style={({ pressed }) => [
                     styles.completeBtn,
                     {
-                      backgroundColor: isPremium ? '#D4A017' : '#2E7D32',
+                      backgroundColor: '#1E4D35',
                     },
                     pressed && styles.btnPressed,
                   ]}
@@ -1046,11 +1035,11 @@ export function ScheduleDetailSheet({
                 onPress={handleReopen}
               >
                 {reopenBusy ? (
-                  <ActivityIndicator size="small" color="#2563EB" />
+                  <ActivityIndicator size="small" color="#1E4D35" />
                 ) : (
                   <View style={styles.reopenBtnContent}>
-                    <Ionicons name="refresh-outline" size={18} color="#2563EB" />
-                    <AppText style={styles.reopenBtnText} weight="700" color="#2563EB">
+                    <Ionicons name="refresh-outline" size={18} color="#1E4D35" />
+                    <AppText style={styles.reopenBtnText} weight="700" color="#1E4D35">
                       Reopen Task
                     </AppText>
                   </View>
@@ -1099,23 +1088,12 @@ const styles = StyleSheet.create({
     ...StyleSheet.absoluteFillObject,
   },
   sheet: {
-    backgroundColor: '#FFFFFF',
-    borderTopLeftRadius: 24,
-    borderTopRightRadius: 24,
+    backgroundColor: '#FFFDF9',
+    borderTopLeftRadius: 22,
+    borderTopRightRadius: 22,
     paddingHorizontal: 20,
     paddingTop: 8,
     maxHeight: '80%',
-    ...Platform.select({
-      ios: {
-        shadowColor: '#000',
-        shadowOffset: { width: 0, height: -8 },
-        shadowOpacity: 0.12,
-        shadowRadius: 18,
-      },
-      android: {
-        elevation: 24,
-      },
-    }),
   },
   handleContainer: {
     alignItems: 'center',
@@ -1125,7 +1103,7 @@ const styles = StyleSheet.create({
     width: 36,
     height: 4,
     borderRadius: 2,
-    backgroundColor: '#E2E8F0',
+    backgroundColor: '#D8CDBC',
   },
   header: {
     flexDirection: 'row',
@@ -1135,10 +1113,9 @@ const styles = StyleSheet.create({
     gap: 12,
   },
   headerIconBadge: {
-    width: 44,
-    height: 44,
-    borderRadius: 12,
-    borderWidth: 1,
+    width: 40,
+    height: 40,
+    borderRadius: 20,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -1151,9 +1128,9 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   headerTitle: {
-    fontSize: 17,
-    lineHeight: 22,
-    letterSpacing: -0.2,
+    fontSize: 18,
+    lineHeight: 23,
+    letterSpacing: -0.3,
   },
   metaRow: {
     flexDirection: 'row',
@@ -1170,10 +1147,9 @@ const styles = StyleSheet.create({
   statusPill: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 4,
-    paddingHorizontal: 7,
-    paddingVertical: 2,
-    borderRadius: 6,
+    gap: 5,
+    padding: 0,
+    backgroundColor: 'transparent',
   },
   statusDot: {
     width: 6,
@@ -1187,15 +1163,14 @@ const styles = StyleSheet.create({
   closeBtn: {
     width: 32,
     height: 32,
-    borderRadius: 16,
-    backgroundColor: '#F1F5F9',
     alignItems: 'center',
     justifyContent: 'center',
+    backgroundColor: 'transparent',
   },
   divider: {
-    height: 1,
-    backgroundColor: '#F1F5F9',
-    marginBottom: 14,
+    height: StyleSheet.hairlineWidth,
+    backgroundColor: '#E6DCCD',
+    marginBottom: 10,
   },
   scrollArea: {
     maxHeight: 420,
@@ -1207,27 +1182,21 @@ const styles = StyleSheet.create({
     gap: 10,
   },
   grid: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: 8,
+    flexDirection: 'column',
   },
   gridItem: {
-    flexBasis: '48%',
-    flexGrow: 1,
     flexDirection: 'row',
     alignItems: 'center',
     gap: 10,
-    backgroundColor: '#F8FAFC',
-    borderRadius: 12,
-    borderWidth: 1,
-    borderColor: '#E2E8F0',
-    paddingHorizontal: 12,
+    backgroundColor: 'transparent',
+    paddingHorizontal: 2,
     paddingVertical: 10,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderBottomColor: '#EFE6D8',
   },
   gridIconWrap: {
-    width: 30,
-    height: 30,
-    borderRadius: 8,
+    width: 22,
+    height: 22,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -1236,20 +1205,19 @@ const styles = StyleSheet.create({
     gap: 1,
   },
   fieldLabel: {
-    fontSize: 10.5,
-    letterSpacing: 0.2,
-    textTransform: 'uppercase',
+    fontSize: 11,
+    letterSpacing: 0.1,
+    color: '#8A8178',
   },
   fieldValue: {
-    fontSize: 13.5,
+    fontSize: 14,
     letterSpacing: -0.2,
+    color: '#2B2A28',
   },
   notesBox: {
-    backgroundColor: '#F8FAFC',
-    borderRadius: 12,
-    borderWidth: 1,
-    borderColor: '#E2E8F0',
-    padding: 12,
+    backgroundColor: 'transparent',
+    paddingHorizontal: 2,
+    paddingVertical: 10,
     gap: 6,
     marginTop: 2,
   },
@@ -1270,17 +1238,13 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 10,
     paddingTop: 14,
-    borderTopWidth: 1,
-    borderTopColor: '#F1F5F9',
+    borderTopWidth: StyleSheet.hairlineWidth,
+    borderTopColor: '#E6DCCD',
     marginTop: 6,
   },
   skipBtn: {
     flex: 0.4,
     height: 44,
-    borderRadius: 12,
-    backgroundColor: '#F1F5F9',
-    borderWidth: 1,
-    borderColor: '#E2E8F0',
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -1290,20 +1254,9 @@ const styles = StyleSheet.create({
   completeBtn: {
     flex: 1,
     height: 44,
-    borderRadius: 12,
+    borderRadius: 16,
     alignItems: 'center',
     justifyContent: 'center',
-    ...Platform.select({
-      ios: {
-        shadowColor: '#2E7D32',
-        shadowOffset: { width: 0, height: 3 },
-        shadowOpacity: 0.2,
-        shadowRadius: 6,
-      },
-      android: {
-        elevation: 3,
-      },
-    }),
   },
   completeBtnContent: {
     flexDirection: 'row',
@@ -1325,10 +1278,8 @@ const styles = StyleSheet.create({
     gap: 7,
     paddingHorizontal: 14,
     height: 44,
-    borderRadius: 12,
-    backgroundColor: '#F1F5F9',
-    borderWidth: 1,
-    borderColor: '#E2E8F0',
+    borderRadius: 14,
+    backgroundColor: '#F2EAE0',
   },
   walkTimerDot: {
     width: 7,
@@ -1343,11 +1294,7 @@ const styles = StyleSheet.create({
   },
   cancelWalkBtn: {
     height: 44,
-    paddingHorizontal: 12,
-    borderRadius: 12,
-    backgroundColor: '#FEF2F2',
-    borderWidth: 1,
-    borderColor: '#FEE2E2',
+    paddingHorizontal: 8,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
@@ -1359,10 +1306,6 @@ const styles = StyleSheet.create({
   reopenBtn: {
     flex: 1,
     height: 44,
-    borderRadius: 12,
-    backgroundColor: '#EFF6FF',
-    borderWidth: 1,
-    borderColor: '#BFDBFE',
     alignItems: 'center',
     justifyContent: 'center',
   },
