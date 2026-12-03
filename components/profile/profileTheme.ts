@@ -1,8 +1,8 @@
 import { HomeTheme, LoginTheme } from '@/constants/theme';
 
 export const ProfileTheme = {
-  background: '#F1F7F1',
-  surface: HomeTheme.surface,
+  background: '#EDF2EA',
+  surface: '#FFFDF9',
   text: HomeTheme.text,
   textMuted: HomeTheme.textMuted,
   purple: '#6B4EAA',             // kept for any existing references

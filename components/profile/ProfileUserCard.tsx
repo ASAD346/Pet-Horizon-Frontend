@@ -1,11 +1,9 @@
 import React from 'react';
-import { View, StyleSheet, Platform } from 'react-native';
+import { View, StyleSheet } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { Image } from 'expo-image';
 import { AppText } from '@/components/ui/AppText';
-import { homeCardShadow } from '@/components/home/homeStyles';
-import { HomeTheme, Radius, Spacing } from '@/constants/theme';
-import { ProfileTheme } from './profileTheme';
+import { Spacing } from '@/constants/theme';
 
 interface ProfileUserCardProps {
   name: string;
@@ -21,14 +19,14 @@ export function ProfileUserCard({ name, email, imageUrl }: ProfileUserCardProps)
           <Image source={{ uri: imageUrl }} style={styles.avatar} contentFit="cover" />
         ) : (
           <View style={[styles.avatar, styles.avatarFallback]}>
-            <Ionicons name="person" size={36} color={HomeTheme.white} />
+            <Ionicons name="person" size={32} color="#1E4D35" />
           </View>
         )}
         <View style={styles.info}>
-          <AppText variant="h3" weight="800" color={ProfileTheme.text}>
+          <AppText variant="h3" weight="700" color="#2B2A28">
             {name}
           </AppText>
-          <AppText variant="bodySmall" color={ProfileTheme.textMuted}>
+          <AppText variant="bodySmall" color="#8A8178">
             {email}
           </AppText>
         </View>
@@ -39,25 +37,25 @@ export function ProfileUserCard({ name, email, imageUrl }: ProfileUserCardProps)
 
 const styles = StyleSheet.create({
   card: {
-    backgroundColor: ProfileTheme.surface,
-    borderRadius: Radius.xl,
-    padding: Spacing.lg,
+    backgroundColor: 'transparent',
+    paddingVertical: Spacing.sm,
     marginHorizontal: Spacing.lg,
     marginBottom: Spacing.md,
-    ...homeCardShadow,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderBottomColor: '#E1D7C7',
   },
   row: {
     flexDirection: 'row',
     alignItems: 'center',
   },
   avatar: {
-    width: 72,
-    height: 72,
-    borderRadius: Radius.lg,
+    width: 68,
+    height: 68,
+    borderRadius: 34,
     marginRight: Spacing.md,
   },
   avatarFallback: {
-    backgroundColor: ProfileTheme.purple,
+    backgroundColor: '#E3EFE6',
     alignItems: 'center',
     justifyContent: 'center',
   },

@@ -46,8 +46,8 @@ export function ProfileModalShell({
 
               <AppText
                 variant="h3"
-                weight="800"
-                color="#0E3821"
+                weight="700"
+                color="#2B2A28"
                 style={[styles.title, titleIcon ? { marginLeft: 8 } : null]}
                 numberOfLines={1}
               >
@@ -59,7 +59,7 @@ export function ProfileModalShell({
                 hitSlop={12}
                 style={styles.closeBtn}
               >
-                <Ionicons name="close" size={18} color={GREEN} />
+                <Ionicons name="close" size={22} color="#8A8178" />
               </Pressable>
             </View>
 
@@ -82,12 +82,12 @@ const styles = StyleSheet.create({
   },
   backdrop: {
     ...StyleSheet.absoluteFillObject,
-    backgroundColor: 'rgba(0, 0, 0, 0.48)',
+    backgroundColor: 'rgba(20, 35, 28, 0.40)',
   },
   sheet: {
-    backgroundColor: '#FFFFFF',
-    borderTopLeftRadius: 28,
-    borderTopRightRadius: 28,
+    backgroundColor: '#FFFDF9',
+    borderTopLeftRadius: 22,
+    borderTopRightRadius: 22,
     maxHeight: '92%',
     width: '100%',
   },
@@ -95,19 +95,19 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingTop: 12,
     paddingBottom: 4,
-    backgroundColor: '#FFFFFF',
-    borderTopLeftRadius: 28,
-    borderTopRightRadius: 28,
+    backgroundColor: '#FFFDF9',
+    borderTopLeftRadius: 22,
+    borderTopRightRadius: 22,
   },
   handle: {
-    width: 48,
-    height: 5,
-    borderRadius: 3,
-    backgroundColor: '#E2E8F0',
+    width: 40,
+    height: 4,
+    borderRadius: 2,
+    backgroundColor: '#E6DCCD',
   },
   headerBlock: {
     paddingBottom: 0,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: '#FFFDF9',
   },
   header: {
     flexDirection: 'row',
@@ -117,10 +117,8 @@ const styles = StyleSheet.create({
     paddingBottom: 14,
   },
   titleIconBadge: {
-    width: 34,
-    height: 34,
-    borderRadius: 10,
-    backgroundColor: GREEN_MUTED,
+    width: 30,
+    height: 30,
     alignItems: 'center',
     justifyContent: 'center',
     flexShrink: 0,
@@ -128,21 +126,18 @@ const styles = StyleSheet.create({
   title: {
     flex: 1,
     fontSize: 18,
-    letterSpacing: 0.2,
   },
   closeBtn: {
     width: 34,
     height: 34,
-    borderRadius: 17,
-    backgroundColor: '#F8FAFC',
     alignItems: 'center',
     justifyContent: 'center',
     flexShrink: 0,
     marginLeft: Spacing.sm,
   },
   headerDivider: {
-    height: 1,
-    backgroundColor: '#F1F5F9',
+    height: StyleSheet.hairlineWidth,
+    backgroundColor: '#EFE6D8',
     marginHorizontal: Spacing.lg,
     marginBottom: 4,
   },

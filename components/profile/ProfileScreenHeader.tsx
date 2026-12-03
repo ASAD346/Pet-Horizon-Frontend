@@ -1,9 +1,8 @@
 import React from 'react';
-import { Platform, Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { AppText } from '@/components/ui/AppText';
-import { Radius, Spacing } from '@/constants/theme';
-import { ProfileTheme } from './profileTheme';
+import { Spacing } from '@/constants/theme';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useDebouncedCallback, useDebouncedRouter } from '@/hooks/useDebounce';
 
@@ -44,10 +43,10 @@ export function ProfileScreenHeader({
   return (
     <View style={styles.container}>
       <Pressable onPress={debouncedBack} hitSlop={12} style={styles.backBtn}>
-        <Ionicons name="chevron-back" size={16} color="#0E3821" />
+        <Ionicons name="chevron-back" size={16} color="#FFFFFF" />
       </Pressable>
 
-      <AppText variant="h3" weight="800" color="#0E3821" style={styles.title} numberOfLines={1}>
+      <AppText variant="h3" weight="700" color="#FFFFFF" style={styles.title} numberOfLines={1}>
         {title}
       </AppText>
 
@@ -59,8 +58,8 @@ export function ProfileScreenHeader({
         >
           <AppText
             variant="bodySmall"
-            weight="800"
-            color={rightDisabled ? '#94A3B8' : GREEN}
+            weight="600"
+            color={rightDisabled ? 'rgba(255,255,255,0.4)' : '#FFFFFF'}
           >
             {rightLabel}
           </AppText>
@@ -78,21 +77,17 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingHorizontal: Spacing.lg,
     paddingVertical: Spacing.md,
-    backgroundColor: ProfileTheme.background,
+    backgroundColor: '#1E4D35',
+    borderBottomLeftRadius: 18,
+    borderBottomRightRadius: 18,
   },
   backBtn: {
     width: 30,
     height: 30,
     borderRadius: 15,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: 'rgba(255,255,255,0.16)',
     alignItems: 'center',
     justifyContent: 'center',
-    borderWidth: 1,
-    borderColor: '#E2EBE2',
-    ...Platform.select({
-      ios: { shadowColor: '#0E3821', shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.05, shadowRadius: 4 },
-      android: { elevation: 2 },
-    }),
   },
   title: {
     flex: 1,
@@ -104,12 +99,10 @@ const styles = StyleSheet.create({
     width: 40,
   },
   rightBtn: {
-    paddingHorizontal: 14,
+    paddingHorizontal: 4,
     paddingVertical: 8,
-    borderRadius: 999,
-    backgroundColor: GREEN_MUTED,
   },
   rightBtnDisabled: {
-    backgroundColor: '#F1F5F9',
+    opacity: 0.6,
   },
 });

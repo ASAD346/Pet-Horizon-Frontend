@@ -2,9 +2,7 @@ import React from 'react';
 import { View, StyleSheet, TouchableOpacity } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { AppText } from '@/components/ui/AppText';
-import { homePillCard } from '@/components/home/homeStyles';
-import { HomeTheme, Spacing } from '@/constants/theme';
-import { ProfileTheme } from './profileTheme';
+import { Spacing } from '@/constants/theme';
 import { useDebouncedCallback } from '@/hooks/useDebounce';
 
 interface ProfileMenuRowProps {
@@ -27,19 +25,19 @@ export function ProfileMenuRow({
   const debouncedPress = useDebouncedCallback(onPress, 600);
 
   return (
-    <TouchableOpacity style={[homePillCard.card, styles.row]} onPress={debouncedPress} activeOpacity={0.85}>
-      <View style={[styles.iconWrap, { backgroundColor: iconBg }]}>
-        <Ionicons name={icon} size={20} color={iconColor} />
+    <TouchableOpacity style={styles.row} onPress={debouncedPress} activeOpacity={0.7}>
+      <View style={styles.iconWrap}>
+        <Ionicons name={icon} size={19} color={iconColor} />
       </View>
       <View style={styles.textBlock}>
-        <AppText variant="body" weight="700" color={ProfileTheme.text}>
+        <AppText variant="body" weight="600" color="#2B2A28">
           {title}
         </AppText>
-        <AppText variant="caption" color={ProfileTheme.textMuted}>
+        <AppText variant="caption" color="#8A8178">
           {subtitle}
         </AppText>
       </View>
-      <Ionicons name="chevron-forward" size={18} color={HomeTheme.textMuted} />
+      <Ionicons name="chevron-forward" size={16} color="#B9AFA2" />
     </TouchableOpacity>
   );
 }
@@ -53,7 +51,7 @@ interface ProfileMenuSectionProps {
 export function ProfileMenuSection({ title, children }: ProfileMenuSectionProps) {
   return (
     <View style={styles.section}>
-      <AppText variant="bodySmall" weight="700" color={ProfileTheme.textMuted} style={styles.sectionTitle}>
+      <AppText variant="bodySmall" weight="600" color="#8A8178" style={styles.sectionTitle}>
         {title}
       </AppText>
       {children}
@@ -67,21 +65,22 @@ const styles = StyleSheet.create({
     marginBottom: Spacing.md,
   },
   sectionTitle: {
-    letterSpacing: 0.6,
     marginBottom: Spacing.sm,
     marginLeft: 2,
   },
   row: {
-    paddingVertical: Spacing.md,
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingVertical: 13,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderBottomColor: '#E1D7C7',
   },
   iconWrap: {
-    width: 40,
-    height: 40,
-    borderRadius: 12,
-    backgroundColor: 'rgba(46, 125, 50, 0.08)',
+    width: 32,
+    height: 32,
     alignItems: 'center',
     justifyContent: 'center',
-    marginRight: Spacing.md,
+    marginRight: Spacing.sm + 2,
   },
   textBlock: {
     flex: 1,
