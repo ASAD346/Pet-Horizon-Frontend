@@ -5,10 +5,9 @@ import { AppText } from '@/components/ui/AppText';
 import {
   FormSheetShell,
   FormSegmentedControl,
-  FormSheetColors,
 } from '@/components/sheets';
 import { SheetColors } from '../sheets/sheetUi';
-import { Radius, Spacing } from '@/constants/theme';
+import { Spacing } from '@/constants/theme';
 import { getErrorMessage } from '@/lib/api/errors';
 import { setBudget, updateBudget } from '@/services/expense/expenseApi';
 import { useLocalization } from '@/hooks/useLocalization';
@@ -41,7 +40,6 @@ export function EditBudgetSheet({
   periodType: initialPeriodType = 'weekly',
   onClose,
   onSaved,
-  isPremium = false,
   periodStart,
   periodEnd,
   autoRenew: initialAutoRenew = true,
@@ -152,17 +150,17 @@ export function EditBudgetSheet({
       <View style={styles.formContainer}>
         {periodStart && periodEnd ? (
           <View style={styles.activePeriodBox}>
-            <Ionicons name="calendar-outline" size={14} color="#5C6470" />
-            <AppText variant="caption" weight="700" color="#5C6470">
-              Active Period: {formatDate(periodStart)} – {formatDate(periodEnd)}
+            <Ionicons name="calendar-outline" size={13} color="#8A8178" />
+            <AppText variant="caption" weight="500" color="#8A8178">
+              Active period: {formatDate(periodStart)} – {formatDate(periodEnd)}
             </AppText>
           </View>
         ) : null}
 
         {/* Period Card */}
         <View style={styles.sectionCard}>
-          <AppText variant="caption" weight="700" color="#64748B" style={styles.sectionHeader}>
-            BUDGET CYCLE <AppText variant="caption" weight="700" color="#EF4444">*</AppText>
+          <AppText variant="caption" weight="600" color="#8A8178" style={styles.sectionHeader}>
+            Budget cycle
           </AppText>
           <FormSegmentedControl
             label="Frequency"
@@ -177,20 +175,20 @@ export function EditBudgetSheet({
 
         {/* Limit Amount Card */}
         <View style={styles.sectionCard}>
-          <AppText variant="caption" weight="700" color="#64748B" style={styles.sectionHeader}>
-            BUDGET LIMIT ({currency}) <AppText variant="caption" weight="700" color="#EF4444">*</AppText>
+          <AppText variant="caption" weight="600" color="#8A8178" style={styles.sectionHeader}>
+            Budget limit ({currency}) <AppText variant="caption" weight="600" color="#C07A72">*</AppText>
           </AppText>
           <Pressable
             onPress={() => amountRef.current?.focus()}
             style={[
               styles.amountField,
-              isAmountFocused && { borderColor: '#16A34A', borderWidth: 1.5 },
+              isAmountFocused && { borderBottomColor: '#1E4D35' },
             ]}
           >
             <AppText
               variant="h2"
-              weight="800"
-              color={isAmountFocused ? '#16A34A' : '#64748B'}
+              weight="700"
+              color={isAmountFocused ? '#1E4D35' : '#8A8178'}
               style={styles.currency}
             >
               {currencySymbol}
@@ -215,32 +213,24 @@ export function EditBudgetSheet({
           activeOpacity={0.85}
           onPress={() => setAutoRenew(!autoRenew)}
           disabled={resolvedReadOnly}
-          style={[
-            styles.autoRenewCard,
-            autoRenew ? styles.autoRenewCardActive : styles.autoRenewCardInactive,
-          ]}
+          style={styles.autoRenewCard}
         >
-          <View
-            style={[
-              styles.autoRenewIconBadge,
-              { backgroundColor: autoRenew ? '#E8F5E9' : '#F3F4F6' },
-            ]}
-          >
+          <View style={styles.autoRenewIconBadge}>
             <Ionicons
               name="refresh"
-              size={20}
-              color={autoRenew ? '#2E7D32' : '#9CA3AF'}
+              size={18}
+              color={autoRenew ? '#1E4D35' : '#A39A8E'}
             />
           </View>
 
           <View style={styles.autoRenewTextCol}>
-            <AppText variant="bodySmall" weight="700" color={autoRenew ? '#1C3A1E' : '#374151'}>
+            <AppText variant="bodySmall" weight="700" color="#2B2A28">
               Auto-renew budget
             </AppText>
             <AppText
               variant="caption"
               weight="500"
-              color={autoRenew ? '#4CAF50' : '#9CA3AF'}
+              color="#8A8178"
               style={styles.autoRenewSub}
             >
               {autoRenew
@@ -252,9 +242,9 @@ export function EditBudgetSheet({
           <Switch
             value={autoRenew}
             onValueChange={setAutoRenew}
-            trackColor={{ false: '#E5E7EB', true: '#A5D6A7' }}
-            thumbColor={autoRenew ? '#2E7D32' : '#FFFFFF'}
-            ios_backgroundColor="#E5E7EB"
+            trackColor={{ false: '#E3DED4', true: 'rgba(30, 77, 53, 0.35)' }}
+            thumbColor={autoRenew ? '#1E4D35' : '#FFFFFF'}
+            ios_backgroundColor="#E3DED4"
             disabled={resolvedReadOnly}
           />
         </TouchableOpacity>
@@ -268,25 +258,19 @@ const styles = StyleSheet.create({
     gap: 14,
   },
   sectionCard: {
-    backgroundColor: '#FFFFFF',
-    borderRadius: 14,
-    borderWidth: 1,
-    borderColor: '#E2E8F0',
-    padding: 14,
-    gap: 12,
+    backgroundColor: 'transparent',
+    gap: 10,
   },
   sectionHeader: {
-    letterSpacing: 0.6,
     marginBottom: -2,
   },
   amountField: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: FormSheetColors.inputBg,
-    borderRadius: Radius.md,
-    borderWidth: 1,
-    borderColor: FormSheetColors.inputBorder,
-    paddingHorizontal: Spacing.md,
+    backgroundColor: 'transparent',
+    borderBottomWidth: 1,
+    borderBottomColor: '#D8CDBC',
+    paddingHorizontal: 2,
     paddingVertical: Platform.OS === 'ios' ? 12 : 8,
     gap: Spacing.xs,
   },
@@ -297,40 +281,27 @@ const styles = StyleSheet.create({
   amountInput: {
     flex: 1,
     fontSize: 22,
-    fontWeight: '800',
-    color: '#1A1A1A',
+    fontWeight: '700',
+    color: '#2B2A28',
     padding: 0,
   },
   activePeriodBox: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 6,
-    backgroundColor: '#F3F5F7',
-    paddingHorizontal: 12,
-    paddingVertical: 8,
-    borderRadius: 8,
+    paddingHorizontal: 0,
+    paddingVertical: 2,
   },
   autoRenewCard: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 12,
-    borderRadius: 14,
-    paddingHorizontal: 14,
-    paddingVertical: 14,
-    borderWidth: 1.5,
-  },
-  autoRenewCardActive: {
-    backgroundColor: '#F0FAF0',
-    borderColor: '#A5D6A7',
-  },
-  autoRenewCardInactive: {
-    backgroundColor: '#FAFAFA',
-    borderColor: '#E5E7EB',
+    gap: 10,
+    paddingHorizontal: 0,
+    paddingVertical: 10,
   },
   autoRenewIconBadge: {
-    width: 40,
-    height: 40,
-    borderRadius: 10,
+    width: 28,
+    height: 28,
     alignItems: 'center',
     justifyContent: 'center',
   },

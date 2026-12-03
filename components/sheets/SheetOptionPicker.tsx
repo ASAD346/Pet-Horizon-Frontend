@@ -5,12 +5,10 @@ import {
   Pressable,
   TouchableOpacity,
   ScrollView,
-  Platform,
 } from 'react-native';
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { AppText } from '../ui/AppText';
-import { HomeTheme, Radius, Spacing } from '../../constants/theme';
-import { SheetColors } from './sheetUi';
+import { Spacing } from '../../constants/theme';
 import { SafeModal } from '../ui/SafeModal';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -68,17 +66,17 @@ export function SheetOptionPicker({
         {/* Header */}
         <View style={styles.header}>
           <View style={styles.titleContainer}>
-            <AppText variant="body" weight="800" color="#0F172A" style={styles.selectText}>
+            <AppText variant="h3" weight="700" color="#2B2A28" style={styles.selectText}>
               {firstRow}
             </AppText>
             {secondRow ? (
-              <AppText variant="caption" weight="700" color="#64748B" style={styles.categoryText}>
+              <AppText variant="caption" weight="500" color="#8A8178" style={styles.categoryText}>
                 {secondRow}
               </AppText>
             ) : null}
           </View>
           <TouchableOpacity onPress={onClose} hitSlop={12} style={styles.closeBtn}>
-            <Ionicons name="close" size={18} color={SheetColors.chipText} />
+            <Ionicons name="close" size={20} color="#8A8178" />
           </TouchableOpacity>
         </View>
 
@@ -93,8 +91,8 @@ export function SheetOptionPicker({
             <View style={styles.richList}>
               {options.map((option) => {
                 const selected = option.value === selectedValue;
-                const accentColor = option.color ?? '#5CB35D';
-                const bgColor = option.bg ?? '#E8F5E9';
+                const accentColor = option.color ?? '#1E4D35';
+                const bgColor = option.bg ?? '#E3EFE6';
                 return (
                   <TouchableOpacity
                     key={option.value}
@@ -127,11 +125,11 @@ export function SheetOptionPicker({
 
                     {/* Middle: Labels */}
                     <View style={styles.richTextCol}>
-                      <AppText variant="bodySmall" weight="700" color="#1E293B">
+                      <AppText variant="bodySmall" weight="700" color="#2B2A28">
                         {option.label}
                       </AppText>
                       {option.subtitle ? (
-                        <AppText variant="caption" weight="500" color="#64748B" style={styles.richSubText}>
+                        <AppText variant="caption" weight="500" color="#8A8178" style={styles.richSubText}>
                           {option.subtitle}
                         </AppText>
                       ) : null}
@@ -167,13 +165,13 @@ export function SheetOptionPicker({
                 >
                   <AppText
                     variant="bodySmall"
-                    weight={selected ? '700' : '600'}
-                    color={selected ? HomeTheme.green : SheetColors.inputText}
+                    weight={selected ? '700' : '500'}
+                    color={selected ? '#1E4D35' : '#2B2A28'}
                   >
                     {option.label}
                   </AppText>
                   {selected ? (
-                    <Ionicons name="checkmark" size={20} color={HomeTheme.green} />
+                    <Ionicons name="checkmark" size={20} color="#1E4D35" />
                   ) : null}
                 </TouchableOpacity>
               );
@@ -191,16 +189,6 @@ export function SheetOptionPicker({
   );
 }
 
-const sheetShadow = Platform.select({
-  ios: {
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: -4 },
-    shadowOpacity: 0.10,
-    shadowRadius: 16,
-  },
-  android: { elevation: 12 },
-});
-
 const styles = StyleSheet.create({
   overlay: {
     position: 'absolute',
@@ -208,24 +196,23 @@ const styles = StyleSheet.create({
     left: 0,
     right: 0,
     bottom: 0,
-    backgroundColor: 'rgba(0,0,0,0.40)',
+    backgroundColor: 'rgba(20, 35, 28, 0.38)',
     justifyContent: 'flex-end',
     zIndex: 99999,
   },
   sheet: {
-    backgroundColor: '#FFFFFF',
-    borderTopLeftRadius: 24,
-    borderTopRightRadius: 24,
+    backgroundColor: '#FFFDF9',
+    borderTopLeftRadius: 22,
+    borderTopRightRadius: 22,
     maxHeight: '80%',
     minHeight: 240,
     flexShrink: 1,
-    ...sheetShadow,
   },
   handleBar: {
     width: 36,
     height: 4,
     borderRadius: 2,
-    backgroundColor: '#E5E7EB',
+    backgroundColor: '#E6DCCD',
     alignSelf: 'center',
     marginTop: 10,
     marginBottom: 4,
@@ -235,37 +222,28 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     paddingHorizontal: Spacing.lg,
-    paddingTop: 12,
+    paddingTop: 8,
     paddingBottom: 12,
-    borderBottomWidth: StyleSheet.hairlineWidth,
-    borderBottomColor: '#F0F2F5',
   },
   titleContainer: {
     flexDirection: 'column',
-    gap: 1,
+    gap: 2,
   },
   selectText: {
     fontSize: 20,
-    lineHeight: 24,
-    fontWeight: '800',
-    color: '#0F172A',
+    lineHeight: 25,
   },
   categoryText: {
     fontSize: 12,
     lineHeight: 15,
     marginTop: 0,
-    fontWeight: '700',
-    color: '#64748B',
-    textTransform: 'uppercase',
-    letterSpacing: 0.8,
   },
   closeBtn: {
     width: 28,
     height: 28,
-    borderRadius: 14,
-    backgroundColor: '#F3F4F6',
     alignItems: 'center',
     justifyContent: 'center',
+    backgroundColor: 'transparent',
   },
   list: {
     flexShrink: 1,
@@ -285,12 +263,12 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingHorizontal: Spacing.lg,
     paddingVertical: 12,
-    borderBottomWidth: 1,
-    borderBottomColor: '#F8FAFC',
-    gap: 14,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderBottomColor: '#EFE6D8',
+    gap: 12,
   },
   richRowSelected: {
-    backgroundColor: '#F8FAFC',
+    backgroundColor: 'transparent',
   },
   richIconBadge: {
     width: 40,
@@ -340,6 +318,6 @@ const styles = StyleSheet.create({
     paddingVertical: 14,
   },
   rowSelected: {
-    backgroundColor: '#F0FAF0',
+    backgroundColor: 'transparent',
   },
 });

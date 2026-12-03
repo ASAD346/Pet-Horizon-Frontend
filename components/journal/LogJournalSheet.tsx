@@ -9,9 +9,8 @@ import {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { AppText } from '../ui/AppText';
-import { SheetColors } from '../sheets/sheetUi';
 import { JournalContent } from './JournalContent';
-import { Radius, Spacing } from '../../constants/theme';
+import { Spacing } from '../../constants/theme';
 
 interface LogJournalSheetProps {
   visible: boolean;
@@ -32,11 +31,11 @@ export function LogJournalSheet({ visible, onClose }: LogJournalSheetProps) {
             <View style={styles.handle} />
 
             <View style={styles.header}>
-              <AppText variant="h3" weight="800" color={SheetColors.title} style={styles.headerTitle}>
+              <AppText variant="h3" weight="700" color="#2B2A28" style={styles.headerTitle}>
                 Pet Journal
               </AppText>
               <TouchableOpacity onPress={onClose} hitSlop={12} style={styles.closeBtn}>
-                <Ionicons name="close" size={22} color={SheetColors.chipText} />
+                <Ionicons name="close" size={22} color="#8A8178" />
               </TouchableOpacity>
             </View>
 
@@ -57,13 +56,13 @@ const styles = StyleSheet.create({
   },
   overlay: {
     flex: 1,
-    backgroundColor: SheetColors.overlay,
+    backgroundColor: 'rgba(20, 35, 28, 0.38)',
     justifyContent: 'flex-end',
   },
   sheet: {
-    backgroundColor: SheetColors.sheetBg,
-    borderTopLeftRadius: Radius.xl,
-    borderTopRightRadius: Radius.xl,
+    backgroundColor: '#FFFDF9',
+    borderTopLeftRadius: 22,
+    borderTopRightRadius: 22,
     maxHeight: '92%',
     flex: 1,
     paddingTop: Spacing.sm,
@@ -73,7 +72,7 @@ const styles = StyleSheet.create({
     width: 40,
     height: 4,
     borderRadius: 2,
-    backgroundColor: '#D0D0D0',
+    backgroundColor: '#E6DCCD',
     marginBottom: Spacing.sm,
   },
   header: {
