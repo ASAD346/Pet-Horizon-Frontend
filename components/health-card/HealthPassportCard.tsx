@@ -63,16 +63,16 @@ export function HealthPassportCard({
             />
           ) : (
             <View style={styles.avatarFallback}>
-              <MaterialCommunityIcons name="paw" size={26} color="#0E3821" />
+              <MaterialCommunityIcons name="paw" size={26} color="#2B2A28" />
             </View>
           )}
         </View>
 
         <View style={styles.nameBlock}>
-          <AppText variant="h3" weight="800" color="#0E3821" numberOfLines={1}>
+          <AppText variant="h3" weight="800" color="#2B2A28" numberOfLines={1}>
             {pet.name}
           </AppText>
-          <AppText variant="caption" weight="600" color="#64748B" style={styles.breedText}>
+          <AppText variant="caption" weight="600" color="#8A8178" style={styles.breedText}>
             {pet.breed ? `${pet.breed} • ${displaySpecies}` : displaySpecies}
           </AppText>
         </View>
@@ -85,7 +85,7 @@ export function HealthPassportCard({
             activeOpacity={0.8}
             accessibilityLabel="Edit clinical details"
           >
-            <Ionicons name="create-outline" size={18} color="#0E3821" />
+            <Ionicons name="create-outline" size={18} color="#2B2A28" />
           </TouchableOpacity>
         )}
       </View>
@@ -93,10 +93,10 @@ export function HealthPassportCard({
       {/* 4-Metric Vitals Grid */}
       <View style={styles.vitalsGrid}>
         <View style={styles.vitalCol}>
-          <AppText variant="caption" weight="700" color="#64748B" style={styles.vitalLabel}>
+          <AppText variant="caption" weight="700" color="#8A8178" style={styles.vitalLabel}>
             AGE
           </AppText>
-          <AppText variant="bodySmall" weight="800" color="#0E3821">
+          <AppText variant="bodySmall" weight="800" color="#2B2A28">
             {displayAge}
           </AppText>
         </View>
@@ -104,10 +104,10 @@ export function HealthPassportCard({
         <View style={styles.verticalDivider} />
 
         <View style={styles.vitalCol}>
-          <AppText variant="caption" weight="700" color="#64748B" style={styles.vitalLabel}>
+          <AppText variant="caption" weight="700" color="#8A8178" style={styles.vitalLabel}>
             WEIGHT
           </AppText>
-          <AppText variant="bodySmall" weight="800" color="#0E3821">
+          <AppText variant="bodySmall" weight="800" color="#2B2A28">
             {displayWeight}
           </AppText>
         </View>
@@ -115,10 +115,10 @@ export function HealthPassportCard({
         <View style={styles.verticalDivider} />
 
         <View style={styles.vitalCol}>
-          <AppText variant="caption" weight="700" color="#64748B" style={styles.vitalLabel}>
+          <AppText variant="caption" weight="700" color="#8A8178" style={styles.vitalLabel}>
             SEX
           </AppText>
-          <AppText variant="bodySmall" weight="800" color="#0E3821">
+          <AppText variant="bodySmall" weight="800" color="#2B2A28">
             {displayGender}
           </AppText>
         </View>
@@ -126,10 +126,10 @@ export function HealthPassportCard({
         <View style={styles.verticalDivider} />
 
         <View style={styles.vitalCol}>
-          <AppText variant="caption" weight="700" color="#64748B" style={styles.vitalLabel}>
+          <AppText variant="caption" weight="700" color="#8A8178" style={styles.vitalLabel}>
             SPECIES
           </AppText>
-          <AppText variant="bodySmall" weight="800" color="#0E3821" numberOfLines={1}>
+          <AppText variant="bodySmall" weight="800" color="#2B2A28" numberOfLines={1}>
             {displaySpecies}
           </AppText>
         </View>
@@ -152,13 +152,13 @@ export function HealthPassportCard({
             />
           </View>
           <View style={styles.rowContent}>
-            <AppText variant="caption" weight="700" color="#475569">
+            <AppText variant="caption" weight="700" color="#6B6257">
               Known Allergies
             </AppText>
             <AppText
               variant="caption"
               weight="800"
-              color={pet.allergies ? '#D32F2F' : '#64748B'}
+              color={pet.allergies ? '#D32F2F' : '#8A8178'}
               numberOfLines={1}
             >
               {pet.allergies || 'None reported'}
@@ -174,13 +174,13 @@ export function HealthPassportCard({
             <MaterialCommunityIcons name="hospital-building" size={15} color="#1565C0" />
           </View>
           <View style={styles.rowContent}>
-            <AppText variant="caption" weight="700" color="#475569">
+            <AppText variant="caption" weight="700" color="#6B6257">
               Primary Clinic
             </AppText>
             <AppText
               variant="caption"
               weight="700"
-              color={pet.vetClinic ? '#0E3821' : '#94A3B8'}
+              color={pet.vetClinic ? '#2B2A28' : '#94A3B8'}
               numberOfLines={1}
             >
               {pet.vetClinic || 'Tap to add primary clinic'}
@@ -196,7 +196,7 @@ export function HealthPassportCard({
             <Ionicons name="call-outline" size={14} color="#D32F2F" />
           </View>
           <View style={styles.rowContent}>
-            <AppText variant="caption" weight="700" color="#475569">
+            <AppText variant="caption" weight="700" color="#6B6257">
               Emergency 24/7 Hospital
             </AppText>
             <AppText
@@ -216,21 +216,9 @@ export function HealthPassportCard({
 
 const styles = StyleSheet.create({
   cardContainer: {
-    backgroundColor: '#FFFFFF',
-    borderRadius: Radius.lg,
-    padding: Spacing.md,
-    borderWidth: 1,
-    borderColor: '#E2E8F0',
-    marginBottom: Spacing.md,
-    ...Platform.select({
-      ios: {
-        shadowColor: '#0F172A',
-        shadowOffset: { width: 0, height: 2 },
-        shadowOpacity: 0.05,
-        shadowRadius: 8,
-      },
-      android: { elevation: 2 },
-    }),
+    backgroundColor: 'transparent',
+    paddingHorizontal: 2,
+    marginBottom: Spacing.lg,
   },
   patientHeader: {
     flexDirection: 'row',
@@ -241,22 +229,18 @@ const styles = StyleSheet.create({
     marginRight: Spacing.md,
   },
   avatar: {
-    width: 52,
-    height: 52,
-    borderRadius: 14,
-    backgroundColor: '#F1F5F9',
-    borderWidth: 1,
-    borderColor: '#E2E8F0',
+    width: 56,
+    height: 56,
+    borderRadius: 28,
+    backgroundColor: '#E7E0D4',
   },
   avatarFallback: {
-    width: 52,
-    height: 52,
-    borderRadius: 14,
-    backgroundColor: '#E8F5E9',
+    width: 56,
+    height: 56,
+    borderRadius: 28,
+    backgroundColor: '#E3EFE6',
     alignItems: 'center',
     justifyContent: 'center',
-    borderWidth: 1,
-    borderColor: '#C8E6C9',
   },
   nameBlock: {
     flex: 1,
@@ -265,24 +249,21 @@ const styles = StyleSheet.create({
     marginTop: 2,
   },
   editButton: {
-    width: 36,
-    height: 36,
-    borderRadius: 18,
-    backgroundColor: '#F8FAFC',
+    width: 34,
+    height: 34,
     alignItems: 'center',
     justifyContent: 'center',
-    borderWidth: 1,
-    borderColor: '#E2E8F0',
+    backgroundColor: 'transparent',
   },
   vitalsGrid: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#F8FAFC',
-    borderRadius: Radius.md,
-    paddingVertical: Spacing.sm + 2,
-    paddingHorizontal: Spacing.xs,
-    borderWidth: 1,
-    borderColor: '#EDF2F7',
+    backgroundColor: 'transparent',
+    paddingVertical: 12,
+    paddingHorizontal: 0,
+    borderTopWidth: StyleSheet.hairlineWidth,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderColor: '#E6DCCD',
     marginBottom: Spacing.md,
   },
   vitalCol: {
@@ -297,16 +278,13 @@ const styles = StyleSheet.create({
   },
   verticalDivider: {
     width: 1,
-    height: 26,
-    backgroundColor: '#E2E8F0',
+    height: 24,
+    backgroundColor: '#E6DCCD',
   },
   clinicalSection: {
-    backgroundColor: '#FFFFFF',
-    borderRadius: Radius.md,
-    borderWidth: 1,
-    borderColor: '#F1F5F9',
-    paddingHorizontal: Spacing.sm,
-    paddingVertical: 2,
+    backgroundColor: 'transparent',
+    paddingHorizontal: 0,
+    paddingVertical: 0,
   },
   clinicalRow: {
     flexDirection: 'row',
@@ -337,7 +315,7 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   rowDivider: {
-    height: 1,
-    backgroundColor: '#F1F5F9',
+    height: StyleSheet.hairlineWidth,
+    backgroundColor: '#EFE6D8',
   },
 });

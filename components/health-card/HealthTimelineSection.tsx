@@ -2,6 +2,7 @@ import React from 'react';
 import { View, StyleSheet, TouchableOpacity, ScrollView, Platform } from 'react-native';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { AppText } from '@/components/ui/AppText';
+import { MascotView } from '@/components/ui/MascotView';
 import { Radius, Spacing } from '@/constants/theme';
 import type { HealthTimelineEvent } from '@/services/pets/healthCardApi';
 
@@ -84,14 +85,12 @@ export function HealthTimelineSection({
     <View style={styles.container}>
       {/* Section Header */}
       <View style={styles.headerRow}>
-        <AppText variant="h3" weight="800" color="#0E3821">
+        <AppText variant="h3" weight="700" color="#2B2A28">
           Clinical Care & History
         </AppText>
-        <View style={styles.countBadge}>
-          <AppText variant="caption" weight="700" color="#64748B">
-            {filteredEvents.length} {filteredEvents.length === 1 ? 'record' : 'records'}
-          </AppText>
-        </View>
+        <AppText variant="caption" weight="500" color="#8A8178">
+          {filteredEvents.length} {filteredEvents.length === 1 ? 'record' : 'records'}
+        </AppText>
       </View>
 
       {/* Filter Chips Bar */}
@@ -114,12 +113,12 @@ export function HealthTimelineSection({
               <MaterialCommunityIcons
                 name={chip.icon as any}
                 size={14}
-                color={isSelected ? '#FFFFFF' : '#64748B'}
+                color={isSelected ? '#1E4D35' : '#8A8178'}
               />
               <AppText
                 variant="caption"
-                weight={isSelected ? '800' : '600'}
-                color={isSelected ? '#FFFFFF' : '#475569'}
+                weight={isSelected ? '700' : '500'}
+                color={isSelected ? '#1E4D35' : '#8A8178'}
                 style={styles.chipText}
               >
                 {chip.label}
@@ -133,13 +132,11 @@ export function HealthTimelineSection({
       {/* Timeline Event Feed */}
       {filteredEvents.length === 0 ? (
         <View style={styles.emptyCard}>
-          <View style={styles.emptyIconCircle}>
-            <MaterialCommunityIcons name="clipboard-pulse-outline" size={30} color="#0E3821" />
-          </View>
-          <AppText variant="bodySmall" weight="800" color="#0E3821" style={styles.emptyTitle}>
+          <MascotView mascot="journal" size="medium" />
+          <AppText variant="bodySmall" weight="700" color="#2B2A28" style={styles.emptyTitle}>
             No Clinical Records Found
           </AppText>
-          <AppText variant="caption" color="#64748B" style={styles.emptySubtitle}>
+          <AppText variant="caption" color="#8A8178" style={styles.emptySubtitle}>
             Vaccination logs, active prescriptions, and veterinary consults for {petName} will appear here chronologically.
           </AppText>
         </View>
@@ -171,17 +168,17 @@ export function HealthTimelineSection({
                 <View style={styles.cardContent}>
                   <View style={styles.cardHeader}>
                     <View style={styles.titleArea}>
-                      <AppText variant="bodySmall" weight="800" color="#0E3821" numberOfLines={1}>
+                      <AppText variant="bodySmall" weight="700" color="#2B2A28" numberOfLines={1}>
                         {item.title}
                       </AppText>
-                      <AppText variant="caption" color="#64748B" style={styles.dateLabel}>
+                      <AppText variant="caption" color="#8A8178" style={styles.dateLabel}>
                         {dateStr}
                       </AppText>
                     </View>
 
-                    <View style={[styles.statusBadge, { backgroundColor: sStyle.bg }]}>
-                      <AppText variant="caption" weight="800" color={sStyle.text}>
-                        {sStyle.label}
+                    <View style={styles.statusBadge}>
+                      <AppText variant="caption" weight="600" color={sStyle.text}>
+                        {sStyle.label.toLowerCase()}
                       </AppText>
                     </View>
                   </View>
@@ -198,18 +195,18 @@ export function HealthTimelineSection({
 
                   {/* Notes / Description */}
                   {item.notes ? (
-                    <AppText variant="caption" color="#475569" style={styles.notesText} numberOfLines={2}>
+                    <AppText variant="caption" color="#6B6257" style={styles.notesText} numberOfLines={2}>
                       {item.notes}
                     </AppText>
                   ) : item.description ? (
-                    <AppText variant="caption" color="#475569" style={styles.notesText} numberOfLines={2}>
+                    <AppText variant="caption" color="#6B6257" style={styles.notesText} numberOfLines={2}>
                       {item.description}
                     </AppText>
                   ) : null}
 
                   {/* Administered by */}
                   {item.administeredBy && (
-                    <AppText variant="caption" color="#94A3B8" style={styles.adminText}>
+                    <AppText variant="caption" color="#A39A8E" style={styles.adminText}>
                       Recorded by: {item.administeredBy}
                     </AppText>
                   )}
@@ -234,29 +231,25 @@ const styles = StyleSheet.create({
     marginBottom: Spacing.sm,
   },
   countBadge: {
-    backgroundColor: '#F1F5F9',
-    paddingHorizontal: 8,
-    paddingVertical: 3,
-    borderRadius: Radius.full,
+    backgroundColor: 'transparent',
+    paddingHorizontal: 0,
+    paddingVertical: 0,
   },
   chipsScroll: {
-    gap: Spacing.xs,
-    paddingBottom: Spacing.sm + 4,
+    gap: 4,
+    paddingBottom: Spacing.md,
   },
   chip: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingHorizontal: Spacing.md,
+    paddingHorizontal: 12,
     paddingVertical: 8,
-    borderRadius: Radius.md,
-    backgroundColor: '#FFFFFF',
-    borderWidth: 1,
-    borderColor: '#E2E8F0',
+    borderRadius: 14,
+    backgroundColor: 'transparent',
     gap: 6,
   },
   chipActive: {
-    backgroundColor: '#0E3821',
-    borderColor: '#0E3821',
+    backgroundColor: 'rgba(30, 77, 53, 0.10)',
   },
   chipText: {
     fontSize: 12,
@@ -282,26 +275,18 @@ const styles = StyleSheet.create({
   },
   verticalLine: {
     flex: 1,
-    width: 2,
-    backgroundColor: '#E2E8F0',
+    width: 1,
+    backgroundColor: '#DFD5C5',
     marginTop: 4,
   },
   cardContent: {
     flex: 1,
-    backgroundColor: '#FFFFFF',
-    borderRadius: Radius.md,
-    padding: Spacing.sm + 2,
-    borderWidth: 1,
-    borderColor: '#E2E8F0',
-    ...Platform.select({
-      ios: {
-        shadowColor: '#0F172A',
-        shadowOffset: { width: 0, height: 1 },
-        shadowOpacity: 0.04,
-        shadowRadius: 4,
-      },
-      android: { elevation: 1 },
-    }),
+    backgroundColor: 'transparent',
+    paddingHorizontal: 0,
+    paddingVertical: 2,
+    paddingBottom: 12,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderBottomColor: '#E1D7C7',
   },
   cardHeader: {
     flexDirection: 'row',
@@ -318,9 +303,9 @@ const styles = StyleSheet.create({
     marginTop: 1,
   },
   statusBadge: {
-    paddingHorizontal: 8,
-    paddingVertical: 3,
-    borderRadius: Radius.full,
+    paddingHorizontal: 0,
+    paddingVertical: 0,
+    backgroundColor: 'transparent',
   },
   detailRow: {
     flexDirection: 'row',
@@ -341,34 +326,10 @@ const styles = StyleSheet.create({
     marginTop: 4,
   },
   emptyCard: {
-    backgroundColor: '#FFFFFF',
-    borderRadius: Radius.lg,
-    padding: Spacing.xl,
+    backgroundColor: 'transparent',
+    paddingVertical: Spacing.xl,
     alignItems: 'center',
     justifyContent: 'center',
-    borderWidth: 1,
-    borderColor: '#E2E8F0',
-    marginTop: Spacing.xs,
-    ...Platform.select({
-      ios: {
-        shadowColor: '#0F172A',
-        shadowOffset: { width: 0, height: 1 },
-        shadowOpacity: 0.03,
-        shadowRadius: 6,
-      },
-      android: { elevation: 1 },
-    }),
-  },
-  emptyIconCircle: {
-    width: 54,
-    height: 54,
-    borderRadius: 27,
-    backgroundColor: '#F0FDF4',
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginBottom: Spacing.sm,
-    borderWidth: 1,
-    borderColor: '#DCFCE7',
   },
   emptyTitle: {
     fontSize: 14,

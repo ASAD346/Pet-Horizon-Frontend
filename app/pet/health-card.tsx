@@ -12,6 +12,7 @@ import { StatusBar } from 'expo-status-bar';
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { AppText } from '@/components/ui/AppText';
+import { MascotView } from '@/components/ui/MascotView';
 import { useAuth } from '@/hooks/useAuth';
 import { useActivePet } from '@/hooks/useActivePet';
 import { usePremiumStatus } from '@/hooks/usePremiumStatus';
@@ -94,9 +95,7 @@ export default function PetHealthCardScreen() {
   }, [router]);
 
   // Matching Notifications header gradient colors
-  const gradientColors = isPremium
-    ? (['#0E3821', '#184F2E', '#267343'] as const)
-    : (['#3A8F3B', '#5CB35D'] as const);
+  const gradientColors = ['#1E4D35', '#1E4D35'] as const;
 
   return (
     <View style={styles.root}>
@@ -118,16 +117,12 @@ export default function PetHealthCardScreen() {
               hitSlop={12}
               accessibilityLabel="Go back"
             >
-              <Ionicons
-                name="chevron-back"
-                size={16}
-                color={isPremium ? '#184F2E' : '#2E7D32'}
-              />
+              <Ionicons name="chevron-back" size={16} color="#FFFFFF" />
             </TouchableOpacity>
 
             {/* Center: Title & Subtitle */}
             <View style={styles.headerTitleContainer}>
-              <AppText variant="h3" weight="800" color="#FFFFFF" numberOfLines={1}>
+              <AppText variant="h3" weight="700" color="#FFFFFF" numberOfLines={1}>
                 {effectivePet?.name ? `${effectivePet.name}'s Health Passport` : 'Pet Health Passport'}
               </AppText>
               <AppText variant="caption" weight="600" color="rgba(255, 255, 255, 0.85)">
@@ -142,7 +137,7 @@ export default function PetHealthCardScreen() {
               hitSlop={12}
               accessibilityLabel="Show vet summary view"
             >
-              <Ionicons name="medkit" size={16} color={isPremium ? '#184F2E' : '#2E7D32'} />
+              <Ionicons name="medkit" size={16} color="#FFFFFF" />
             </TouchableOpacity>
           </View>
         </LinearGradient>
@@ -151,10 +146,8 @@ export default function PetHealthCardScreen() {
       {/* MAIN SCREEN BODY */}
       {!effectivePet ? (
         <View style={styles.emptyContainer}>
-          <View style={styles.emptyIconCircle}>
-            <MaterialCommunityIcons name="paw" size={36} color="#5CB35D" />
-          </View>
-          <AppText variant="h3" weight="800" color="#0E3821" style={{ marginTop: Spacing.sm }}>
+          <MascotView mascot="directions" size="large" />
+          <AppText variant="h3" weight="700" color="#2B2A28" style={{ marginTop: Spacing.sm }}>
             No Pet Registered
           </AppText>
           <AppText variant="caption" color="#64748B" style={styles.emptyText}>
@@ -230,25 +223,21 @@ export default function PetHealthCardScreen() {
 const styles = StyleSheet.create({
   root: {
     flex: 1,
-    backgroundColor: '#F8FAFC',
+    backgroundColor: '#EDF2EA',
   },
   headerWrapper: {
     width: '100%',
     zIndex: 10,
-    backgroundColor: '#0E3821',
-    ...Platform.select({
-      ios: {
-        shadowColor: '#0E3821',
-        shadowOffset: { width: 0, height: 2 },
-        shadowOpacity: 0.1,
-        shadowRadius: 6,
-      },
-      android: { elevation: 4 },
-    }),
+    backgroundColor: '#1E4D35',
+    borderBottomLeftRadius: 18,
+    borderBottomRightRadius: 18,
+    overflow: 'hidden',
   },
   headerGradient: {
     paddingHorizontal: Spacing.lg,
-    paddingBottom: Spacing.xs,
+    paddingBottom: 12,
+    borderBottomLeftRadius: 18,
+    borderBottomRightRadius: 18,
   },
   headerRow: {
     flexDirection: 'row',
@@ -258,42 +247,20 @@ const styles = StyleSheet.create({
     position: 'relative',
   },
   backButton: {
-    width: 34,
-    height: 34,
-    borderRadius: 17,
-    backgroundColor: '#FFFFFF',
+    width: 32,
+    height: 32,
+    borderRadius: 16,
+    backgroundColor: 'rgba(255,255,255,0.16)',
     alignItems: 'center',
     justifyContent: 'center',
-    borderWidth: 1,
-    borderColor: '#E2EBE2',
-    ...Platform.select({
-      ios: {
-        shadowColor: '#0E3821',
-        shadowOffset: { width: 0, height: 2 },
-        shadowOpacity: 0.06,
-        shadowRadius: 4,
-      },
-      android: { elevation: 2 },
-    }),
   },
   rightActionBtn: {
-    width: 34,
-    height: 34,
-    borderRadius: 17,
-    backgroundColor: '#FFFFFF',
+    width: 32,
+    height: 32,
+    borderRadius: 16,
+    backgroundColor: 'rgba(255,255,255,0.16)',
     alignItems: 'center',
     justifyContent: 'center',
-    borderWidth: 1,
-    borderColor: '#E2EBE2',
-    ...Platform.select({
-      ios: {
-        shadowColor: '#0E3821',
-        shadowOffset: { width: 0, height: 2 },
-        shadowOpacity: 0.06,
-        shadowRadius: 4,
-      },
-      android: { elevation: 2 },
-    }),
   },
   headerTitleContainer: {
     flex: 1,
@@ -334,9 +301,9 @@ const styles = StyleSheet.create({
   },
   emptyRegisterBtn: {
     marginTop: Spacing.lg,
-    backgroundColor: '#2E7D32',
+    backgroundColor: '#1E4D35',
     paddingHorizontal: Spacing.xl,
     paddingVertical: 12,
-    borderRadius: Radius.full,
+    borderRadius: 14,
   },
 });
