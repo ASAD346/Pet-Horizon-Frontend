@@ -22,6 +22,7 @@ import { useNotifications } from '@/hooks/useNotifications';
 import { HomeTheme, Radius, Spacing } from '@/constants/theme';
 import { SkeletonNotificationList } from '@/components/ui/skeletons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { StatusBar } from 'expo-status-bar';
 import { getTaskDisplayName } from '@/src/utils/taskMappings';
 
 function cleanNotificationText(str: string): string {
@@ -286,11 +287,7 @@ export default function NotificationsScreen() {
   const { user } = useAuth();
   const isPremium = user?.premiumStatus === 'premium';
 
-  const gradientColors = isPremium
-    ? (['#0E3821', '#184F2E', '#267343'] as const)
-    : (['#3A8F3B', '#5CB35D'] as const);
-
-  const shadowColor = isPremium ? '#082113' : '#1B5E20';
+  const gradientColors = ['#1E4D35', '#1E4D35'] as const;
 
   const screenBg = HomeTheme.background;
   const emptyCircleBg = isPremium ? 'rgba(212, 160, 23, 0.1)' : '#F3F4F6';
@@ -302,7 +299,8 @@ export default function NotificationsScreen() {
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
       <SafeAreaView style={[styles.container, { backgroundColor: screenBg }]} edges={[]}>
-      <View style={[styles.headerWrapper, { shadowColor }]}>
+      <StatusBar style="light" />
+      <View style={styles.headerWrapper}>
         <View style={styles.curveClipper}>
           <LinearGradient
             colors={gradientColors}
@@ -310,12 +308,6 @@ export default function NotificationsScreen() {
             end={{ x: 1, y: 1 }}
             style={[styles.headerGradient, { paddingTop: Math.max(insets.top, Spacing.sm) + 8 }]}
           >
-            {/* Decorative background rings */}
-            <View style={StyleSheet.absoluteFill} pointerEvents="none">
-              <View style={styles.bgRing1} />
-              <View style={styles.bgRing2} />
-            </View>
-
             <View style={styles.headerRow}>
               <TouchableOpacity
                 onPress={() => {
@@ -327,7 +319,7 @@ export default function NotificationsScreen() {
                 }}
                 style={styles.backButton}
               >
-                <Ionicons name="chevron-back" size={16} color={isPremium ? '#184F2E' : '#3A8F3B'} />
+                <Ionicons name="chevron-back" size={16} color="#FFFFFF" />
               </TouchableOpacity>
               
               <View style={styles.titleContainer}>
@@ -342,17 +334,11 @@ export default function NotificationsScreen() {
               </View>
               
               <TouchableOpacity onPress={debouncedMarkAllRead} hitSlop={12} style={styles.markAllReadBtn}>
-                <AppText variant="bodySmall" weight="800" color="#FFFFFF">
+                <AppText variant="bodySmall" weight="600" color="#F4EBDD">
                   Mark all read
                 </AppText>
               </TouchableOpacity>
             </View>
-            
-            {/* Bottom accent line */}
-            <View style={[
-              styles.headerDivider,
-              isPremium ? { backgroundColor: 'rgba(212, 160, 23, 0.3)' } : { backgroundColor: 'rgba(255,255,255,0.15)' }
-            ]} />
           </LinearGradient>
         </View>
       </View>
@@ -379,8 +365,8 @@ export default function NotificationsScreen() {
           ) : (
             groupedData.map((group) => (
               <View key={group.title} style={styles.sectionContainer}>
-                <AppText variant="caption" weight="800" color={HomeTheme.textMuted} style={styles.sectionHeader}>
-                  {group.title.toUpperCase()}
+                <AppText variant="caption" weight="600" color="#8A8178" style={styles.sectionHeader}>
+                  {group.title}
                 </AppText>
                 
                 {group.data.map((item, index) => {
@@ -496,7 +482,7 @@ export default function NotificationsScreen() {
                                     </AppText>
                                   </View>
                                 ) : null}
-                                <AppText variant="bodySmall" weight="800" color={HomeTheme.text} style={styles.cardTitle} numberOfLines={1}>
+                                <AppText variant="bodySmall" weight="600" color="#2B2A28" style={styles.cardTitle} numberOfLines={1}>
                                   {coreTaskTitle}
                                 </AppText>
                               </View>
@@ -536,32 +522,24 @@ export default function NotificationsScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: HomeTheme.background,
+    backgroundColor: '#EDF2EA',
   },
   headerWrapper: {
     width: '100%',
-    borderBottomLeftRadius: 26,
-    borderBottomRightRadius: 26,
-    overflow: Platform.OS === 'android' ? 'hidden' : 'visible',
-    ...Platform.select({
-      ios: {
-        shadowOffset: { width: 0, height: 6 },
-        shadowOpacity: 0.15,
-        shadowRadius: 10,
-      },
-      android: { elevation: 6 },
-    }),
+    borderBottomLeftRadius: 18,
+    borderBottomRightRadius: 18,
+    overflow: 'hidden',
   },
   curveClipper: {
-    borderBottomLeftRadius: 26,
-    borderBottomRightRadius: 26,
+    borderBottomLeftRadius: 18,
+    borderBottomRightRadius: 18,
     overflow: 'hidden',
-    backgroundColor: '#F1F7F1',
+    backgroundColor: '#1E4D35',
   },
   headerGradient: {
-    paddingBottom: 0,
-    borderBottomLeftRadius: 26,
-    borderBottomRightRadius: 26,
+    paddingBottom: 12,
+    borderBottomLeftRadius: 18,
+    borderBottomRightRadius: 18,
     overflow: 'hidden',
     paddingHorizontal: Spacing.lg,
   },
@@ -595,15 +573,9 @@ const styles = StyleSheet.create({
     width: 32,
     height: 32,
     borderRadius: 16,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: 'rgba(255,255,255,0.16)',
     alignItems: 'center',
     justifyContent: 'center',
-    borderWidth: 1,
-    borderColor: '#E2EBE2',
-    ...Platform.select({
-      ios: { shadowColor: '#0E3821', shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.05, shadowRadius: 4 },
-      android: { elevation: 2 },
-    }),
   },
   titleContainer: {
     flex: 1,
@@ -630,7 +602,7 @@ const styles = StyleSheet.create({
     marginTop: Spacing.xxl,
   },
   content: {
-    paddingHorizontal: Spacing.md,
+    paddingHorizontal: Spacing.lg,
     paddingTop: Spacing.md,
     paddingBottom: Spacing.xxl,
     flexGrow: 1,
@@ -665,29 +637,24 @@ const styles = StyleSheet.create({
     marginBottom: Spacing.md,
   },
   sectionHeader: {
-    fontSize: 11,
-    letterSpacing: 1.2,
-    marginLeft: 8,
-    marginBottom: 6,
-    marginTop: 4,
+    fontSize: 12,
+    letterSpacing: 0.2,
+    marginLeft: 2,
+    marginBottom: 4,
+    marginTop: 6,
   },
   card: {
-    backgroundColor: '#FFFFFF',
-    borderRadius: 16,
-    borderWidth: 1,
-    borderColor: '#EAF0EA',
-    padding: 12,
+    backgroundColor: 'transparent',
+    paddingVertical: 14,
+    paddingHorizontal: 2,
     flexDirection: 'row',
     alignItems: 'flex-start',
     gap: 12,
-    ...Platform.select({
-      ios: { shadowColor: '#0E380E', shadowOffset: { width: 0, height: 4 }, shadowOpacity: 0.02, shadowRadius: 8 },
-      android: { elevation: 1 },
-    }),
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderBottomColor: '#E1D7C7',
   },
   unreadCard: {
-    backgroundColor: '#F7FCF8',
-    borderColor: '#D2ECD5',
+    backgroundColor: 'transparent',
   },
   iconContainer: {
     justifyContent: 'center',
@@ -695,9 +662,9 @@ const styles = StyleSheet.create({
     marginTop: 2,
   },
   iconWrapper: {
-    width: 32,
-    height: 32,
-    borderRadius: 16,
+    width: 34,
+    height: 34,
+    borderRadius: 17,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -717,24 +684,19 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   petBadge: {
-    paddingHorizontal: 6,
-    paddingVertical: 2,
-    borderRadius: 6,
-    backgroundColor: '#F1F5F9',
-    borderWidth: 1,
-    borderColor: '#E2E8F0',
+    backgroundColor: 'transparent',
+    padding: 0,
   },
   petBadgeText: {
-    fontSize: 9,
-    fontWeight: '700',
-    color: '#475569',
-    textTransform: 'uppercase',
-    letterSpacing: 0.5,
+    fontSize: 10,
+    fontWeight: '500',
+    color: '#8A8178',
+    letterSpacing: 0.1,
   },
   cardTitle: {
     flex: 1,
-    fontSize: 13,
-    fontWeight: '800',
+    fontSize: 14,
+    fontWeight: '600',
   },
   cardHeader: {
     flexDirection: 'row',
@@ -743,14 +705,14 @@ const styles = StyleSheet.create({
     marginBottom: 4,
   },
   body: {
-    fontSize: 12,
-    lineHeight: 16,
-    color: '#64748B',
+    fontSize: 12.5,
+    lineHeight: 17,
+    color: '#6B6257',
     marginBottom: 2,
   },
   timeText: {
-    fontSize: 9,
-    color: '#94A3B8',
+    fontSize: 10,
+    color: '#A39A8E',
   },
   headerRight: {
     flexDirection: 'row',
@@ -758,12 +720,12 @@ const styles = StyleSheet.create({
     gap: 6,
   },
   deleteAction: {
-    backgroundColor: '#EF4444',
+    backgroundColor: '#D9534F',
     justifyContent: 'center',
     alignItems: 'center',
-    width: 70,
+    width: 66,
     height: '100%',
-    borderRadius: 16,
+    borderRadius: 12,
     marginLeft: 8,
   },
 });
