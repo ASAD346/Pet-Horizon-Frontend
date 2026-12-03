@@ -50,12 +50,12 @@ export function EmptyState({
   const resolvedPress = onButtonPress ?? onActionPress;
 
   const VARIANT_COLORS: Record<string, { bg: string; text: string; border: string }> = {
-    primary: { bg: Palette.primary.base, text: '#FFFFFF', border: Palette.primary.base },
-    success: { bg: isPremium ? '#184F2E' : Palette.success, text: '#FFFFFF', border: isPremium ? '#184F2E' : Palette.success },
-    secondary: { bg: '#F1F5F9', text: '#475569', border: '#E2E8F0' },
-    danger: { bg: Palette.error, text: '#FFFFFF', border: Palette.error },
-    outline: { bg: 'transparent', text: Palette.primary.base, border: Palette.primary.base },
-    ghost: { bg: 'transparent', text: '#64748B', border: 'transparent' },
+    primary: { bg: '#1E4D35', text: '#FFFFFF', border: '#1E4D35' },
+    success: { bg: '#1E4D35', text: '#FFFFFF', border: '#1E4D35' },
+    secondary: { bg: 'transparent', text: '#8A8178', border: 'transparent' },
+    danger: { bg: '#B4534B', text: '#FFFFFF', border: '#B4534B' },
+    outline: { bg: 'transparent', text: '#1E4D35', border: '#1E4D35' },
+    ghost: { bg: 'transparent', text: '#8A8178', border: 'transparent' },
   };
 
   const variantStyle = VARIANT_COLORS[buttonVariant] ?? VARIANT_COLORS.success;
@@ -68,20 +68,18 @@ export function EmptyState({
           <MascotView
             mascot={mascot}
             size={mascotSize ?? (compact ? 'compact' : 'standard')}
-            floating
-            showShadow
           />
         </View>
       ) : (
-        <LinearGradient colors={['#E8F5ED', '#F0FAF4']} style={styles.iconCircle}>
-          <MaterialCommunityIcons name={icon} size={32} color="#1E5838" />
-        </LinearGradient>
+        <View style={styles.iconCircle}>
+          <MaterialCommunityIcons name={icon} size={30} color="#1E4D35" />
+        </View>
       )}
 
-      <AppText variant="h3" weight="800" color={Colors.text} style={styles.title}>
+      <AppText variant="h3" weight="700" color="#2B2A28" style={styles.title}>
         {title}
       </AppText>
-      <AppText variant="bodySmall" color={Colors.textMuted} align="center" style={styles.description}>
+      <AppText variant="bodySmall" color="#8A8178" align="center" style={styles.description}>
         {description}
       </AppText>
 
@@ -128,23 +126,13 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   iconCircle: {
-    width: 68,
-    height: 68,
-    borderRadius: 34,
+    width: 60,
+    height: 60,
+    borderRadius: 30,
+    backgroundColor: '#E3EFE6',
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: Spacing.md,
-    ...Platform.select({
-      ios: {
-        shadowColor: '#1E5838',
-        shadowOffset: { width: 0, height: 4 },
-        shadowOpacity: 0.12,
-        shadowRadius: 8,
-      },
-      android: {
-        elevation: 3,
-      },
-    }),
   },
   title: {
     marginBottom: Spacing.xs,
@@ -158,7 +146,7 @@ const styles = StyleSheet.create({
   button: {
     paddingHorizontal: Spacing.xl,
     paddingVertical: Spacing.md - 2,
-    borderRadius: Radius.full,
+    borderRadius: 14,
     alignItems: 'center',
     justifyContent: 'center',
     minWidth: 150,

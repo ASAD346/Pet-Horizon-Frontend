@@ -141,29 +141,15 @@ export function ToastHost() {
 
   // --- colour theme per type ---
   let title = 'Pet Horizon';
-  let badgeColor = '#2E7D32';
-  let bgColor = '#E8F5E9';
-  let textColor = '#1B5E20';
-  let descColor = '#2E7D32';
+  let badgeColor = '#1E4D35';
 
-  if (type === 'success') {
-    title = 'Success';
-    badgeColor = '#2E7D32';
-    bgColor = '#E8F5E9';
-    textColor = '#1B5E20';
-    descColor = '#2E7D32';
-  } else if (type === 'error') {
+  if (type === 'error') {
     title = 'Alert';
-    badgeColor = '#C62828';
-    bgColor = '#FFEBEE';
-    textColor = '#C62828';
-    descColor = '#D32F2F';
+    badgeColor = '#B4534B';
+  } else if (type === 'success') {
+    title = 'Success';
   } else if (type === 'info') {
     title = 'Info';
-    badgeColor = '#2E7D32';
-    bgColor = '#E8F5E9';
-    textColor = '#1B5E20';
-    descColor = '#2E7D32';
   }
 
   return (
@@ -186,40 +172,17 @@ export function ToastHost() {
             },
           ]}
         >
-          <View style={[styles.notificationCard, { backgroundColor: bgColor }]}>
-            {/* Header row */}
+          <View style={styles.notificationCard}>
             <View style={styles.headerRow}>
-              <View style={styles.appIdentity}>
-                <View style={styles.tagWrapper}>
-                  <AppText variant="caption" weight="800" color={badgeColor} style={styles.tagText}>
-                    PH
-                  </AppText>
-                  <View style={[styles.tagUnderline, { backgroundColor: badgeColor }]} />
-                </View>
-                <AppText variant="caption" weight="600" color={textColor} style={styles.appName}>
-                  Pet Horizon
-                </AppText>
-                <Ionicons name="notifications" size={12} color={descColor} style={styles.bellIcon} />
-              </View>
-              <View style={styles.chevronWrapper}>
-                <Ionicons name="chevron-up" size={14} color={descColor} />
-              </View>
+              <View style={[styles.statusDot, { backgroundColor: badgeColor }]} />
+              <AppText variant="bodySmall" weight="600" color="#2B2A28" style={styles.titleText}>
+                {title}
+              </AppText>
+              <Ionicons name="chevron-up" size={14} color="#B9AFA2" />
             </View>
-
-            {/* Content row */}
-            <View style={styles.contentRow}>
-              <View style={styles.textContainer}>
-                <AppText variant="bodySmall" weight="700" color={textColor} style={styles.titleText}>
-                  {title}
-                </AppText>
-                <AppText variant="caption" weight="500" color={descColor} style={styles.bodyText}>
-                  {message}
-                </AppText>
-              </View>
-              <View style={[styles.rightLogo, { borderColor: badgeColor, backgroundColor: 'rgba(255,255,255,0.4)' }]}>
-                <Ionicons name="paw" size={16} color={badgeColor} />
-              </View>
-            </View>
+            <AppText variant="caption" weight="500" color="#6B6257" style={styles.bodyText}>
+              {message}
+            </AppText>
           </View>
         </Animated.View>
       </View>
@@ -247,84 +210,30 @@ const styles = StyleSheet.create({
   },
   notificationCard: {
     width: '100%',
-    borderRadius: 24,
+    borderRadius: 16,
     paddingHorizontal: 16,
-    paddingVertical: 14,
-    ...Platform.select({
-      ios: {
-        shadowColor: '#000',
-        shadowOffset: { width: 0, height: 6 },
-        shadowOpacity: 0.12,
-        shadowRadius: 10,
-      },
-      android: {
-        elevation: 12,
-      },
-    }),
+    paddingVertical: 12,
+    backgroundColor: '#FFFDF9',
+    borderWidth: StyleSheet.hairlineWidth,
+    borderColor: '#E1D7C7',
   },
   headerRow: {
     flexDirection: 'row',
-    justifyContent: 'space-between',
     alignItems: 'center',
-    marginBottom: 8,
+    gap: 6,
+    marginBottom: 4,
   },
-  appIdentity: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-  },
-  tagWrapper: {
-    alignItems: 'center',
-  },
-  tagText: {
-    fontSize: 10,
-    lineHeight: 12,
-    letterSpacing: 0.5,
-  },
-  tagUnderline: {
-    width: 14,
-    height: 1.5,
-    marginTop: 1,
-    borderRadius: 1,
-  },
-  appName: {
-    fontSize: 11,
-    letterSpacing: 0.2,
-  },
-  bellIcon: {
-    marginLeft: 2,
-  },
-  chevronWrapper: {
-    width: 20,
-    height: 20,
-    borderRadius: 10,
-    backgroundColor: 'rgba(0,0,0,0.06)',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  contentRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    gap: 12,
-  },
-  textContainer: {
-    flex: 1,
-    gap: 2,
+  statusDot: {
+    width: 7,
+    height: 7,
+    borderRadius: 4,
   },
   titleText: {
-    fontSize: 14,
+    flex: 1,
+    fontSize: 13,
   },
   bodyText: {
     fontSize: 12,
     lineHeight: 16,
-  },
-  rightLogo: {
-    width: 32,
-    height: 32,
-    borderRadius: 16,
-    borderWidth: 1.5,
-    alignItems: 'center',
-    justifyContent: 'center',
   },
 });

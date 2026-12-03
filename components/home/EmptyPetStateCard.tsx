@@ -17,7 +17,7 @@ export function EmptyPetStateCard({
   onScanQrPress,
   isPremium = false,
 }: EmptyPetStateCardProps) {
-  const brandColor = isPremium ? '#184F2E' : '#2E7D32';
+  const brandColor = '#1E4D35';
   const debouncedAddPet = useDebouncedCallback(onAddPetPress, 600);
   const debouncedScanQr = useDebouncedCallback(onScanQrPress, 600);
 
@@ -25,11 +25,11 @@ export function EmptyPetStateCard({
     <View style={styles.card}>
       <MascotView mascot="directions" size="large" style={{ marginBottom: Spacing.md }} />
 
-      <AppText variant="h2" style={styles.title}>
+      <AppText variant="h2" weight="700" color="#2B2A28" style={styles.title}>
         No Active Pet Found
       </AppText>
 
-      <AppText variant="body" style={styles.description}>
+      <AppText variant="body" color="#8A8178" style={styles.description}>
         You don&apos;t currently have any linked pets. You can register your own pet or join a family by scanning an invite QR code.
       </AppText>
 
@@ -64,18 +64,11 @@ export function EmptyPetStateCard({
 
 const styles = StyleSheet.create({
   card: {
-    backgroundColor: '#FFFFFF',
-    borderRadius: Radius.xl,
-    padding: Spacing.xl,
+    backgroundColor: 'transparent',
+    paddingVertical: Spacing.xl,
+    paddingHorizontal: Spacing.lg,
     alignItems: 'center',
     marginVertical: Spacing.md,
-    borderWidth: 1,
-    borderColor: '#E2EBE2',
-    shadowColor: '#1B5E20',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.08,
-    shadowRadius: 10,
-    elevation: 3,
   },
   iconCircle: {
     width: 88,
@@ -86,13 +79,10 @@ const styles = StyleSheet.create({
     marginBottom: Spacing.md,
   },
   title: {
-    color: '#1A2B4E',
-    fontWeight: '700',
     textAlign: 'center',
     marginBottom: Spacing.xs,
   },
   description: {
-    color: '#607274',
     textAlign: 'center',
     lineHeight: 20,
     marginBottom: Spacing.lg,
@@ -107,22 +97,18 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     paddingVertical: 13,
-    borderRadius: Radius.lg,
+    borderRadius: 14,
     width: '100%',
   },
   primaryButtonText: {
     color: '#FFFFFF',
-    fontWeight: '700',
+    fontWeight: '600',
   },
   secondaryButton: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
     paddingVertical: 12,
-    borderRadius: Radius.lg,
-    borderWidth: 1.5,
-    borderColor: '#C8E6C9',
-    backgroundColor: '#F9FCF9',
     width: '100%',
   },
   secondaryButtonText: {
