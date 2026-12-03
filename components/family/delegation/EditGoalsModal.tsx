@@ -62,21 +62,21 @@ export function EditGoalsModal({
           {/* Header */}
           <View style={styles.header}>
             <View style={styles.iconCircle}>
-              <Ionicons name="trophy-outline" size={22} color="#D4A017" />
+              <Ionicons name="trophy-outline" size={20} color="#1E4D35" />
             </View>
             <View style={styles.headerTitles}>
-              <AppText variant="h3" weight="800" color="#184F2E">
+              <AppText variant="h3" weight="700" color="#2B2A28">
                 Household Walking Goals
               </AppText>
-              <AppText variant="caption" color={Palette.gray[600]}>
+              <AppText variant="caption" color="#8A8178">
                 Customize weekly activity targets for your care circle
               </AppText>
             </View>
           </View>
 
           <View style={styles.inputGroup}>
-            <AppText variant="caption" weight="800" color="#184F2E" style={styles.inputLabel}>
-              WEEKLY WALKING TARGET (MINUTES)
+            <AppText variant="caption" weight="500" color="#8A8178" style={styles.inputLabel}>
+              Weekly walking target (minutes)
             </AppText>
             <TextInput
               style={styles.input}
@@ -87,8 +87,8 @@ export function EditGoalsModal({
           </View>
 
           <View style={styles.inputGroup}>
-            <AppText variant="caption" weight="800" color="#184F2E" style={styles.inputLabel}>
-              WEEKLY TARGET DISTANCE (KM)
+            <AppText variant="caption" weight="500" color="#8A8178" style={styles.inputLabel}>
+              Weekly target distance (km)
             </AppText>
             <TextInput
               style={styles.input}
@@ -99,8 +99,8 @@ export function EditGoalsModal({
           </View>
 
           <View style={styles.inputGroup}>
-            <AppText variant="caption" weight="800" color="#184F2E" style={styles.inputLabel}>
-              DAILY MINIMUM WALKS COUNT
+            <AppText variant="caption" weight="500" color="#8A8178" style={styles.inputLabel}>
+              Daily minimum walks count
             </AppText>
             <TextInput
               style={styles.input}
@@ -113,7 +113,7 @@ export function EditGoalsModal({
           {/* Actions */}
           <View style={styles.actionsRow}>
             <TouchableOpacity style={styles.cancelBtn} onPress={onClose} activeOpacity={0.7}>
-              <AppText variant="bodySmall" weight="700" color={Palette.gray[700]}>
+              <AppText variant="bodySmall" weight="500" color="#8A8178">
                 Cancel
               </AppText>
             </TouchableOpacity>
@@ -124,7 +124,7 @@ export function EditGoalsModal({
               activeOpacity={0.8}
               disabled={saving}
             >
-              <AppText variant="bodySmall" weight="800" color="#FFFFFF">
+              <AppText variant="bodySmall" weight="600" color="#FFFFFF">
                 {saving ? 'Saving...' : 'Save Goals'}
               </AppText>
             </TouchableOpacity>
@@ -138,16 +138,16 @@ export function EditGoalsModal({
 const styles = StyleSheet.create({
   backdrop: {
     flex: 1,
-    backgroundColor: 'rgba(26, 43, 78, 0.45)',
+    backgroundColor: 'rgba(20, 35, 28, 0.38)',
     justifyContent: 'flex-end',
   },
   dismissOverlay: {
     flex: 1,
   },
   sheetContainer: {
-    backgroundColor: '#FFFFFF',
-    borderTopLeftRadius: 28,
-    borderTopRightRadius: 28,
+    backgroundColor: '#FFFDF9',
+    borderTopLeftRadius: 22,
+    borderTopRightRadius: 22,
     paddingHorizontal: Spacing.lg,
     paddingTop: Spacing.sm,
     paddingBottom: Platform.OS === 'ios' ? 40 : Spacing.xl,
@@ -157,25 +157,21 @@ const styles = StyleSheet.create({
     width: 40,
     height: 4,
     borderRadius: 2,
-    backgroundColor: '#CBD5E1',
+    backgroundColor: '#E6DCCD',
     alignSelf: 'center',
     marginBottom: Spacing.xs,
   },
   header: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: Spacing.md,
+    gap: Spacing.sm,
     marginBottom: 4,
   },
   iconCircle: {
-    width: 42,
-    height: 42,
-    borderRadius: 21,
-    backgroundColor: '#FFF8E1',
+    width: 38,
+    height: 38,
     alignItems: 'center',
     justifyContent: 'center',
-    borderWidth: 1,
-    borderColor: '#FFE082',
   },
   headerTitles: {
     flex: 1,
@@ -185,19 +181,17 @@ const styles = StyleSheet.create({
     marginTop: 2,
   },
   inputLabel: {
-    letterSpacing: 0.5,
     fontSize: 11,
   },
   input: {
-    backgroundColor: '#F8FAF8',
-    borderRadius: 14,
-    paddingHorizontal: Spacing.md,
-    paddingVertical: 12,
+    backgroundColor: 'transparent',
+    borderBottomWidth: 1,
+    borderBottomColor: '#D8CDBC',
+    paddingHorizontal: 2,
+    paddingVertical: 10,
     fontSize: 16,
-    fontWeight: '800',
-    color: '#184F2E',
-    borderWidth: 1,
-    borderColor: '#E2E8F0',
+    fontWeight: '600',
+    color: '#2B2A28',
   },
   actionsRow: {
     flexDirection: 'row',
@@ -210,16 +204,14 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
     alignItems: 'center',
     justifyContent: 'center',
-    borderRadius: Radius.full,
-    backgroundColor: '#F1F5F9',
   },
   saveBtn: {
     flex: 2,
     alignItems: 'center',
     justifyContent: 'center',
     paddingVertical: 12,
-    borderRadius: Radius.full,
-    backgroundColor: '#2E7D32',
+    borderRadius: 12,
+    backgroundColor: '#1E4D35',
   },
   btnDisabled: {
     opacity: 0.6,

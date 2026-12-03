@@ -135,13 +135,13 @@ export function FlexibleWindowPickerModal({
           {/* Header */}
           <View style={styles.header}>
             <View style={styles.iconCircle}>
-              <Ionicons name="time-outline" size={22} color="#184F2E" />
+              <Ionicons name="time-outline" size={20} color="#1E4D35" />
             </View>
             <View style={styles.headerTitles}>
-              <AppText variant="h3" weight="800" color="#184F2E">
+              <AppText variant="h3" weight="700" color="#2B2A28">
                 Chore Timing Window
               </AppText>
-              <AppText variant="caption" color={Palette.gray[600]}>
+              <AppText variant="caption" color="#8A8178">
                 Switch between exact clock times and relaxed fuzzy windows
               </AppText>
             </View>
@@ -157,12 +157,12 @@ export function FlexibleWindowPickerModal({
               <Ionicons
                 name="hourglass-outline"
                 size={14}
-                color={mode === 'window' ? '#184F2E' : Palette.gray[600]}
+                color={mode === 'window' ? '#1E4D35' : '#8A8178'}
               />
               <AppText
                 variant="bodySmall"
-                weight={mode === 'window' ? '800' : '600'}
-                color={mode === 'window' ? '#184F2E' : Palette.gray[600]}
+                weight={mode === 'window' ? '700' : '500'}
+                color={mode === 'window' ? '#1E4D35' : '#8A8178'}
               >
                 Flexible Window
               </AppText>
@@ -176,12 +176,12 @@ export function FlexibleWindowPickerModal({
               <Ionicons
                 name="alarm-outline"
                 size={14}
-                color={mode === 'exact' ? '#184F2E' : Palette.gray[600]}
+                color={mode === 'exact' ? '#1E4D35' : '#8A8178'}
               />
               <AppText
                 variant="bodySmall"
-                weight={mode === 'exact' ? '800' : '600'}
-                color={mode === 'exact' ? '#184F2E' : Palette.gray[600]}
+                weight={mode === 'exact' ? '700' : '500'}
+                color={mode === 'exact' ? '#1E4D35' : '#8A8178'}
               >
                 Exact Time
               </AppText>
@@ -191,7 +191,7 @@ export function FlexibleWindowPickerModal({
           {/* Window Presets List */}
           {mode === 'window' ? (
             <ScrollView style={styles.presetsList} showsVerticalScrollIndicator={false}>
-              <AppText variant="caption" color={Palette.gray[600]} style={styles.helperText}>
+              <AppText variant="caption" color="#8A8178" style={styles.helperText}>
                 Choose a time window. Family caretakers can complete this chore anytime within the window without triggering late alerts.
               </AppText>
 
@@ -200,27 +200,27 @@ export function FlexibleWindowPickerModal({
                 return (
                   <TouchableOpacity
                     key={p.id}
-                    style={[styles.presetRow, isSelected && styles.presetRowSelected]}
+                    style={styles.presetRow}
                     onPress={() => handleSelectPreset(p)}
                     activeOpacity={0.75}
                   >
-                    <View style={[styles.presetIconWrap, { backgroundColor: p.bg }]}>
-                      <Ionicons name={p.icon} size={18} color={p.color} />
+                    <View style={styles.presetIconWrap}>
+                      <Ionicons name={p.icon} size={18} color={isSelected ? '#1E4D35' : '#8A8178'} />
                     </View>
                     <View style={styles.presetTextWrap}>
                       <AppText
                         variant="bodySmall"
-                        weight="800"
-                        color={isSelected ? '#184F2E' : Palette.gray[900]}
+                        weight={isSelected ? '700' : '600'}
+                        color={isSelected ? '#1E4D35' : '#2B2A28'}
                       >
                         {p.title}
                       </AppText>
-                      <AppText variant="caption" color={Palette.gray[600]}>
+                      <AppText variant="caption" color="#8A8178">
                         {p.desc}
                       </AppText>
                     </View>
                     {isSelected ? (
-                      <Ionicons name="checkmark-circle" size={22} color="#184F2E" />
+                      <Ionicons name="checkmark-circle" size={22} color="#1E4D35" />
                     ) : null}
                   </TouchableOpacity>
                 );
@@ -228,12 +228,12 @@ export function FlexibleWindowPickerModal({
             </ScrollView>
           ) : (
             <View style={styles.exactModeContainer}>
-              <AppText variant="caption" color={Palette.gray[600]} style={{ textAlign: 'center' }}>
+              <AppText variant="caption" color="#8A8178" style={{ textAlign: 'center' }}>
                 Set a specific clock time for this chore (ideal for medications or strict veterinary diets).
               </AppText>
               <View style={styles.exactTimeChip}>
-                <Ionicons name="time" size={22} color="#184F2E" />
-                <AppText variant="h2" weight="800" color="#184F2E">
+                <Ionicons name="time-outline" size={20} color="#1E4D35" />
+                <AppText variant="h2" weight="700" color="#1E4D35">
                   {exactTime}
                 </AppText>
               </View>
@@ -243,7 +243,7 @@ export function FlexibleWindowPickerModal({
           {/* Actions */}
           <View style={styles.actionsRow}>
             <TouchableOpacity style={styles.cancelBtn} onPress={onClose} activeOpacity={0.7}>
-              <AppText variant="bodySmall" weight="700" color={Palette.gray[700]}>
+              <AppText variant="bodySmall" weight="500" color="#8A8178">
                 Cancel
               </AppText>
             </TouchableOpacity>
@@ -254,7 +254,7 @@ export function FlexibleWindowPickerModal({
               activeOpacity={0.8}
               disabled={saving}
             >
-              <AppText variant="bodySmall" weight="800" color="#FFFFFF">
+              <AppText variant="bodySmall" weight="600" color="#FFFFFF">
                 {saving ? 'Saving...' : 'Apply Window'}
               </AppText>
             </TouchableOpacity>
@@ -268,16 +268,16 @@ export function FlexibleWindowPickerModal({
 const styles = StyleSheet.create({
   backdrop: {
     flex: 1,
-    backgroundColor: 'rgba(26, 43, 78, 0.45)',
+    backgroundColor: 'rgba(20, 35, 28, 0.38)',
     justifyContent: 'flex-end',
   },
   dismissOverlay: {
     flex: 1,
   },
   sheetContainer: {
-    backgroundColor: '#FFFFFF',
-    borderTopLeftRadius: 28,
-    borderTopRightRadius: 28,
+    backgroundColor: '#FFFDF9',
+    borderTopLeftRadius: 22,
+    borderTopRightRadius: 22,
     paddingHorizontal: Spacing.lg,
     paddingTop: Spacing.sm,
     paddingBottom: Platform.OS === 'ios' ? 40 : Spacing.xl,
@@ -288,33 +288,29 @@ const styles = StyleSheet.create({
     width: 40,
     height: 4,
     borderRadius: 2,
-    backgroundColor: '#CBD5E1',
+    backgroundColor: '#E6DCCD',
     alignSelf: 'center',
     marginBottom: Spacing.xs,
   },
   header: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: Spacing.md,
+    gap: Spacing.sm,
     marginBottom: 4,
   },
   iconCircle: {
-    width: 42,
-    height: 42,
-    borderRadius: 21,
-    backgroundColor: '#E8F5E9',
+    width: 38,
+    height: 38,
     alignItems: 'center',
     justifyContent: 'center',
-    borderWidth: 1,
-    borderColor: '#C8E6C9',
   },
   headerTitles: {
     flex: 1,
   },
   modeTabs: {
     flexDirection: 'row',
-    backgroundColor: '#F1F5F9',
-    borderRadius: Radius.full,
+    backgroundColor: 'rgba(30, 77, 53, 0.06)',
+    borderRadius: 12,
     padding: 3,
     marginTop: 4,
   },
@@ -325,19 +321,10 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     gap: 6,
     paddingVertical: 8,
-    borderRadius: Radius.full,
+    borderRadius: 10,
   },
   modeTabActive: {
-    backgroundColor: '#FFFFFF',
-    ...Platform.select({
-      ios: {
-        shadowColor: '#184F2E',
-        shadowOffset: { width: 0, height: 2 },
-        shadowOpacity: 0.1,
-        shadowRadius: 3,
-      },
-      android: { elevation: 2 },
-    }),
+    backgroundColor: 'rgba(30, 77, 53, 0.10)',
   },
   presetsList: {
     maxHeight: 280,
@@ -350,22 +337,17 @@ const styles = StyleSheet.create({
   presetRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: Spacing.md,
-    padding: Spacing.md - 2,
-    borderRadius: 16,
-    borderWidth: 1.5,
-    borderColor: '#E2E8F0',
-    marginBottom: Spacing.xs + 2,
-    backgroundColor: '#FAFAFA',
+    gap: Spacing.sm,
+    paddingVertical: 12,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderBottomColor: '#EFE6D8',
   },
   presetRowSelected: {
-    borderColor: '#184F2E',
-    backgroundColor: '#EEF6EE',
+    backgroundColor: 'transparent',
   },
   presetIconWrap: {
-    width: 38,
-    height: 38,
-    borderRadius: 19,
+    width: 34,
+    height: 34,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -381,12 +363,8 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 10,
-    backgroundColor: '#E8F5E9',
-    paddingHorizontal: 24,
+    paddingHorizontal: 0,
     paddingVertical: 14,
-    borderRadius: 20,
-    borderWidth: 1,
-    borderColor: '#C8E6C9',
   },
   actionsRow: {
     flexDirection: 'row',
@@ -399,16 +377,14 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
     alignItems: 'center',
     justifyContent: 'center',
-    borderRadius: Radius.full,
-    backgroundColor: '#F1F5F9',
   },
   saveBtn: {
     flex: 2,
     alignItems: 'center',
     justifyContent: 'center',
     paddingVertical: 12,
-    borderRadius: Radius.full,
-    backgroundColor: '#2E7D32',
+    borderRadius: 12,
+    backgroundColor: '#1E4D35',
   },
   btnDisabled: {
     opacity: 0.6,

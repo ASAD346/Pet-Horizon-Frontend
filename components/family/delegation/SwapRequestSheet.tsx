@@ -60,60 +60,57 @@ export function SwapRequestSheet({
           {/* Header */}
           <View style={styles.header}>
             <View style={styles.iconCircle}>
-              <Ionicons name="swap-horizontal" size={20} color="#E67E22" />
+              <Ionicons name="swap-horizontal" size={20} color="#1E4D35" />
             </View>
             <View style={styles.headerTitles}>
-              <AppText variant="h3" weight="800" color="#184F2E">
+              <AppText variant="h3" weight="700" color="#2B2A28">
                 Request Chore Swap
               </AppText>
-              <AppText variant="caption" color={Palette.gray[600]}>
+              <AppText variant="caption" color="#8A8178">
                 For “{task.title || task.category}” ({task.timingMode === 'window' ? `${task.window?.startTime} – ${task.window?.endTime}` : task.exactTime})
               </AppText>
             </View>
           </View>
 
           {/* Target Selection */}
-          <AppText variant="caption" weight="800" color="#184F2E" style={styles.sectionLabel}>
-            WHO SHOULD COVER THIS?
+          <AppText variant="caption" weight="600" color="#8A8178" style={styles.sectionLabel}>
+            Who should cover this?
           </AppText>
 
           {/* Open Call Option */}
           <TouchableOpacity
-            style={[
-              styles.broadcastOption,
-              selectedTargetId === null && styles.broadcastOptionSelected,
-            ]}
+            style={styles.broadcastOption}
             onPress={() => setSelectedTargetId(null)}
             activeOpacity={0.8}
           >
-            <View style={[styles.broadcastIcon, selectedTargetId === null && styles.broadcastIconSelected]}>
+            <View style={styles.broadcastIcon}>
               <Ionicons
                 name="megaphone-outline"
                 size={18}
-                color={selectedTargetId === null ? '#FFFFFF' : '#E67E22'}
+                color="#8A8178"
               />
             </View>
             <View style={styles.broadcastTextWrap}>
               <AppText
                 variant="bodySmall"
-                weight="800"
-                color={selectedTargetId === null ? '#184F2E' : Palette.gray[800]}
+                weight="600"
+                color={selectedTargetId === null ? '#1E4D35' : '#2B2A28'}
               >
                 Ask Everyone in Family (Open Call)
               </AppText>
-              <AppText variant="caption" color={Palette.gray[600]}>
+              <AppText variant="caption" color="#8A8178">
                 First caretaker to accept takes over the chore
               </AppText>
             </View>
             {selectedTargetId === null ? (
-              <Ionicons name="checkmark-circle" size={22} color="#E67E22" />
+              <Ionicons name="checkmark-circle" size={22} color="#1E4D35" />
             ) : null}
           </TouchableOpacity>
 
           {/* Specific Caretaker Carousel */}
           {eligibleCaretakers.length > 0 ? (
             <>
-              <AppText variant="caption" weight="700" color={Palette.gray[500]} style={styles.subLabel}>
+              <AppText variant="caption" weight="500" color="#8A8178" style={styles.subLabel}>
                 Or ask a specific family member:
               </AppText>
 
@@ -129,7 +126,7 @@ export function SwapRequestSheet({
                   return (
                     <TouchableOpacity
                       key={member.userId}
-                      style={[styles.memberItem, isSelected && styles.memberItemSelected]}
+                      style={styles.memberItem}
                       onPress={() => setSelectedTargetId(member.userId)}
                       activeOpacity={0.8}
                     >
@@ -138,7 +135,7 @@ export function SwapRequestSheet({
                           <Image source={{ uri: media }} style={styles.avatarImg} contentFit="cover" />
                         ) : (
                           <View style={styles.avatarFallback}>
-                            <AppText variant="bodySmall" weight="800" color="#184F2E">
+                            <AppText variant="bodySmall" weight="700" color="#1E4D35">
                               {member.name.charAt(0).toUpperCase()}
                             </AppText>
                           </View>
@@ -151,8 +148,8 @@ export function SwapRequestSheet({
                       </View>
                       <AppText
                         variant="caption"
-                        weight={isSelected ? '800' : '600'}
-                        color={isSelected ? '#E67E22' : Palette.gray[800]}
+                        weight={isSelected ? '700' : '500'}
+                        color={isSelected ? '#1E4D35' : '#6B6257'}
                         numberOfLines={1}
                         style={styles.memberName}
                       >
@@ -166,13 +163,13 @@ export function SwapRequestSheet({
           ) : null}
 
           {/* Optional Note */}
-          <AppText variant="caption" weight="800" color="#184F2E" style={styles.sectionLabel}>
-            OPTIONAL NOTE FOR THE FAMILY
+          <AppText variant="caption" weight="600" color="#8A8178" style={styles.sectionLabel}>
+            Optional note for the family
           </AppText>
           <TextInput
             style={styles.textInput}
             placeholder="e.g. Stuck at work until 3pm, can someone handle lunch?"
-            placeholderTextColor={Palette.gray[400]}
+            placeholderTextColor="#B9AFA2"
             value={note}
             onChangeText={setNote}
             multiline
@@ -181,16 +178,16 @@ export function SwapRequestSheet({
 
           {/* Accountability Notice */}
           <View style={styles.accountabilityCard}>
-            <Ionicons name="shield-checkmark" size={16} color="#184F2E" />
-            <AppText variant="caption" color={Palette.gray[700]} style={styles.accountabilityText}>
-              Accountability Note: You remain the assigned caretaker until another member accepts.
+            <Ionicons name="shield-checkmark-outline" size={15} color="#8A8178" />
+            <AppText variant="caption" color="#8A8178" style={styles.accountabilityText}>
+              You remain the assigned caretaker until another member accepts.
             </AppText>
           </View>
 
           {/* Actions */}
           <View style={styles.actionsRow}>
             <TouchableOpacity style={styles.cancelBtn} onPress={onClose} activeOpacity={0.7}>
-              <AppText variant="bodySmall" weight="700" color={Palette.gray[700]}>
+              <AppText variant="bodySmall" weight="500" color="#8A8178">
                 Cancel
               </AppText>
             </TouchableOpacity>
@@ -202,7 +199,7 @@ export function SwapRequestSheet({
               disabled={submitting}
             >
               <Ionicons name="paper-plane" size={15} color="#FFFFFF" />
-              <AppText variant="bodySmall" weight="800" color="#FFFFFF">
+              <AppText variant="bodySmall" weight="600" color="#FFFFFF">
                 {submitting ? 'Sending...' : 'Send Swap Request'}
               </AppText>
             </TouchableOpacity>
@@ -216,16 +213,16 @@ export function SwapRequestSheet({
 const styles = StyleSheet.create({
   backdrop: {
     flex: 1,
-    backgroundColor: 'rgba(26, 43, 78, 0.45)',
+    backgroundColor: 'rgba(20, 35, 28, 0.38)',
     justifyContent: 'flex-end',
   },
   dismissOverlay: {
     flex: 1,
   },
   sheetContainer: {
-    backgroundColor: '#FFFFFF',
-    borderTopLeftRadius: 28,
-    borderTopRightRadius: 28,
+    backgroundColor: '#FFFDF9',
+    borderTopLeftRadius: 22,
+    borderTopRightRadius: 22,
     paddingHorizontal: Spacing.lg,
     paddingTop: Spacing.sm,
     paddingBottom: Platform.OS === 'ios' ? 40 : Spacing.xl,
@@ -235,31 +232,26 @@ const styles = StyleSheet.create({
     width: 40,
     height: 4,
     borderRadius: 2,
-    backgroundColor: '#CBD5E1',
+    backgroundColor: '#E6DCCD',
     alignSelf: 'center',
     marginBottom: Spacing.xs,
   },
   header: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: Spacing.md,
+    gap: Spacing.sm,
     marginBottom: 4,
   },
   iconCircle: {
-    width: 42,
-    height: 42,
-    borderRadius: 21,
-    backgroundColor: '#FFF5EB',
+    width: 38,
+    height: 38,
     alignItems: 'center',
     justifyContent: 'center',
-    borderWidth: 1,
-    borderColor: '#FFE0B2',
   },
   headerTitles: {
     flex: 1,
   },
   sectionLabel: {
-    letterSpacing: 0.5,
     marginTop: 4,
     fontSize: 11,
   },
@@ -269,27 +261,22 @@ const styles = StyleSheet.create({
   broadcastOption: {
     flexDirection: 'row',
     alignItems: 'center',
-    padding: Spacing.md - 2,
-    borderRadius: 16,
-    borderWidth: 1.5,
-    borderColor: '#E2E8F0',
-    backgroundColor: '#FAFAFA',
-    gap: Spacing.md,
+    paddingVertical: 12,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderBottomColor: '#EFE6D8',
+    gap: Spacing.sm,
   },
   broadcastOptionSelected: {
-    borderColor: '#E67E22',
-    backgroundColor: '#FFF8F0',
+    backgroundColor: 'transparent',
   },
   broadcastIcon: {
-    width: 38,
-    height: 38,
-    borderRadius: 19,
-    backgroundColor: '#FFF5EB',
+    width: 34,
+    height: 34,
     alignItems: 'center',
     justifyContent: 'center',
   },
   broadcastIconSelected: {
-    backgroundColor: '#E67E22',
+    backgroundColor: 'transparent',
   },
   broadcastTextWrap: {
     flex: 1,
@@ -302,14 +289,10 @@ const styles = StyleSheet.create({
   memberItem: {
     alignItems: 'center',
     width: 68,
-    padding: 6,
-    borderRadius: 14,
-    borderWidth: 1.5,
-    borderColor: 'transparent',
+    padding: 4,
   },
   memberItemSelected: {
-    borderColor: '#E67E22',
-    backgroundColor: '#FFF8F0',
+    backgroundColor: 'transparent',
   },
   avatarWrap: {
     position: 'relative',
@@ -327,7 +310,7 @@ const styles = StyleSheet.create({
     width: 46,
     height: 46,
     borderRadius: 23,
-    backgroundColor: '#E8F5E9',
+    backgroundColor: '#E3EFE6',
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -338,35 +321,31 @@ const styles = StyleSheet.create({
     width: 17,
     height: 17,
     borderRadius: 8.5,
-    backgroundColor: '#E67E22',
+    backgroundColor: '#1E4D35',
     alignItems: 'center',
     justifyContent: 'center',
     borderWidth: 1.5,
-    borderColor: '#FFFFFF',
+    borderColor: '#FFFDF9',
   },
   memberName: {
     textAlign: 'center',
   },
   textInput: {
-    backgroundColor: '#F8FAF8',
-    borderRadius: 14,
-    padding: Spacing.md,
+    backgroundColor: 'transparent',
+    borderBottomWidth: 1,
+    borderBottomColor: '#D8CDBC',
+    paddingHorizontal: 2,
+    paddingVertical: 10,
     fontSize: 14,
-    color: Palette.gray[900],
+    color: '#2B2A28',
     minHeight: 64,
     textAlignVertical: 'top',
-    borderWidth: 1,
-    borderColor: '#E2E8F0',
   },
   accountabilityCard: {
     flexDirection: 'row',
     alignItems: 'flex-start',
-    gap: Spacing.sm,
-    backgroundColor: '#EEF6EE',
-    padding: Spacing.sm + 2,
-    borderRadius: 12,
-    borderWidth: 1,
-    borderColor: '#C8E6C9',
+    gap: 6,
+    paddingVertical: 4,
     marginTop: 2,
   },
   accountabilityText: {
@@ -384,8 +363,6 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
     alignItems: 'center',
     justifyContent: 'center',
-    borderRadius: Radius.full,
-    backgroundColor: '#F1F5F9',
   },
   submitBtn: {
     flex: 2,
@@ -394,8 +371,8 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     gap: 6,
     paddingVertical: 12,
-    borderRadius: Radius.full,
-    backgroundColor: '#E67E22',
+    borderRadius: 12,
+    backgroundColor: '#1E4D35',
   },
   btnDisabled: {
     opacity: 0.6,

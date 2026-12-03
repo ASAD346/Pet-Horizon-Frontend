@@ -21,27 +21,27 @@ export function ActiveSwapBanner({ pendingSwaps, onAcceptSwap }: ActiveSwapBanne
           <View style={styles.content}>
             <View style={styles.headerRow}>
               <View style={styles.pillBadge}>
-                <Ionicons name="swap-horizontal" size={13} color="#D84315" />
-                <AppText variant="caption" weight="800" color="#D84315" style={{ fontSize: 11 }}>
-                  SWAP NEEDED
+                <Ionicons name="swap-horizontal" size={13} color="#1E4D35" />
+                <AppText variant="caption" weight="600" color="#1E4D35" style={{ fontSize: 11 }}>
+                  Swap needed
                 </AppText>
               </View>
-              <AppText variant="caption" color={Palette.gray[600]}>
+              <AppText variant="caption" color="#8A8178">
                 {task.timingMode === 'window'
                   ? `${task.window?.startTime} – ${task.window?.endTime}`
                   : task.exactTime}
               </AppText>
             </View>
 
-            <AppText variant="bodySmall" weight="700" color={Palette.gray[900]} style={styles.title}>
+            <AppText variant="bodySmall" weight="600" color="#2B2A28" style={styles.title}>
               {task.activeSwap?.requestedByName || 'Family Member'} requested cover for{' '}
-              <AppText variant="bodySmall" weight="800" color="#184F2E">
+              <AppText variant="bodySmall" weight="700" color="#1E4D35">
                 {task.title || task.category}
               </AppText>
             </AppText>
 
             {task.activeSwap?.note ? (
-              <AppText variant="caption" color={Palette.gray[600]} style={styles.note}>
+              <AppText variant="caption" color="#8A8178" style={styles.note}>
                 “{task.activeSwap.note}”
               </AppText>
             ) : null}
@@ -53,7 +53,7 @@ export function ActiveSwapBanner({ pendingSwaps, onAcceptSwap }: ActiveSwapBanne
                 onPress={() => onAcceptSwap(task)}
               >
                 <Ionicons name="hand-right" size={13} color="#FFFFFF" />
-                <AppText variant="caption" weight="800" color="#FFFFFF">
+                <AppText variant="caption" weight="600" color="#FFFFFF">
                   I Can Cover
                 </AppText>
               </TouchableOpacity>
@@ -72,29 +72,21 @@ const styles = StyleSheet.create({
     gap: Spacing.sm,
   },
   card: {
-    backgroundColor: '#FFF8F0',
-    borderRadius: 16,
-    borderWidth: 1,
-    borderColor: '#FFE0B2',
+    backgroundColor: 'transparent',
     flexDirection: 'row',
     overflow: 'hidden',
-    ...Platform.select({
-      ios: {
-        shadowColor: '#E67E22',
-        shadowOffset: { width: 0, height: 3 },
-        shadowOpacity: 0.1,
-        shadowRadius: 5,
-      },
-      android: { elevation: 2 },
-    }),
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderBottomColor: '#E1D7C7',
+    paddingVertical: 8,
   },
   leftBar: {
-    width: 4,
-    backgroundColor: '#E67E22',
+    width: 3,
+    borderRadius: 2,
+    backgroundColor: '#1E4D35',
   },
   content: {
     flex: 1,
-    padding: Spacing.md - 2,
+    paddingLeft: 10,
     gap: 4,
   },
   headerRow: {
@@ -107,10 +99,6 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 4,
-    backgroundColor: '#FFE0B2',
-    paddingHorizontal: 8,
-    paddingVertical: 2,
-    borderRadius: Radius.full,
   },
   title: {
     lineHeight: 18,
@@ -128,9 +116,9 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 6,
-    backgroundColor: '#E67E22',
+    backgroundColor: '#1E4D35',
     paddingHorizontal: 14,
     paddingVertical: 6,
-    borderRadius: Radius.full,
+    borderRadius: 12,
   },
 });

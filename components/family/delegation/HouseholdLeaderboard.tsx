@@ -23,13 +23,13 @@ export function HouseholdLeaderboard({ stats, familyName = 'Household' }: Househ
       {/* Inspiring Positive Adherence Card */}
       <View style={styles.adherenceBanner}>
         <View style={styles.trophyIconWrap}>
-          <Ionicons name="trophy" size={20} color="#D4A017" />
+          <Ionicons name="trophy-outline" size={18} color="#1E4D35" />
         </View>
         <View style={styles.bannerTextCol}>
-          <AppText variant="bodySmall" weight="800" color="#184F2E">
-            {familyName} Adherence: {adherence}% 🏆
+          <AppText variant="bodySmall" weight="700" color="#2B2A28">
+            {familyName} Adherence: {adherence}%
           </AppText>
-          <AppText variant="caption" color={Palette.gray[600]} style={{ lineHeight: 16 }}>
+          <AppText variant="caption" color="#8A8178" style={{ lineHeight: 16 }}>
             Wonderful team effort keeping your pet cared for and healthy this week!
           </AppText>
         </View>
@@ -38,9 +38,9 @@ export function HouseholdLeaderboard({ stats, familyName = 'Household' }: Househ
       {/* Contribution Table Card */}
       <View style={styles.card}>
         <View style={styles.cardHeader}>
-          <Ionicons name="ribbon-outline" size={15} color="#184F2E" />
-          <AppText variant="caption" weight="800" color="#184F2E" style={styles.headerTitle}>
-            FAMILY ACTIVITY & BADGES
+          <Ionicons name="ribbon-outline" size={14} color="#8A8178" />
+          <AppText variant="caption" weight="600" color="#8A8178" style={styles.headerTitle}>
+            Family activity
           </AppText>
         </View>
 
@@ -55,9 +55,9 @@ export function HouseholdLeaderboard({ stats, familyName = 'Household' }: Househ
             >
               <View style={styles.rankWrap}>
                 {isFirst ? (
-                  <Ionicons name="ribbon" size={20} color="#D4A017" />
+                  <Ionicons name="ribbon" size={18} color="#1E4D35" />
                 ) : (
-                  <AppText variant="caption" weight="800" color={Palette.gray[400]}>
+                  <AppText variant="caption" weight="500" color="#B9AFA2">
                     #{index + 1}
                   </AppText>
                 )}
@@ -69,7 +69,7 @@ export function HouseholdLeaderboard({ stats, familyName = 'Household' }: Househ
                   <Image source={{ uri: media }} style={styles.avatarImg} contentFit="cover" />
                 ) : (
                   <View style={styles.avatarFallback}>
-                    <AppText variant="caption" weight="800" color="#184F2E">
+                    <AppText variant="caption" weight="700" color="#1E4D35">
                       {member.name.charAt(0).toUpperCase()}
                     </AppText>
                   </View>
@@ -78,13 +78,13 @@ export function HouseholdLeaderboard({ stats, familyName = 'Household' }: Househ
 
               {/* Member Details */}
               <View style={styles.memberInfo}>
-                <AppText variant="bodySmall" weight="800" color={Palette.gray[900]}>
+                <AppText variant="bodySmall" weight="700" color="#2B2A28">
                   {member.name}
                 </AppText>
                 <View style={styles.badgeRow}>
                   <View style={styles.badgeChip}>
-                    <AppText variant="caption" weight="700" color="#184F2E" style={{ fontSize: 10 }}>
-                      {member.badge || 'Care Champion 🐾'}
+                    <AppText variant="caption" weight="500" color="#8A8178" style={{ fontSize: 10 }}>
+                      {member.badge || 'Care Champion'}
                     </AppText>
                   </View>
                 </View>
@@ -93,15 +93,15 @@ export function HouseholdLeaderboard({ stats, familyName = 'Household' }: Househ
               {/* Stats */}
               <View style={styles.metricWrap}>
                 {member.minutesWalked > 0 ? (
-                  <AppText variant="bodySmall" weight="800" color="#184F2E">
+                  <AppText variant="bodySmall" weight="700" color="#1E4D35">
                     {member.minutesWalked} mins
                   </AppText>
                 ) : (
-                  <AppText variant="bodySmall" weight="800" color="#184F2E">
+                  <AppText variant="bodySmall" weight="700" color="#1E4D35">
                     {member.totalTasksCount} tasks
                   </AppText>
                 )}
-                <AppText variant="caption" color={Palette.gray[500]} style={{ fontSize: 11 }}>
+                <AppText variant="caption" color="#8A8178" style={{ fontSize: 11 }}>
                   {member.walksCount} walks • {member.feedingsCount} feeds
                 </AppText>
               </View>
@@ -122,67 +122,42 @@ const styles = StyleSheet.create({
   adherenceBanner: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: Spacing.md,
-    backgroundColor: '#FFFDF0',
-    borderWidth: 1,
-    borderColor: '#FFE082',
-    borderRadius: 18,
-    padding: Spacing.md,
+    gap: Spacing.sm,
+    paddingVertical: Spacing.sm,
   },
   trophyIconWrap: {
-    width: 38,
-    height: 38,
-    borderRadius: 19,
-    backgroundColor: '#FFF8E1',
+    width: 32,
+    height: 32,
+    borderRadius: 16,
+    backgroundColor: '#E3EFE6',
     alignItems: 'center',
     justifyContent: 'center',
-    borderWidth: 1,
-    borderColor: '#FFE082',
   },
   bannerTextCol: {
     flex: 1,
     gap: 2,
   },
   card: {
-    backgroundColor: '#FFFFFF',
-    borderRadius: 18,
-    borderWidth: 1,
-    borderColor: '#E2E8F0',
-    overflow: 'hidden',
-    ...Platform.select({
-      ios: {
-        shadowColor: '#2E7D32',
-        shadowOffset: { width: 0, height: 3 },
-        shadowOpacity: 0.05,
-        shadowRadius: 5,
-      },
-      android: { elevation: 2 },
-    }),
+    backgroundColor: 'transparent',
   },
   cardHeader: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 6,
-    paddingHorizontal: Spacing.md,
-    paddingVertical: Spacing.sm + 2,
-    backgroundColor: '#F8FAF8',
-    borderBottomWidth: 1,
-    borderBottomColor: '#EEEEEE',
+    paddingVertical: Spacing.sm,
   },
   headerTitle: {
-    letterSpacing: 0.5,
     fontSize: 11,
   },
   memberRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingHorizontal: Spacing.md,
-    paddingVertical: Spacing.sm + 4,
-    gap: Spacing.md - 2,
+    paddingVertical: Spacing.sm + 2,
+    gap: Spacing.sm,
   },
   rowDivider: {
-    borderBottomWidth: 1,
-    borderBottomColor: '#F5F5F5',
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderBottomColor: '#E1D7C7',
   },
   rankWrap: {
     width: 22,
@@ -202,7 +177,7 @@ const styles = StyleSheet.create({
     width: 36,
     height: 36,
     borderRadius: 18,
-    backgroundColor: '#E8F5E9',
+    backgroundColor: '#E3EFE6',
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -214,10 +189,8 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
   },
   badgeChip: {
-    backgroundColor: '#E8F5E9',
-    paddingHorizontal: 7,
+    paddingHorizontal: 0,
     paddingVertical: 2,
-    borderRadius: Radius.full,
   },
   metricWrap: {
     alignItems: 'flex-end',

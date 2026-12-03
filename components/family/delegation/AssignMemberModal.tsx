@@ -39,13 +39,13 @@ export function AssignMemberModal({
           {/* Header */}
           <View style={styles.header}>
             <View style={styles.iconCircle}>
-              <Ionicons name="person-outline" size={22} color="#184F2E" />
+              <Ionicons name="person-outline" size={20} color="#1E4D35" />
             </View>
             <View style={styles.headerTitles}>
-              <AppText variant="h3" weight="800" color="#184F2E">
+              <AppText variant="h3" weight="700" color="#2B2A28">
                 Assign Caretaker
               </AppText>
-              <AppText variant="caption" color={Palette.gray[600]}>
+              <AppText variant="caption" color="#8A8178">
                 Select who is accountable for “{task.title || task.category}”
               </AppText>
             </View>
@@ -63,18 +63,18 @@ export function AssignMemberModal({
               disabled={assigning}
             >
               <View style={styles.openIconWrap}>
-                <Ionicons name="people-outline" size={20} color="#E67E22" />
+                <Ionicons name="people-outline" size={18} color="#8A8178" />
               </View>
               <View style={styles.memberInfo}>
-                <AppText variant="bodySmall" weight="800" color={Palette.gray[900]}>
+                <AppText variant="bodySmall" weight="600" color="#2B2A28">
                   Open to Family (Unassigned)
                 </AppText>
-                <AppText variant="caption" color={Palette.gray[600]}>
+                <AppText variant="caption" color="#8A8178">
                   Any family member can pick up and complete this chore
                 </AppText>
               </View>
               {!currentAssignedId ? (
-                <Ionicons name="checkmark-circle" size={22} color="#184F2E" />
+                <Ionicons name="checkmark-circle" size={22} color="#1E4D35" />
               ) : null}
             </TouchableOpacity>
 
@@ -99,7 +99,7 @@ export function AssignMemberModal({
                       <Image source={{ uri: media }} style={styles.avatarImg} contentFit="cover" />
                     ) : (
                       <View style={styles.avatarFallback}>
-                        <AppText variant="bodySmall" weight="800" color="#184F2E">
+                        <AppText variant="bodySmall" weight="700" color="#1E4D35">
                           {member.name.charAt(0).toUpperCase()}
                         </AppText>
                       </View>
@@ -108,24 +108,24 @@ export function AssignMemberModal({
 
                   <View style={styles.memberInfo}>
                     <View style={styles.nameRow}>
-                      <AppText variant="bodySmall" weight="800" color={Palette.gray[900]}>
+                      <AppText variant="bodySmall" weight="700" color="#2B2A28">
                         {member.name}
                       </AppText>
                       {member.isOwner ? (
                         <View style={styles.ownerChip}>
-                          <AppText variant="caption" weight="800" color="#184F2E" style={{ fontSize: 10 }}>
+                          <AppText variant="caption" weight="500" color="#8A8178" style={{ fontSize: 10 }}>
                             Owner
                           </AppText>
                         </View>
                       ) : null}
                     </View>
-                    <AppText variant="caption" color={Palette.gray[500]}>
+                    <AppText variant="caption" color="#8A8178">
                       {member.email}
                     </AppText>
                   </View>
 
                   {isSelected ? (
-                    <Ionicons name="checkmark-circle" size={22} color="#184F2E" />
+                    <Ionicons name="checkmark-circle" size={22} color="#1E4D35" />
                   ) : null}
                 </TouchableOpacity>
               );
@@ -133,7 +133,7 @@ export function AssignMemberModal({
           </ScrollView>
 
           <TouchableOpacity style={styles.closeBtn} onPress={onClose} activeOpacity={0.7}>
-            <AppText variant="bodySmall" weight="700" color={Palette.gray[700]}>
+            <AppText variant="bodySmall" weight="500" color="#8A8178">
               Close
             </AppText>
           </TouchableOpacity>
@@ -146,16 +146,16 @@ export function AssignMemberModal({
 const styles = StyleSheet.create({
   backdrop: {
     flex: 1,
-    backgroundColor: 'rgba(26, 43, 78, 0.45)',
+    backgroundColor: 'rgba(20, 35, 28, 0.38)',
     justifyContent: 'flex-end',
   },
   dismissOverlay: {
     flex: 1,
   },
   sheetContainer: {
-    backgroundColor: '#FFFFFF',
-    borderTopLeftRadius: 28,
-    borderTopRightRadius: 28,
+    backgroundColor: '#FFFDF9',
+    borderTopLeftRadius: 22,
+    borderTopRightRadius: 22,
     paddingHorizontal: Spacing.lg,
     paddingTop: Spacing.sm,
     paddingBottom: Platform.OS === 'ios' ? 40 : Spacing.xl,
@@ -166,25 +166,21 @@ const styles = StyleSheet.create({
     width: 40,
     height: 4,
     borderRadius: 2,
-    backgroundColor: '#CBD5E1',
+    backgroundColor: '#E6DCCD',
     alignSelf: 'center',
     marginBottom: Spacing.xs,
   },
   header: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: Spacing.md,
+    gap: Spacing.sm,
     marginBottom: 4,
   },
   iconCircle: {
-    width: 42,
-    height: 42,
-    borderRadius: 21,
-    backgroundColor: '#E8F5E9',
+    width: 38,
+    height: 38,
     alignItems: 'center',
     justifyContent: 'center',
-    borderWidth: 1,
-    borderColor: '#C8E6C9',
   },
   headerTitles: {
     flex: 1,
@@ -196,41 +192,35 @@ const styles = StyleSheet.create({
   memberRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: Spacing.md,
-    padding: Spacing.md - 2,
-    borderRadius: 16,
-    borderWidth: 1.5,
-    borderColor: '#E2E8F0',
-    marginBottom: Spacing.xs + 2,
-    backgroundColor: '#FAFAFA',
+    gap: Spacing.sm,
+    paddingVertical: 12,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderBottomColor: '#EFE6D8',
   },
   memberRowSelected: {
-    borderColor: '#184F2E',
-    backgroundColor: '#EEF6EE',
+    backgroundColor: 'transparent',
   },
   openIconWrap: {
-    width: 38,
-    height: 38,
-    borderRadius: 19,
-    backgroundColor: '#FFF5EB',
+    width: 34,
+    height: 34,
     alignItems: 'center',
     justifyContent: 'center',
   },
   avatarWrap: {
-    width: 38,
-    height: 38,
-    borderRadius: 19,
+    width: 36,
+    height: 36,
+    borderRadius: 18,
     overflow: 'hidden',
   },
   avatarImg: {
-    width: 38,
-    height: 38,
+    width: 36,
+    height: 36,
   },
   avatarFallback: {
-    width: 38,
-    height: 38,
-    borderRadius: 19,
-    backgroundColor: '#E8F5E9',
+    width: 36,
+    height: 36,
+    borderRadius: 18,
+    backgroundColor: '#E3EFE6',
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -243,17 +233,13 @@ const styles = StyleSheet.create({
     gap: 6,
   },
   ownerChip: {
-    backgroundColor: '#E8F5E9',
-    paddingHorizontal: 6,
-    paddingVertical: 1,
-    borderRadius: Radius.full,
+    paddingHorizontal: 0,
+    paddingVertical: 0,
   },
   closeBtn: {
     paddingVertical: 12,
     alignItems: 'center',
     justifyContent: 'center',
-    borderRadius: Radius.full,
-    backgroundColor: '#F1F5F9',
     marginTop: Spacing.xs,
   },
 });

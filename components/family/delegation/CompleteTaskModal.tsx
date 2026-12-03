@@ -64,13 +64,13 @@ export function CompleteTaskModal({
           {/* Header */}
           <View style={styles.header}>
             <View style={styles.iconCircle}>
-              <Ionicons name="checkmark-done" size={24} color="#2E7D32" />
+              <Ionicons name="checkmark-done" size={22} color="#1E4D35" />
             </View>
             <View style={styles.headerTitles}>
-              <AppText variant="h3" weight="800" color="#184F2E">
+              <AppText variant="h3" weight="700" color="#2B2A28">
                 Complete Chore
               </AppText>
-              <AppText variant="caption" color={Palette.gray[600]}>
+              <AppText variant="caption" color="#8A8178">
                 “{task.title || task.category}” for your pet
               </AppText>
             </View>
@@ -78,13 +78,13 @@ export function CompleteTaskModal({
 
           {isWalk ? (
             <View style={styles.walkInputsContainer}>
-              <AppText variant="caption" weight="800" color="#184F2E" style={styles.sectionLabel}>
-                WALK ACTIVITY METRICS
+              <AppText variant="caption" weight="600" color="#8A8178" style={styles.sectionLabel}>
+                Walk activity metrics
               </AppText>
               <View style={styles.walkRow}>
                 <View style={styles.inputBox}>
-                  <AppText variant="caption" color={Palette.gray[600]}>
-                    Duration (Minutes)
+                  <AppText variant="caption" color="#8A8178">
+                    Duration (minutes)
                   </AppText>
                   <TextInput
                     style={styles.numberInput}
@@ -95,8 +95,8 @@ export function CompleteTaskModal({
                 </View>
 
                 <View style={styles.inputBox}>
-                  <AppText variant="caption" color={Palette.gray[600]}>
-                    Distance (Km)
+                  <AppText variant="caption" color="#8A8178">
+                    Distance (km)
                   </AppText>
                   <TextInput
                     style={styles.numberInput}
@@ -110,13 +110,13 @@ export function CompleteTaskModal({
           ) : null}
 
           {/* Notes */}
-          <AppText variant="caption" weight="800" color="#184F2E" style={styles.sectionLabel}>
-            NOTES / OBSERVATIONS (OPTIONAL)
+          <AppText variant="caption" weight="600" color="#8A8178" style={styles.sectionLabel}>
+            Notes / observations (optional)
           </AppText>
           <TextInput
             style={styles.textInput}
             placeholder={isWalk ? "e.g., Milo enjoyed walking near the park!" : "e.g., Ate full breakfast eagerly."}
-            placeholderTextColor={Palette.gray[400]}
+            placeholderTextColor="#B9AFA2"
             value={notes}
             onChangeText={setNotes}
             multiline
@@ -126,7 +126,7 @@ export function CompleteTaskModal({
           {/* Action Buttons */}
           <View style={styles.actionsRow}>
             <TouchableOpacity style={styles.cancelBtn} onPress={onClose} activeOpacity={0.7}>
-              <AppText variant="bodySmall" weight="700" color={Palette.gray[700]}>
+              <AppText variant="bodySmall" weight="500" color="#8A8178">
                 Cancel
               </AppText>
             </TouchableOpacity>
@@ -138,7 +138,7 @@ export function CompleteTaskModal({
               disabled={completing}
             >
               <Ionicons name="checkmark-circle" size={16} color="#FFFFFF" />
-              <AppText variant="bodySmall" weight="800" color="#FFFFFF">
+              <AppText variant="bodySmall" weight="600" color="#FFFFFF">
                 {completing ? 'Recording...' : 'Mark as Done'}
               </AppText>
             </TouchableOpacity>
@@ -152,16 +152,16 @@ export function CompleteTaskModal({
 const styles = StyleSheet.create({
   backdrop: {
     flex: 1,
-    backgroundColor: 'rgba(26, 43, 78, 0.45)',
+    backgroundColor: 'rgba(20, 35, 28, 0.38)',
     justifyContent: 'flex-end',
   },
   dismissOverlay: {
     flex: 1,
   },
   sheetContainer: {
-    backgroundColor: '#FFFFFF',
-    borderTopLeftRadius: 28,
-    borderTopRightRadius: 28,
+    backgroundColor: '#FFFDF9',
+    borderTopLeftRadius: 22,
+    borderTopRightRadius: 22,
     paddingHorizontal: Spacing.lg,
     paddingTop: Spacing.sm,
     paddingBottom: Platform.OS === 'ios' ? 40 : Spacing.xl,
@@ -171,31 +171,26 @@ const styles = StyleSheet.create({
     width: 40,
     height: 4,
     borderRadius: 2,
-    backgroundColor: '#CBD5E1',
+    backgroundColor: '#E6DCCD',
     alignSelf: 'center',
     marginBottom: Spacing.xs,
   },
   header: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: Spacing.md,
+    gap: Spacing.sm,
     marginBottom: 4,
   },
   iconCircle: {
-    width: 42,
-    height: 42,
-    borderRadius: 21,
-    backgroundColor: '#E8F5E9',
+    width: 38,
+    height: 38,
     alignItems: 'center',
     justifyContent: 'center',
-    borderWidth: 1,
-    borderColor: '#C8E6C9',
   },
   headerTitles: {
     flex: 1,
   },
   sectionLabel: {
-    letterSpacing: 0.5,
     marginTop: 4,
     fontSize: 11,
   },
@@ -209,28 +204,26 @@ const styles = StyleSheet.create({
   },
   inputBox: {
     flex: 1,
-    backgroundColor: '#F8FAF8',
-    padding: Spacing.sm + 4,
-    borderRadius: 16,
-    borderWidth: 1,
-    borderColor: '#E2E8F0',
+    paddingVertical: 8,
+    borderBottomWidth: 1,
+    borderBottomColor: '#D8CDBC',
   },
   numberInput: {
     fontSize: 20,
-    fontWeight: '800',
-    color: '#184F2E',
+    fontWeight: '600',
+    color: '#2B2A28',
     marginTop: 2,
   },
   textInput: {
-    backgroundColor: '#F8FAF8',
-    borderRadius: 14,
-    padding: Spacing.md,
+    backgroundColor: 'transparent',
+    borderBottomWidth: 1,
+    borderBottomColor: '#D8CDBC',
+    paddingHorizontal: 2,
+    paddingVertical: 10,
     fontSize: 14,
-    color: Palette.gray[900],
+    color: '#2B2A28',
     minHeight: 64,
     textAlignVertical: 'top',
-    borderWidth: 1,
-    borderColor: '#E2E8F0',
   },
   actionsRow: {
     flexDirection: 'row',
@@ -243,8 +236,6 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
     alignItems: 'center',
     justifyContent: 'center',
-    borderRadius: Radius.full,
-    backgroundColor: '#F1F5F9',
   },
   completeBtn: {
     flex: 2,
@@ -253,8 +244,8 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     gap: 6,
     paddingVertical: 12,
-    borderRadius: Radius.full,
-    backgroundColor: '#2E7D32',
+    borderRadius: 12,
+    backgroundColor: '#1E4D35',
   },
   btnDisabled: {
     opacity: 0.6,

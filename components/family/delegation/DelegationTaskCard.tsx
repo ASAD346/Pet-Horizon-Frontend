@@ -55,23 +55,23 @@ export function DelegationTaskCard({
       <View
         style={[
           styles.leftAccentBar,
-          { backgroundColor: isCompleted ? Palette.success : categoryConfig.color },
+          { backgroundColor: isCompleted ? '#B9AFA2' : '#1E4D35' },
         ]}
       />
 
       <View style={styles.inner}>
         {/* Top Meta Line: Category Badge + Time Window Pill */}
         <View style={styles.topMetaRow}>
-          <View style={[styles.categoryPill, { backgroundColor: categoryConfig.bg }]}>
+          <View style={styles.categoryPill}>
             <Ionicons name={categoryConfig.icon} size={13} color={categoryConfig.color} />
-            <AppText variant="caption" weight="800" color={categoryConfig.color} style={{ fontSize: 11 }}>
+            <AppText variant="caption" weight="600" color="#6B6257" style={{ fontSize: 11 }}>
               {categoryConfig.label}
             </AppText>
           </View>
 
           {/* Time Window Pill */}
           <TouchableOpacity
-            style={[styles.windowPill, isCompleted && styles.windowPillCompleted]}
+            style={styles.windowPill}
             onPress={() => onWindowPress(task)}
             activeOpacity={0.7}
             disabled={isCompleted}
@@ -79,18 +79,18 @@ export function DelegationTaskCard({
             <Ionicons
               name={task.timingMode === 'window' ? 'hourglass-outline' : 'alarm-outline'}
               size={12}
-              color={isCompleted ? Palette.gray[500] : '#B78103'}
+              color="#8A8178"
             />
             <AppText
               variant="caption"
-              weight="700"
-              color={isCompleted ? Palette.gray[600] : '#8D6E63'}
+              weight="500"
+              color="#8A8178"
               style={{ fontSize: 11 }}
             >
               {windowLabel}
             </AppText>
             {!isCompleted ? (
-              <Ionicons name="chevron-down" size={11} color="#B78103" />
+              <Ionicons name="chevron-down" size={11} color="#B9AFA2" />
             ) : null}
           </TouchableOpacity>
         </View>
@@ -98,8 +98,8 @@ export function DelegationTaskCard({
         {/* Task Title */}
         <AppText
           variant="body"
-          weight="800"
-          color={isCompleted ? Palette.gray[500] : Palette.gray[900]}
+          weight="700"
+          color={isCompleted ? '#A39A8E' : '#2B2A28'}
           style={[styles.title, isCompleted && styles.titleCompleted]}
         >
           {task.title || categoryConfig.label}
@@ -128,30 +128,30 @@ export function DelegationTaskCard({
                 </View>
               )
             ) : (
-              <View style={styles.unassignedIcon}>
-                <Ionicons name="person-add" size={11} color="#E67E22" />
+              <View style={[styles.unassignedIcon]}>
+                <Ionicons name="person-add" size={11} color="#8A8178" />
               </View>
             )}
 
             <AppText
               variant="caption"
-              weight="700"
-              color={isAssignedToMe ? '#184F2E' : !isAssigned ? '#B78103' : Palette.gray[800]}
+              weight="600"
+              color={isAssignedToMe ? '#1E4D35' : !isAssigned ? '#8A8178' : '#6B6257'}
               numberOfLines={1}
             >
               {isAssignedToMe ? 'Assigned to You' : task.assignment?.name || 'Open to Family'}
             </AppText>
 
             {!isCompleted ? (
-              <Ionicons name="swap-vertical" size={11} color={Palette.gray[400]} />
+              <Ionicons name="swap-vertical" size={11} color="#B9AFA2" />
             ) : null}
           </TouchableOpacity>
 
           {/* Pending Swap Tag */}
           {task.activeSwap?.isRequested ? (
             <View style={styles.swapRequestedTag}>
-              <Ionicons name="swap-horizontal" size={12} color="#D84315" />
-              <AppText variant="caption" weight="800" color="#D84315" style={{ fontSize: 11 }}>
+              <Ionicons name="swap-horizontal" size={12} color="#8A8178" />
+              <AppText variant="caption" weight="600" color="#8A8178" style={{ fontSize: 11 }}>
                 Swap Requested
               </AppText>
             </View>
@@ -161,8 +161,8 @@ export function DelegationTaskCard({
         {/* Real-time concurrency lock alert */}
         {isLockedByOther ? (
           <View style={styles.lockNotice}>
-            <Ionicons name="hand-right" size={13} color="#E65100" />
-            <AppText variant="caption" weight="700" color="#E65100">
+            <Ionicons name="hand-right" size={13} color="#8A8178" />
+            <AppText variant="caption" weight="500" color="#8A8178">
               {task.inProgressLock?.lockedByName || 'A family member'} is doing this right now
             </AppText>
           </View>
@@ -171,8 +171,8 @@ export function DelegationTaskCard({
         {/* Footer: Completed vs Active actions */}
         {isCompleted ? (
           <View style={styles.completedBanner}>
-            <Ionicons name="checkmark-circle" size={17} color={Palette.success} />
-            <AppText variant="caption" weight="700" color={Palette.success}>
+            <Ionicons name="checkmark-circle" size={17} color="#1E4D35" />
+            <AppText variant="caption" weight="500" color="#8A8178">
               Completed by {task.completion?.performedBy?.name || 'Family Member'}
               {task.completion?.wasCovered ? ' (Covered)' : ''}
             </AppText>
@@ -185,8 +185,8 @@ export function DelegationTaskCard({
                 onPress={() => onSwapPress(task)}
                 activeOpacity={0.7}
               >
-                <Ionicons name="swap-horizontal" size={14} color="#E67E22" />
-                <AppText variant="caption" weight="700" color="#E67E22">
+                <Ionicons name="swap-horizontal" size={14} color="#8A8178" />
+                <AppText variant="caption" weight="500" color="#8A8178">
                   Request Swap
                 </AppText>
               </TouchableOpacity>
@@ -196,8 +196,8 @@ export function DelegationTaskCard({
                 onPress={() => onTakeChorePress(task)}
                 activeOpacity={0.75}
               >
-                <Ionicons name="hand-right-outline" size={13} color="#184F2E" />
-                <AppText variant="caption" weight="800" color="#184F2E">
+                <Ionicons name="hand-right-outline" size={13} color="#1E4D35" />
+                <AppText variant="caption" weight="600" color="#1E4D35">
                   I'll Take This
                 </AppText>
               </TouchableOpacity>
@@ -215,7 +215,7 @@ export function DelegationTaskCard({
               disabled={isLockedByOther}
             >
               <Ionicons name="checkmark" size={14} color="#FFFFFF" />
-              <AppText variant="caption" weight="800" color="#FFFFFF">
+              <AppText variant="caption" weight="600" color="#FFFFFF">
                 Mark Done
               </AppText>
             </TouchableOpacity>
@@ -228,35 +228,25 @@ export function DelegationTaskCard({
 
 const styles = StyleSheet.create({
   card: {
-    backgroundColor: '#FFFFFF',
-    borderRadius: 18,
-    borderWidth: 1,
-    borderColor: '#E2E8F0',
+    backgroundColor: 'transparent',
     flexDirection: 'row',
     overflow: 'hidden',
     marginHorizontal: Spacing.lg,
-    marginBottom: Spacing.sm + 4,
-    ...Platform.select({
-      ios: {
-        shadowColor: '#2E7D32',
-        shadowOffset: { width: 0, height: 3 },
-        shadowOpacity: 0.05,
-        shadowRadius: 6,
-      },
-      android: { elevation: 2 },
-    }),
+    paddingBottom: 8,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderBottomColor: '#E1D7C7',
   },
   cardCompleted: {
-    backgroundColor: '#FAFAFA',
-    borderColor: '#E8E8E8',
-    opacity: 0.88,
+    opacity: 0.75,
   },
   leftAccentBar: {
-    width: 4,
+    width: 3,
+    borderRadius: 2,
   },
   inner: {
     flex: 1,
-    padding: Spacing.md,
+    paddingHorizontal: 10,
+    paddingVertical: 8,
     gap: 8,
   },
   topMetaRow: {
@@ -268,24 +258,11 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 5,
-    paddingHorizontal: 8,
-    paddingVertical: 3,
-    borderRadius: Radius.full,
   },
   windowPill: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 4,
-    backgroundColor: '#FFF8E1',
-    paddingHorizontal: 8,
-    paddingVertical: 3,
-    borderRadius: Radius.full,
-    borderWidth: 1,
-    borderColor: '#FFE082',
-  },
-  windowPillCompleted: {
-    backgroundColor: '#EEEEEE',
-    borderColor: '#E0E0E0',
   },
   title: {
     fontSize: 16,
@@ -303,21 +280,13 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 6,
-    backgroundColor: '#F5F5F5',
-    paddingVertical: 3,
-    paddingRight: 10,
-    paddingLeft: 3,
-    borderRadius: Radius.full,
-    borderWidth: 1,
-    borderColor: '#EEEEEE',
+    paddingVertical: 2,
   },
   assigneeChipMe: {
-    backgroundColor: '#E8F5E9',
-    borderColor: '#C8E6C9',
+    backgroundColor: 'transparent',
   },
   assigneeChipUnassigned: {
-    backgroundColor: '#FFF8F0',
-    borderColor: '#FFE0B2',
+    backgroundColor: 'transparent',
   },
   avatarImg: {
     width: 22,
@@ -328,7 +297,7 @@ const styles = StyleSheet.create({
     width: 22,
     height: 22,
     borderRadius: 11,
-    backgroundColor: '#E8F5E9',
+    backgroundColor: '#E3EFE6',
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -336,7 +305,7 @@ const styles = StyleSheet.create({
     width: 22,
     height: 22,
     borderRadius: 11,
-    backgroundColor: '#FFE0B2',
+    backgroundColor: 'transparent',
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -344,23 +313,12 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 4,
-    backgroundColor: '#FBE9E7',
-    paddingHorizontal: 8,
-    paddingVertical: 3,
-    borderRadius: Radius.full,
-    borderWidth: 0.5,
-    borderColor: '#FFCCBC',
   },
   lockNotice: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 6,
-    backgroundColor: '#FFF3E0',
-    borderWidth: 1,
-    borderColor: '#FFE0B2',
-    paddingHorizontal: 10,
-    paddingVertical: 5,
-    borderRadius: Radius.sm,
+    paddingVertical: 2,
   },
   completedBanner: {
     flexDirection: 'row',
@@ -368,8 +326,8 @@ const styles = StyleSheet.create({
     gap: 6,
     marginTop: 2,
     paddingTop: 8,
-    borderTopWidth: 0.5,
-    borderTopColor: '#EEEEEE',
+    borderTopWidth: StyleSheet.hairlineWidth,
+    borderTopColor: '#EFE6D8',
   },
   actionRow: {
     flexDirection: 'row',
@@ -377,46 +335,33 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     marginTop: 2,
     paddingTop: 8,
-    borderTopWidth: 0.5,
-    borderTopColor: '#EEEEEE',
+    borderTopWidth: StyleSheet.hairlineWidth,
+    borderTopColor: '#EFE6D8',
   },
   requestSwapBtn: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 4,
     paddingVertical: 5,
-    paddingHorizontal: 8,
+    paddingHorizontal: 0,
   },
   takeChoreBtn: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 5,
-    backgroundColor: '#E8F5E9',
     paddingVertical: 6,
-    paddingHorizontal: 12,
-    borderRadius: Radius.full,
-    borderWidth: 1,
-    borderColor: '#C8E6C9',
+    paddingHorizontal: 0,
   },
   markDoneBtn: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 5,
-    backgroundColor: '#2E7D32',
+    backgroundColor: '#1E4D35',
     paddingVertical: 7,
-    paddingHorizontal: 15,
-    borderRadius: Radius.full,
-    ...Platform.select({
-      ios: {
-        shadowColor: '#2E7D32',
-        shadowOffset: { width: 0, height: 2 },
-        shadowOpacity: 0.25,
-        shadowRadius: 3,
-      },
-      android: { elevation: 2 },
-    }),
+    paddingHorizontal: 14,
+    borderRadius: 12,
   },
   markDoneDisabled: {
-    backgroundColor: Palette.gray[400],
+    backgroundColor: '#B9AFA2',
   },
 });
