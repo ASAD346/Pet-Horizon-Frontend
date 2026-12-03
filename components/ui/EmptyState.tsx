@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { ImageSourcePropType, Platform, StyleSheet, TouchableOpacity, View } from 'react-native';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -20,7 +20,7 @@ interface EmptyStateProps {
   mascotSize?: MascotSize;
   title: string;
   description: string;
-  /** Legacy prop support — use buttonLabel instead */
+  /** Legacy prop support â€” use buttonLabel instead */
   actionLabel?: string;
   onActionPress?: () => void;
   buttonLabel?: string;
@@ -50,10 +50,10 @@ export function EmptyState({
   const resolvedPress = onButtonPress ?? onActionPress;
 
   const VARIANT_COLORS: Record<string, { bg: string; text: string; border: string }> = {
-    primary: { bg: '#1E4D35', text: '#FFFFFF', border: '#1E4D35' },
-    success: { bg: '#1E4D35', text: '#FFFFFF', border: '#1E4D35' },
+    primary: { bg: '#1E4D35', text: '#FFFDF9', border: '#1E4D35' },
+    success: { bg: '#1E4D35', text: '#FFFDF9', border: '#1E4D35' },
     secondary: { bg: 'transparent', text: '#8A8178', border: 'transparent' },
-    danger: { bg: '#B4534B', text: '#FFFFFF', border: '#B4534B' },
+    danger: { bg: '#B4534B', text: '#FFFDF9', border: '#B4534B' },
     outline: { bg: 'transparent', text: '#1E4D35', border: '#1E4D35' },
     ghost: { bg: 'transparent', text: '#8A8178', border: 'transparent' },
   };

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import {
   View,
   StyleSheet,
@@ -41,10 +41,10 @@ export function BreedSelector({
     return hasOther ? [...withoutOther, 'Other'] : withoutOther;
   }, [breeds]);
 
-  const placeholder = loading ? 'Loading breeds…' : normalizedBreeds.length ? 'Select breed' : 'No breeds available';
+  const placeholder = loading ? 'Loading breedsâ€¦' : normalizedBreeds.length ? 'Select breed' : 'No breeds available';
   const displayValue = value || placeholder;
 
-  // ── Read-only info card ──────────────────────────────────────
+  // â”€â”€ Read-only info card â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   if (readOnly) {
     return (
       <View style={styles.wrapper}>
@@ -54,7 +54,7 @@ export function BreedSelector({
         </AppText>
         <View style={styles.readOnlyCard}>
           <AppText variant="body" color="#2B2A28" weight="600" style={styles.readOnlyText} numberOfLines={1}>
-            {value || '—'}
+            {value || 'â€”'}
           </AppText>
         </View>
       </View>
@@ -120,7 +120,7 @@ const styles = StyleSheet.create({
     marginBottom: Spacing.xs,
     marginLeft: 4,
   },
-  // ── Editable field ──────────────────────────────────────────
+  // â”€â”€ Editable field â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   field: {
     height: 52,
     backgroundColor: 'transparent',
@@ -154,10 +154,10 @@ const styles = StyleSheet.create({
     marginTop: Spacing.xs,
     marginLeft: 4,
   },
-  // ── Read-only info card ──────────────────────────────────────
+  // â”€â”€ Read-only info card â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   readOnlyCard: {
     height: 52,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: '#FFFDF9',
     borderRadius: 14,
     borderWidth: 1.5,
     borderColor: '#D1FAE5',

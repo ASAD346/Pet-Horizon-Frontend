@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+﻿import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   Modal,
   RefreshControl,
@@ -283,8 +283,8 @@ export function JournalContent({ active = true, onClose }: JournalContentProps) 
           activeOpacity={0.85}
           onPress={() => setCreateVisible(true)}
         >
-          <Ionicons name="add-circle-outline" size={17} color="#FFFFFF" />
-          <AppText variant="caption" weight="800" color="#FFFFFF">
+          <Ionicons name="add-circle-outline" size={17} color="#FFFDF9" />
+          <AppText variant="caption" weight="800" color="#FFFDF9">
             Add Daily Update
           </AppText>
         </TouchableOpacity>
@@ -357,11 +357,11 @@ export function JournalContent({ active = true, onClose }: JournalContentProps) 
             <Image source={{ uri: activePhoto.uri }} style={styles.modalImage} contentFit="contain" />
             <View style={styles.modalOverlay}>
               <TouchableOpacity style={styles.modalCloseButton} onPress={() => setActivePhoto(null)}>
-                <Ionicons name="close" size={24} color="#FFFFFF" />
+                <Ionicons name="close" size={24} color="#FFFDF9" />
               </TouchableOpacity>
               {canAddPhoto && (
                 <TouchableOpacity style={styles.modalDeleteButton} onPress={() => handleDeletePhoto(activePhoto)}>
-                  <Ionicons name="trash-outline" size={22} color="#FFFFFF" />
+                  <Ionicons name="trash-outline" size={22} color="#FFFDF9" />
                 </TouchableOpacity>
               )}
             </View>

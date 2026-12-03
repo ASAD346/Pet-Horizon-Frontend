@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { View, StyleSheet, TouchableOpacity, Platform } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
@@ -51,16 +51,16 @@ export function ScreenHeader({
         >
           <Ionicons
             name="chevron-back"
-            size={16} // Align with size 16 from ProfileScreenHeader
-            color="#0E3821"
+            size={16}
+            color={isBranded ? '#FFFDF9' : '#1E4D35'}
           />
         </TouchableOpacity>
       ) : null}
 
       <AppText
         variant="h3"
-        weight="800"
-        color={isBranded ? '#FFFFFF' : Colors.text}
+        weight="700"
+        color={isBranded ? '#FFFDF9' : '#2B2A28'}
         style={styles.title}
         numberOfLines={1}
       >
@@ -76,7 +76,7 @@ export function ScreenHeader({
           <AppText
             variant="body"
             weight="800"
-            color={rightDisabled ? Colors.textLight : Colors.primary}
+            color={rightDisabled ? '#B9AFA2' : isBranded ? '#FFFDF9' : '#1E4D35'}
           >
             {rightLabel}
           </AppText>
@@ -96,7 +96,7 @@ export function ScreenHeader({
   if (isBranded) {
     return (
       <LinearGradient
-        colors={['#2E7D32', '#1B5E20'] as const}
+        colors={['#1E4D35', '#1E4D35'] as const}
         start={{ x: 0, y: 0 }}
         end={{ x: 1, y: 1 }}
         style={[
@@ -132,11 +132,10 @@ const styles = StyleSheet.create({
   },
   branded: {},
   white: {
-    backgroundColor: Colors.surface,
+    backgroundColor: '#EDF2EA',
   },
   whiteBorder: {
-    borderBottomWidth: 1,
-    borderColor: Colors.border,
+    backgroundColor: '#EDF2EA',
   },
   row: {
     flexDirection: 'row',
@@ -148,16 +147,10 @@ const styles = StyleSheet.create({
     width: 30,
     height: 30,
     borderRadius: 15,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: 'rgba(255,255,255,0.16)',
     alignItems: 'center',
     justifyContent: 'center',
     marginLeft: -Spacing.xs,
-    borderWidth: 1,
-    borderColor: '#E2EBE2',
-    ...Platform.select({
-      ios: { shadowColor: '#0E3821', shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.05, shadowRadius: 4 },
-      android: { elevation: 2 },
-    }),
   },
   title: {
     flex: 1,

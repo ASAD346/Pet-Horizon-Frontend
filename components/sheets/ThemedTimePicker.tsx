@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
+﻿import React, { useState, useEffect, useMemo } from 'react';
 import {
   View,
   StyleSheet,
@@ -194,7 +194,7 @@ export function ThemedTimePicker({
                 <AppText
                   variant="caption"
                   weight="800"
-                  color={selectedPeriod === 'AM' ? '#FFFFFF' : '#64748B'}
+                  color={selectedPeriod === 'AM' ? '#FFFDF9' : '#64748B'}
                 >
                   AM
                 </AppText>
@@ -213,7 +213,7 @@ export function ThemedTimePicker({
                 <AppText
                   variant="caption"
                   weight="800"
-                  color={selectedPeriod === 'PM' ? '#FFFFFF' : '#64748B'}
+                  color={selectedPeriod === 'PM' ? '#FFFDF9' : '#64748B'}
                 >
                   PM
                 </AppText>
@@ -326,7 +326,7 @@ export function ThemedTimePicker({
                       <AppText
                         variant="body"
                         weight={isSelected ? '800' : '600'}
-                        color={isSelected ? '#FFFFFF' : '#1E293B'}
+                        color={isSelected ? '#FFFDF9' : '#1E293B'}
                       >
                         {h}
                       </AppText>
@@ -357,7 +357,7 @@ export function ThemedTimePicker({
                         <AppText
                           variant="body"
                           weight={isSelected ? '800' : '600'}
-                          color={isSelected ? '#FFFFFF' : '#1E293B'}
+                          color={isSelected ? '#FFFDF9' : '#1E293B'}
                         >
                           {mStr}
                         </AppText>
@@ -430,8 +430,8 @@ export function ThemedTimePicker({
               onPress={handleConfirm}
               activeOpacity={0.85}
             >
-              <Ionicons name="checkmark-circle-outline" size={18} color="#FFFFFF" style={{ marginRight: 6 }} />
-              <AppText variant="body" weight="800" color="#FFFFFF">
+              <Ionicons name="checkmark-circle-outline" size={18} color="#FFFDF9" style={{ marginRight: 6 }} />
+              <AppText variant="body" weight="800" color="#FFFDF9">
                 Confirm Time
               </AppText>
             </TouchableOpacity>
@@ -449,7 +449,7 @@ const styles = StyleSheet.create({
     justifyContent: 'flex-end',
   },
   sheet: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: '#FFFDF9',
     borderTopLeftRadius: 30,
     borderTopRightRadius: 30,
     paddingTop: Spacing.xs,
@@ -489,7 +489,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
     paddingVertical: 4,
     borderRadius: 12,
-    backgroundColor: '#F8FAFC',
+    backgroundColor: '#F6F1E7',
     borderWidth: 1.5,
     borderColor: '#E2E8F0',
   },
@@ -527,7 +527,7 @@ const styles = StyleSheet.create({
   presetChip: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#F8FAFC',
+    backgroundColor: '#F6F1E7',
     paddingHorizontal: 12,
     paddingVertical: 6,
     borderRadius: 14,
@@ -570,7 +570,7 @@ const styles = StyleSheet.create({
     width: 52,
     height: 42,
     borderRadius: 12,
-    backgroundColor: '#F8FAFC',
+    backgroundColor: '#F6F1E7',
     borderWidth: 1,
     borderColor: '#E2E8F0',
     justifyContent: 'center',
@@ -596,7 +596,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 4,
     paddingTop: 6,
     borderTopWidth: 1,
-    borderTopColor: '#F8FAFC',
+    borderTopColor: '#F6F1E7',
   },
   stepperControls: {
     flexDirection: 'row',

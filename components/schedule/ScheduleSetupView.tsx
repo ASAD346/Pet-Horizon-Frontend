@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useRef, useState, useMemo } from 'react';
+﻿import React, { useCallback, useEffect, useRef, useState, useMemo } from 'react';
 import {
   View,
   ScrollView,
@@ -267,7 +267,7 @@ function ScheduleEntriesSkeleton() {
           style={{
             flexDirection: 'row',
             alignItems: 'center',
-            backgroundColor: '#FFFFFF',
+            backgroundColor: '#FFFDF9',
             borderRadius: Radius.lg,
             padding: 12,
             borderWidth: 1,
@@ -287,7 +287,7 @@ function ScheduleEntriesSkeleton() {
   );
 }
 
-// ── Animated expandable chip ─────────────────────────────────────────────
+// â”€â”€ Animated expandable chip â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 interface AnimatedChipProps {
   label: string;
   icon: React.ComponentProps<typeof MaterialCommunityIcons>['name'];
@@ -532,7 +532,7 @@ export function ScheduleSetupView({
       }
     }
 
-    // Optimistic UI update — apply toggle immediately
+    // Optimistic UI update â€” apply toggle immediately
     setSections((prev) => ({
       ...prev,
       [key]: { ...prev[key], enabled },
@@ -647,7 +647,7 @@ export function ScheduleSetupView({
 
     setDeletingId(remoteId);
 
-    // Optimistic UI removal — immediately hide the entry before the API call
+    // Optimistic UI removal â€” immediately hide the entry before the API call
     const removedEntryId = entry.id;
     console.log('[handleDeleteEntry] Optimistically removing entry ID:', removedEntryId);
     setSections((prev) => {
@@ -982,7 +982,7 @@ export function ScheduleSetupView({
           }}
           activeOpacity={0.85}
         >
-          <Ionicons name="add" size={28} color="#FFFFFF" />
+          <Ionicons name="add" size={28} color="#FFFDF9" />
         </TouchableOpacity>
       )}
 
@@ -1270,7 +1270,7 @@ const styles = StyleSheet.create({
     justifyContent: 'flex-end',
   },
   modalContent: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: '#FFFDF9',
     borderTopLeftRadius: 24,
     borderTopRightRadius: 24,
     paddingHorizontal: Spacing.lg,

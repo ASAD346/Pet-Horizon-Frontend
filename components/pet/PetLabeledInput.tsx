@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import {
   View,
   TextInput,
@@ -27,7 +27,7 @@ export function PetLabeledInput({ label, value, onChangeText, placeholder, keybo
         </AppText>
         <View style={styles.readOnlyCard}>
           <AppText variant="body" color="#2B2A28" weight="600" style={styles.readOnlyText}>
-            {value || '—'}
+            {value || 'â€”'}
           </AppText>
         </View>
       </View>
@@ -69,7 +69,7 @@ const styles = StyleSheet.create({
     marginBottom: Spacing.xs,
     marginLeft: 4,
   },
-  // ── Editable input ───────────────────────────────────────────
+  // â”€â”€ Editable input â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   inputContainer: {
     height: 52,
     backgroundColor: 'transparent',
@@ -94,10 +94,10 @@ const styles = StyleSheet.create({
     fontWeight: '600',
     paddingVertical: 0,
   },
-  // ── Read-only info card ──────────────────────────────────────
+  // â”€â”€ Read-only info card â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   readOnlyCard: {
     height: 52,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: '#FFFDF9',
     borderRadius: 14,
     borderWidth: 1.5,
     borderColor: '#D1FAE5',

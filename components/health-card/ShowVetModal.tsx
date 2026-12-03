@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+﻿import React, { useMemo } from 'react';
 import {
   Modal,
   View,
@@ -33,7 +33,7 @@ export function ShowVetModal({ visible, onClose, pet, timeline }: ShowVetModalPr
   const displayAge = useMemo(() => {
     if (pet.birthday) {
       const formatted = formatPetAge(pet.birthday);
-      if (formatted && formatted !== '—' && formatted !== 'Not set') {
+      if (formatted && formatted !== 'â€”' && formatted !== 'Not set') {
         return formatted;
       }
     }
@@ -74,10 +74,10 @@ export function ShowVetModal({ visible, onClose, pet, timeline }: ShowVetModalPr
           <View style={styles.header}>
             <View style={styles.headerTitleGroup}>
               <View style={styles.medicalSymbolCircle}>
-                <MaterialCommunityIcons name="stethoscope" size={20} color="#0E3821" />
+                <MaterialCommunityIcons name="stethoscope" size={20} color="#2B2A28" />
               </View>
               <View style={{ marginLeft: 10 }}>
-                <AppText variant="h3" weight="800" color="#0E3821" style={styles.headerTitle}>
+                <AppText variant="h3" weight="800" color="#2B2A28" style={styles.headerTitle}>
                   Veterinary Summary
                 </AppText>
                 <AppText variant="caption" color="#64748B">
@@ -92,7 +92,7 @@ export function ShowVetModal({ visible, onClose, pet, timeline }: ShowVetModalPr
               hitSlop={12}
               accessibilityLabel="Close summary"
             >
-              <Ionicons name="close" size={18} color="#0E3821" />
+              <Ionicons name="close" size={18} color="#2B2A28" />
             </TouchableOpacity>
           </View>
 
@@ -109,14 +109,14 @@ export function ShowVetModal({ visible, onClose, pet, timeline }: ShowVetModalPr
                   <Image source={{ uri: imageUrl }} style={styles.patientAvatar} contentFit="cover" />
                 ) : (
                   <View style={styles.patientAvatarFallback}>
-                    <MaterialCommunityIcons name="paw" size={28} color="#2E7D32" />
+                    <MaterialCommunityIcons name="paw" size={28} color="#1E4D35" />
                   </View>
                 )}
               </View>
 
               <View style={styles.patientDetails}>
                 <View style={styles.patientNameRow}>
-                  <AppText variant="h3" weight="800" color="#0E3821">
+                  <AppText variant="h3" weight="800" color="#2B2A28">
                     {pet.name}
                   </AppText>
                   <View style={styles.canineTag}>
@@ -134,7 +134,7 @@ export function ShowVetModal({ visible, onClose, pet, timeline }: ShowVetModalPr
                 <View style={styles.patientVitalsBar}>
                   <View style={styles.patientVitalItem}>
                     <AppText variant="caption" color="#64748B">Age:</AppText>
-                    <AppText variant="caption" weight="800" color="#0E3821" style={{ marginLeft: 3 }}>
+                    <AppText variant="caption" weight="800" color="#2B2A28" style={{ marginLeft: 3 }}>
                       {displayAge}
                     </AppText>
                   </View>
@@ -143,7 +143,7 @@ export function ShowVetModal({ visible, onClose, pet, timeline }: ShowVetModalPr
 
                   <View style={styles.patientVitalItem}>
                     <AppText variant="caption" color="#64748B">Weight:</AppText>
-                    <AppText variant="caption" weight="800" color="#0E3821" style={{ marginLeft: 3 }}>
+                    <AppText variant="caption" weight="800" color="#2B2A28" style={{ marginLeft: 3 }}>
                       {displayWeight}
                     </AppText>
                   </View>
@@ -152,8 +152,8 @@ export function ShowVetModal({ visible, onClose, pet, timeline }: ShowVetModalPr
 
                   <View style={styles.patientVitalItem}>
                     <AppText variant="caption" color="#64748B">Sex:</AppText>
-                    <AppText variant="caption" weight="800" color="#0E3821" style={{ marginLeft: 3 }}>
-                      {pet.gender ? pet.gender.charAt(0).toUpperCase() + pet.gender.slice(1) : '—'}
+                    <AppText variant="caption" weight="800" color="#2B2A28" style={{ marginLeft: 3 }}>
+                      {pet.gender ? pet.gender.charAt(0).toUpperCase() + pet.gender.slice(1) : 'â€”'}
                     </AppText>
                   </View>
                 </View>
@@ -177,7 +177,7 @@ export function ShowVetModal({ visible, onClose, pet, timeline }: ShowVetModalPr
                   <AppText
                     variant="bodySmall"
                     weight="800"
-                    color={pet.allergies ? '#D32F2F' : '#2E7D32'}
+                    color={pet.allergies ? '#D32F2F' : '#1E4D35'}
                     style={{ flex: 1 }}
                   >
                     {pet.allergies || 'No known allergies reported'}
@@ -189,7 +189,7 @@ export function ShowVetModal({ visible, onClose, pet, timeline }: ShowVetModalPr
                     <AppText variant="caption" weight="700" color="#475569" style={{ width: 110 }}>
                       Blood Group:
                     </AppText>
-                    <AppText variant="bodySmall" weight="800" color="#0E3821" style={{ flex: 1 }}>
+                    <AppText variant="bodySmall" weight="800" color="#2B2A28" style={{ flex: 1 }}>
                       {pet.bloodGroup}
                     </AppText>
                   </View>
@@ -216,7 +216,7 @@ export function ShowVetModal({ visible, onClose, pet, timeline }: ShowVetModalPr
                   PRIMARY CARE PROVIDER
                 </AppText>
               </View>
-              <AppText variant="bodySmall" weight="700" color="#0E3821">
+              <AppText variant="bodySmall" weight="700" color="#2B2A28">
                 {pet.vetClinic || 'No specific veterinary clinic registered on record'}
               </AppText>
             </View>
@@ -232,7 +232,7 @@ export function ShowVetModal({ visible, onClose, pet, timeline }: ShowVetModalPr
 
               <View style={styles.emergencyRow}>
                 <View style={{ flex: 1 }}>
-                  <AppText variant="bodySmall" weight="800" color="#0E3821">
+                  <AppText variant="bodySmall" weight="800" color="#2B2A28">
                     {pet.emergencyContact || 'No emergency contact saved'}
                   </AppText>
                   <AppText variant="caption" color="#64748B">
@@ -247,8 +247,8 @@ export function ShowVetModal({ visible, onClose, pet, timeline }: ShowVetModalPr
                     activeOpacity={0.8}
                     accessibilityLabel="Call emergency contact"
                   >
-                    <Ionicons name="call" size={14} color="#FFFFFF" />
-                    <AppText variant="caption" weight="800" color="#FFFFFF">
+                    <Ionicons name="call" size={14} color="#FFFDF9" />
+                    <AppText variant="caption" weight="800" color="#FFFDF9">
                       Call Now
                     </AppText>
                   </TouchableOpacity>
@@ -273,7 +273,7 @@ export function ShowVetModal({ visible, onClose, pet, timeline }: ShowVetModalPr
                 activeMeds.map((med, idx) => (
                   <View key={med.id || idx} style={styles.recordRow}>
                     <View style={styles.recordHeader}>
-                      <AppText variant="bodySmall" weight="800" color="#0E3821">
+                      <AppText variant="bodySmall" weight="800" color="#2B2A28">
                         {med.title}
                       </AppText>
                       <View style={styles.activePill}>
@@ -316,7 +316,7 @@ export function ShowVetModal({ visible, onClose, pet, timeline }: ShowVetModalPr
                   return (
                     <View key={v.id || idx} style={styles.recordRow}>
                       <View style={styles.recordHeader}>
-                        <AppText variant="bodySmall" weight="800" color="#0E3821">
+                        <AppText variant="bodySmall" weight="800" color="#2B2A28">
                           {v.title}
                         </AppText>
                         <View style={[styles.statusTag, isDone ? styles.statusDone : styles.statusDue]}>
@@ -392,7 +392,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: Spacing.lg,
     paddingTop: 8,
     paddingBottom: 12,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: '#FFFDF9',
   },
   headerTitleGroup: {
     flexDirection: 'row',
@@ -429,7 +429,7 @@ const styles = StyleSheet.create({
   patientCard: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#FFFFFF',
+    backgroundColor: '#FFFDF9',
     borderRadius: Radius.xl,
     padding: Spacing.md,
     borderWidth: 1,
@@ -510,7 +510,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   sectionCard: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: '#FFFDF9',
     borderRadius: Radius.xl,
     padding: Spacing.md,
     borderWidth: 1,

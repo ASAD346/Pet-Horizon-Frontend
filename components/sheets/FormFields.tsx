@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { View, TouchableOpacity, TextInput, Switch, StyleSheet } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { AppText } from '@/components/ui/AppText';
@@ -248,7 +248,7 @@ const styles = StyleSheet.create({
     borderRadius: Radius.md - 2,
   },
   segmentButtonActive: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: '#FFFDF9',
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 1 },
     shadowOpacity: 0.12,

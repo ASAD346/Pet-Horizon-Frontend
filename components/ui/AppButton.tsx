@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import {
   TouchableOpacity,
   StyleSheet,
@@ -206,9 +206,9 @@ const styles = StyleSheet.create({
 });
 
 // ---------------------------------------------------------------------------
-// CustomButton — Tier-aware, unified design-system button
-// Automatically switches between Free (solid #5CB35D) and Premium (deep
-// emerald gradient #0A2419 → #1A5C35) based on the user's premiumStatus.
+// CustomButton â€” Tier-aware, unified design-system button
+// Automatically switches between Free (solid #1E4D35) and Premium (deep
+// emerald gradient #0A2419 â†’ #1A5C35) based on the user's premiumStatus.
 // Zero gold, zero mustard. Only GREEN. Always.
 // ---------------------------------------------------------------------------
 
@@ -225,7 +225,7 @@ export interface CustomButtonProps {
   accessibilityLabel?: string;
 }
 
-// ── Tier color constants ────────────────────────────────────────────────────
+// â”€â”€ Tier color constants â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 /** Free tier: solid brand green */
 const FREE_GREEN = '#1E4D35';
 /** Premium tier: same deep green, no tier split */
@@ -344,16 +344,16 @@ export function CustomButton({
     );
   }
 
-  // ── variant === 'primary' ─────────────────────────────────────────────────
+  // â”€â”€ variant === 'primary' â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   const innerContent = isBusy ? (
-    <ActivityIndicator size="small" color="#FFFFFF" />
+    <ActivityIndicator size="small" color="#FFFDF9" />
   ) : (
     <View style={customStyles.innerRow}>
       {icon}
       <AppText
         variant="body"
         weight="800"
-        color="#FFFFFF"
+        color="#FFFDF9"
         style={[customStyles.label, textStyle]}
         numberOfLines={1}
         ellipsizeMode="tail"

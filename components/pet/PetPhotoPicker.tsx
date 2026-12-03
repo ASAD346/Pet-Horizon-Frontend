@@ -1,4 +1,4 @@
-import React, { useCallback, useState } from 'react';
+﻿import React, { useCallback, useState } from 'react';
 import { View, StyleSheet, TouchableOpacity, Alert, Platform } from 'react-native';
 import { Image } from 'expo-image';
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
@@ -20,7 +20,7 @@ export function PetPhotoPicker({ imageUri, onImageChange, readOnly }: PetPhotoPi
   const applyPickedUri = useCallback(
     (uri: string) => {
       onImageChange?.(uri);
-      log.ok('AddPet', 'Photo selected', { uri: uri.slice(0, 48) + '…' });
+      log.ok('AddPet', 'Photo selected', { uri: uri.slice(0, 48) + 'â€¦' });
     },
     [onImageChange],
   );
@@ -109,7 +109,7 @@ export function PetPhotoPicker({ imageUri, onImageChange, readOnly }: PetPhotoPi
     setModalVisible(true);
   }, [imageUri, onImageChange, pickFromLibrary]);
 
-  // ── Read-only: plain avatar circle, no upload badge ──────────
+  // â”€â”€ Read-only: plain avatar circle, no upload badge â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   if (readOnly) {
     return (
       <View style={styles.wrapper}>
@@ -137,12 +137,12 @@ export function PetPhotoPicker({ imageUri, onImageChange, readOnly }: PetPhotoPi
           ) : (
             <View style={styles.placeholderContainer}>
               <MaterialCommunityIcons name="paw" size={38} color="#81C784" />
-              <Ionicons name="camera" size={16} color="#2E7D32" style={styles.placeholderCamera} />
+              <Ionicons name="camera" size={16} color="#1E4D35" style={styles.placeholderCamera} />
             </View>
           )}
         </TouchableOpacity>
         <TouchableOpacity style={styles.addBadge} onPress={handlePress} activeOpacity={0.9}>
-          <Ionicons name={imageUri ? 'pencil' : 'add'} size={12} color="#FFFFFF" />
+          <Ionicons name={imageUri ? 'pencil' : 'add'} size={12} color="#FFFDF9" />
         </TouchableOpacity>
       </View>
 
@@ -175,7 +175,7 @@ const styles = StyleSheet.create({
     height: 96,
     borderRadius: 48,
     borderWidth: 3,
-    borderColor: '#FFFFFF',
+    borderColor: '#FFFDF9',
     backgroundColor: '#EFE7DA',
     alignItems: 'center',
     justifyContent: 'center',
@@ -222,7 +222,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     borderWidth: 2,
-    borderColor: '#FFFFFF',
+    borderColor: '#FFFDF9',
   },
   placeholderContainer: {
     alignItems: 'center',

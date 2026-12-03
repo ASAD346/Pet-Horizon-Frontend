@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
+﻿import React, { useState, useEffect, useMemo } from 'react';
 import {
   View,
   StyleSheet,
@@ -318,7 +318,7 @@ export function ThemedDatePicker({
                           <AppText
                             variant="bodySmall"
                             weight={isSelected ? '800' : '600'}
-                            color={isSelected ? '#FFFFFF' : '#334155'}
+                            color={isSelected ? '#FFFDF9' : '#334155'}
                           >
                             {m}
                           </AppText>
@@ -425,7 +425,7 @@ export function ThemedDatePicker({
                           weight={isSelected || isToday ? '800' : isCurrentMonth ? '600' : '400'}
                           color={
                             isSelected
-                              ? '#FFFFFF'
+                              ? '#FFFDF9'
                               : isDisabled
                               ? '#CBD5E1'
                               : !isCurrentMonth
@@ -471,8 +471,8 @@ export function ThemedDatePicker({
               }}
               activeOpacity={0.85}
             >
-              <Ionicons name="checkmark-circle-outline" size={18} color="#FFFFFF" style={{ marginRight: 6 }} />
-              <AppText variant="body" weight="800" color="#FFFFFF">
+              <Ionicons name="checkmark-circle-outline" size={18} color="#FFFDF9" style={{ marginRight: 6 }} />
+              <AppText variant="body" weight="800" color="#FFFDF9">
                 Confirm Date
               </AppText>
             </TouchableOpacity>
@@ -490,7 +490,7 @@ const styles = StyleSheet.create({
     justifyContent: 'flex-end',
   },
   sheet: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: '#FFFDF9',
     borderTopLeftRadius: 30,
     borderTopRightRadius: 30,
     paddingTop: Spacing.xs,
@@ -542,7 +542,7 @@ const styles = StyleSheet.create({
   monthYearSelector: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#F8FAFC',
+    backgroundColor: '#F6F1E7',
     paddingHorizontal: 14,
     paddingVertical: 8,
     borderRadius: 12,
@@ -571,7 +571,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     paddingVertical: 8,
     borderBottomWidth: 1,
-    borderBottomColor: '#F8FAFC',
+    borderBottomColor: '#F6F1E7',
   },
   weekdayCell: {
     flex: 1,
@@ -618,13 +618,13 @@ const styles = StyleSheet.create({
     width: 4,
     height: 4,
     borderRadius: 2,
-    backgroundColor: '#2E7D32',
+    backgroundColor: '#1E4D35',
   },
   yearMonthPickerContainer: {
     height: 270,
     flexDirection: 'row',
     marginVertical: 10,
-    backgroundColor: '#F8FAFC',
+    backgroundColor: '#F6F1E7',
     borderRadius: 16,
     padding: 12,
     borderWidth: 1,
@@ -650,7 +650,7 @@ const styles = StyleSheet.create({
   monthChip: {
     width: '46%',
     paddingVertical: 8,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: '#FFFDF9',
     borderRadius: 10,
     alignItems: 'center',
     borderWidth: 1,

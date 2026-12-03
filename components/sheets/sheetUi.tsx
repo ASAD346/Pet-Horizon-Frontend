@@ -1,8 +1,8 @@
-import React from 'react';
+﻿import React from 'react';
 import { AppText } from '../ui/AppText';
 
 export const SheetColors = {
-  sheetBg: '#FFFFFF',
+  sheetBg: '#FFFDF9',
   overlay: 'rgba(0,0,0,0.45)',
   label: '#9E9E9E',
   chipBg: '#F3F3F3',

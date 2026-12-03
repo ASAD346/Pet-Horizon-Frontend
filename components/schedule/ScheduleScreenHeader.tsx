@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { View, StyleSheet } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { AppText } from '../ui/AppText';
@@ -34,7 +34,7 @@ export function ScheduleScreenHeader({
     >
       <View style={styles.row}>
         <View style={styles.textBlock}>
-          <AppText style={styles.title} weight="700" color="#FFFFFF">
+          <AppText style={styles.title} weight="700" color="#FFFDF9">
             Care Schedules
           </AppText>
           <AppText style={styles.subtitle} weight="500" color="rgba(255,255,255,0.72)">

@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { View, StyleSheet, TouchableOpacity, Platform } from 'react-native';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { AppText } from '@/components/ui/AppText';
@@ -32,7 +32,7 @@ export function ScheduleFooter({ loading, disabled, onSave, onSkip }: ScheduleFo
         isLoading={loading}
         disabled={disabled || loading}
         icon={
-          <MaterialCommunityIcons name="paw" size={20} color="#FFFFFF" />
+          <MaterialCommunityIcons name="paw" size={20} color="#FFFDF9" />
         }
       />
       {onSkip ? (

@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { View, StyleSheet, TouchableOpacity, ActivityIndicator } from 'react-native';
 import { Image } from 'expo-image';
 import { Ionicons } from '@expo/vector-icons';
@@ -32,7 +32,7 @@ export function TodaysPhotosSection({
   uploading = false,
   onAddPhoto,
   onPhotoPress,
-  themeColor = '#2E7D32',
+  themeColor = '#1E4D35',
   isPremium = false,
   maxPhotos,
 }: TodaysPhotosSectionProps) {
@@ -66,8 +66,8 @@ export function TodaysPhotosSection({
             onPress={onAddPhoto}
             disabled={uploading}
           >
-            <Ionicons name="camera" size={16} color="#FFFFFF" style={styles.btnIcon} />
-            <AppText variant="caption" weight="700" color="#FFFFFF">
+            <Ionicons name="camera" size={16} color="#FFFDF9" style={styles.btnIcon} />
+            <AppText variant="caption" weight="700" color="#FFFDF9">
               Add Photo
             </AppText>
           </TouchableOpacity>
@@ -145,14 +145,14 @@ export function TodaysPhotosSection({
                 <Ionicons name="camera" size={28} color={themeColor} />
               </View>
               <AppText variant="body" weight="700" color={JournalTheme.text} style={styles.emptyTitle}>
-                Add Today’s Photo
+                Add Todayâ€™s Photo
               </AppText>
               <AppText variant="caption" color={JournalTheme.textMuted} style={styles.emptySubtitle}>
                 Capture or select a memory from your gallery
               </AppText>
               <View style={[styles.emptyActionPill, { backgroundColor: themeColor }]}>
-                <Ionicons name="add" size={16} color="#FFFFFF" />
-                <AppText variant="caption" weight="700" color="#FFFFFF">
+                <Ionicons name="add" size={16} color="#FFFDF9" />
+                <AppText variant="caption" weight="700" color="#FFFDF9">
                   Upload Photo
                 </AppText>
               </View>
@@ -243,7 +243,7 @@ const styles = StyleSheet.create({
     borderRadius: Radius.md,
     borderWidth: 1.5,
     borderColor: '#CBD5E1',
-    backgroundColor: '#F8FAFC',
+    backgroundColor: '#F6F1E7',
     alignItems: 'center',
     justifyContent: 'center',
     padding: Spacing.xs,
@@ -259,7 +259,7 @@ const styles = StyleSheet.create({
     borderRadius: Radius.md,
     borderWidth: 1.5,
     borderStyle: 'dashed',
-    backgroundColor: '#F8FAFC',
+    backgroundColor: '#F6F1E7',
     alignItems: 'center',
     justifyContent: 'center',
     padding: Spacing.xs,
@@ -280,7 +280,7 @@ const styles = StyleSheet.create({
     width: '100%',
     minHeight: 140,
     borderRadius: Radius.lg,
-    backgroundColor: '#F8FAFC',
+    backgroundColor: '#F6F1E7',
     alignItems: 'center',
     justifyContent: 'center',
     paddingVertical: Spacing.lg,

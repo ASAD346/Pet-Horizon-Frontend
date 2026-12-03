@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { View, StyleSheet, TextInput, TouchableOpacity, Platform } from 'react-native';
 import { AppText } from '../ui/AppText';
 import { Palette, Radius, Spacing } from '../../constants/theme';
@@ -17,9 +17,9 @@ interface WeightInputProps {
 export function WeightInput({ value, unit, onValueChange, onUnitChange, readOnly, required }: WeightInputProps) {
   const [isFocused, setIsFocused] = useState(false);
 
-  // ── Read-only info card: show "10 kg" as a single line ──────
+  // â”€â”€ Read-only info card: show "10 kg" as a single line â”€â”€â”€â”€â”€â”€
   if (readOnly) {
-    const displayWeight = value ? `${value} ${unit.toUpperCase()}` : '—';
+    const displayWeight = value ? `${value} ${unit.toUpperCase()}` : 'â€”';
     return (
       <View style={styles.wrapper}>
         <AppText variant="bodySmall" weight="700" color="#2B2A28" style={styles.label}>
@@ -115,7 +115,7 @@ const styles = StyleSheet.create({
     marginBottom: Spacing.xs,
     marginLeft: 4,
   },
-  // ── Editable row ────────────────────────────────────────────
+  // â”€â”€ Editable row â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   row: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -161,10 +161,10 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   unitBtnActive: {},
-  // ── Read-only info card ──────────────────────────────────────
+  // â”€â”€ Read-only info card â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   readOnlyCard: {
     height: 52,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: '#FFFDF9',
     borderRadius: 14,
     borderWidth: 1.5,
     borderColor: '#E4DACA',

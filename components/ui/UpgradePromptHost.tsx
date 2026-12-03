@@ -1,4 +1,4 @@
-import React, { useCallback, useMemo } from 'react';
+﻿import React, { useCallback, useMemo } from 'react';
 import { StyleSheet, View, Animated, Pressable } from 'react-native';
 import { router, type Href } from 'expo-router';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
@@ -101,10 +101,10 @@ export function UpgradePromptHost() {
         >
           <Pressable style={styles.innerPressable} onPress={(e) => e.stopPropagation()}>
             <View style={styles.iconCircle}>
-              <MaterialCommunityIcons name="crown" size={32} color="#D4A017" />
+              <MaterialCommunityIcons name="crown" size={32} color="#D8C8A8" />
             </View>
 
-            <AppText variant="h3" weight="800" color="#1A2B4E" style={styles.title}>
+            <AppText variant="h3" weight="800" color="#2B2A28" style={styles.title}>
               {title}
             </AppText>
 
@@ -144,7 +144,7 @@ const styles = StyleSheet.create({
   card: {
     width: '100%',
     maxWidth: 348,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: '#FFFDF9',
     borderRadius: Radius.xl,
     paddingHorizontal: Spacing.lg,
     paddingTop: Spacing.xl,
@@ -192,10 +192,10 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   upgradeBtn: {
-    backgroundColor: '#184F2E',
+    backgroundColor: '#1E4D35',
   },
   upgradeBtnText: {
-    color: '#FFFFFF',
+    color: '#FFFDF9',
     fontWeight: '800',
   },
 });

@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { ScrollView, StyleSheet, TouchableOpacity, View } from 'react-native';
 import { AppText } from '../ui/AppText';
 import { JournalTheme, Radius, Spacing } from '../../constants/theme';
@@ -60,7 +60,7 @@ export function JournalDateStrip({
               <AppText
                 variant="body"
                 weight="700"
-                color={selected ? '#FFFFFF' : '#2B2A28'}
+                color={selected ? '#FFFDF9' : '#2B2A28'}
                 style={styles.dateNum}
               >
                 {item.date}

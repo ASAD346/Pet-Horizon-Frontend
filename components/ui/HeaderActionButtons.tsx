@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { View, StyleSheet, TouchableOpacity, Platform } from 'react-native';
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { AppText } from './AppText';
@@ -34,10 +34,10 @@ export function HeaderActionButtons({
   const btnStyle = plain ? styles.iconBtnPlain : dark ? styles.iconBtnDark : styles.iconBtnLight;
   const iconColor = plain
     ? dark
-      ? '#FFFFFF'
+      ? '#FFFDF9'
       : '#3B352F'
     : dark
-      ? '#FFFFFF'
+      ? '#FFFDF9'
       : HomeTheme.text;
 
   // Solid glyphs read better on the deep-green header than thin outlines.
@@ -155,7 +155,7 @@ const styles = StyleSheet.create({
   },
   // Light mode: white card with border
   iconBtnLight: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: '#FFFDF9',
     borderWidth: 1.5,
     borderColor: '#EFEFEF',
     ...Platform.select({

@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { Pressable, StyleSheet, View, Animated } from 'react-native';
 import { SafeModal } from './SafeModal';
 import { AppButton } from './AppButton';
@@ -38,7 +38,7 @@ export function AppConfirmModal({
           iconColor: '#B4534B',
           iconBg: '#F7E7E4',
           btnBg: '#B4534B',
-          btnText: '#FFFFFF',
+          btnText: '#FFFDF9',
         };
       case 'warning':
         return {
@@ -46,7 +46,7 @@ export function AppConfirmModal({
           iconColor: '#8A8178',
           iconBg: '#F3EDE2',
           btnBg: '#1E4D35',
-          btnText: '#FFFFFF',
+          btnText: '#FFFDF9',
         };
       case 'success':
         return {
@@ -54,7 +54,7 @@ export function AppConfirmModal({
           iconColor: '#1E4D35',
           iconBg: '#E3EFE6',
           btnBg: '#1E4D35',
-          btnText: '#FFFFFF',
+          btnText: '#FFFDF9',
         };
       case 'primary':
       default:
@@ -63,7 +63,7 @@ export function AppConfirmModal({
           iconColor: '#1E4D35',
           iconBg: '#E3EFE6',
           btnBg: '#1E4D35',
-          btnText: '#FFFFFF',
+          btnText: '#FFFDF9',
         };
     }
   };

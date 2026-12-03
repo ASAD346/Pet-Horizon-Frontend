@@ -1,4 +1,4 @@
-import { AppText } from '@/components/ui/AppText';
+﻿import { AppText } from '@/components/ui/AppText';
 import { Radius, Spacing } from '@/constants/theme';
 import { resolveMediaUrl } from '@/lib/mediaUrl';
 import type { HealthCardPet, HealthCardSummaryStats } from '@/services/pets/healthCardApi';
@@ -26,7 +26,7 @@ export function HealthPassportCard({
   const displayAge = useMemo(() => {
     if (pet.birthday) {
       const formatted = formatPetAge(pet.birthday);
-      if (formatted && formatted !== '—' && formatted !== 'Not set') {
+      if (formatted && formatted !== 'â€”' && formatted !== 'Not set') {
         return formatted;
       }
     }
@@ -73,7 +73,7 @@ export function HealthPassportCard({
             {pet.name}
           </AppText>
           <AppText variant="caption" weight="600" color="#8A8178" style={styles.breedText}>
-            {pet.breed ? `${pet.breed} • ${displaySpecies}` : displaySpecies}
+            {pet.breed ? `${pet.breed} â€¢ ${displaySpecies}` : displaySpecies}
           </AppText>
         </View>
 
@@ -148,7 +148,7 @@ export function HealthPassportCard({
             <Ionicons
               name={pet.allergies ? 'alert-circle' : 'shield-checkmark-outline'}
               size={15}
-              color={pet.allergies ? '#D32F2F' : '#2E7D32'}
+              color={pet.allergies ? '#D32F2F' : '#1E4D35'}
             />
           </View>
           <View style={styles.rowContent}>

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import {
   Modal,
   View,
@@ -105,10 +105,10 @@ export function EditVitalsModal({
                 hitSlop={12}
                 accessibilityLabel="Close sheet"
               >
-                <Ionicons name="close" size={18} color="#0E3821" />
+                <Ionicons name="close" size={18} color="#2B2A28" />
               </TouchableOpacity>
 
-              <AppText variant="h3" weight="800" color="#0E3821" style={styles.headerTitle}>
+              <AppText variant="h3" weight="800" color="#2B2A28" style={styles.headerTitle}>
                 Edit Medical Details
               </AppText>
 
@@ -119,9 +119,9 @@ export function EditVitalsModal({
                 accessibilityLabel="Save medical details"
               >
                 {saving ? (
-                  <ActivityIndicator size="small" color="#FFFFFF" />
+                  <ActivityIndicator size="small" color="#FFFDF9" />
                 ) : (
-                  <AppText variant="bodySmall" weight="800" color="#FFFFFF">
+                  <AppText variant="bodySmall" weight="800" color="#FFFDF9">
                     Save
                   </AppText>
                 )}
@@ -212,7 +212,7 @@ export function EditVitalsModal({
               {/* Medical Notes Field */}
               <View style={styles.fieldGroup}>
                 <View style={styles.labelRow}>
-                  <MaterialCommunityIcons name="clipboard-text-outline" size={16} color="#0E3821" />
+                  <MaterialCommunityIcons name="clipboard-text-outline" size={16} color="#2B2A28" />
                   <AppText variant="caption" weight="800" color="#1E293B" style={styles.fieldLabel}>
                     ADDITIONAL MEDICAL / DIETARY NOTES
                   </AppText>
@@ -245,7 +245,7 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(0, 0, 0, 0.48)',
   },
   sheet: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: '#FFFDF9',
     borderTopLeftRadius: 28,
     borderTopRightRadius: 28,
     maxHeight: '88%',
@@ -294,7 +294,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   saveBtn: {
-    backgroundColor: '#2E7D32',
+    backgroundColor: '#1E4D35',
     paddingHorizontal: Spacing.md,
     paddingVertical: 7,
     borderRadius: Radius.full,
@@ -333,7 +333,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: Spacing.md,
     paddingVertical: 12,
     fontSize: 14,
-    color: '#0E3821',
+    color: '#2B2A28',
   },
   textArea: {
     minHeight: 76,

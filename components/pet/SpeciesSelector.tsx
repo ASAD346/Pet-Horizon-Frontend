@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import {
   View,
   StyleSheet,
@@ -68,7 +68,7 @@ export function SpeciesSelector({
     onChange(species);
   };
 
-  // ── Read-only: show only the selected species as a status badge ───────────
+  // â”€â”€ Read-only: show only the selected species as a status badge â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   if (readOnly) {
     const theme = getSpeciesTheme(value);
     return (
@@ -97,7 +97,7 @@ export function SpeciesSelector({
             </View>
           ) : (
             <AppText variant="bodySmall" color={Palette.gray[500]}>
-              —
+              â€”
             </AppText>
           )}
         </View>
@@ -271,7 +271,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     zIndex: 10,
     borderWidth: 1.5,
-    borderColor: '#FFFFFF',
+    borderColor: '#FFFDF9',
   },
   iconWrapper: {
     width: 40,
@@ -290,7 +290,7 @@ const styles = StyleSheet.create({
     marginTop: Spacing.xs,
     marginLeft: 4,
   },
-  // ── Read-only single-badge ────────────────────────────────────
+  // â”€â”€ Read-only single-badge â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   readOnlyRow: {
     flexDirection: 'row',
     paddingVertical: 2,

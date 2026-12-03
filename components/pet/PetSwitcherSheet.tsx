@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import {
   ActivityIndicator,
   Modal,
@@ -132,8 +132,8 @@ export function PetSwitcherSheet({
               <View style={styles.actionBlock}>
                 {onAddPet ? (
                   <TouchableOpacity style={styles.addBtn} onPress={onAddPet}>
-                    <Ionicons name="add" size={20} color="#FFFFFF" />
-                    <AppText variant="body" weight="700" color="#FFFFFF">
+                    <Ionicons name="add" size={20} color="#FFFDF9" />
+                    <AppText variant="body" weight="700" color="#FFFDF9">
                       Add Another Pet
                     </AppText>
                   </TouchableOpacity>

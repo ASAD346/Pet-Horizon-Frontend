@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+﻿import React, { useEffect, useState } from 'react';
 import { StyleSheet, View, TouchableOpacity } from 'react-native';
 import { FormSheetShell, FormTextInput } from '@/components/sheets';
 import { AppText } from '@/components/ui/AppText';
@@ -101,7 +101,7 @@ export function JournalEntryCreateSheet({
                 style={[styles.chip, active && styles.chipActive]}
                 activeOpacity={0.8}
               >
-                <AppText variant="caption" weight="700" color={active ? '#FFFFFF' : '#475569'}>
+                <AppText variant="caption" weight="700" color={active ? '#FFFDF9' : '#475569'}>
                   {option.label}
                 </AppText>
               </TouchableOpacity>
@@ -135,12 +135,12 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
     paddingVertical: 7,
     borderRadius: 999,
-    backgroundColor: '#F8FAFC',
+    backgroundColor: '#F6F1E7',
     borderWidth: 1,
     borderColor: '#E2E8F0',
   },
   chipActive: {
-    backgroundColor: '#2E7D32',
-    borderColor: '#2E7D32',
+    backgroundColor: '#1E4D35',
+    borderColor: '#1E4D35',
   },
 });

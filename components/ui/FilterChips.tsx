@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+﻿import React, { useRef } from 'react';
 import {
   ScrollView,
   TouchableOpacity,
@@ -26,7 +26,7 @@ export function FilterChips<T extends string = string>({
   chips,
   selected,
   onChange,
-  accentColor = '#2E7D32',
+  accentColor = '#1E4D35',
   accentBg = '#E8F5E9',
 }: FilterChipsProps<T>) {
   return (

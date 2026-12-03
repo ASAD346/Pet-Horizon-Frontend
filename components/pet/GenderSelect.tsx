@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import {
   View,
   StyleSheet,
@@ -33,7 +33,7 @@ export function GenderSelect({ value, onChange, readOnly, required }: GenderSele
         </AppText>
         <View style={styles.readOnlyCard}>
           <AppText variant="body" color="#2B2A28" weight="600" style={styles.readOnlyText}>
-            {value || '—'}
+            {value || 'â€”'}
           </AppText>
         </View>
       </View>
@@ -96,7 +96,7 @@ const styles = StyleSheet.create({
     marginBottom: Spacing.xs,
     marginLeft: 4,
   },
-  // ── Editable field ──────────────────────────────────────────
+  // â”€â”€ Editable field â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   field: {
     height: 52,
     backgroundColor: 'transparent',
@@ -140,10 +140,10 @@ const styles = StyleSheet.create({
   optionActive: {
     backgroundColor: 'rgba(30, 77, 53, 0.08)',
   },
-  // ── Read-only info card ──────────────────────────────────────
+  // â”€â”€ Read-only info card â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   readOnlyCard: {
     height: 52,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: '#FFFDF9',
     borderRadius: 14,
     borderWidth: 1.5,
     borderColor: '#D1FAE5',

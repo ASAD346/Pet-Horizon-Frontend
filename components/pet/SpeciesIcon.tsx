@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { View, StyleProp, ViewStyle, StyleSheet } from 'react-native';
 import Svg, {
   Path,
@@ -198,9 +198,9 @@ export const SpeciesIcon: React.FC<SpeciesIconProps> = ({
             />
             {/* Eyes */}
             <Circle cx="18" cy="20" r="2.2" fill="#1C1917" />
-            <Circle cx="18.8" cy="19.2" r="0.8" fill="#FFFFFF" />
+            <Circle cx="18.8" cy="19.2" r="0.8" fill="#FFFDF9" />
             <Circle cx="30" cy="20" r="2.2" fill="#1C1917" />
-            <Circle cx="30.8" cy="19.2" r="0.8" fill="#FFFFFF" />
+            <Circle cx="30.8" cy="19.2" r="0.8" fill="#FFFDF9" />
             {/* Eyebrow dots */}
             <Circle cx="18" cy="15.5" r="1.3" fill="#FDE68A" />
             <Circle cx="30" cy="15.5" r="1.3" fill="#FDE68A" />
@@ -235,9 +235,9 @@ export const SpeciesIcon: React.FC<SpeciesIconProps> = ({
             />
             {/* Eyes */}
             <Ellipse cx="17.5" cy="23.5" rx="2.8" ry="3.2" fill="#1E1B4B" />
-            <Circle cx="16.7" cy="22.2" r="1" fill="#FFFFFF" />
+            <Circle cx="16.7" cy="22.2" r="1" fill="#FFFDF9" />
             <Ellipse cx="30.5" cy="23.5" rx="2.8" ry="3.2" fill="#1E1B4B" />
-            <Circle cx="29.7" cy="22.2" r="1" fill="#FFFFFF" />
+            <Circle cx="29.7" cy="22.2" r="1" fill="#FFFDF9" />
             {/* Nose */}
             <Path d="M 22.5 28 L 25.5 28 L 24 30 Z" fill="#EC4899" />
             {/* Mouth */}
@@ -287,7 +287,7 @@ export const SpeciesIcon: React.FC<SpeciesIconProps> = ({
             <Path d="M 33 21 L 42 24.5 L 33 28 Z" fill="url(#beakGrad)" />
             {/* Eye */}
             <Circle cx="29" cy="20" r="3" fill="#0F172A" />
-            <Circle cx="30" cy="19" r="1" fill="#FFFFFF" />
+            <Circle cx="30" cy="19" r="1" fill="#FFFDF9" />
             {/* Cheek blush */}
             <Circle cx="26" cy="26" r="2.8" fill="#FDA4AF" opacity={0.6} />
           </Svg>
@@ -323,18 +323,18 @@ export const SpeciesIcon: React.FC<SpeciesIconProps> = ({
             {/* Head */}
             <Ellipse cx="24" cy="29" rx="14" ry="12" fill="#FBCFE8" />
             {/* Cheeks / Muzzle */}
-            <Ellipse cx="24" cy="33" rx="8" ry="5.5" fill="#FFFFFF" />
+            <Ellipse cx="24" cy="33" rx="8" ry="5.5" fill="#FFFDF9" />
             {/* Eyes */}
             <Circle cx="17.5" cy="27.5" r="2.5" fill="#4A044E" />
-            <Circle cx="18.3" cy="26.7" r="0.9" fill="#FFFFFF" />
+            <Circle cx="18.3" cy="26.7" r="0.9" fill="#FFFDF9" />
             <Circle cx="30.5" cy="27.5" r="2.5" fill="#4A044E" />
-            <Circle cx="31.3" cy="26.7" r="0.9" fill="#FFFFFF" />
+            <Circle cx="31.3" cy="26.7" r="0.9" fill="#FFFDF9" />
             {/* Pink Nose */}
             <Path d="M 22.5 31.5 L 25.5 31.5 L 24 33 Z" fill="#DB2777" />
             {/* Buck Teeth */}
             <Path
               d="M 22.8 34.5 H 25.2 V 36.5 H 22.8 Z"
-              fill="#FFFFFF"
+              fill="#FFFDF9"
               stroke="#DB2777"
               strokeWidth="0.8"
             />
@@ -375,9 +375,9 @@ export const SpeciesIcon: React.FC<SpeciesIconProps> = ({
             />
             {/* Eyes */}
             <Circle cx="18" cy="22" r="2.5" fill="#1C1917" />
-            <Circle cx="18.8" cy="21.2" r="0.9" fill="#FFFFFF" />
+            <Circle cx="18.8" cy="21.2" r="0.9" fill="#FFFDF9" />
             <Circle cx="30" cy="22" r="2.5" fill="#1C1917" />
-            <Circle cx="30.8" cy="21.2" r="0.9" fill="#FFFFFF" />
+            <Circle cx="30.8" cy="21.2" r="0.9" fill="#FFFDF9" />
             {/* Nose & Smile */}
             <Circle cx="24" cy="26" r="1.5" fill="#EA580C" />
             <Path
@@ -434,7 +434,7 @@ export const SpeciesIcon: React.FC<SpeciesIconProps> = ({
             />
             {/* Shiny Eye */}
             <Circle cx="35.5" cy="22" r="3.2" fill="#042F2E" />
-            <Circle cx="36.5" cy="21" r="1" fill="#FFFFFF" />
+            <Circle cx="36.5" cy="21" r="1" fill="#FFFDF9" />
             {/* Bubbles */}
             <Circle cx="43" cy="14" r="2" fill="#99F6E4" opacity={0.8} />
             <Circle cx="45" cy="9" r="1.3" fill="#99F6E4" opacity={0.8} />
@@ -480,7 +480,7 @@ export const SpeciesIcon: React.FC<SpeciesIconProps> = ({
             {/* Big Expressive Eye */}
             <Circle cx="33.5" cy="23" r="4.8" fill="#10B981" />
             <Circle cx="34" cy="23" r="2.8" fill="#064E3B" />
-            <Circle cx="35" cy="22" r="0.9" fill="#FFFFFF" />
+            <Circle cx="35" cy="22" r="0.9" fill="#FFFDF9" />
             {/* Spots */}
             <Circle cx="21" cy="23" r="1.4" fill="#047857" opacity={0.6} />
             <Circle cx="26" cy="24" r="1.6" fill="#047857" opacity={0.6} />
