@@ -162,16 +162,16 @@ function PetCardItem({
         <View style={styles.topRightBadges}>
           {isOwner ? (
             <View style={styles.ownerRoleBadge}>
-              <Ionicons name="shield-checkmark" size={10} color="#166534" />
-              <AppText variant="caption" weight="800" color="#166534" style={styles.roleBadgeText}>
-                OWNER
+              <Ionicons name="shield-checkmark" size={10} color="#8A8178" />
+              <AppText variant="caption" weight="500" color="#8A8178" style={styles.roleBadgeText}>
+                Owner
               </AppText>
             </View>
           ) : (
             <View style={styles.sharedRoleBadge}>
-              <Ionicons name="people" size={10} color="#0369A1" />
-              <AppText variant="caption" weight="800" color="#0369A1" style={styles.roleBadgeText}>
-                MEMBER
+              <Ionicons name="people" size={10} color="#8A8178" />
+              <AppText variant="caption" weight="500" color="#8A8178" style={styles.roleBadgeText}>
+                Member
               </AppText>
             </View>
           )}
@@ -193,7 +193,7 @@ function PetCardItem({
                 source={{ uri: resolvedUri }}
                 style={[
                   styles.avatar,
-                  { borderColor: isActive ? '#2E7D32' : '#E2E8F0' },
+                  { borderColor: isActive ? '#1E4D35' : 'transparent' },
                 ]}
                 contentFit="cover"
                 cachePolicy="disk"
@@ -205,10 +205,10 @@ function PetCardItem({
                 style={[
                   styles.avatar,
                   styles.placeholderAvatar,
-                  { borderColor: isActive ? '#2E7D32' : '#E2E8F0' },
+                  { borderColor: isActive ? '#1E4D35' : 'transparent' },
                 ]}
               >
-                <MaterialCommunityIcons name="paw" size={28} color="#2E7D32" />
+                <MaterialCommunityIcons name="paw" size={26} color="#1E4D35" />
               </View>
             )}
           </View>
@@ -218,8 +218,8 @@ function PetCardItem({
             <View style={styles.nameHeaderRow}>
               <AppText
                 variant="h3"
-                weight="800"
-                color="#0F172A"
+                weight="700"
+                color="#2B2A28"
                 numberOfLines={1}
                 style={styles.petNameText}
               >
@@ -227,7 +227,7 @@ function PetCardItem({
               </AppText>
             </View>
 
-            <AppText variant="bodySmall" color="#64748B" numberOfLines={1} style={styles.speciesBreedText}>
+            <AppText variant="bodySmall" color="#8A8178" numberOfLines={1} style={styles.speciesBreedText}>
               {pet.species ? pet.species.charAt(0).toUpperCase() + pet.species.slice(1).toLowerCase() : 'Pet'}
               {pet.breed ? ` • ${pet.breed}` : ''}
             </AppText>
@@ -291,8 +291,8 @@ function PetCardItem({
                   <ActivityIndicator size="small" color="#2E7D32" />
                 ) : (
                   <>
-                    <Ionicons name="swap-horizontal" size={14} color="#2E7D32" />
-                    <AppText variant="caption" weight="800" color="#2E7D32">
+                    <Ionicons name="swap-horizontal" size={14} color="#1E4D35" />
+                    <AppText variant="caption" weight="600" color="#1E4D35">
                       Set as Active
                     </AppText>
                   </>
@@ -300,8 +300,8 @@ function PetCardItem({
               </TouchableOpacity>
             ) : (
               <View style={styles.activeStatusHint}>
-                <Ionicons name="checkmark-circle" size={16} color="#2E7D32" />
-                <AppText variant="caption" weight="700" color="#2E7D32">
+                <Ionicons name="checkmark-circle" size={16} color="#1E4D35" />
+                <AppText variant="caption" weight="600" color="#1E4D35">
                   Currently Selected
                 </AppText>
               </View>
@@ -316,8 +316,8 @@ function PetCardItem({
               hitSlop={6}
               activeOpacity={0.75}
             >
-              <Ionicons name="create-outline" size={14} color="#334155" />
-              <AppText variant="caption" weight="700" color="#334155" style={{ marginLeft: 4 }}>
+              <Ionicons name="create-outline" size={14} color="#8A8178" />
+              <AppText variant="caption" weight="500" color="#8A8178" style={{ marginLeft: 4 }}>
                 Edit
               </AppText>
             </TouchableOpacity>
@@ -513,32 +513,20 @@ export default function ManagePetsScreen() {
       >
         {/* Hero Banner: Register New Companion */}
         <LinearGradient
-          colors={['#1B5E20', '#2E7D32', '#388E3C']}
+          colors={['#1E4D35', '#1E4D35']}
           start={{ x: 0, y: 0 }}
           end={{ x: 1, y: 1 }}
           style={styles.heroCard}
         >
-          {/* Subtle Background Rings */}
-          <View style={styles.heroRing1} />
-          <View style={styles.heroRing2} />
-          <MaterialCommunityIcons
-            name="paw"
-            size={76}
-            color="rgba(255, 255, 255, 0.08)"
-            style={styles.heroWatermark}
-          />
-
           <View style={styles.heroContent}>
             <View style={styles.heroTextContainer}>
-              <View style={styles.heroTag}>
-                <AppText variant="caption" weight="800" color="#E8F5E9" style={styles.heroTagText}>
-                  {isPremium ? 'PREMIUM UNLIMITED' : `${pets.length} OF 1 PET REGISTERED`}
-                </AppText>
-              </View>
-              <AppText variant="h3" weight="800" color="#FFFFFF" style={styles.heroTitle}>
+              <AppText variant="caption" weight="500" color="rgba(255,255,255,0.62)" style={styles.heroTagText}>
+                {isPremium ? 'Premium unlimited' : `${pets.length} of 1 pet registered`}
+              </AppText>
+              <AppText variant="h3" weight="700" color="#FFFFFF" style={styles.heroTitle}>
                 Register New Pet
               </AppText>
-              <AppText variant="caption" color="rgba(255, 255, 255, 0.82)" style={styles.heroSubtitle}>
+              <AppText variant="caption" color="rgba(255, 255, 255, 0.72)" style={styles.heroSubtitle}>
                 Add companions to track health logs, schedules & expenses.
               </AppText>
             </View>
@@ -549,8 +537,8 @@ export default function ManagePetsScreen() {
               onPress={handleAddPet}
               activeOpacity={0.85}
             >
-              <Ionicons name="add" size={18} color="#1B5E20" />
-              <AppText variant="bodySmall" weight="800" color="#1B5E20">
+              <Ionicons name="add" size={18} color="#1E4D35" />
+              <AppText variant="bodySmall" weight="600" color="#1E4D35">
                 Add Pet
               </AppText>
             </TouchableOpacity>
@@ -559,10 +547,10 @@ export default function ManagePetsScreen() {
 
         {/* Section Header */}
         <View style={styles.sectionHeaderRow}>
-          <AppText variant="caption" weight="800" color="#475569" style={styles.sectionTitle}>
-            YOUR PETS ({pets.length})
+          <AppText variant="caption" weight="600" color="#8A8178" style={styles.sectionTitle}>
+            Your pets ({pets.length})
           </AppText>
-          <AppText variant="caption" color="#64748B">
+          <AppText variant="caption" color="#B9AFA2">
             Tap a pet to switch profile
           </AppText>
         </View>
@@ -571,19 +559,19 @@ export default function ManagePetsScreen() {
         {loading && pets.length === 0 ? (
           <View style={styles.loadingContainer}>
             <ActivityIndicator size="large" color={ProfileTheme.green} />
-            <AppText variant="bodySmall" color="#64748B" style={{ marginTop: Spacing.sm }}>
+            <AppText variant="bodySmall" color="#8A8178" style={{ marginTop: Spacing.sm }}>
               Loading your pets...
             </AppText>
           </View>
         ) : pets.length === 0 ? (
           <View style={styles.emptyContainer}>
             <View style={styles.emptyIconCircle}>
-              <MaterialCommunityIcons name="paw" size={36} color="#5CB35D" />
+              <MaterialCommunityIcons name="paw" size={32} color="#1E4D35" />
             </View>
-            <AppText variant="h3" weight="800" color="#0E3821" style={styles.emptyTitle}>
+            <AppText variant="h3" weight="700" color="#2B2A28" style={styles.emptyTitle}>
               No Pets Registered
             </AppText>
-            <AppText variant="bodySmall" color="#64748B" style={styles.emptyText}>
+            <AppText variant="bodySmall" color="#8A8178" style={styles.emptyText}>
               Add your first pet companion to unlock health records, meal schedules, and smart tracking.
             </AppText>
             <CustomButton
@@ -639,45 +627,20 @@ const styles = StyleSheet.create({
     paddingTop: Spacing.sm,
   },
   heroCard: {
-    borderRadius: Radius.lg,
+    borderRadius: 18,
     padding: Spacing.lg,
     position: 'relative',
     overflow: 'hidden',
     marginBottom: Spacing.lg,
-    ...Platform.select({
-      ios: {
-        shadowColor: '#1B5E20',
-        shadowOffset: { width: 0, height: 4 },
-        shadowOpacity: 0.15,
-        shadowRadius: 10,
-      },
-      android: {
-        elevation: 4,
-      },
-    }),
   },
   heroRing1: {
-    position: 'absolute',
-    top: -40,
-    right: -40,
-    width: 140,
-    height: 140,
-    borderRadius: 70,
-    backgroundColor: 'rgba(255, 255, 255, 0.08)',
+    display: 'none',
   },
   heroRing2: {
-    position: 'absolute',
-    bottom: -50,
-    left: -30,
-    width: 120,
-    height: 120,
-    borderRadius: 60,
-    backgroundColor: 'rgba(255, 255, 255, 0.05)',
+    display: 'none',
   },
   heroWatermark: {
-    position: 'absolute',
-    right: 12,
-    bottom: -4,
+    display: 'none',
   },
   heroContent: {
     flexDirection: 'row',
@@ -690,16 +653,11 @@ const styles = StyleSheet.create({
     paddingRight: Spacing.md,
   },
   heroTag: {
-    alignSelf: 'flex-start',
-    backgroundColor: 'rgba(255, 255, 255, 0.18)',
-    paddingHorizontal: 8,
-    paddingVertical: 2.5,
-    borderRadius: 6,
-    marginBottom: 6,
+    display: 'none',
   },
   heroTagText: {
-    fontSize: 9.5,
-    letterSpacing: 0.5,
+    fontSize: 10,
+    marginBottom: 6,
   },
   heroTitle: {
     fontSize: 20,
@@ -711,22 +669,11 @@ const styles = StyleSheet.create({
   heroAddBtn: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#FFFFFF',
+    backgroundColor: '#FFFDF9',
     paddingHorizontal: 14,
     paddingVertical: 9,
-    borderRadius: 8,
+    borderRadius: 12,
     gap: 4,
-    ...Platform.select({
-      ios: {
-        shadowColor: '#000',
-        shadowOffset: { width: 0, height: 2 },
-        shadowOpacity: 0.1,
-        shadowRadius: 4,
-      },
-      android: {
-        elevation: 2,
-      },
-    }),
   },
   sectionHeaderRow: {
     flexDirection: 'row',
@@ -736,7 +683,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: Spacing.xs,
   },
   sectionTitle: {
-    letterSpacing: 0.8,
+    fontSize: 12,
   },
   loadingContainer: {
     paddingVertical: Spacing.xxl,
@@ -744,19 +691,16 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   emptyContainer: {
-    backgroundColor: '#FFFFFF',
-    borderRadius: Radius.lg,
+    backgroundColor: 'transparent',
     padding: Spacing.xl,
     alignItems: 'center',
     marginTop: Spacing.sm,
-    borderWidth: 1,
-    borderColor: '#E2E8F0',
   },
   emptyIconCircle: {
-    width: 68,
-    height: 68,
-    borderRadius: 34,
-    backgroundColor: '#E8F5E9',
+    width: 60,
+    height: 60,
+    borderRadius: 30,
+    backgroundColor: '#E3EFE6',
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: Spacing.md,
@@ -774,39 +718,23 @@ const styles = StyleSheet.create({
     borderRadius: 8,
   },
   petsList: {
-    gap: Spacing.md,
+    gap: 0,
   },
   petCardWrapper: {
     width: '100%',
-    borderRadius: Radius.lg,
+    borderRadius: 0,
     backgroundColor: 'transparent',
   },
   petCard: {
-    backgroundColor: '#FFFFFF',
-    borderRadius: Radius.lg,
-    padding: Spacing.md,
+    backgroundColor: 'transparent',
+    paddingVertical: Spacing.sm + 2,
     position: 'relative',
-    ...Platform.select({
-      ios: {
-        shadowColor: '#000000',
-        shadowOffset: { width: 0, height: 2 },
-        shadowOpacity: 0.05,
-        shadowRadius: 8,
-      },
-      android: {
-        elevation: 2,
-      },
-    }),
   },
   petCardActive: {
-    borderWidth: 1.5,
-    borderColor: '#2E7D32',
-    backgroundColor: '#F4FBF5',
+    backgroundColor: 'transparent',
   },
   petCardInactive: {
-    borderWidth: 1,
-    borderColor: '#E2E8F0',
-    backgroundColor: '#FFFFFF',
+    backgroundColor: 'transparent',
   },
   topRightBadges: {
     position: 'absolute',
@@ -821,27 +749,14 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 3.5,
-    backgroundColor: '#F0FDF4',
-    paddingHorizontal: 7,
-    paddingVertical: 3,
-    borderRadius: 6,
-    borderWidth: 1,
-    borderColor: '#BBF7D0',
   },
   sharedRoleBadge: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 3.5,
-    backgroundColor: '#F0F9FF',
-    paddingHorizontal: 7,
-    paddingVertical: 3,
-    borderRadius: 6,
-    borderWidth: 1,
-    borderColor: '#BAE6FD',
   },
   roleBadgeText: {
-    fontSize: 9,
-    letterSpacing: 0.5,
+    fontSize: 10,
   },
   cardHeaderArea: {
     flexDirection: 'row',
@@ -851,14 +766,14 @@ const styles = StyleSheet.create({
     marginRight: Spacing.md,
   },
   avatar: {
-    width: 60,
-    height: 60,
-    borderRadius: 30,
-    backgroundColor: '#F8FAFC',
+    width: 58,
+    height: 58,
+    borderRadius: 29,
+    backgroundColor: '#F1E9DC',
     borderWidth: 2,
   },
   placeholderAvatar: {
-    backgroundColor: '#E8F5E9',
+    backgroundColor: '#E3EFE6',
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -898,10 +813,10 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    marginTop: Spacing.md,
+    marginTop: Spacing.sm,
     paddingTop: Spacing.sm,
-    borderTopWidth: 1,
-    borderTopColor: '#F1F5F9',
+    borderTopWidth: StyleSheet.hairlineWidth,
+    borderTopColor: '#E1D7C7',
   },
   footerLeft: {
     flexDirection: 'row',
@@ -911,12 +826,8 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 5,
-    backgroundColor: '#E8F5E9',
-    paddingHorizontal: 12,
-    paddingVertical: 6,
-    borderRadius: 8,
-    borderWidth: 1,
-    borderColor: '#C8E6C9',
+    paddingHorizontal: 0,
+    paddingVertical: 4,
   },
   activeStatusHint: {
     flexDirection: 'row',
@@ -932,20 +843,12 @@ const styles = StyleSheet.create({
   editBtn: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingHorizontal: 12,
+    paddingHorizontal: 4,
     paddingVertical: 6,
-    borderRadius: 8,
-    backgroundColor: '#F8FAFC',
-    borderWidth: 1,
-    borderColor: '#E2E8F0',
   },
   deleteBtn: {
-    paddingHorizontal: 9,
+    paddingHorizontal: 4,
     paddingVertical: 6,
-    borderRadius: 8,
-    backgroundColor: '#FEF2F2',
-    borderWidth: 1,
-    borderColor: '#FEE2E2',
   },
 });
 

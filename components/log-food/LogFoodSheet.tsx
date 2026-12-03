@@ -1,4 +1,4 @@
-import { getErrorMessage } from '@/lib/api/errors';
+﻿import { getErrorMessage } from '@/lib/api/errors';
 import {
     addMinutesToTimeHHmm,
     dateToTimeHHmm,
@@ -129,7 +129,7 @@ export function LogFoodSheet({
     if (!petId || !token) {
       setMealTypeOptions([]);
       setUnitOptions([]);
-      log.warn('LogFood', 'Cannot load species features — missing pet or token', {
+      log.warn('LogFood', 'Cannot load species features â€” missing pet or token', {
         petId,
         hasToken: Boolean(token),
       });
@@ -368,10 +368,10 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    backgroundColor: '#FFFFFF',
+    backgroundColor: '#FFFDF9',
     borderRadius: 14,
-    borderWidth: 1.5,
-    borderColor: '#EFEFEF',
+    
+    borderColor: '#E1D7C7',
     padding: 14,
     marginTop: 8,
     marginBottom: 16,

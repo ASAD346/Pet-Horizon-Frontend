@@ -195,12 +195,12 @@ const styles = StyleSheet.create({
     paddingBottom: Spacing.xxl,
   },
   infoBanner: {
-    backgroundColor: '#F8FAFC',
-    borderRadius: Radius.md,
-    padding: Spacing.md,
+    backgroundColor: 'transparent',
+    paddingHorizontal: 0,
+    paddingVertical: Spacing.sm,
     marginBottom: Spacing.xl,
-    borderWidth: 1,
-    borderColor: '#E2E8F0',
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderBottomColor: '#E1D7C7',
   },
   infoText: {
     lineHeight: 20,

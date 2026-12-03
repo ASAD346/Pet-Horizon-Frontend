@@ -59,9 +59,9 @@ export function AuthTextField({
   return (
     <View style={[styles.wrapper, compact && styles.wrapperCompact, style]}>
       {label ? (
-        <AppText variant="caption" weight="700" color="#1A2B4E" style={styles.fieldLabel}>
+        <AppText variant="caption" weight="600" color="#8A8178" style={styles.fieldLabel}>
           {label}
-          {required ? <AppText variant="caption" weight="700" color="#EF4444"> *</AppText> : null}
+          {required ? <AppText variant="caption" weight="600" color="#C07A72"> *</AppText> : null}
         </AppText>
       ) : null}
       <View
@@ -75,7 +75,7 @@ export function AuthTextField({
         <Ionicons 
           name={icon} 
           size={18} 
-          color={error ? '#C62828' : isFocused ? '#5CB35D' : Palette.gray[400]} 
+          color={error ? '#C62828' : isFocused ? '#1E4D35' : '#A39A8E'} 
           style={styles.icon} 
         />
         <TextInput
@@ -124,36 +124,22 @@ const styles = StyleSheet.create({
   },
   fieldLabel: {
     marginBottom: 6,
-    marginLeft: 4,
-    letterSpacing: 0.3,
+    marginLeft: 2,
   },
   container: {
     flexDirection: 'row',
     alignItems: 'center',
-    height: 52,
-    backgroundColor: '#FCFCFD', // Sleek off-white tone
-    borderRadius: 14,
-    paddingHorizontal: Spacing.md,
-    borderWidth: 1.5,
-    borderColor: '#EFEFEF',
-    shadowColor: '#1A2B4E',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.01,
-    shadowRadius: 4,
-    elevation: 1,
+    height: 50,
+    backgroundColor: 'transparent',
+    paddingHorizontal: 2,
+    borderBottomWidth: 1,
+    borderColor: '#D8CDBC',
   },
   containerCompact: {
-    height: 48,
-    borderRadius: 12,
+    height: 46,
   },
   containerFocused: {
-    borderColor: '#5CB35D',
-    backgroundColor: Palette.white,
-    shadowColor: '#5CB35D',
-    shadowOffset: { width: 0, height: 6 },
-    shadowOpacity: 0.08, // Glowing green shadow on focus
-    shadowRadius: 10,
-    elevation: 3,
+    borderColor: '#1E4D35',
   },
   containerError: {
     borderColor: '#EF9A9A',
@@ -169,8 +155,8 @@ const styles = StyleSheet.create({
   input: {
     flex: 1,
     fontSize: 14,
-    color: Palette.gray[800],
-    fontWeight: '600',
+    color: '#2B2A28',
+    fontWeight: '500',
     paddingVertical: 0,
   },
 });

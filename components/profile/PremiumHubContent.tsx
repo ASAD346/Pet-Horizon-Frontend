@@ -72,8 +72,8 @@ const BENEFITS = [
     icon: 'notifications' as const,
     label: 'Smart Reminders',
     desc: 'Advanced alerts for meals, meds & walks',
-    color: '#C97D10',
-    bg: '#FFF9E6',
+    color: '#1E4D35',
+    bg: '#F6F1E7',
   },
   {
     icon: 'bar-chart' as const,
@@ -86,8 +86,8 @@ const BENEFITS = [
     icon: 'wallet' as const,
     label: 'Expense Insights',
     desc: 'Detailed budgeting and category trends',
-    color: '#C97D10',
-    bg: '#FFF9E6',
+    color: '#1E4D35',
+    bg: '#F6F1E7',
   },
   {
     icon: 'cloud-upload' as const,
@@ -100,8 +100,8 @@ const BENEFITS = [
     icon: 'flash' as const,
     label: 'Early Access',
     desc: 'First to try every new feature we ship',
-    color: '#C97D10',
-    bg: '#FFF9E6',
+    color: '#1E4D35',
+    bg: '#F6F1E7',
   },
   {
     icon: 'headset' as const,
@@ -145,7 +145,7 @@ const TRUST_ITEMS = [
 const ALLOWED_PLAN_IDS = new Set(['monthly', 'yearly']);
 
 // ── Simple confetti particle ──────────────────────────────────────────────
-const CONFETTI_COLORS = ['#D4A017', '#1E5838', '#FFFFFF', '#F59E0B', '#10B981'];
+const CONFETTI_COLORS = ['#D8C8A8', '#1E5838', '#FFFFFF', '#F59E0B', '#10B981'];
 const NUM_PARTICLES = 18;
 
 function ConfettiParticle({ delay, color, startX }: { delay: number; color: string; startX: number }) {
@@ -650,7 +650,7 @@ export function PremiumHubContent() {
           {/* Recommended banner */}
           {isRecommended && (
             <LinearGradient
-              colors={['#C97D10', '#D4A017']}
+              colors={['#1E4D35', '#D8C8A8']}
               start={{ x: 0, y: 0 }}
               end={{ x: 1, y: 0 }}
               style={styles.recommendedBanner}
@@ -742,8 +742,8 @@ export function PremiumHubContent() {
           >
             {/* Gold badge */}
             <View style={styles.goldBadge}>
-              <Ionicons name="star" size={10} color="#D4A017" />
-              <AppText variant="caption" weight="800" color="#D4A017" style={styles.goldBadgeText}>
+              <Ionicons name="star" size={10} color="#D8C8A8" />
+              <AppText variant="caption" weight="800" color="#D8C8A8" style={styles.goldBadgeText}>
                 Pet Horizon Premium
               </AppText>
             </View>
@@ -759,7 +759,7 @@ export function PremiumHubContent() {
             <View style={styles.socialProof}>
               <View style={styles.starsRow}>
                 {[1, 2, 3, 4, 5].map((s) => (
-                  <Ionicons key={s} name="star" size={12} color="#D4A017" />
+                  <Ionicons key={s} name="star" size={12} color="#D8C8A8" />
                 ))}
               </View>
               <AppText variant="caption" color="rgba(203,213,225,0.85)" style={styles.socialProofText}>
@@ -775,7 +775,7 @@ export function PremiumHubContent() {
           {/* ── Benefits Grid ─────────────────────────────────────── */}
           <View style={styles.sectionHeaderRow}>
             <View style={styles.sectionTagPill}>
-              <AppText variant="caption" weight="800" color="#D4A017" style={styles.sectionTagText}>
+              <AppText variant="caption" weight="800" color="#D8C8A8" style={styles.sectionTagText}>
                 WHAT YOU GET
               </AppText>
             </View>
@@ -803,7 +803,7 @@ export function PremiumHubContent() {
           {/* ── Plan Selection ─────────────────────────────────────── */}
           <View style={styles.sectionHeaderRow}>
             <View style={styles.sectionTagPill}>
-              <AppText variant="caption" weight="800" color="#D4A017" style={styles.sectionTagText}>
+              <AppText variant="caption" weight="800" color="#D8C8A8" style={styles.sectionTagText}>
                 CHOOSE A PLAN
               </AppText>
             </View>
@@ -938,20 +938,6 @@ export function PremiumHubContent() {
           <Animated.View
             style={[styles.successModalCard, { transform: [{ scale: scaleAnim }] }]}
           >
-            {/* Confetti particles */}
-            {showConfetti && (
-              <View style={StyleSheet.absoluteFill} pointerEvents="none">
-                {Array.from({ length: NUM_PARTICLES }, (_, i) => (
-                  <ConfettiParticle
-                    key={i}
-                    delay={i * 40}
-                    color={CONFETTI_COLORS[i % CONFETTI_COLORS.length]}
-                    startX={20 + (i * 17) % 300}
-                  />
-                ))}
-              </View>
-            )}
-
             {/* Gradient header */}
             <LinearGradient
               colors={['#061A0F', '#0B2E1A', '#124728']}
@@ -980,7 +966,7 @@ export function PremiumHubContent() {
                   { transform: [{ scale: crownScale }, { rotate: crownRotation }] },
                 ]}
               >
-                <MaterialCommunityIcons name="crown" size={40} color="#D4A017" />
+                <MaterialCommunityIcons name="crown" size={40} color="#D8C8A8" />
               </Animated.View>
 
               {/* PREMIUM ACTIVE badge */}
@@ -1011,7 +997,7 @@ export function PremiumHubContent() {
                 {SUCCESS_BENEFITS.map((item, idx) => (
                   <View key={idx} style={styles.successBenefitCard}>
                     <View style={styles.successBenefitIconBox}>
-                      <Ionicons name={item.icon} size={16} color="#D4A017" />
+                      <Ionicons name={item.icon} size={16} color="#D8C8A8" />
                     </View>
                     <AppText variant="caption" weight="800" color="#0A2419" style={styles.successBenefitTitle}>
                       {item.title}
@@ -1099,8 +1085,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     zIndex: 10,
-    borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.15)',
   },
   heroContent: {
     marginTop: 80,
@@ -1111,12 +1095,8 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 6,
-    backgroundColor: 'rgba(212,160,23,0.14)',
-    paddingHorizontal: Spacing.sm + 2,
+    paddingHorizontal: 0,
     paddingVertical: 5,
-    borderRadius: Radius.full,
-    borderWidth: 1,
-    borderColor: 'rgba(212,160,23,0.28)',
     marginBottom: 4,
     alignSelf: 'flex-start',
   },
@@ -1149,7 +1129,7 @@ const styles = StyleSheet.create({
 
   // ── Content block ─────────────────────────────────────────────────────
   contentBlock: {
-    backgroundColor: '#F1F5F9',
+    backgroundColor: '#EDF2EA',
     borderTopLeftRadius: 28,
     borderTopRightRadius: 28,
     marginTop: -24,
@@ -1164,12 +1144,8 @@ const styles = StyleSheet.create({
   },
   sectionTagPill: {
     alignSelf: 'flex-start',
-    backgroundColor: '#FFF9E6',
-    borderRadius: Radius.full,
-    paddingHorizontal: 10,
+    paddingHorizontal: 0,
     paddingVertical: 3,
-    borderWidth: 1,
-    borderColor: 'rgba(212,160,23,0.25)',
     marginBottom: 2,
   },
   sectionTagText: {
@@ -1189,16 +1165,9 @@ const styles = StyleSheet.create({
   },
   benefitCard: {
     width: '48%',
-    backgroundColor: '#FFFFFF',
-    borderRadius: Radius.xl,
-    padding: Spacing.md,
+    backgroundColor: 'transparent',
+    paddingVertical: Spacing.sm,
     gap: 6,
-    borderWidth: 1,
-    borderColor: '#E8EFF5',
-    ...Platform.select({
-      ios: { shadowColor: '#000', shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.05, shadowRadius: 4 },
-      android: { elevation: 2 },
-    }),
   },
   benefitIconBox: {
     width: 36,
@@ -1221,26 +1190,20 @@ const styles = StyleSheet.create({
     marginBottom: Spacing.lg,
   },
   planCard: {
-    borderRadius: Radius.xl,
+    borderRadius: 0,
     overflow: 'hidden',
-    borderWidth: 2,
-    backgroundColor: '#FFFFFF',
-    ...Platform.select({
-      ios: { shadowColor: '#000', shadowOffset: { width: 0, height: 3 }, shadowOpacity: 0.08, shadowRadius: 6 },
-      android: { elevation: 3 },
-    }),
+    backgroundColor: 'transparent',
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderBottomColor: '#E1D7C7',
   },
   planCardSelected: {
-    borderColor: '#1E5838',
-    backgroundColor: '#F0FAF4',
+    backgroundColor: 'rgba(30, 77, 53, 0.05)',
   },
   planCardRecommendedSelected: {
-    borderColor: '#D4A017',
-    backgroundColor: '#FFFDF5',
+    backgroundColor: 'rgba(30, 77, 53, 0.05)',
   },
   planCardUnselected: {
-    borderColor: '#E2E8F0',
-    backgroundColor: '#FFFFFF',
+    backgroundColor: 'transparent',
   },
   recommendedBanner: {
     flexDirection: 'row',
@@ -1321,17 +1284,10 @@ const styles = StyleSheet.create({
   },
   trustCard: {
     width: '47.5%',
-    backgroundColor: '#FFFFFF',
-    borderRadius: Radius.xl,
-    padding: Spacing.md,
+    backgroundColor: 'transparent',
+    paddingVertical: Spacing.sm,
     alignItems: 'center',
     gap: 4,
-    borderWidth: 1,
-    borderColor: '#E8EFF5',
-    ...Platform.select({
-      ios: { shadowColor: '#000', shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.05, shadowRadius: 4 },
-      android: { elevation: 2 },
-    }),
   },
   trustIconBadge: {
     width: 38,
@@ -1417,7 +1373,7 @@ const styles = StyleSheet.create({
     width: '100%',
     maxWidth: 400,
     maxHeight: '90%',
-    backgroundColor: '#FFFFFF',
+    backgroundColor: '#FFFDF9',
     borderRadius: 28,
     overflow: 'hidden',
     ...Platform.select({
@@ -1450,7 +1406,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 4,
-    backgroundColor: '#D4A017',
+    backgroundColor: '#D8C8A8',
     borderRadius: Radius.full,
     paddingHorizontal: Spacing.md,
     paddingVertical: 6,
@@ -1493,19 +1449,17 @@ const styles = StyleSheet.create({
   },
   successBenefitCard: {
     width: '47%',
-    backgroundColor: '#F8FAFC',
-    borderRadius: Radius.lg,
-    padding: Spacing.sm + 2,
+    backgroundColor: 'transparent',
+    paddingHorizontal: 0,
+    paddingVertical: 4,
     gap: 4,
-    borderWidth: 1,
-    borderColor: '#E8EFF5',
     alignItems: 'flex-start',
   },
   successBenefitIconBox: {
     width: 30,
     height: 30,
     borderRadius: Radius.md,
-    backgroundColor: '#FFF9E6',
+    backgroundColor: '#F6F1E7',
     alignItems: 'center',
     justifyContent: 'center',
   },

@@ -1,4 +1,4 @@
-import { ThemedDatePicker } from '@/components/pet/ThemedDatePicker';
+﻿import { ThemedDatePicker } from '@/components/pet/ThemedDatePicker';
 import {
   FormDateInput,
   FormSheetShell,
@@ -242,7 +242,7 @@ const styles = StyleSheet.create({
   deleteBtn: {
     width: '100%',
     borderColor: '#E53935',
-    borderWidth: 1.5,
+    
   },
   deleteText: {
     color: '#E53935',

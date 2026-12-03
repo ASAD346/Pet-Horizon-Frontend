@@ -38,7 +38,7 @@ export function LoginFormSection({
     <View style={styles.container}>
       {/* Form Section Header */}
       <View style={styles.headerBlock}>
-        <AppText variant="h3" color="#1A2B4E" weight="800" style={styles.welcomeTitle}>
+        <AppText variant="h3" color="#2B2A28" weight="800" style={styles.welcomeTitle}>
           Welcome Back
         </AppText>
         
@@ -76,7 +76,7 @@ export function LoginFormSection({
 
       {showVerifyAction && onVerifyEmail ? (
         <TouchableOpacity style={styles.verifyRow} onPress={onVerifyEmail}>
-          <AppText variant="bodySmall" color="#5CB35D" weight="700">
+          <AppText variant="bodySmall" color="#1E4D35" weight="700">
             Verify your email to continue
           </AppText>
         </TouchableOpacity>
@@ -85,7 +85,7 @@ export function LoginFormSection({
       <View style={styles.actionsRow}>
         <View style={{ flex: 1 }} />
         <TouchableOpacity onPress={onForgotPassword}>
-          <AppText variant="bodySmall" color="#5CB35D" weight="700">
+          <AppText variant="bodySmall" color="#1E4D35" weight="700">
             Forgot Password?
           </AppText>
         </TouchableOpacity>
@@ -104,7 +104,7 @@ export function LoginFormSection({
           {"Don't have an account? "}
         </AppText>
         <TouchableOpacity onPress={onSignup} disabled={loading}>
-          <AppText variant="bodySmall" color="#5CB35D" weight="800">
+          <AppText variant="bodySmall" color="#1E4D35" weight="800">
             Sign Up
           </AppText>
         </TouchableOpacity>
@@ -124,13 +124,13 @@ const styles = StyleSheet.create({
   welcomeTitle: {
     fontSize: 24,
     lineHeight: 30,
-    color: '#1A2B4E',
+    color: '#2B2A28',
   },
   accentLine: {
     width: 32,
     height: 4,
     borderRadius: 2,
-    backgroundColor: '#5CB35D',
+    backgroundColor: '#1E4D35',
     marginTop: 6,
     marginBottom: Spacing.sm,
   },

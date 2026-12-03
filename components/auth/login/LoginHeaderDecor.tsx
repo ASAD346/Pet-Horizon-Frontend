@@ -1,19 +1,10 @@
-import React from 'react';
+﻿import React from 'react';
 import { View, StyleSheet, Dimensions } from 'react-native';
 
 const { width } = Dimensions.get('window');
 
 export function LoginHeaderDecor() {
-  return (
-    <View style={styles.container} pointerEvents="none">
-      {/* Soft Green Glow Circle */}
-      <View style={[styles.glowCircle, styles.glowGreen]} />
-      {/* Soft Orange Glow Circle */}
-      <View style={[styles.glowCircle, styles.glowOrange]} />
-      {/* Soft Navy Blur Ring */}
-      <View style={styles.blurRing} />
-    </View>
-  );
+  return null;
 }
 
 const styles = StyleSheet.create({
@@ -30,12 +21,12 @@ const styles = StyleSheet.create({
     opacity: 0.12,
   },
   glowGreen: {
-    backgroundColor: '#5CB35D',
+    backgroundColor: '#1E4D35',
     top: -width * 0.35,
     right: -width * 0.25,
   },
   glowOrange: {
-    backgroundColor: '#F48024',
+    backgroundColor: '#1E4D35',
     bottom: -width * 0.4,
     left: -width * 0.3,
     width: width * 0.9,

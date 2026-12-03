@@ -37,19 +37,19 @@ export function PremiumActiveCard({ planName, expiresAt, autoRenew = true }: Pre
       <View style={styles.banner}>
         <View style={styles.mainRow}>
           <View style={styles.planCol}>
-            <AppText variant="caption" color="rgba(255, 255, 255, 0.5)" weight="800" style={styles.label}>
-              ACTIVE SUBSCRIPTION
+            <AppText variant="caption" color="rgba(255, 255, 255, 0.55)" weight="500" style={styles.label}>
+              Active subscription
             </AppText>
-            <AppText variant="bodySmall" weight="800" color="#FFFFFF">
+            <AppText variant="bodySmall" weight="700" color="#FFFFFF">
               {displayPlan}
             </AppText>
           </View>
 
           <View style={styles.infoCol}>
-            <AppText variant="caption" color="rgba(255, 255, 255, 0.5)" weight="800" style={styles.label}>
-              {autoRenew ? 'RENEWS' : 'EXPIRES'}
+            <AppText variant="caption" color="rgba(255, 255, 255, 0.55)" weight="500" style={styles.label}>
+              {autoRenew ? 'Renews' : 'Expires'}
             </AppText>
-            <AppText variant="bodySmall" weight="800" color={autoRenew ? '#FFD700' : '#FCA5A5'}>
+            <AppText variant="bodySmall" weight="600" color={autoRenew ? 'rgba(255,255,255,0.9)' : '#FCA5A5'}>
               {displayDate}
             </AppText>
           </View>
@@ -65,12 +65,10 @@ const styles = StyleSheet.create({
     marginBottom: Spacing.md,
   },
   banner: {
-    backgroundColor: '#0F2E1E', // Solid premium dark forest green
-    borderRadius: 8,
-    paddingVertical: 10,
+    backgroundColor: '#1E4D35',
+    borderRadius: 16,
+    paddingVertical: 12,
     paddingHorizontal: 14,
-    borderWidth: 1,
-    borderColor: 'rgba(255, 215, 0, 0.3)', // subtle bright gold border
   },
   mainRow: {
     flexDirection: 'row',
@@ -87,7 +85,6 @@ const styles = StyleSheet.create({
     gap: 1,
   },
   label: {
-    fontSize: 8,
-    letterSpacing: 0.6,
+    fontSize: 9,
   },
 });

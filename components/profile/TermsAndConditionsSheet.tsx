@@ -57,10 +57,10 @@ export function TermsAndConditionsSheet({ visible, onClose }: TermsAndConditions
     <ProfileModalShell visible={visible} onClose={onClose} title="Terms & Conditions">
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.content}>
         <View style={styles.introBanner}>
-          <AppText variant="bodySmall" weight="700" color="#334155" style={styles.introTitle}>
-            Last Updated: September 2026
+          <AppText variant="bodySmall" weight="600" color="#6B6257" style={styles.introTitle}>
+            Last updated: September 2026
           </AppText>
-          <AppText variant="caption" color="#475569" style={styles.introSub}>
+          <AppText variant="caption" color="#8A8178" style={styles.introSub}>
             Please read these Terms & Conditions carefully before using PetHorizon.
           </AppText>
         </View>
@@ -68,10 +68,10 @@ export function TermsAndConditionsSheet({ visible, onClose }: TermsAndConditions
         {SECTIONS.map((section) => {
           return (
             <View key={section.title} style={styles.sectionCard}>
-              <AppText variant="body" weight="700" color="#1E293B" style={styles.sectionTitle}>
+              <AppText variant="body" weight="600" color="#2B2A28" style={styles.sectionTitle}>
                 {section.title}
               </AppText>
-              <AppText variant="bodySmall" color="#64748B" style={styles.sectionBody}>
+              <AppText variant="bodySmall" color="#6B6257" style={styles.sectionBody}>
                 {section.body}
               </AppText>
             </View>
@@ -88,12 +88,10 @@ const styles = StyleSheet.create({
     paddingTop: Spacing.sm,
   },
   introBanner: {
-    backgroundColor: '#F8FAFC',
-    borderRadius: Radius.md,
-    padding: Spacing.md,
+    paddingVertical: Spacing.sm,
     marginBottom: Spacing.lg,
-    borderWidth: 1,
-    borderColor: '#E2E8F0',
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderBottomColor: '#E1D7C7',
   },
   introTitle: { marginBottom: 4 },
   introSub: { lineHeight: 18 },

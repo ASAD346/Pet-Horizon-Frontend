@@ -1,4 +1,4 @@
-import { getErrorMessage } from '@/lib/api/errors';
+﻿import { getErrorMessage } from '@/lib/api/errors';
 import {
   defaultScheduledDate,
 } from '@/lib/grooming/groomingForm';
@@ -249,7 +249,7 @@ export function LogGroomingSheet({
       ) : loadingTypes && typeOptions.length === 0 ? (
         <SkeletonChipGrid count={4} />
       ) : !groomingVisible ? (
-        <View style={{ padding: 28, alignItems: 'center', justifyContent: 'center', backgroundColor: '#FFFFFF', borderRadius: 16, borderWidth: 1, borderColor: '#ECEEF2', marginVertical: 8 }}>
+        <View style={{ padding: 28, alignItems: 'center', justifyContent: 'center', backgroundColor: '#FFFDF9', borderRadius: 16,  borderColor: '#ECEEF2', marginVertical: 8 }}>
           <View style={{ width: 56, height: 56, borderRadius: 28, backgroundColor: '#F1F5F9', alignItems: 'center', justifyContent: 'center', marginBottom: 12 }}>
             <MaterialCommunityIcons name="content-cut" size={26} color="#94A3B8" />
           </View>

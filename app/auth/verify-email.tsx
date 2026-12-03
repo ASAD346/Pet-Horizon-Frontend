@@ -1,4 +1,4 @@
-import React, { useState, useCallback } from 'react';
+﻿import React, { useState, useCallback } from 'react';
 import { View, StyleSheet, KeyboardAvoidingView, Platform, ScrollView } from 'react-native';
 import { useLocalSearchParams } from 'expo-router';
 import { useDebouncedRouter } from '@/hooks/useDebounce';
@@ -118,7 +118,7 @@ export default function VerifyEmailScreen() {
 const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
-    backgroundColor: '#FFF9F5',
+    backgroundColor: '#EDF2EA',
   },
   flex: {
     flex: 1,

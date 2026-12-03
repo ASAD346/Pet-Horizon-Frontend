@@ -245,7 +245,7 @@ export default function EditProfileScreen() {
                 onImageChange={(uri) => setPhotoUri(uri)}
               />
             </View>
-            <AppText variant="bodySmall" weight="700" style={styles.avatarHint}>
+            <AppText variant="bodySmall" weight="600" style={styles.avatarHint}>
               Tap to change photo
             </AppText>
           </View>
@@ -280,14 +280,14 @@ export default function EditProfileScreen() {
               onPress={() => setPasswordSectionExpanded(!passwordSectionExpanded)}
             >
               <View style={styles.accordionTitleRow}>
-                <View style={[styles.actionIconWrap, { backgroundColor: 'rgba(46, 125, 50, 0.08)' }]}>
-                  <Ionicons name="lock-closed-outline" size={20} color="#2E7D32" />
+                <View style={styles.actionIconWrap}>
+                  <Ionicons name="lock-closed-outline" size={19} color="#1E4D35" />
                 </View>
                 <View style={styles.actionTextBlock}>
-                  <AppText variant="body" weight="700" color="#212121">
+                  <AppText variant="body" weight="600" color="#2B2A28">
                     Security & Password
                   </AppText>
-                  <AppText variant="caption" color="#64748B">
+                  <AppText variant="caption" color="#8A8178">
                     Update your account password
                   </AppText>
                 </View>
@@ -295,13 +295,13 @@ export default function EditProfileScreen() {
               <Ionicons
                 name={passwordSectionExpanded ? 'chevron-up' : 'chevron-down'}
                 size={18}
-                color="#64748B"
+                color="#B9AFA2"
               />
             </TouchableOpacity>
 
             {passwordSectionExpanded && (
               <View style={styles.accordionContent}>
-                <AppText variant="caption" color="#64748B" style={styles.accordionInfoText}>
+                <AppText variant="caption" color="#8A8178" style={styles.accordionInfoText}>
                   Update your security details. Fill all three fields below to change your account password.
                 </AppText>
 
@@ -326,7 +326,7 @@ export default function EditProfileScreen() {
                 <StrengthBar password={newPassword} />
 
                 {newPassword.length > 0 && strength.level < 4 && (
-                  <AppText variant="caption" color="#64748B" style={styles.tipText}>
+                  <AppText variant="caption" color="#8A8178" style={styles.tipText}>
                     Tip: Add uppercase letters, numbers, and symbols to strengthen your password.
                   </AppText>
                 )}
@@ -352,8 +352,8 @@ export default function EditProfileScreen() {
 
           {/* Danger Zone Section */}
           <View style={styles.actionsSection}>
-            <AppText variant="bodySmall" weight="700" color="#EA4335" style={styles.actionsSectionTitle}>
-              DANGER ZONE
+            <AppText variant="bodySmall" weight="600" color="#B4534B" style={styles.actionsSectionTitle}>
+              Danger zone
             </AppText>
 
             <TouchableOpacity
@@ -361,18 +361,18 @@ export default function EditProfileScreen() {
               activeOpacity={0.85}
               onPress={() => setDeleteConfirmVisible(true)}
             >
-              <View style={[styles.actionIconWrap, { backgroundColor: 'rgba(234, 67, 53, 0.08)' }]}>
-                <Ionicons name="trash-outline" size={20} color="#EA4335" />
+              <View style={styles.actionIconWrap}>
+                <Ionicons name="trash-outline" size={19} color="#B4534B" />
               </View>
               <View style={styles.actionTextBlock}>
-                <AppText variant="body" weight="700" color="#EA4335">
+                <AppText variant="body" weight="600" color="#B4534B">
                   Delete Account
                 </AppText>
-                <AppText variant="caption" color="#64748B">
+                <AppText variant="caption" color="#8A8178">
                   Permanently erase your data and profile
                 </AppText>
               </View>
-              <Ionicons name="chevron-forward" size={18} color="#94A3B8" />
+              <Ionicons name="chevron-forward" size={16} color="#B9AFA2" />
             </TouchableOpacity>
           </View>
         </ScrollView>
@@ -412,40 +412,27 @@ const styles = StyleSheet.create({
     marginBottom: Spacing.sm,
   },
   avatarHint: {
-    color: '#64748B',
+    color: '#8A8178',
   },
   formSection: {
     marginBottom: Spacing.md,
     gap: Spacing.sm,
   },
   accordionContainer: {
-    backgroundColor: '#FFFFFF',
-    borderRadius: 14,
-    borderWidth: 1,
-    borderColor: '#F1F5F9',
+    backgroundColor: 'transparent',
     marginBottom: Spacing.xl,
-    overflow: 'hidden',
-    ...Platform.select({
-      ios: {
-        shadowColor: '#0F172A',
-        shadowOffset: { width: 0, height: 2 },
-        shadowOpacity: 0.04,
-        shadowRadius: 4,
-      },
-      android: {
-        elevation: 1,
-      },
-    }),
   },
   accordionHeader: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingHorizontal: Spacing.md,
+    paddingHorizontal: 0,
     paddingVertical: 12,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderBottomColor: '#E1D7C7',
   },
   accordionHeaderActive: {
-    backgroundColor: '#F8FAFC',
+    backgroundColor: 'transparent',
   },
   accordionTitleRow: {
     flexDirection: 'row',
@@ -453,17 +440,14 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   accordionContent: {
-    paddingHorizontal: Spacing.md,
+    paddingHorizontal: 0,
     paddingVertical: Spacing.md,
-    backgroundColor: '#FCFCFD',
-    borderTopWidth: 1,
-    borderTopColor: '#F1F5F9',
+    backgroundColor: 'transparent',
     gap: Spacing.sm,
   },
   accordionInfoText: {
     marginBottom: Spacing.xs,
     lineHeight: 16,
-    color: '#64748B',
   },
   tipText: {
     marginTop: -Spacing.sm,
@@ -476,38 +460,24 @@ const styles = StyleSheet.create({
   actionsSectionTitle: {
     marginBottom: Spacing.sm,
     marginLeft: 4,
-    letterSpacing: 0.5,
     fontSize: 11,
   },
   actionRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#FFFFFF',
-    borderRadius: 14,
-    paddingHorizontal: Spacing.md,
+    backgroundColor: 'transparent',
+    paddingHorizontal: 0,
     paddingVertical: 14,
     marginBottom: Spacing.sm,
-    borderWidth: 1,
-    borderColor: '#F1F5F9',
-    ...Platform.select({
-      ios: {
-        shadowColor: '#0F172A',
-        shadowOffset: { width: 0, height: 2 },
-        shadowOpacity: 0.04,
-        shadowRadius: 4,
-      },
-      android: {
-        elevation: 1,
-      },
-    }),
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderBottomColor: '#E1D7C7',
   },
   actionIconWrap: {
-    width: 36,
-    height: 36,
-    borderRadius: 10,
+    width: 32,
+    height: 32,
     alignItems: 'center',
     justifyContent: 'center',
-    marginRight: Spacing.md,
+    marginRight: Spacing.sm,
   },
   actionTextBlock: {
     flex: 1,

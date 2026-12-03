@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { View, StyleSheet, TouchableOpacity } from 'react-native';
 import { AppText } from '../../ui/AppText';
 import { CustomButton } from '../../ui/AppButton';
@@ -26,7 +26,7 @@ export function ForgotPasswordFormSection({
 }: ForgotPasswordFormSectionProps) {
   return (
     <View style={styles.container}>
-      <AppText variant="h3" color="#1A2B4E" weight="800" style={styles.title}>
+      <AppText variant="h3" color="#2B2A28" weight="800" style={styles.title}>
         Forgot password
       </AppText>
       <AppText variant="bodySmall" color={Palette.gray[500]} style={styles.subtitle} weight="600">
@@ -58,7 +58,7 @@ export function ForgotPasswordFormSection({
           Remember your password?{' '}
         </AppText>
         <TouchableOpacity onPress={onLogin} disabled={loading}>
-          <AppText variant="bodySmall" color="#5CB35D" weight="800">
+          <AppText variant="bodySmall" color="#1E4D35" weight="800">
             Login
           </AppText>
         </TouchableOpacity>

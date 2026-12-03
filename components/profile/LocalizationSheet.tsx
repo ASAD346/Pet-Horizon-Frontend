@@ -75,8 +75,8 @@ export function LocalizationSheet({ visible, onClose }: LocalizationSheetProps) 
     <ProfileModalShell visible={visible} onClose={onClose} title="Localization Settings">
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.content}>
 
-        <AppText variant="bodySmall" weight="700" color="#64748B" style={styles.sectionTitle}>
-          SYNCHRONIZED TIMEZONE
+        <AppText variant="bodySmall" weight="600" color="#8A8178" style={styles.sectionTitle}>
+          Synchronized timezone
         </AppText>
 
         <View style={styles.timezoneCard}>
@@ -84,17 +84,17 @@ export function LocalizationSheet({ visible, onClose }: LocalizationSheetProps) 
             {getTimezoneFlag(timezone)}
           </AppText>
           <View style={styles.timezoneText}>
-            <AppText variant="body" weight="700" color="#1E293B">
+            <AppText variant="body" weight="600" color="#2B2A28">
               {formatTimezoneName(timezone)}
             </AppText>
-            <AppText variant="caption" color="#64748B">
+            <AppText variant="caption" color="#8A8178">
               {offset ? `${offset} · ` : ''}Auto-detected
             </AppText>
           </View>
         </View>
 
-        <AppText variant="bodySmall" weight="700" color="#64748B" style={[styles.sectionTitle, { marginTop: Spacing.lg }]}>
-          SELECT CURRENCY
+        <AppText variant="bodySmall" weight="600" color="#8A8178" style={[styles.sectionTitle, { marginTop: Spacing.lg }]}>
+          Select currency
         </AppText>
 
         <View style={styles.currencyGroup}>
@@ -106,7 +106,6 @@ export function LocalizationSheet({ visible, onClose }: LocalizationSheetProps) 
                 style={[
                   styles.currencyRow,
                   index < CURRENCIES.length - 1 && styles.currencyRowBorder,
-                  selected && { backgroundColor: 'rgba(46,125,50,0.02)' },
                 ]}
                 onPress={() => void setCurrency(item.value)}
                 activeOpacity={0.7}
@@ -116,22 +115,22 @@ export function LocalizationSheet({ visible, onClose }: LocalizationSheetProps) 
                     <AppText variant="body" style={{ marginRight: 4 }}>
                       {item.flag}
                     </AppText>
-                    <AppText variant="body" weight="700" color={selected ? ProfileTheme.green : '#1E293B'}>
+                    <AppText variant="body" weight="600" color={selected ? '#1E4D35' : '#2B2A28'}>
                       {item.value}
                     </AppText>
-                    <AppText variant="caption" weight="700" color={selected ? ProfileTheme.green : '#64748B'}>
+                    <AppText variant="caption" weight="500" color={selected ? '#1E4D35' : '#8A8178'}>
                       {item.symbol}
                     </AppText>
                   </View>
-                  <AppText variant="caption" color="#94A3B8">
+                  <AppText variant="caption" color="#8A8178">
                     {item.label}
                   </AppText>
                 </View>
 
                 {selected ? (
-                  <Ionicons name="checkmark-circle" size={24} color={ProfileTheme.green} />
+                  <Ionicons name="checkmark-circle" size={22} color="#1E4D35" />
                 ) : (
-                  <Ionicons name="ellipse-outline" size={24} color="#CBD5E1" />
+                  <Ionicons name="ellipse-outline" size={22} color="#D8CDBC" />
                 )}
               </TouchableOpacity>
             );
@@ -150,34 +149,28 @@ const styles = StyleSheet.create({
   },
   sectionTitle: {
     marginBottom: Spacing.sm,
-    letterSpacing: 0.5,
   },
   timezoneCard: {
     flexDirection: 'row',
     alignItems: 'center',
-    borderRadius: Radius.lg,
-    borderWidth: 1,
-    borderColor: '#E2E8F0',
-    backgroundColor: '#F8FAFC',
-    padding: Spacing.md,
+    paddingVertical: Spacing.sm,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderBottomColor: '#E1D7C7',
   },
   timezoneText: { flex: 1, gap: 4 },
   currencyGroup: {
-    backgroundColor: '#FFFFFF',
-    borderRadius: Radius.lg,
-    borderWidth: 1,
-    borderColor: '#E2E8F0',
-    overflow: 'hidden',
+    backgroundColor: 'transparent',
   },
   currencyRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    padding: Spacing.md,
+    paddingVertical: 12,
+    paddingHorizontal: 2,
     justifyContent: 'space-between',
   },
   currencyRowBorder: {
-    borderBottomWidth: 1,
-    borderBottomColor: '#F1F5F9',
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderBottomColor: '#E1D7C7',
   },
   currencyTextBlock: { flex: 1, gap: 2 },
   currencyCodeRow: { flexDirection: 'row', alignItems: 'center', gap: 6 },

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import { View, StyleSheet, TouchableOpacity } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { AppText } from '../../ui/AppText';
@@ -59,10 +59,10 @@ export function VerifyEmailFormSection({
             hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
             accessibilityLabel="Change email"
           >
-            <Ionicons name="arrow-back" size={20} color="#1A2B4E" />
+            <Ionicons name="arrow-back" size={20} color="#2B2A28" />
           </TouchableOpacity>
         ) : null}
-        <AppText variant="h3" color="#1A2B4E" weight="800" style={styles.title}>
+        <AppText variant="h3" color="#2B2A28" weight="800" style={styles.title}>
           Verify your email
         </AppText>
       </View>
@@ -70,7 +70,7 @@ export function VerifyEmailFormSection({
       <View style={styles.subtitleContainer}>
         <AppText variant="bodySmall" color={Palette.gray[500]} weight="700">
           We sent a 6-digit OTP to{' '}
-          <AppText variant="bodySmall" color="#1A2B4E" weight="800">
+          <AppText variant="bodySmall" color="#2B2A28" weight="800">
             {email}
           </AppText>
         </AppText>
@@ -109,8 +109,8 @@ export function VerifyEmailFormSection({
           </AppText>
         ) : (
           <TouchableOpacity onPress={handleResend} disabled={resendLoading}>
-            <AppText variant="bodySmall" color="#5CB35D" weight="800">
-              {resendLoading ? 'Resending code…' : 'Resend code'}
+            <AppText variant="bodySmall" color="#1E4D35" weight="800">
+              {resendLoading ? 'Resending codeâ€¦' : 'Resend code'}
             </AppText>
           </TouchableOpacity>
         )}

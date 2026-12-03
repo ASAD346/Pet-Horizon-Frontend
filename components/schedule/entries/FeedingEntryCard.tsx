@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { View, StyleSheet, TouchableOpacity, TextInput, Platform } from 'react-native';
 import { Ionicons, MaterialCommunityIcons, Feather } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
@@ -254,7 +254,7 @@ export function FeedingEntryCard({
                   disabled={isReadOnly}
                   activeOpacity={0.7}
                 >
-                  <Feather name="plus" size={16} color="#FFFFFF" />
+                  <Feather name="plus" size={16} color="#FFFDF9" />
                 </TouchableOpacity>
               </View>
             </View>
@@ -373,9 +373,9 @@ const styles = StyleSheet.create({
     gap: 14,
   },
   sectionCard: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: '#FFFDF9',
     borderRadius: 16,
-    borderWidth: 1,
+    
     borderColor: '#ECEEF2',
     padding: 16,
     gap: 12,
@@ -417,9 +417,9 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
     paddingHorizontal: 8,
     borderRadius: 12,
-    borderWidth: 1.5,
+    
     borderColor: '#E2E8F0',
-    backgroundColor: '#F8FAFC',
+    backgroundColor: '#F6F1E7',
   },
   readOnlyChip: {
     opacity: 0.65,
@@ -429,9 +429,9 @@ const styles = StyleSheet.create({
     fontSize: 12,
   },
   entryCard: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: '#FFFDF9',
     borderRadius: 16,
-    borderWidth: 1,
+    
     borderColor: '#ECEEF2',
     padding: 16,
     marginBottom: 16,
@@ -456,8 +456,8 @@ const styles = StyleSheet.create({
     height: 52,
     backgroundColor: '#FCFCFD',
     borderRadius: 14,
-    borderWidth: 1.5,
-    borderColor: '#EFEFEF',
+    
+    borderColor: '#E1D7C7',
     paddingHorizontal: 6,
     flexDirection: 'row',
     alignItems: 'center',

@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { View, StyleSheet, Platform, type ViewStyle, type StyleProp } from 'react-native';
 import { Image } from 'expo-image';
 import { LoginTheme, Radius } from '@/constants/theme';
@@ -39,7 +39,7 @@ export function AuthLogoMark({ size = 'default', style }: AuthLogoMarkProps) {
 
 const styles = StyleSheet.create({
   frame: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: '#FFFDF9',
     alignItems: 'center',
     justifyContent: 'center',
     borderWidth: 1,

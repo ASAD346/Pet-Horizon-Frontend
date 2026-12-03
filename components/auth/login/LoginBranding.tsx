@@ -61,13 +61,13 @@ const styles = StyleSheet.create({
   brandPet: {
     fontSize: 28,
     fontWeight: '300',
-    color: '#5CB35D',  // Brand Green
+    color: '#1E4D35',
     letterSpacing: -0.5,
   },
   brandHorizon: {
     fontSize: 28,
     fontWeight: '800',
-    color: '#1A2B4E',  // Deep Navy
+    color: '#2B2A28',
     letterSpacing: -0.5,
   },
   brandPetCompact: {
@@ -79,8 +79,7 @@ const styles = StyleSheet.create({
   tagline: {
     fontSize: 13,
     marginTop: 6,
-    color: '#0B3B29', // Matching the dark logo brand text tone
+    color: '#8A8178',
     fontStyle: 'italic',
-    letterSpacing: 0.2,
   },
 });

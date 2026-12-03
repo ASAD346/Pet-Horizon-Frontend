@@ -106,7 +106,7 @@ export function NotificationSettingsSheet({ visible, onClose }: NotificationSett
               <Ionicons
                 name={hasPermission ? 'notifications' : 'notifications-off-outline'}
                 size={22}
-                color={hasPermission ? '#2E7D32' : '#E65100'}
+                color={hasPermission ? '#1E4D35' : '#E65100'}
               />
             </View>
             <View style={styles.statusTextWrap}>
@@ -123,11 +123,11 @@ export function NotificationSettingsSheet({ visible, onClose }: NotificationSett
             </View>
 
             {checkingPerm ? (
-              <ActivityIndicator size="small" color="#2E7D32" />
+              <ActivityIndicator size="small" color="#1E4D35" />
             ) : hasPermission ? (
               <View style={styles.grantedBadge}>
-                <Ionicons name="checkmark-circle" size={14} color="#2E7D32" />
-                <AppText variant="caption" weight="700" color="#2E7D32" style={{ marginLeft: 3 }}>
+                <Ionicons name="checkmark-circle" size={14} color="#1E4D35" />
+                <AppText variant="caption" weight="700" color="#1E4D35" style={{ marginLeft: 3 }}>
                   Active
                 </AppText>
               </View>
@@ -158,7 +158,7 @@ export function NotificationSettingsSheet({ visible, onClose }: NotificationSett
           <View style={styles.prefRow}>
             <View style={styles.prefInfo}>
               <View style={styles.prefIconLabel}>
-                <Ionicons name="alarm-outline" size={18} color="#2E7D32" style={styles.iconMargin} />
+                <Ionicons name="alarm-outline" size={18} color="#1E4D35" style={styles.iconMargin} />
                 <AppText variant="body" weight="600" color="#1E293B">
                   Upcoming Tasks
                 </AppText>
@@ -171,7 +171,7 @@ export function NotificationSettingsSheet({ visible, onClose }: NotificationSett
               value={prefs.upcomingTasks}
               onValueChange={() => togglePref('upcomingTasks')}
               trackColor={{ false: '#E2E8F0', true: '#81C784' }}
-              thumbColor={prefs.upcomingTasks ? '#2E7D32' : '#FFFFFF'}
+              thumbColor={prefs.upcomingTasks ? '#1E4D35' : '#FFFFFF'}
             />
           </View>
 
@@ -193,7 +193,7 @@ export function NotificationSettingsSheet({ visible, onClose }: NotificationSett
               value={prefs.missedTasks}
               onValueChange={() => togglePref('missedTasks')}
               trackColor={{ false: '#E2E8F0', true: '#81C784' }}
-              thumbColor={prefs.missedTasks ? '#2E7D32' : '#FFFFFF'}
+              thumbColor={prefs.missedTasks ? '#1E4D35' : '#FFFFFF'}
             />
           </View>
 
@@ -215,7 +215,7 @@ export function NotificationSettingsSheet({ visible, onClose }: NotificationSett
               value={prefs.familyActivity}
               onValueChange={() => togglePref('familyActivity')}
               trackColor={{ false: '#E2E8F0', true: '#81C784' }}
-              thumbColor={prefs.familyActivity ? '#2E7D32' : '#FFFFFF'}
+              thumbColor={prefs.familyActivity ? '#1E4D35' : '#FFFFFF'}
             />
           </View>
 
@@ -237,7 +237,7 @@ export function NotificationSettingsSheet({ visible, onClose }: NotificationSett
               value={prefs.healthAlerts}
               onValueChange={() => togglePref('healthAlerts')}
               trackColor={{ false: '#E2E8F0', true: '#81C784' }}
-              thumbColor={prefs.healthAlerts ? '#2E7D32' : '#FFFFFF'}
+              thumbColor={prefs.healthAlerts ? '#1E4D35' : '#FFFFFF'}
             />
           </View>
         </View>
@@ -275,12 +275,12 @@ const styles = StyleSheet.create({
     paddingBottom: Spacing.xl,
   },
   statusCard: {
-    backgroundColor: '#F8FAFC',
-    borderRadius: Radius.lg,
-    padding: Spacing.md,
-    borderWidth: 1,
-    borderColor: '#E2E8F0',
-    marginBottom: Spacing.lg,
+    backgroundColor: 'transparent',
+    paddingVertical: Spacing.sm,
+    paddingHorizontal: 0,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderBottomColor: '#E1D7C7',
+    marginBottom: Spacing.md,
   },
   statusRow: {
     flexDirection: 'row',
@@ -303,38 +303,31 @@ const styles = StyleSheet.create({
   grantedBadge: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: 'rgba(46, 125, 50, 0.1)',
-    paddingHorizontal: 8,
+    paddingHorizontal: 0,
     paddingVertical: 4,
-    borderRadius: Radius.full,
   },
   enableButton: {
-    backgroundColor: '#2E7D32',
+    backgroundColor: '#1E4D35',
     paddingHorizontal: 14,
     paddingVertical: 7,
-    borderRadius: Radius.md,
+    borderRadius: 12,
     minWidth: 64,
     alignItems: 'center',
     justifyContent: 'center',
   },
   sectionTitle: {
-    letterSpacing: 0.8,
     marginBottom: Spacing.xs,
     marginLeft: 4,
   },
   prefGroup: {
-    backgroundColor: '#FFFFFF',
-    borderRadius: Radius.lg,
-    borderWidth: 1,
-    borderColor: '#F1F5F9',
-    overflow: 'hidden',
+    backgroundColor: 'transparent',
   },
   prefRow: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingVertical: Spacing.sm + 4,
-    paddingHorizontal: Spacing.md,
+    paddingVertical: Spacing.sm + 2,
+    paddingHorizontal: 2,
   },
   prefInfo: {
     flex: 1,
@@ -352,27 +345,23 @@ const styles = StyleSheet.create({
     marginLeft: 24,
   },
   divider: {
-    height: 1,
-    backgroundColor: '#F1F5F9',
-    marginLeft: Spacing.md + 24,
+    height: StyleSheet.hairlineWidth,
+    backgroundColor: '#EFE6D8',
+    marginLeft: Spacing.sm + 22,
   },
   noteBox: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#F1F5F9',
-    borderRadius: Radius.md,
-    padding: Spacing.sm + 2,
+    paddingHorizontal: 0,
+    paddingVertical: Spacing.sm,
     marginTop: Spacing.sm,
   },
   fullPageCta: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#ECFDF5',
-    borderWidth: 1,
-    borderColor: '#A7F3D0',
-    borderRadius: Radius.lg,
-    paddingHorizontal: Spacing.md,
     paddingVertical: Spacing.sm + 2,
     marginTop: Spacing.md,
+    borderTopWidth: StyleSheet.hairlineWidth,
+    borderTopColor: '#E1D7C7',
   },
 });

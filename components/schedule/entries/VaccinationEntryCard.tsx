@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { View, StyleSheet, TouchableOpacity } from 'react-native';
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { AppText } from '@/components/ui/AppText';
@@ -200,9 +200,9 @@ const styles = StyleSheet.create({
     gap: 14,
   },
   sectionCard: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: '#FFFDF9',
     borderRadius: 16,
-    borderWidth: 1,
+    
     borderColor: '#ECEEF2',
     padding: 16,
     gap: 12,
@@ -224,9 +224,9 @@ const styles = StyleSheet.create({
     letterSpacing: 0.8,
   },
   entryCard: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: '#FFFDF9',
     borderRadius: 16,
-    borderWidth: 1,
+    
     borderColor: '#ECEEF2',
     padding: 16,
     marginBottom: 16,

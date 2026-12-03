@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+﻿import React, { useMemo, useState } from 'react';
 import { View, TouchableOpacity, TextInput } from 'react-native';
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { AppText } from '@/components/ui/AppText';
@@ -125,11 +125,11 @@ export function FeedingSchedulePanel({
               activeOpacity={0.85}
             >
               {active ? (
-                <Ionicons name="checkmark-circle" size={16} color="#FFFFFF" />
+                <Ionicons name="checkmark-circle" size={16} color="#FFFDF9" />
               ) : (
                 <Ionicons name="ellipse-outline" size={16} color={ScheduleTheme.textMuted} />
               )}
-              <AppText variant="caption" weight="700" color={active ? '#FFFFFF' : ScheduleTheme.text}>
+              <AppText variant="caption" weight="700" color={active ? '#FFFDF9' : ScheduleTheme.text}>
                 {option.label}
               </AppText>
             </TouchableOpacity>
@@ -191,7 +191,7 @@ export function FeedingSchedulePanel({
               style={[scheduleFieldStyles.chip, selected && { backgroundColor: accentColor, borderWidth: 0 }]}
               onPress={() => updateSharedUnit(option.value)}
             >
-              <AppText variant="caption" weight="700" color={selected ? '#FFFFFF' : ScheduleTheme.text}>
+              <AppText variant="caption" weight="700" color={selected ? '#FFFDF9' : ScheduleTheme.text}>
                 {option.label}
               </AppText>
             </TouchableOpacity>

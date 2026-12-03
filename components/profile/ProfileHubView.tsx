@@ -146,12 +146,8 @@ export function ProfileHubView() {
 
   const displayName = user?.fullName?.trim() || user?.email?.split('@')[0] || 'User';
 
-  // Gradient selection matching Home Header
-  const gradientColors = isPremium
-    ? (['#0E3821', '#184F2E', '#267343'] as const)
-    : (['#3A8F3B', '#5CB35D'] as const);
-
-  const shadowColor = isPremium ? '#082113' : '#1B5E20';
+  // Single flat deep-green header for every tier.
+  const gradientColors = ['#1E4D35', '#1E4D35'] as const;
 
   // Animation Mappings
   const headerTranslateY = scrollY.interpolate({
@@ -201,7 +197,6 @@ export function ProfileHubView() {
           {
             height: MAX_HEADER_HEIGHT,
             transform: [{ translateY: headerTranslateY }],
-            shadowColor,
           },
         ]}
       >
@@ -212,12 +207,6 @@ export function ProfileHubView() {
             end={{ x: 1, y: 1 }}
             style={[styles.headerGradient, { height: MAX_HEADER_HEIGHT, paddingTop: insets.top }]}
           >
-            {/* Decorative concentric background rings */}
-            <View style={StyleSheet.absoluteFill}>
-              <View style={styles.bgRing1} />
-              <View style={styles.bgRing2} />
-              <View style={styles.bgRing3} />
-            </View>
 
             {/* Large Profile Content (Avatar, Name, Email) */}
             <Animated.View
@@ -229,43 +218,32 @@ export function ProfileHubView() {
                 },
               ]}
             >
-              <View style={[styles.avatarOuterRing, isPremium && styles.avatarOuterRingPremium]}>
+              <View style={styles.avatarOuterRing}>
                 {user?.profileImage ? (
                   <Image source={{ uri: resolveMediaUrl(user.profileImage) }} style={styles.largeAvatar} contentFit="cover" />
                 ) : (
                   <View style={[styles.largeAvatar, styles.avatarFallbackLarge]}>
-                    <Ionicons name="person" size={36} color="#FFF" />
+                    <Ionicons name="person" size={32} color="#FFF" />
                   </View>
                 )}
               </View>
               
               <View style={styles.nameRow}>
-                <AppText variant="h2" weight="800" color="#FFFFFF" style={styles.largeName}>
+                <AppText variant="h2" weight="700" color="#FFFFFF" style={styles.largeName}>
                   {displayName}
                 </AppText>
-                {isPremium && (
-                  <View style={styles.premiumCrownBadge}>
-                    <Ionicons name="star" size={10} color="#D4A017" />
-                  </View>
-                )}
               </View>
 
-              <AppText variant="bodySmall" color="rgba(255,255,255,0.75)">
+              <AppText variant="bodySmall" color="rgba(255,255,255,0.72)">
                 {user?.email ?? ''}
               </AppText>
-
-              <View style={[styles.tagBadge, isPremium && styles.tagBadgePremium]}>
-                <AppText variant="caption" weight="800" color={isPremium ? '#FFF9E6' : '#FFFFFF'} style={styles.tagText}>
-                  {isPremium ? 'PREMIUM PARENT' : 'PET PARENT'}
-                </AppText>
-              </View>
             </Animated.View>
 
             {/* Bottom Bar: remains pinned at the bottom when translated up */}
             <View style={styles.bottomBar}>
               {/* Expanded State title */}
               <Animated.View style={[styles.expandedTitleContainer, { opacity: largeTitleOpacity }]}>
-                <AppText variant="h3" weight="800" color="#FFFFFF" style={styles.pageTitle}>
+                <AppText variant="h3" weight="700" color="#FFFFFF" style={styles.pageTitle}>
                   My Profile
                 </AppText>
               </Animated.View>
@@ -295,17 +273,11 @@ export function ProfileHubView() {
                     <Ionicons name="person" size={14} color="#FFF" />
                   </View>
                 )}
-                <AppText variant="body" weight="800" color="#FFFFFF" numberOfLines={1} style={styles.miniName}>
+                <AppText variant="body" weight="700" color="#FFFFFF" numberOfLines={1} style={styles.miniName}>
                   {displayName}
                 </AppText>
-                {isPremium && (
-                  <Ionicons name="star" size={10} color="#FFF176" style={styles.miniCrown} />
-                )}
               </Animated.View>
             </View>
-
-            {/* Bottom thin accent border line */}
-            <View style={[styles.bottomDivider, isPremium && { backgroundColor: 'rgba(212, 160, 23, 0.3)' }]} />
           </LinearGradient>
         </View>
       </Animated.View>
@@ -354,7 +326,7 @@ export function ProfileHubView() {
           <PremiumUpgradeBanner onUpgradePress={() => router.navigate('/profile/premium' as Href)} />
         )}
 
-        <ProfileMenuSection title="ACCOUNT & SECURITY">
+        <ProfileMenuSection title="Account & security">
           <ProfileMenuRow
             icon="person-outline"
             title="Profile Information"
@@ -391,7 +363,7 @@ export function ProfileHubView() {
           />
         </ProfileMenuSection>
 
-        <ProfileMenuSection title="LEGAL & SUPPORT">
+        <ProfileMenuSection title="Legal & support">
           <ProfileMenuRow
             icon="document-text-outline"
             title="Terms & Conditions"
@@ -471,28 +443,18 @@ const styles = StyleSheet.create({
     left: 0,
     right: 0,
     zIndex: 10,
-    borderBottomLeftRadius: 26,
-    borderBottomRightRadius: 26,
-    ...Platform.select({
-      ios: {
-        shadowOffset: { width: 0, height: 6 },
-        shadowOpacity: 0.15,
-        shadowRadius: 10,
-      },
-      android: {
-        elevation: 6,
-      },
-    }),
+    borderBottomLeftRadius: 22,
+    borderBottomRightRadius: 22,
   },
   curveClipper: {
     flex: 1,
-    borderBottomLeftRadius: 26,
-    borderBottomRightRadius: 26,
+    borderBottomLeftRadius: 22,
+    borderBottomRightRadius: 22,
     overflow: 'hidden',
   },
   headerGradient: {
-    borderBottomLeftRadius: 26,
-    borderBottomRightRadius: 26,
+    borderBottomLeftRadius: 22,
+    borderBottomRightRadius: 22,
     justifyContent: 'space-between',
     paddingBottom: 0,
   },
@@ -531,14 +493,9 @@ const styles = StyleSheet.create({
     left: 80,
   },
   avatarOuterRing: {
-    padding: 3,
+    padding: 2,
     borderRadius: Radius.full,
-    borderWidth: 1.5,
-    borderColor: 'rgba(255, 255, 255, 0.35)',
     marginBottom: Spacing.sm,
-  },
-  avatarOuterRingPremium: {
-    borderColor: 'rgba(212, 160, 23, 0.65)',
   },
   largeAvatar: {
     width: 64,
@@ -563,33 +520,6 @@ const styles = StyleSheet.create({
     fontSize: 20,
     lineHeight: 26,
     color: '#FFFFFF',
-  },
-  premiumCrownBadge: {
-    width: 20,
-    height: 20,
-    borderRadius: 10,
-    backgroundColor: '#FFF9E6',
-    borderWidth: 1,
-    borderColor: '#D4A017',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  tagBadge: {
-    backgroundColor: 'rgba(255, 255, 255, 0.15)',
-    paddingHorizontal: 8,
-    paddingVertical: 3,
-    borderRadius: Radius.full,
-    marginTop: 6,
-    borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.1)',
-  },
-  tagBadgePremium: {
-    backgroundColor: 'rgba(212, 160, 23, 0.15)',
-    borderColor: 'rgba(212, 160, 23, 0.3)',
-  },
-  tagText: {
-    fontSize: 9,
-    letterSpacing: 0.5,
   },
   bottomBar: {
     height: 64,

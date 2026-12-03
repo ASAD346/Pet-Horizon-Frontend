@@ -119,7 +119,7 @@ export default function NotificationSettingsScreen() {
               <Ionicons
                 name={hasPermission ? 'notifications' : 'notifications-off-outline'}
                 size={20}
-                color={hasPermission ? '#2E7D32' : '#E65100'}
+                color={hasPermission ? '#1E4D35' : '#E65100'}
               />
             </View>
 
@@ -137,11 +137,11 @@ export default function NotificationSettingsScreen() {
             </View>
 
             {checkingPerm ? (
-              <ActivityIndicator size="small" color="#2E7D32" />
+              <ActivityIndicator size="small" color="#1E4D35" />
             ) : hasPermission ? (
               <View style={styles.grantedBadge}>
-                <Ionicons name="checkmark-circle" size={14} color="#2E7D32" />
-                <AppText variant="caption" weight="700" color="#2E7D32" style={{ marginLeft: 3 }}>
+                <Ionicons name="checkmark-circle" size={14} color="#1E4D35" />
+                <AppText variant="caption" weight="700" color="#1E4D35" style={{ marginLeft: 3 }}>
                   Active
                 </AppText>
               </View>
@@ -153,9 +153,9 @@ export default function NotificationSettingsScreen() {
                 activeOpacity={0.8}
               >
                 {requestingPerm ? (
-                  <ActivityIndicator size="small" color="#FFFFFF" />
+                  <ActivityIndicator size="small" color="#FFFDF9" />
                 ) : (
-                  <AppText variant="caption" weight="700" color="#FFFFFF">
+                  <AppText variant="caption" weight="700" color="#FFFDF9">
                     Enable
                   </AppText>
                 )}
@@ -173,7 +173,7 @@ export default function NotificationSettingsScreen() {
           {/* Upcoming Tasks */}
           <View style={styles.row}>
             <View style={[styles.iconWrap, { backgroundColor: 'rgba(46, 125, 50, 0.08)' }]}>
-              <Ionicons name="alarm-outline" size={18} color="#2E7D32" />
+              <Ionicons name="alarm-outline" size={18} color="#1E4D35" />
             </View>
             <View style={styles.infoWrap}>
               <AppText variant="body" weight="600" color="#0E3821">
@@ -187,7 +187,7 @@ export default function NotificationSettingsScreen() {
               value={prefs.upcomingTasks}
               onValueChange={() => togglePref('upcomingTasks')}
               trackColor={{ false: '#E2E8F0', true: '#81C784' }}
-              thumbColor={prefs.upcomingTasks ? '#2E7D32' : '#FFFFFF'}
+              thumbColor={prefs.upcomingTasks ? '#1E4D35' : '#FFFDF9'}
             />
           </View>
 
@@ -210,7 +210,7 @@ export default function NotificationSettingsScreen() {
               value={prefs.missedTasks}
               onValueChange={() => togglePref('missedTasks')}
               trackColor={{ false: '#E2E8F0', true: '#81C784' }}
-              thumbColor={prefs.missedTasks ? '#2E7D32' : '#FFFFFF'}
+              thumbColor={prefs.missedTasks ? '#1E4D35' : '#FFFDF9'}
             />
           </View>
 
@@ -233,7 +233,7 @@ export default function NotificationSettingsScreen() {
               value={prefs.healthAlerts}
               onValueChange={() => togglePref('healthAlerts')}
               trackColor={{ false: '#E2E8F0', true: '#81C784' }}
-              thumbColor={prefs.healthAlerts ? '#2E7D32' : '#FFFFFF'}
+              thumbColor={prefs.healthAlerts ? '#1E4D35' : '#FFFDF9'}
             />
           </View>
 
@@ -256,7 +256,7 @@ export default function NotificationSettingsScreen() {
               value={prefs.dailyDigest}
               onValueChange={() => togglePref('dailyDigest')}
               trackColor={{ false: '#E2E8F0', true: '#81C784' }}
-              thumbColor={prefs.dailyDigest ? '#2E7D32' : '#FFFFFF'}
+              thumbColor={prefs.dailyDigest ? '#1E4D35' : '#FFFDF9'}
             />
           </View>
         </View>
@@ -284,7 +284,7 @@ export default function NotificationSettingsScreen() {
               value={prefs.familyActivity}
               onValueChange={() => togglePref('familyActivity')}
               trackColor={{ false: '#E2E8F0', true: '#81C784' }}
-              thumbColor={prefs.familyActivity ? '#2E7D32' : '#FFFFFF'}
+              thumbColor={prefs.familyActivity ? '#1E4D35' : '#FFFDF9'}
             />
           </View>
 
@@ -307,7 +307,7 @@ export default function NotificationSettingsScreen() {
               value={prefs.delegationAlerts}
               onValueChange={() => togglePref('delegationAlerts')}
               trackColor={{ false: '#E2E8F0', true: '#81C784' }}
-              thumbColor={prefs.delegationAlerts ? '#2E7D32' : '#FFFFFF'}
+              thumbColor={prefs.delegationAlerts ? '#1E4D35' : '#FFFDF9'}
             />
           </View>
         </View>
@@ -335,7 +335,7 @@ export default function NotificationSettingsScreen() {
               value={prefs.quietHours}
               onValueChange={() => togglePref('quietHours')}
               trackColor={{ false: '#E2E8F0', true: '#81C784' }}
-              thumbColor={prefs.quietHours ? '#2E7D32' : '#FFFFFF'}
+              thumbColor={prefs.quietHours ? '#1E4D35' : '#FFFDF9'}
             />
           </View>
 
@@ -358,7 +358,7 @@ export default function NotificationSettingsScreen() {
               value={prefs.criticalBypass}
               onValueChange={() => togglePref('criticalBypass')}
               trackColor={{ false: '#E2E8F0', true: '#81C784' }}
-              thumbColor={prefs.criticalBypass ? '#2E7D32' : '#FFFFFF'}
+              thumbColor={prefs.criticalBypass ? '#1E4D35' : '#FFFDF9'}
             />
           </View>
         </View>
@@ -389,23 +389,12 @@ const styles = StyleSheet.create({
     paddingBottom: Spacing.xxl + 24,
   },
   statusCard: {
-    backgroundColor: '#FFFFFF',
-    borderRadius: 16,
-    padding: Spacing.md,
-    borderWidth: 1,
-    borderColor: '#E2EBE2',
-    marginBottom: Spacing.lg,
-    ...Platform.select({
-      ios: {
-        shadowColor: '#0E3821',
-        shadowOffset: { width: 0, height: 2 },
-        shadowOpacity: 0.04,
-        shadowRadius: 4,
-      },
-      android: {
-        elevation: 1,
-      },
-    }),
+    backgroundColor: 'transparent',
+    paddingVertical: Spacing.sm,
+    paddingHorizontal: 0,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderBottomColor: '#E1D7C7',
+    marginBottom: Spacing.md,
   },
   statusRow: {
     flexDirection: 'row',
@@ -429,49 +418,31 @@ const styles = StyleSheet.create({
   grantedBadge: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: 'rgba(46, 125, 50, 0.1)',
-    paddingHorizontal: 8,
+    paddingHorizontal: 0,
     paddingVertical: 4,
-    borderRadius: Radius.full,
   },
   enableButton: {
-    backgroundColor: '#2E7D32',
+    backgroundColor: '#1E4D35',
     paddingHorizontal: 14,
     paddingVertical: 7,
-    borderRadius: Radius.md,
+    borderRadius: 12,
     minWidth: 64,
     alignItems: 'center',
     justifyContent: 'center',
   },
   sectionTitle: {
-    letterSpacing: 0.8,
     marginBottom: Spacing.xs + 2,
     marginLeft: 4,
   },
   card: {
-    backgroundColor: '#FFFFFF',
-    borderRadius: 16,
-    borderWidth: 1,
-    borderColor: '#E2EBE2',
-    overflow: 'hidden',
-    marginBottom: Spacing.lg,
-    ...Platform.select({
-      ios: {
-        shadowColor: '#0E3821',
-        shadowOffset: { width: 0, height: 2 },
-        shadowOpacity: 0.04,
-        shadowRadius: 4,
-      },
-      android: {
-        elevation: 1,
-      },
-    }),
+    backgroundColor: 'transparent',
+    marginBottom: Spacing.md,
   },
   row: {
     flexDirection: 'row',
     alignItems: 'center',
     paddingVertical: 14,
-    paddingHorizontal: Spacing.md,
+    paddingHorizontal: 0,
   },
   iconWrap: {
     width: 34,
@@ -490,18 +461,15 @@ const styles = StyleSheet.create({
     lineHeight: 16,
   },
   divider: {
-    height: 1,
-    backgroundColor: '#F1F5F9',
-    marginLeft: Spacing.md + 44,
+    height: StyleSheet.hairlineWidth,
+    backgroundColor: '#EFE6D8',
+    marginLeft: 44,
   },
   noteBox: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: 'rgba(255, 255, 255, 0.7)',
-    borderRadius: Radius.md,
-    padding: Spacing.sm + 2,
-    borderWidth: 1,
-    borderColor: '#E2EBE2',
+    paddingHorizontal: 0,
+    paddingVertical: Spacing.sm,
   },
   noteText: {
     flex: 1,

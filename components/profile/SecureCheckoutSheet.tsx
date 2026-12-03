@@ -76,13 +76,13 @@ export function SecureCheckoutSheet({
           <View style={styles.header}>
             {!loading && (
               <TouchableOpacity onPress={onClose} hitSlop={12} style={styles.cancelBtn}>
-                <Ionicons name="close" size={22} color="#5F6368" />
+                <Ionicons name="close" size={22} color="#8A8178" />
               </TouchableOpacity>
             )}
 
             <View style={styles.headerCenter}>
-              <Ionicons name="logo-google-playstore" size={16} color="#00A152" style={{ marginRight: 6 }} />
-              <AppText variant="bodySmall" weight="800" color="#5F6368" style={styles.headerTitle}>
+              <Ionicons name="logo-google-playstore" size={16} color="#1E4D35" style={{ marginRight: 6 }} />
+              <AppText variant="bodySmall" weight="800" color="#8A8178" style={styles.headerTitle}>
                 Google Play Billing
               </AppText>
             </View>
@@ -100,20 +100,20 @@ export function SecureCheckoutSheet({
                 ]}
               >
                 <LinearGradient
-                  colors={['#00A152', '#00793F']}
+                  colors={['#1E4D35', '#1E4D35']}
                   style={styles.processingIconGradient}
                 >
                   <Ionicons name="logo-google-playstore" size={28} color="#FFFFFF" />
                 </LinearGradient>
               </Animated.View>
-              <AppText variant="body" weight="800" color="#202124" style={styles.processingTitle}>
+              <AppText variant="body" weight="800" color="#2B2A28" style={styles.processingTitle}>
                 Contacting Google Play…
               </AppText>
-              <AppText variant="bodySmall" color="#5F6368" style={styles.processingSubtitle}>
+              <AppText variant="bodySmall" color="#8A8178" style={styles.processingSubtitle}>
                 Processing your subscription securely. Do not close the app.
               </AppText>
               <View style={styles.processingDotsRow}>
-                <ActivityIndicator size="small" color="#00A152" />
+                <ActivityIndicator size="small" color="#1E4D35" />
               </View>
             </View>
           ) : (
@@ -125,10 +125,10 @@ export function SecureCheckoutSheet({
                     <Ionicons name="paw" size={20} color="#FFFFFF" />
                   </View>
                   <View style={styles.titleWrapper}>
-                    <AppText variant="body" weight="800" color="#202124">
+                    <AppText variant="body" weight="800" color="#2B2A28">
                       PetHorizon Premium ({displayPeriodText})
                     </AppText>
-                    <AppText variant="caption" color="#5F6368">
+                    <AppText variant="caption" color="#8A8178">
                       PetHorizon
                     </AppText>
                   </View>
@@ -136,14 +136,14 @@ export function SecureCheckoutSheet({
 
                 <View style={styles.pricingSummaryRow}>
                   <View>
-                    <AppText variant="bodySmall" weight="800" color="#202124">
+                    <AppText variant="bodySmall" weight="800" color="#2B2A28">
                       {displayPriceText} + tax
                     </AppText>
-                    <AppText variant="caption" color="#5F6368" style={styles.renewNote}>
+                    <AppText variant="caption" color="#8A8178" style={styles.renewNote}>
                       Auto-renews every {plan?.planId === 'yearly' ? 'year' : 'month'}. Cancel anytime.
                     </AppText>
                   </View>
-                  <AppText variant="body" weight="800" color="#00A152">
+                  <AppText variant="body" weight="800" color="#1E4D35">
                     {plan ? formatPlanPrice(plan.price) : ''}
                   </AppText>
                 </View>
@@ -154,19 +154,19 @@ export function SecureCheckoutSheet({
               {/* ── Google Play Payment Method selector ────────────── */}
               <View style={styles.gpayMethodRow}>
                 <View style={styles.gpayLabelWrapper}>
-                  <MaterialCommunityIcons name="google" size={16} color="#5F6368" style={{ marginRight: 4 }} />
-                  <AppText variant="caption" weight="800" color="#202124">GPay</AppText>
+                  <MaterialCommunityIcons name="google" size={16} color="#8A8178" style={{ marginRight: 4 }} />
+                  <AppText variant="caption" weight="800" color="#2B2A28">GPay</AppText>
                 </View>
                 <View style={styles.cardDetailsWrapper}>
-                  <Ionicons name="card" size={14} color="#5F6368" style={{ marginRight: 6 }} />
-                  <AppText variant="caption" color="#202124" weight="700">Visa •••• 9876</AppText>
-                  <Ionicons name="chevron-forward" size={14} color="#5F6368" style={{ marginLeft: 6 }} />
+                  <Ionicons name="card" size={14} color="#8A8178" style={{ marginRight: 6 }} />
+                  <AppText variant="caption" color="#2B2A28" weight="700">Visa •••• 9876</AppText>
+                  <Ionicons name="chevron-forward" size={14} color="#8A8178" style={{ marginLeft: 6 }} />
                 </View>
               </View>
 
               <View style={styles.divider} />
 
-              <AppText variant="caption" color="#5F6368" style={styles.playDisclaimer}>
+              <AppText variant="caption" color="#8A8178" style={styles.playDisclaimer}>
                 {"By clicking \"Subscribe\", you authorize Google Play to charge your selected payment method recurringly. You can cancel at any time under Subscriptions in Google Play Store settings."}
               </AppText>
 
@@ -177,7 +177,7 @@ export function SecureCheckoutSheet({
                 activeOpacity={0.85}
               >
                 <LinearGradient
-                  colors={['#00A152', '#008744']}
+                  colors={['#1E4D35', '#1E4D35']}
                   start={{ x: 0, y: 0 }}
                   end={{ x: 1, y: 0 }}
                   style={styles.payBtnGradient}
@@ -202,21 +202,17 @@ const styles = StyleSheet.create({
     justifyContent: 'flex-end',
   },
   sheet: {
-    backgroundColor: '#FFFFFF',
-    borderTopLeftRadius: 16,
-    borderTopRightRadius: 16,
+    backgroundColor: '#FFFDF9',
+    borderTopLeftRadius: 22,
+    borderTopRightRadius: 22,
     paddingTop: Spacing.sm,
     paddingHorizontal: Spacing.lg,
-    ...Platform.select({
-      ios: { shadowColor: '#000', shadowOffset: { width: 0, height: -4 }, shadowOpacity: 0.08, shadowRadius: 8 },
-      android: { elevation: 12 },
-    }),
   },
   handle: {
-    width: 36,
+    width: 40,
     height: 4,
     borderRadius: 2,
-    backgroundColor: '#E8EAED',
+    backgroundColor: '#E6DCCD',
     alignSelf: 'center',
     marginBottom: Spacing.xs,
   },
@@ -237,7 +233,7 @@ const styles = StyleSheet.create({
   },
   headerTitle: {
     fontSize: 13,
-    color: '#5F6368',
+    color: '#8A8178',
     letterSpacing: 0.2,
   },
   headerSpacer: {
@@ -291,7 +287,7 @@ const styles = StyleSheet.create({
     width: 40,
     height: 40,
     borderRadius: 8,
-    backgroundColor: '#1E5838',
+    backgroundColor: '#1E4D35',
     alignItems: 'center',
     justifyContent: 'center',
     marginRight: Spacing.md,
@@ -309,8 +305,8 @@ const styles = StyleSheet.create({
     marginTop: 2,
   },
   divider: {
-    height: 1,
-    backgroundColor: '#E8EAED',
+    height: StyleSheet.hairlineWidth,
+    backgroundColor: '#EFE6D8',
     marginVertical: Spacing.sm,
   },
   gpayMethodRow: {
@@ -330,11 +326,11 @@ const styles = StyleSheet.create({
   playDisclaimer: {
     fontSize: 10,
     lineHeight: 14,
-    color: '#80868B',
+    color: '#8A8178',
     marginVertical: Spacing.md,
   },
   payBtn: {
-    borderRadius: 8,
+    borderRadius: 12,
     overflow: 'hidden',
     marginBottom: Spacing.md,
   },

@@ -69,10 +69,10 @@ function PremiumPerksCard() {
     <View style={styles.perksCard}>
       <View style={styles.perksHeader}>
         <View style={styles.perksHeaderIcon}>
-          <MaterialCommunityIcons name="crown" size={16} color="#D4A017" />
+          <MaterialCommunityIcons name="crown" size={15} color="#1E4D35" />
         </View>
-        <AppText variant="bodySmall" weight="800" color="#0F172A" style={styles.perksTitle}>
-          WHAT'S INCLUDED IN PREMIUM
+        <AppText variant="bodySmall" weight="600" color="#8A8178" style={styles.perksTitle}>
+          Premium benefits
         </AppText>
       </View>
 
@@ -80,13 +80,13 @@ function PremiumPerksCard() {
         {PREMIUM_PERKS.map((perk, index) => (
           <View key={index} style={styles.perkRow}>
             <View style={styles.perkIconCircle}>
-              <MaterialCommunityIcons name={perk.icon as any} size={15} color="#184F2E" />
+              <MaterialCommunityIcons name={perk.icon as any} size={15} color="#1E4D35" />
             </View>
             <View style={styles.perkContent}>
-              <AppText variant="bodySmall" weight="700" color="#0F172A">
+              <AppText variant="bodySmall" weight="600" color="#2B2A28">
                 {perk.title}
               </AppText>
-              <AppText variant="caption" color="#64748B" style={styles.perkDesc}>
+              <AppText variant="caption" color="#8A8178" style={styles.perkDesc}>
                 {perk.description}
               </AppText>
             </View>
@@ -146,7 +146,7 @@ function PlanOptionCard({
           )}
           {isCurrentActive && (
             <View style={styles.currentActiveBadge}>
-              <AppText variant="caption" weight="800" color="#2E7D32" style={{ fontSize: 9 }}>
+              <AppText variant="caption" weight="800" color="#1E4D35" style={{ fontSize: 9 }}>
                 CURRENT
               </AppText>
             </View>
@@ -577,7 +577,7 @@ export default function BillingScreen() {
                 </AppText>
               </View>
               <View style={styles.detailsActiveBadge}>
-                <AppText variant="caption" weight="800" color="#2E7D32" style={{ fontSize: 9 }}>
+                <AppText variant="caption" weight="800" color="#1E4D35" style={{ fontSize: 9 }}>
                   ACTIVE
                 </AppText>
               </View>
@@ -626,14 +626,14 @@ export default function BillingScreen() {
           </View>
         )}
 
-        <AppText variant="bodySmall" weight="800" color="#64748B" style={styles.sectionTitle}>
-          PREMIUM BENEFITS
+        <AppText variant="bodySmall" weight="600" color="#8A8178" style={styles.sectionTitle}>
+          Premium benefits
         </AppText>
 
         <PremiumPerksCard />
 
-        <AppText variant="bodySmall" weight="800" color="#64748B" style={[styles.sectionTitle, { marginTop: Spacing.lg }]}>
-          SELECT BILLING CYCLE
+        <AppText variant="bodySmall" weight="600" color="#8A8178" style={[styles.sectionTitle, { marginTop: Spacing.lg }]}>
+          Select billing cycle
         </AppText>
 
         <View style={styles.selectorContainer}>
@@ -675,11 +675,11 @@ export default function BillingScreen() {
             disabled={checkoutLoading}
           >
             {checkoutLoading && selectedPlanRef.current === selectedPlanTier ? (
-              <ActivityIndicator color="#FFFFFF" size="small" />
+              <ActivityIndicator color="#FFFDF9" size="small" />
             ) : (
               <>
                 <MaterialCommunityIcons name="crown" size={18} color="#FDE047" />
-                <AppText variant="body" weight="800" color="#FFFFFF">
+                <AppText variant="body" weight="800" color="#FFFDF9">
                   {selectedPlanTier === 'yearly'
                     ? 'Subscribe Yearly • $49.99 / yr'
                     : 'Subscribe Monthly • $4.99 / mo'}
@@ -743,8 +743,8 @@ export default function BillingScreen() {
           </AppText>
         </View>
 
-        <AppText variant="bodySmall" weight="800" color="#64748B" style={[styles.sectionTitle, { marginTop: Spacing.md }]}>
-          BILLING HISTORY
+        <AppText variant="bodySmall" weight="600" color="#8A8178" style={[styles.sectionTitle, { marginTop: Spacing.md }]}>
+          Billing history
         </AppText>
 
         <View style={styles.historyCard}>
@@ -794,28 +794,11 @@ const styles = StyleSheet.create({
   },
   sectionTitle: {
     marginBottom: Spacing.md,
-    letterSpacing: 0.8,
-    textTransform: 'uppercase',
   },
   /* Premium Perks Card */
   perksCard: {
-    backgroundColor: '#FFFFFF',
-    borderRadius: Radius.lg || 16,
-    borderWidth: 1.5,
-    borderColor: '#E2E8F0',
-    padding: Spacing.md,
+    backgroundColor: 'transparent',
     marginBottom: Spacing.sm,
-    ...Platform.select({
-      ios: {
-        shadowColor: '#000',
-        shadowOffset: { width: 0, height: 2 },
-        shadowOpacity: 0.04,
-        shadowRadius: 6,
-      },
-      android: {
-        elevation: 1,
-      },
-    }),
   },
   perksHeader: {
     flexDirection: 'row',
@@ -826,13 +809,10 @@ const styles = StyleSheet.create({
   perksHeaderIcon: {
     width: 26,
     height: 26,
-    borderRadius: 13,
-    backgroundColor: 'rgba(212, 160, 23, 0.15)',
     alignItems: 'center',
     justifyContent: 'center',
   },
   perksTitle: {
-    letterSpacing: 0.6,
     fontSize: 12,
   },
   perksList: {
@@ -844,10 +824,8 @@ const styles = StyleSheet.create({
     gap: 12,
   },
   perkIconCircle: {
-    width: 32,
-    height: 32,
-    borderRadius: 16,
-    backgroundColor: '#E8F5ED',
+    width: 28,
+    height: 28,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -867,33 +845,20 @@ const styles = StyleSheet.create({
     marginBottom: Spacing.md,
   },
   selectorCard: {
-    backgroundColor: '#FFFFFF',
-    borderRadius: Radius.md || 12,
-    borderWidth: 1.5,
-    borderColor: '#E2E8F0',
-    paddingHorizontal: 14,
+    backgroundColor: 'transparent',
+    paddingHorizontal: 0,
     paddingVertical: 14,
     flexDirection: 'row',
     alignItems: 'center',
     gap: 12,
-    ...Platform.select({
-      ios: {
-        shadowColor: '#000',
-        shadowOffset: { width: 0, height: 2 },
-        shadowOpacity: 0.03,
-        shadowRadius: 4,
-      },
-      android: {
-        elevation: 1,
-      },
-    }),
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderBottomColor: '#E1D7C7',
   },
   selectorCardSelected: {
-    borderColor: '#184F2E',
-    backgroundColor: '#F8FCF9',
+    backgroundColor: 'rgba(30, 77, 53, 0.05)',
   },
   selectorCardActive: {
-    borderColor: '#86EFAC',
+    backgroundColor: 'transparent',
   },
   radioCircle: {
     width: 20,
@@ -923,20 +888,12 @@ const styles = StyleSheet.create({
     flexWrap: 'wrap',
   },
   savingsBadge: {
-    backgroundColor: '#DCFCE7',
-    paddingHorizontal: 7,
-    paddingVertical: 2,
-    borderRadius: 8,
-    borderWidth: 1,
-    borderColor: '#86EFAC',
+    paddingHorizontal: 0,
+    paddingVertical: 0,
   },
   currentActiveBadge: {
-    backgroundColor: '#E0F2FE',
-    paddingHorizontal: 7,
-    paddingVertical: 2,
-    borderRadius: 8,
-    borderWidth: 1,
-    borderColor: '#BAE6FD',
+    paddingHorizontal: 0,
+    paddingVertical: 0,
   },
   selectorRight: {
     alignItems: 'flex-end',
@@ -947,32 +904,17 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#184F2E',
-    borderRadius: Radius.md || 12,
+    backgroundColor: '#1E4D35',
+    borderRadius: 12,
     paddingVertical: 15,
     paddingHorizontal: Spacing.md,
     marginTop: 4,
     gap: 8,
-    ...Platform.select({
-      ios: {
-        shadowColor: '#184F2E',
-        shadowOffset: { width: 0, height: 4 },
-        shadowOpacity: 0.25,
-        shadowRadius: 8,
-      },
-      android: {
-        elevation: 3,
-      },
-    }),
   },
   currentActivePillContainer: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#F0FDF4',
-    borderWidth: 1.5,
-    borderColor: '#BBF7D0',
-    borderRadius: Radius.md || 12,
     paddingVertical: 14,
     paddingHorizontal: Spacing.md,
     marginTop: 4,
@@ -994,20 +936,16 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 10,
-    padding: 12,
-    backgroundColor: '#F8FAFC',
-    borderRadius: Radius.md || 10,
-    borderWidth: 1,
-    borderColor: '#E2E8F0',
+    paddingHorizontal: 0,
+    paddingVertical: 8,
     marginBottom: Spacing.xl,
   },
   /* Subscription Details Card */
   detailsCard: {
-    backgroundColor: '#FFFFFF',
-    borderRadius: Radius.md || 12,
-    padding: 12,
-    borderWidth: 1.5,
-    borderColor: '#E2E8F0',
+    backgroundColor: 'transparent',
+    paddingVertical: 6,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderBottomColor: '#E1D7C7',
     marginBottom: Spacing.lg,
   },
   detailsHeader: {
@@ -1016,16 +954,12 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   detailsActiveBadge: {
-    backgroundColor: '#E8F5E9',
-    paddingHorizontal: 6,
-    paddingVertical: 2,
-    borderRadius: Radius.sm,
-    borderWidth: 1,
-    borderColor: '#C8E6C9',
+    paddingHorizontal: 0,
+    paddingVertical: 0,
   },
   divider: {
-    height: 1,
-    backgroundColor: '#F1F5F9',
+    height: StyleSheet.hairlineWidth,
+    backgroundColor: '#E1D7C7',
     marginVertical: 8,
   },
   detailsGrid: {
@@ -1038,11 +972,10 @@ const styles = StyleSheet.create({
   },
   /* Cancel Card */
   cancelCard: {
-    backgroundColor: '#FFFFFF',
-    borderRadius: Radius.lg,
-    padding: Spacing.md,
-    borderWidth: 1.5,
-    borderColor: '#FEE2E2',
+    backgroundColor: 'transparent',
+    paddingVertical: Spacing.sm,
+    borderTopWidth: StyleSheet.hairlineWidth,
+    borderTopColor: '#E1D7C7',
     marginBottom: Spacing.lg,
   },
   cancelContent: {
@@ -1064,12 +997,9 @@ const styles = StyleSheet.create({
   infoBanner: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 12,
-    padding: Spacing.md,
-    backgroundColor: '#F8FAFC',
-    borderRadius: Radius.md,
-    borderWidth: 1,
-    borderColor: '#E2E8F0',
+    gap: 10,
+    paddingHorizontal: 0,
+    paddingVertical: Spacing.sm,
     marginBottom: Spacing.xl,
   },
   infoText: {
@@ -1077,19 +1007,16 @@ const styles = StyleSheet.create({
     lineHeight: 18,
   },
   historyCard: {
-    backgroundColor: '#FFFFFF',
-    borderRadius: Radius.lg,
-    borderWidth: 1.5,
-    borderColor: '#E2E8F0',
-    overflow: 'hidden',
+    backgroundColor: 'transparent',
   },
   invoiceRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    padding: Spacing.md,
-    borderBottomWidth: 1,
-    borderBottomColor: '#F1F5F9',
+    paddingVertical: Spacing.sm,
+    paddingHorizontal: 0,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderBottomColor: '#E1D7C7',
   },
   invoiceLeftContainer: {
     flexDirection: 'row',
@@ -1097,10 +1024,8 @@ const styles = StyleSheet.create({
     gap: 12,
   },
   invoiceIconContainer: {
-    width: 36,
-    height: 36,
-    borderRadius: 18,
-    backgroundColor: '#E8F5ED',
+    width: 32,
+    height: 32,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -1112,10 +1037,8 @@ const styles = StyleSheet.create({
     gap: 6,
   },
   statusBadge: {
-    paddingHorizontal: 8,
-    paddingVertical: 3,
-    borderRadius: 6,
-    borderWidth: 1,
+    paddingHorizontal: 0,
+    paddingVertical: 0,
   },
   emptyContainer: {
     paddingVertical: Spacing.xl,

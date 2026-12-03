@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react';
+﻿import React, { useCallback, useEffect, useState } from 'react';
 import { View, StyleSheet, KeyboardAvoidingView, Platform, Keyboard, ScrollView, TouchableOpacity } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useLocalSearchParams } from 'expo-router';
@@ -103,7 +103,7 @@ export default function SignupScreen() {
 
     try {
       const result = await registerAccount({ fullName, email, password });
-      log.ok('Signup', 'Account created — verify next', { userId: result.userId });
+      log.ok('Signup', 'Account created â€” verify next', { userId: result.userId });
       goToVerifyStep(result.message, result.devOtp);
     } catch (error) {
       log.fail('Signup', 'Sign up failed', getAuthSignupErrorMessage(error));
@@ -124,7 +124,7 @@ export default function SignupScreen() {
 
     try {
       const result = await verifyEmail({ email, otp });
-      log.ok('Signup', 'Email verified — go to login');
+      log.ok('Signup', 'Email verified â€” go to login');
       router.replace({
         pathname: '/auth/login',
         params: { verified: '1', message: result.message },
@@ -271,7 +271,7 @@ export default function SignupScreen() {
 const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
-    backgroundColor: '#FFF9F5',
+    backgroundColor: '#EDF2EA',
   },
   topBar: {
     paddingHorizontal: Spacing.md,
@@ -282,7 +282,7 @@ const styles = StyleSheet.create({
     width: 36,
     height: 36,
     borderRadius: 18,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: '#FFFDF9',
     alignItems: 'center',
     justifyContent: 'center',
     borderWidth: 1,

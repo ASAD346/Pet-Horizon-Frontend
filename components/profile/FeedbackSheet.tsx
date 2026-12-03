@@ -55,12 +55,12 @@ export function FeedbackSheet({ visible, onClose, token }: FeedbackSheetProps) {
       onClose={onClose}
       title="Rate Us & Feedback"
     >
-      <AppText variant="bodySmall" color="#64748B" style={styles.intro}>
+      <AppText variant="bodySmall" color="#8A8178" style={styles.intro}>
         {"We're always improving PetHorizon. Share your ideas or suggestions with us."}
       </AppText>
 
       <View style={styles.ratingCard}>
-        <AppText variant="bodySmall" weight="700" color="#334155" style={styles.ratingLabel}>
+        <AppText variant="bodySmall" weight="600" color="#6B6257" style={styles.ratingLabel}>
           Rate your experience
         </AppText>
 
@@ -70,7 +70,7 @@ export function FeedbackSheet({ visible, onClose, token }: FeedbackSheetProps) {
               key={star}
               name={star <= rating ? 'star' : 'star-outline'}
               size={32}
-              color={star <= rating ? ProfileTheme.green : '#CBD5E1'}
+              color={star <= rating ? '#1E4D35' : '#D8CDBC'}
               onPress={() => setRating(star)}
               suppressHighlighting
             />

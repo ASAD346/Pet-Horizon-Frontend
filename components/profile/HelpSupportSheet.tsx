@@ -28,14 +28,14 @@ function FaqItem({ faq, isExpanded, onToggle }: { faq: typeof FAQS[number]; isEx
   return (
     <View style={faqStyles.card}>
       <TouchableOpacity style={faqStyles.header} onPress={onToggle} activeOpacity={0.7}>
-        <AppText variant="body" weight="700" color="#1E293B" style={faqStyles.question}>
+        <AppText variant="body" weight="600" color="#2B2A28" style={faqStyles.question}>
           {faq.question}
         </AppText>
-        <Ionicons name={isExpanded ? "chevron-up" : "chevron-down"} size={20} color="#94A3B8" />
+        <Ionicons name={isExpanded ? "chevron-up" : "chevron-down"} size={20} color="#B9AFA2" />
       </TouchableOpacity>
       {isExpanded && (
         <View style={faqStyles.body}>
-          <AppText variant="bodySmall" color="#475569" style={faqStyles.answer}>
+          <AppText variant="bodySmall" color="#6B6257" style={faqStyles.answer}>
             {faq.answer}
           </AppText>
         </View>
@@ -46,23 +46,20 @@ function FaqItem({ faq, isExpanded, onToggle }: { faq: typeof FAQS[number]; isEx
 
 const faqStyles = StyleSheet.create({
   card: {
-    backgroundColor: '#FFFFFF',
-    borderRadius: Radius.lg,
-    marginBottom: Spacing.sm,
-    borderWidth: 1,
-    borderColor: '#E2E8F0',
-    overflow: 'hidden',
+    backgroundColor: 'transparent',
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderBottomColor: '#E1D7C7',
   },
   header: {
     flexDirection: 'row',
     alignItems: 'center',
-    padding: Spacing.md,
+    paddingVertical: 14,
     gap: 12,
   },
   question: { flex: 1, lineHeight: 20 },
   body: {
-    paddingHorizontal: Spacing.md,
-    paddingBottom: Spacing.md,
+    paddingHorizontal: 0,
+    paddingBottom: 14,
     paddingTop: 0,
   },
   answer: { lineHeight: 20 },
@@ -90,22 +87,22 @@ export function HelpSupportSheet({ visible, onClose }: HelpSupportSheetProps) {
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.content}>
         <View style={styles.contactCard}>
           <View style={styles.contactText}>
-            <AppText variant="body" weight="800" color="#1E293B">
+            <AppText variant="body" weight="700" color="#2B2A28">
               Contact Support Team
             </AppText>
-            <AppText variant="caption" color="#64748B">
+            <AppText variant="caption" color="#8A8178">
               {"We're available 24/7 to help you"}
             </AppText>
           </View>
           <TouchableOpacity style={styles.emailBtn} onPress={handleContactSupport} activeOpacity={0.8}>
-            <AppText variant="bodySmall" weight="700" color="#1E293B">
+            <AppText variant="bodySmall" weight="600" color="#1E4D35">
               pethorizon2026@gmail.com
             </AppText>
           </TouchableOpacity>
         </View>
 
-        <AppText variant="bodySmall" weight="700" color="#64748B" style={styles.faqLabel}>
-          FREQUENTLY ASKED QUESTIONS
+        <AppText variant="bodySmall" weight="600" color="#8A8178" style={styles.faqLabel}>
+          Frequently asked questions
         </AppText>
 
         {FAQS.map((faq, index) => (
@@ -127,21 +124,15 @@ const styles = StyleSheet.create({
     paddingTop: Spacing.sm,
   },
   contactCard: {
-    backgroundColor: '#F8FAFC',
-    borderRadius: Radius.md,
-    padding: Spacing.md,
-    marginBottom: Spacing.xl,
-    borderWidth: 1,
-    borderColor: '#E2E8F0',
+    paddingVertical: Spacing.sm,
+    marginBottom: Spacing.lg,
     alignItems: 'center',
     gap: Spacing.sm,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderBottomColor: '#E1D7C7',
   },
   contactText: { alignItems: 'center', gap: 2 },
   emailBtn: {
-    backgroundColor: '#FFFFFF',
-    borderWidth: 1,
-    borderColor: '#E2E8F0',
-    borderRadius: Radius.sm,
     paddingHorizontal: Spacing.md,
     paddingVertical: 10,
     marginTop: Spacing.sm,
@@ -149,7 +140,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   faqLabel: {
-    marginBottom: Spacing.md,
-    letterSpacing: 0.5,
+    marginBottom: Spacing.sm,
   },
 });

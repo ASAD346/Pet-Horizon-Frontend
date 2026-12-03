@@ -35,35 +35,35 @@ export function AppConfirmModal({
       case 'danger':
         return {
           iconName: 'trash-outline' as const,
-          iconColor: '#EA4335',
-          iconBg: '#FCE8E6',
-          btnBg: '#EA4335',
+          iconColor: '#B4534B',
+          iconBg: '#F7E7E4',
+          btnBg: '#B4534B',
           btnText: '#FFFFFF',
         };
       case 'warning':
         return {
           iconName: 'alert-circle-outline' as const,
-          iconColor: '#FBBC05',
-          iconBg: '#FEF7E0',
-          btnBg: '#FBBC05',
-          btnText: '#000000',
+          iconColor: '#8A8178',
+          iconBg: '#F3EDE2',
+          btnBg: '#1E4D35',
+          btnText: '#FFFFFF',
         };
       case 'success':
         return {
           iconName: 'checkmark-circle-outline' as const,
-          iconColor: '#34A853',
-          iconBg: '#E6F4EA',
-          btnBg: '#34A853',
+          iconColor: '#1E4D35',
+          iconBg: '#E3EFE6',
+          btnBg: '#1E4D35',
           btnText: '#FFFFFF',
         };
       case 'primary':
       default:
         return {
           iconName: 'information-circle-outline' as const,
-          iconColor: Palette.primary.base,
-          iconBg: '#E8F0FE',
-          btnBg: Palette.primary.base,
-          btnText: Palette.primary.contrast,
+          iconColor: '#1E4D35',
+          iconBg: '#E3EFE6',
+          btnBg: '#1E4D35',
+          btnText: '#FFFFFF',
         };
     }
   };
@@ -107,13 +107,13 @@ export function AppConfirmModal({
         >
           <Pressable style={{ width: '100%', alignItems: 'center' }} onPress={(e) => e.stopPropagation()}>
             <View style={[styles.iconWrap, { backgroundColor: iconBg }]}>
-              <Ionicons name={iconName} size={36} color={iconColor} />
+              <Ionicons name={iconName} size={30} color={iconColor} />
             </View>
 
-            <AppText variant="h3" weight="800" color={HomeTheme.text} style={styles.title}>
+            <AppText variant="h3" weight="700" color="#2B2A28" style={styles.title}>
               {title}
             </AppText>
-            <AppText variant="body" color={HomeTheme.textMuted} style={styles.message}>
+            <AppText variant="body" color="#8A8178" style={styles.message}>
               {message}
             </AppText>
 
@@ -143,7 +143,7 @@ export function AppConfirmModal({
 const styles = StyleSheet.create({
   overlay: {
     flex: 1,
-    backgroundColor: 'rgba(0,0,0,0.55)',
+    backgroundColor: 'rgba(20, 35, 28, 0.42)',
     alignItems: 'center',
     justifyContent: 'center',
     padding: Spacing.lg,
@@ -151,17 +151,17 @@ const styles = StyleSheet.create({
   card: {
     width: '100%',
     maxWidth: 340,
-    backgroundColor: HomeTheme.white,
-    borderRadius: Radius.xl,
+    backgroundColor: '#FFFDF9',
+    borderRadius: 22,
     paddingHorizontal: Spacing.lg,
     paddingTop: Spacing.lg,
     paddingBottom: Spacing.lg,
     alignItems: 'center',
   },
   iconWrap: {
-    width: 64,
-    height: 64,
-    borderRadius: 32,
+    width: 56,
+    height: 56,
+    borderRadius: 28,
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: Spacing.md,

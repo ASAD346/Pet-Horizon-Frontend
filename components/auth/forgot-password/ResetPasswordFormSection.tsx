@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { View, StyleSheet, TouchableOpacity } from 'react-native';
 import { AppText } from '../../ui/AppText';
 import { CustomButton } from '../../ui/AppButton';
@@ -46,7 +46,7 @@ export function ResetPasswordFormSection({
 
   return (
     <View style={styles.container}>
-      <AppText variant="h3" color="#1A2B4E" weight="800" style={styles.title}>
+      <AppText variant="h3" color="#2B2A28" weight="800" style={styles.title}>
         Reset password
       </AppText>
       <AppText variant="bodySmall" color={Palette.gray[500]} style={styles.subtitle} weight="600">
@@ -104,8 +104,8 @@ export function ResetPasswordFormSection({
         onPress={onResendCode}
         disabled={busy || !email.trim()}
       >
-        <AppText variant="bodySmall" color="#5CB35D" weight="700">
-          {resendLoading ? 'Sending code…' : 'Resend code'}
+        <AppText variant="bodySmall" color="#1E4D35" weight="700">
+          {resendLoading ? 'Sending codeâ€¦' : 'Resend code'}
         </AppText>
       </TouchableOpacity>
 
@@ -122,7 +122,7 @@ export function ResetPasswordFormSection({
           Back to{' '}
         </AppText>
         <TouchableOpacity onPress={onLogin} disabled={busy}>
-          <AppText variant="bodySmall" color="#5CB35D" weight="800">
+          <AppText variant="bodySmall" color="#1E4D35" weight="800">
             Login
           </AppText>
         </TouchableOpacity>

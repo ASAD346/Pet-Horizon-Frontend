@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react';
+﻿import React, { useCallback, useEffect, useState } from 'react';
 import { View, StyleSheet, KeyboardAvoidingView, Platform, Keyboard, ScrollView, TouchableOpacity } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useLocalSearchParams } from 'expo-router';
@@ -147,7 +147,7 @@ export default function ForgotPasswordScreen() {
 
     try {
       const result = await resetPassword({ email, otp, newPassword });
-      log.ok('ForgotPassword', 'Password reset — go to login');
+      log.ok('ForgotPassword', 'Password reset â€” go to login');
       router.replace({
         pathname: '/auth/login',
         params: { verified: '1', message: result.message },
@@ -299,7 +299,7 @@ export default function ForgotPasswordScreen() {
 const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
-    backgroundColor: '#FFF9F5',
+    backgroundColor: '#EDF2EA',
   },
   topBar: {
     paddingHorizontal: Spacing.md,
@@ -310,7 +310,7 @@ const styles = StyleSheet.create({
     width: 36,
     height: 36,
     borderRadius: 18,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: '#FFFDF9',
     alignItems: 'center',
     justifyContent: 'center',
     borderWidth: 1,

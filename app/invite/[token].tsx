@@ -170,9 +170,9 @@ export default function InviteAcceptScreen() {
           hitSlop={{ top: 12, bottom: 12, left: 12, right: 12 }}
           accessibilityLabel="Go back"
         >
-          <Ionicons name="chevron-back" size={18} color="#0E3821" />
+          <Ionicons name="chevron-back" size={18} color="#FFFFFF" />
         </TouchableOpacity>
-        <AppText variant="h2" weight="800" color={HomeTheme.text} style={styles.title}>
+        <AppText variant="h2" weight="700" color="#FFFFFF" style={styles.title}>
           Family Invitation
         </AppText>
         <View style={styles.placeholder} />
@@ -199,21 +199,21 @@ export default function InviteAcceptScreen() {
                   <AppText variant="h2">🐾</AppText>
                 </View>
               )}
-              <AppText variant="h3" weight="800" color={HomeTheme.text} style={styles.petName}>
+              <AppText variant="h3" weight="700" color="#2B2A28" style={styles.petName}>
                 {info.pet?.name ?? 'Pet'}
               </AppText>
-              <AppText variant="bodySmall" color={HomeTheme.textMuted}>
+              <AppText variant="bodySmall" color="#8A8178">
                 Invited by {info.inviterName ?? 'a family member'}
               </AppText>
-              <AppText variant="caption" color={HomeTheme.textMuted} style={styles.expires}>
+              <AppText variant="caption" color="#8A8178" style={styles.expires}>
                 Expires {new Date(info.expiresAt).toLocaleDateString()}
               </AppText>
               {info.permissions?.allowedModules?.length ? (
                 <View style={styles.accessWrap}>
-                  <AppText variant="caption" weight="700" color={HomeTheme.textMuted} style={styles.accessLabel}>
-                    YOU WILL GET ACCESS TO
+                  <AppText variant="caption" weight="500" color="#8A8178" style={styles.accessLabel}>
+                    You will get access to
                   </AppText>
-                  <AppText variant="bodySmall" weight="600" color={HomeTheme.text} align="center">
+                  <AppText variant="bodySmall" weight="600" color="#2B2A28" align="center">
                     {formatInviteModules(info.permissions.allowedModules)}
                   </AppText>
                 </View>
@@ -260,7 +260,7 @@ export default function InviteAcceptScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: HomeTheme.background,
+    backgroundColor: '#EDF2EA',
   },
   topBar: {
     flexDirection: 'row',
@@ -268,48 +268,46 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     paddingHorizontal: Spacing.lg,
     paddingTop: Spacing.sm,
-    paddingBottom: Spacing.xs,
+    paddingBottom: Spacing.sm,
+    backgroundColor: '#1E4D35',
+    borderBottomLeftRadius: 18,
+    borderBottomRightRadius: 18,
   },
   backButton: {
-    width: 36,
-    height: 36,
-    borderRadius: 18,
-    backgroundColor: '#FFFFFF',
+    width: 32,
+    height: 32,
+    borderRadius: 16,
+    backgroundColor: 'rgba(255,255,255,0.16)',
     alignItems: 'center',
     justifyContent: 'center',
-    borderWidth: 1,
-    borderColor: '#E2EBE2',
-    ...Platform.select({
-      ios: { shadowColor: '#0E3821', shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.06, shadowRadius: 4 },
-      android: { elevation: 2 },
-    }),
   },
   placeholder: {
     width: 36,
   },
   content: {
     padding: Spacing.lg,
-    paddingTop: Spacing.xs,
+    paddingTop: Spacing.md,
   },
   title: {
     textAlign: 'center',
-    fontSize: 22,
+    fontSize: 20,
   },
   card: {
-    backgroundColor: HomeTheme.surface,
-    borderRadius: Radius.xl,
-    padding: Spacing.lg,
+    backgroundColor: 'transparent',
+    paddingVertical: Spacing.sm,
     alignItems: 'center',
     marginBottom: Spacing.lg,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderBottomColor: '#E1D7C7',
   },
   petPhoto: {
-    width: 96,
-    height: 96,
-    borderRadius: Radius.lg,
+    width: 88,
+    height: 88,
+    borderRadius: 44,
     marginBottom: Spacing.md,
   },
   photoFallback: {
-    backgroundColor: HomeTheme.surfaceMuted,
+    backgroundColor: '#E3EFE6',
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -323,27 +321,27 @@ const styles = StyleSheet.create({
     marginTop: Spacing.md,
     paddingTop: Spacing.md,
     borderTopWidth: StyleSheet.hairlineWidth,
-    borderTopColor: '#E8E8E8',
+    borderTopColor: '#E1D7C7',
     width: '100%',
     alignItems: 'center',
     gap: Spacing.xs,
   },
   accessLabel: {
-    letterSpacing: 0.8,
+    letterSpacing: 0.2,
   },
   acceptBtn: {
     width: '100%',
-    borderRadius: Radius.full,
+    borderRadius: 14,
     marginBottom: Spacing.sm,
   },
   backBtn: {
     width: '100%',
-    borderRadius: Radius.full,
+    borderRadius: 14,
   },
   centeredLoaderContainer: {
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: HomeTheme.background,
+    backgroundColor: '#EDF2EA',
   },
 });

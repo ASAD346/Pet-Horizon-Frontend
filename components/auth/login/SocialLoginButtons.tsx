@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { View, StyleSheet, Platform } from 'react-native';
 import { Image } from 'expo-image';
 import { AntDesign } from '@expo/vector-icons';
@@ -65,7 +65,7 @@ const styles = StyleSheet.create({
     borderWidth: 1.5,
     borderColor: '#EAEAEA',
     marginBottom: Spacing.md,
-    shadowColor: '#1A2B4E',
+    shadowColor: '#2B2A28',
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.04,
     shadowRadius: 6,

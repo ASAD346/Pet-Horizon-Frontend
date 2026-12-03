@@ -1,4 +1,4 @@
-import React, { useRef, useState, useEffect } from 'react';
+﻿import React, { useRef, useState, useEffect } from 'react';
 import { useRouter } from 'expo-router';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Dimensions, StyleSheet, View, TouchableOpacity, Platform } from 'react-native';
@@ -22,7 +22,7 @@ import Animated, {
 
 const { width } = Dimensions.get('window');
 
-const BRAND_ACCENT = '#2E7D32'; // Pet Horizon Signature Deep Brand Green
+const BRAND_ACCENT = '#1E4D35'; // Pet Horizon Signature Deep Brand Green
 
 const SLIDES: SlideData[] = [
   {
@@ -31,7 +31,7 @@ const SLIDES: SlideData[] = [
     description: 'Track daily meals, monitor feeding portions, and set timely reminders so your pet always stays nourished and healthy.',
     image: require('../assets/images/onboarding_slide1.jpg'),
     accentColor: BRAND_ACCENT,
-    bgColor: '#0F1812',
+    bgColor: '#14261C',
     badgeText: 'Daily Meals & Nutrition',
   },
   {
@@ -40,7 +40,7 @@ const SLIDES: SlideData[] = [
     description: 'Log daily playtime, walks, training moments, and vet activities to nurture a joyful and energetic companion.',
     image: require('../assets/images/onboarding_slide2.jpg'),
     accentColor: BRAND_ACCENT,
-    bgColor: '#0F1812',
+    bgColor: '#14261C',
     badgeText: 'Play & Activity Tracking',
   },
   {
@@ -49,7 +49,7 @@ const SLIDES: SlideData[] = [
     description: 'Invite family members, partners, or sitters to care for your pets together in real-time without missing a heartbeat.',
     image: require('../assets/images/onboarding_slide3.png'),
     accentColor: BRAND_ACCENT,
-    bgColor: '#0F1812',
+    bgColor: '#14261C',
     badgeText: 'Family & Co-Parenting',
   },
 ];
@@ -232,7 +232,7 @@ export default function GetStartedScreen() {
 const styles = StyleSheet.create({
   outerContainer: {
     flex: 1,
-    backgroundColor: '#070A12',
+    backgroundColor: '#14261C',
   },
   slider: {
     flex: 1,
