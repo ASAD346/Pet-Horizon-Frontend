@@ -13,7 +13,7 @@ interface JournalMonthHeaderProps {
 export function JournalMonthHeader({ monthLabel, onPrevious, onNext }: JournalMonthHeaderProps) {
   return (
     <View style={styles.row}>
-      <AppText variant="h3" weight="800" color={JournalTheme.text}>
+      <AppText variant="h3" weight="700" color="#2B2A28">
         {monthLabel}
       </AppText>
       <View style={styles.nav}>
@@ -54,9 +54,8 @@ const styles = StyleSheet.create({
   navBtn: {
     width: 32,
     height: 32,
-    borderRadius: 16,
-    backgroundColor: '#F3F4F6',
     alignItems: 'center',
     justifyContent: 'center',
+    backgroundColor: 'transparent',
   },
 });

@@ -86,7 +86,7 @@ function TimelineRow({
 
       {/* Modern, minimalist border-only card */}
       <TouchableOpacity
-        style={[styles.card, { borderColor: cardBorderColor }]}
+        style={styles.card}
         activeOpacity={onPress ? 0.85 : 1}
         disabled={!onPress}
         onPress={() => onPress?.(event.id)}
@@ -105,15 +105,15 @@ function TimelineRow({
               {event.notes.replace(/\s*\(\d+\s*min\)/gi, '')}
             </AppText>
           ) : null}
-          <AppText variant="caption" color={dotColor} style={{ marginTop: 2, textTransform: 'uppercase', fontSize: 8.5, letterSpacing: 0.3, fontWeight: '800' }}>
+          <AppText variant="caption" color={'#8A8178'} style={{ marginTop: 2, fontSize: 10.5, letterSpacing: 0.1, fontWeight: '500' }}>
             {event.category}
           </AppText>
         </View>
         
         {/* Right side status indicator */}
-        <View style={[styles.statusBadge, { backgroundColor: badgeBg }]}>
-          <AppText variant="caption" weight="800" color={badgeText} style={styles.statusText}>
-            {badgeLabel}
+        <View style={styles.statusBadge}>
+          <AppText variant="caption" weight="600" color={badgeText} style={styles.statusText}>
+            {badgeLabel.toLowerCase()}
           </AppText>
         </View>
       </TouchableOpacity>
@@ -142,10 +142,10 @@ export function ActivityTimelineSection({
   return (
     <View style={styles.section}>
       <View style={styles.header}>
-        <AppText variant="body" weight="800" color="#111827" style={styles.headerTitle}>
+        <AppText variant="body" weight="700" color="#2B2A28" style={styles.headerTitle}>
           Activity Timeline
         </AppText>
-        <AppText variant="caption" weight="700" color="#9CA3AF">
+        <AppText variant="caption" weight="500" color="#8A8178">
           {filtered.length} Events
         </AppText>
       </View>
@@ -197,11 +197,8 @@ const styles = StyleSheet.create({
     gap: Spacing.sm,
   },
   empty: {
-    backgroundColor: '#FFFFFF',
-    borderRadius: Radius.md,
-    padding: Spacing.lg,
-    borderWidth: 1,
-    borderColor: '#E5E7EB',
+    backgroundColor: 'transparent',
+    paddingVertical: Spacing.lg,
   },
   row: {
     flexDirection: 'row',
@@ -213,6 +210,7 @@ const styles = StyleSheet.create({
     fontSize: 10.5,
     textAlign: 'right',
     paddingRight: 8,
+    color: '#A39A8E',
   },
   timelineCol: {
     width: 28,
@@ -234,8 +232,8 @@ const styles = StyleSheet.create({
     position: 'absolute',
     top: 16,
     bottom: -24,
-    width: 2,
-    backgroundColor: '#E2E8F0',
+    width: 1,
+    backgroundColor: '#DFD5C5',
     left: 13,
     zIndex: 1,
   },
@@ -243,33 +241,28 @@ const styles = StyleSheet.create({
     flex: 1,
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#FFFFFF',
-    borderRadius: 10,
-    borderWidth: 1,
-    paddingHorizontal: 10,
-    paddingVertical: 7,
+    backgroundColor: 'transparent',
+    paddingHorizontal: 0,
+    paddingVertical: 6,
     marginBottom: 4,
-    shadowColor: '#0F172A',
-    shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.02,
-    shadowRadius: 4,
-    elevation: 1,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderBottomColor: '#E1D7C7',
   },
   cardText: {
     flex: 1,
     justifyContent: 'center',
   },
   statusBadge: {
-    paddingHorizontal: 6,
-    paddingVertical: 2,
-    borderRadius: 4,
+    paddingHorizontal: 0,
+    paddingVertical: 0,
     alignItems: 'center',
     justifyContent: 'center',
     marginLeft: 6,
+    backgroundColor: 'transparent',
   },
   statusText: {
-    fontSize: 8.5,
-    fontWeight: '800',
-    letterSpacing: 0.2,
+    fontSize: 10,
+    fontWeight: '600',
+    letterSpacing: 0.1,
   },
 });

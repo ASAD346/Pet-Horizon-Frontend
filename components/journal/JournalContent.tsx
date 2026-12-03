@@ -251,7 +251,7 @@ export function JournalContent({ active = true, onClose }: JournalContentProps) 
     );
   }
 
-  const themeColor = isPremium ? '#184F2E' : '#5CB35D';
+  const themeColor = '#1E4D35';
 
   if (isLoading && entries.length === 0) {
     return <SkeletonJournalScreen />;
@@ -409,11 +409,11 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignSelf: 'flex-start',
     gap: 6,
-    backgroundColor: '#2E7D32',
+    backgroundColor: '#1E4D35',
     paddingHorizontal: 14,
-    paddingVertical: 8,
-    borderRadius: 999,
-    marginBottom: 10,
+    paddingVertical: 9,
+    borderRadius: 14,
+    marginBottom: 12,
   },
   content: {
     paddingBottom: Spacing.md,

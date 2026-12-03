@@ -48,22 +48,19 @@ export function JournalDateStrip({
             <TouchableOpacity
               activeOpacity={0.85}
               onPress={() => onSelect(item.id)}
-              style={[
-                styles.card,
-                selected && { backgroundColor: '#E8F5E9', borderColor: '#4CAF50', borderWidth: 1.5 }
-              ]}
+              style={[styles.card, selected && styles.cardSelected]}
             >
               <AppText
                 variant="caption"
-                weight="700"
-                color={selected ? '#2E7D32' : JournalTheme.textLight}
+                weight="600"
+                color={selected ? 'rgba(255,255,255,0.75)' : '#8A8178'}
               >
                 {item.day}
               </AppText>
               <AppText
                 variant="body"
-                weight="800"
-                color={selected ? '#1B5E20' : JournalTheme.text}
+                weight="700"
+                color={selected ? '#FFFFFF' : '#2B2A28'}
                 style={styles.dateNum}
               >
                 {item.date}
@@ -105,17 +102,14 @@ const styles = StyleSheet.create({
   card: {
     width: 48,
     minHeight: 70,
-    borderRadius: Radius.md,
-    backgroundColor: '#F8FAFC',
-    borderWidth: 1,
-    borderColor: '#E2E8F0',
+    borderRadius: 16,
+    backgroundColor: 'transparent',
     alignItems: 'center',
     justifyContent: 'center',
     paddingVertical: Spacing.xs,
   },
   cardSelected: {
-    backgroundColor: JournalTheme.navy,
-    borderColor: JournalTheme.navy,
+    backgroundColor: '#1E4D35',
   },
   dateNum: {
     marginTop: 2,

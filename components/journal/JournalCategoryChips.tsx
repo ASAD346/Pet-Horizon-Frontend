@@ -35,15 +35,12 @@ export function JournalCategoryChips({ chips, selected, onSelect, themeColor }: 
             <TouchableOpacity
               activeOpacity={0.85}
               onPress={() => onSelect(chip.id)}
-              style={[
-                styles.chip,
-                active && { backgroundColor: themeColor || JournalTheme.navy }
-              ]}
+              style={[styles.chip, active && styles.chipActive]}
             >
               <AppText
                 variant="bodySmall"
-                weight="600"
-                color={active ? JournalTheme.surface : JournalTheme.textMuted}
+                weight={active ? '700' : '500'}
+                color={active ? '#1E4D35' : '#8A8178'}
               >
                 {chip.label}
               </AppText>
@@ -65,12 +62,12 @@ const styles = StyleSheet.create({
     gap: Spacing.sm,
   },
   chip: {
-    paddingHorizontal: Spacing.md,
-    paddingVertical: 10,
-    borderRadius: Radius.full,
-    backgroundColor: JournalTheme.chipBg,
+    paddingHorizontal: 12,
+    paddingVertical: 8,
+    borderRadius: 14,
+    backgroundColor: 'transparent',
   },
   chipActive: {
-    backgroundColor: JournalTheme.navy,
+    backgroundColor: 'rgba(30, 77, 53, 0.10)',
   },
 });
