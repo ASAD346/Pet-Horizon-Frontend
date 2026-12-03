@@ -1,12 +1,10 @@
 import React, { useEffect, useState, useRef } from 'react';
-import { StyleSheet, View, TouchableOpacity, ActivityIndicator, Platform, Animated } from 'react-native';
+import { StyleSheet, View, TouchableOpacity, ActivityIndicator, Animated } from 'react-native';
 import Svg, { Circle } from 'react-native-svg';
 import { Ionicons } from '@expo/vector-icons';
 import { AppText } from '@/components/ui/AppText';
-import { Radius } from '@/constants/theme';
 import { useActiveWalk } from '@/context/ActiveWalkContext';
 import { useAuth } from '@/hooks/useAuth';
-import { usePremiumStatus } from '@/hooks/usePremiumStatus';
 import { useTabBarLayout } from '@/hooks/useTabBarLayout';
 import { completeWalkSchedule } from '@/services/schedules/walkApi';
 import { queryClient } from '@/app/_layout';
@@ -25,7 +23,6 @@ const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
 export function ActiveWalkOverlay() {
   const { activeWalk, stopWalk } = useActiveWalk();
   const { token } = useAuth();
-  const { isPremium } = usePremiumStatus();
   const { fabBottom } = useTabBarLayout();
   const { showToast } = useToast();
   const [elapsedSeconds, setElapsedSeconds] = useState(0);
@@ -208,40 +205,21 @@ export function ActiveWalkOverlay() {
     }
   };
 
-  // Tier Colors Theme Configuration:
-  // - Free tier: Deep Navy gradient card, vivid green progress ring, green finish CTA
-  // - Premium tier: Rich Dark Emerald & Forest gradient card with Gold progress ring & Gold CTA
-  const theme = isPremium
-    ? {
-        cardBg: ['#0A2419', '#103923'] as const,
-        borderColor: 'rgba(212, 160, 23, 0.45)',
-        ringTrack: 'rgba(212, 160, 23, 0.2)',
-        ringFill: '#F5C842',
-        ringCenterBg: 'rgba(212, 160, 23, 0.12)',
-        iconColor: '#F5C842',
-        titleColor: '#FFFFFF',
-        timerColor: '#F5C842',
-        subtextColor: 'rgba(255, 255, 255, 0.65)',
-        progressFillBg: '#D4A017',
-        btnBg: ['#D4A017', '#B8860B'] as const,
-        btnTextColor: '#FFFFFF',
-        liveDotColor: '#F5C842',
-      }
-    : {
-        cardBg: ['#1A2B4E', '#14223E'] as const,
-        borderColor: 'rgba(255, 255, 255, 0.12)',
-        ringTrack: 'rgba(255, 255, 255, 0.15)',
-        ringFill: '#5CB35D',
-        ringCenterBg: 'rgba(92, 179, 93, 0.15)',
-        iconColor: '#5CB35D',
-        titleColor: '#FFFFFF',
-        timerColor: '#FFFFFF',
-        subtextColor: 'rgba(255, 255, 255, 0.65)',
-        progressFillBg: '#2E7D32',
-        btnBg: ['#2E7D32', '#1B5E20'] as const,
-        btnTextColor: '#FFFFFF',
-        liveDotColor: '#5CB35D',
-      };
+  const theme = {
+    cardBg: ['#1E4D35', '#1E4D35'] as const,
+    borderColor: 'rgba(255, 255, 255, 0.08)',
+    ringTrack: 'rgba(255, 255, 255, 0.18)',
+    ringFill: '#D8E8DA',
+    ringCenterBg: 'rgba(255, 255, 255, 0.12)',
+    iconColor: '#FFFFFF',
+    titleColor: '#FFFFFF',
+    timerColor: '#FFFFFF',
+    subtextColor: 'rgba(255, 255, 255, 0.62)',
+    progressFillBg: '#D8E8DA',
+    btnBg: ['#FFFDF9', '#FFFDF9'] as const,
+    btnTextColor: '#1E4D35',
+    liveDotColor: '#D8E8DA',
+  };
 
   return (
     <Animated.View
@@ -385,25 +363,14 @@ const styles = StyleSheet.create({
   },
   card: {
     width: '100%',
-    borderRadius: Radius.lg,
+    borderRadius: 20,
     overflow: 'hidden',
-    borderWidth: 1.2,
-    ...Platform.select({
-      ios: {
-        shadowColor: '#000000',
-        shadowOffset: { width: 0, height: 6 },
-        shadowOpacity: 0.28,
-        shadowRadius: 10,
-      },
-      android: {
-        elevation: 8,
-      },
-    }),
+    borderWidth: 0,
   },
   topProgressTrack: {
     width: '100%',
     height: 3,
-    backgroundColor: 'rgba(255, 255, 255, 0.08)',
+    backgroundColor: 'rgba(255, 255, 255, 0.14)',
   },
   topProgressFill: {
     height: '100%',
@@ -472,19 +439,8 @@ const styles = StyleSheet.create({
     lineHeight: 15,
   },
   completeBtn: {
-    borderRadius: 12,
+    borderRadius: 14,
     overflow: 'hidden',
-    ...Platform.select({
-      ios: {
-        shadowColor: '#000000',
-        shadowOffset: { width: 0, height: 2 },
-        shadowOpacity: 0.2,
-        shadowRadius: 4,
-      },
-      android: {
-        elevation: 3,
-      },
-    }),
   },
   btnDisabled: {
     opacity: 0.6,

@@ -1,8 +1,8 @@
 import React, { useEffect, useState, useRef } from 'react';
-import { StyleSheet, TouchableOpacity, View, ActivityIndicator, Animated, Platform, Pressable } from 'react-native';
+import { StyleSheet, TouchableOpacity, View, ActivityIndicator, Animated, Pressable } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { AppText } from '@/components/ui/AppText';
-import { HomeTheme, Radius } from '@/constants/theme';
+import { HomeTheme } from '@/constants/theme';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Notifications from 'expo-notifications';
 import { useActiveWalk } from '@/context/ActiveWalkContext';
@@ -38,7 +38,6 @@ export function WalkTimer({
   scheduleId,
   isDone,
   isSkipped,
-  isPremium,
   targetDuration = 30,
   onComplete,
   onSkip,
@@ -238,7 +237,7 @@ export function WalkTimer({
     return (
       <View style={styles.inProgressPill}>
         <Animated.View style={[styles.inProgressDot, { opacity: pulseAnim }]} />
-        <AppText variant="caption" weight="700" color="#1D4ED8" numberOfLines={1} style={styles.inProgressText}>
+        <AppText variant="caption" weight="600" color="#1E4D35" numberOfLines={1} style={styles.inProgressText}>
           {displayName} is walking
         </AppText>
       </View>
@@ -262,17 +261,17 @@ export function WalkTimer({
           disabled={busy}
           onPress={handleSkip}
         >
-          {busy ? <ActivityIndicator size="small" color="#4B5563" /> : <AppText variant="caption" weight="800" color="#4B5563">Skip</AppText>}
+          {busy ? <ActivityIndicator size="small" color="#6B6257" /> : <AppText variant="caption" weight="600" color="#6B6257">Skip</AppText>}
         </Pressable>
         <Pressable
           style={({ pressed }) => [
             styles.doneBtn,
-            { backgroundColor: '#2563EB', borderColor: '#1D4ED8' },
+            { backgroundColor: '#1E4D35', borderColor: '#1E4D35' },
             pressed && styles.pressedBtn
           ]}
           onPress={handleStart}
         >
-          <AppText variant="caption" weight="800" color="#FFFFFF">Start</AppText>
+          <AppText variant="caption" weight="700" color="#FFFFFF">Start</AppText>
         </Pressable>
       </View>
     );
@@ -280,8 +279,8 @@ export function WalkTimer({
 
   const timerExpired = elapsedSeconds >= targetDuration * 60;
 
-  const doneBtnBg = isPremium ? '#D4A017' : '#3A8F3B';
-  const doneBtnBorder = isPremium ? '#D4A017' : '#3A8F3B';
+  const doneBtnBg = '#1E4D35';
+  const doneBtnBorder = '#1E4D35';
 
   return (
     <View style={styles.actionRow}>
@@ -293,14 +292,14 @@ export function WalkTimer({
         disabled={busy}
         onPress={() => setConfirmCancelVisible(true)}
       >
-        <Ionicons name="close" size={15} color="#DC2626" />
+        <Ionicons name="close" size={15} color="#8A8178" />
       </Pressable>
       <View style={styles.timerWrapper}>
         <View style={[styles.pulseDot, timerExpired && { backgroundColor: '#16A34A' }]} />
         <AppText
           variant="caption"
           weight="800"
-          color={timerExpired ? '#16A34A' : '#2563EB'}
+          color="#1E4D35"
           style={styles.timerText}
         >
           {formatTime(elapsedSeconds)}
@@ -315,7 +314,7 @@ export function WalkTimer({
         disabled={busy}
         onPress={handleComplete}
       >
-        {busy ? <ActivityIndicator size="small" color="#FFFFFF" /> : <AppText variant="caption" weight="800" color="#FFFFFF">Done</AppText>}
+        {busy ? <ActivityIndicator size="small" color="#FFFFFF" /> : <AppText variant="caption" weight="700" color="#FFFFFF">Done</AppText>}
       </Pressable>
 
       <AppConfirmModal
@@ -339,60 +338,23 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   skipBtn: {
-    paddingHorizontal: 16,
+    paddingHorizontal: 10,
     paddingVertical: 7,
-    borderRadius: 100,
-    backgroundColor: '#F3F4F6', // Clean light gray tint
-    borderColor: '#E5E7EB', // Crisp contrast gray border
-    borderWidth: 1,
+    backgroundColor: 'transparent',
     alignItems: 'center',
     justifyContent: 'center',
-    minWidth: 60,
-    ...Platform.select({
-      ios: {
-        shadowColor: '#1A2B4E',
-        shadowOffset: { width: 0, height: 3 },
-        shadowOpacity: 0.12,
-        shadowRadius: 4,
-      },
-      android: {
-        elevation: 3,
-      },
-    }),
+    minWidth: 52,
   },
   doneBtn: {
     paddingHorizontal: 16,
     paddingVertical: 7,
-    borderRadius: 100,
-    borderWidth: 1,
+    borderRadius: 12,
     alignItems: 'center',
     justifyContent: 'center',
     minWidth: 64,
-    ...Platform.select({
-      ios: {
-        shadowColor: '#1A2B4E',
-        shadowOffset: { width: 0, height: 3 },
-        shadowOpacity: 0.12,
-        shadowRadius: 4,
-      },
-      android: {
-        elevation: 3,
-      },
-    }),
   },
   pressedBtn: {
-    transform: [{ scale: 0.96 }, { translateY: 2 }],
-    opacity: 0.95,
-    ...Platform.select({
-      ios: {
-        shadowOffset: { width: 0, height: 1 },
-        shadowOpacity: 0.05,
-        shadowRadius: 1,
-      },
-      android: {
-        elevation: 1,
-      },
-    }),
+    opacity: 0.9,
   },
   checks: {
     flexDirection: 'row',
@@ -411,7 +373,7 @@ const styles = StyleSheet.create({
     width: 6,
     height: 6,
     borderRadius: 3,
-    backgroundColor: '#EF4444',
+    backgroundColor: '#1E4D35',
   },
   timerText: {
     fontVariant: ['tabular-nums'],
@@ -421,19 +383,14 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 5,
-    backgroundColor: '#EFF6FF',
-    borderRadius: Radius.full,
-    borderWidth: 1,
-    borderColor: '#BFDBFE',
-    paddingHorizontal: 10,
-    paddingVertical: 5,
-    maxWidth: 160,
+    paddingVertical: 4,
+    maxWidth: 170,
   },
   inProgressDot: {
     width: 7,
     height: 7,
     borderRadius: 4,
-    backgroundColor: '#3B82F6',
+    backgroundColor: '#1E4D35',
     flexShrink: 0,
   },
   inProgressText: {
@@ -443,11 +400,8 @@ const styles = StyleSheet.create({
   cancelIconBtn: {
     width: 28,
     height: 28,
-    borderRadius: 14,
-    backgroundColor: '#FEF2F2',
-    borderWidth: 1,
-    borderColor: '#FEE2E2',
     alignItems: 'center',
     justifyContent: 'center',
+    backgroundColor: 'transparent',
   },
 });
