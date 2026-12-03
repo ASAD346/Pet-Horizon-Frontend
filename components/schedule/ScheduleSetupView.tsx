@@ -296,67 +296,26 @@ interface AnimatedChipProps {
   onPress: () => void;
 }
 
-function AnimatedChip({ label, icon, isSelected, brandColor, brandBg, onPress }: AnimatedChipProps) {
-  const labelOpacity = useRef(new Animated.Value(isSelected ? 1 : 0)).current;
-  const labelWidth = useRef(new Animated.Value(isSelected ? 1 : 0)).current;
-
-  useEffect(() => {
-    Animated.parallel([
-      Animated.spring(labelWidth, {
-        toValue: isSelected ? 1 : 0,
-        useNativeDriver: false,
-        friction: 7,
-        tension: 60,
-      }),
-      Animated.timing(labelOpacity, {
-        toValue: isSelected ? 1 : 0,
-        duration: isSelected ? 200 : 80,
-        useNativeDriver: false,
-      }),
-    ]).start();
-  }, [isSelected]);
-
-  const activeColor = brandColor;
-  const inactiveColor = '#94A3B8';
-  const iconColor = isSelected ? activeColor : inactiveColor;
-
-  const animatedLabelStyle = {
-    maxWidth: labelWidth.interpolate({ inputRange: [0, 1], outputRange: [0, 80] }),
-    opacity: labelOpacity,
-    marginLeft: labelWidth.interpolate({ inputRange: [0, 1], outputRange: [0, 6] }),
-    overflow: 'hidden' as const,
-  };
-
+function AnimatedChip({ label, icon, isSelected, onPress }: AnimatedChipProps) {
   return (
     <TouchableOpacity
       onPress={onPress}
       activeOpacity={0.72}
-      style={[
-        styles.chipButton,
-        isSelected
-          ? { backgroundColor: brandBg, borderColor: brandColor, borderWidth: 1.5 }
-          : { backgroundColor: '#F8FAFC', borderColor: '#E2E8F0', borderWidth: 1 },
-      ]}
+      style={[styles.chipButton, isSelected && styles.chipButtonActive]}
     >
       <MaterialCommunityIcons
         name={icon}
         size={16}
-        color={iconColor}
+        color={isSelected ? '#1E4D35' : '#8A8178'}
       />
-      <Animated.Text
-        style={[
-          animatedLabelStyle,
-          {
-            fontSize: 12,
-            fontWeight: '800',
-            color: iconColor,
-            includeFontPadding: false,
-          },
-        ]}
+      <AppText
+        style={styles.chipLabel}
+        weight={isSelected ? '700' : '500'}
+        color={isSelected ? '#1E4D35' : '#8A8178'}
         numberOfLines={1}
       >
         {label}
-      </Animated.Text>
+      </AppText>
     </TouchableOpacity>
   );
 }
@@ -1267,10 +1226,17 @@ const styles = StyleSheet.create({
   chipButton: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingHorizontal: 12,
+    gap: 6,
+    paddingHorizontal: 10,
     paddingVertical: 8,
-    borderRadius: Radius.full,
-    minWidth: 36,
+    borderRadius: 14,
+    backgroundColor: 'transparent',
+  },
+  chipButtonActive: {
+    backgroundColor: 'rgba(30, 77, 53, 0.10)',
+  },
+  chipLabel: {
+    fontSize: 12,
   },
   timelineList: {
     gap: Spacing.sm,

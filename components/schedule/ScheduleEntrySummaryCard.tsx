@@ -32,17 +32,13 @@ export function ScheduleEntrySummaryCard({
   isPremium = false,
   iconName = 'clock-outline',
 }: ScheduleEntrySummaryCardProps) {
-  const cardBorderColor = isPremium
-    ? 'rgba(212, 160, 23, 0.35)'  // Gold border for premium
-    : 'rgba(46, 125, 50, 0.12)';  // Soft green border for free
-
   const content = (
     <>
       <View style={[styles.iconWrap, { backgroundColor: accentBg }]}>
         <MaterialCommunityIcons name={iconName} size={20} color={accentColor} />
       </View>
       <View style={styles.body}>
-        <AppText variant="bodySmall" weight="800" color={HomeTheme.text} numberOfLines={1}>
+        <AppText variant="bodySmall" weight="600" color="#2B2A28" numberOfLines={1}>
           {title}
         </AppText>
         <AppText variant="caption" color={HomeTheme.textMuted} numberOfLines={2}>
@@ -82,36 +78,30 @@ export function ScheduleEntrySummaryCard({
 
   if (onPress) {
     return (
-      <TouchableOpacity
-        style={[styles.card, { borderWidth: 1, borderColor: cardBorderColor }]}
-        onPress={onPress}
-        activeOpacity={0.75}
-      >
+      <TouchableOpacity style={styles.card} onPress={onPress} activeOpacity={0.75}>
         {content}
       </TouchableOpacity>
     );
   }
 
-  return (
-    <View style={[styles.card, { borderWidth: 1, borderColor: cardBorderColor }]}>
-      {content}
-    </View>
-  );
+  return <View style={styles.card}>{content}</View>;
 }
 
 const styles = StyleSheet.create({
   card: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: HomeTheme.white,
-    borderRadius: 14,
-    padding: Spacing.sm,
-    gap: Spacing.sm,
+    backgroundColor: 'transparent',
+    paddingVertical: 12,
+    paddingHorizontal: 2,
+    gap: 12,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderBottomColor: '#E1D7C7',
   },
   iconWrap: {
-    width: 40,
-    height: 40,
-    borderRadius: 12,
+    width: 34,
+    height: 34,
+    borderRadius: 17,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -121,19 +111,15 @@ const styles = StyleSheet.create({
   },
   actions: {
     flexDirection: 'row',
-    gap: 6,
+    gap: 4,
   },
   actionBtn: {
-    width: 36,
-    height: 36,
-    borderRadius: Radius.full,
+    width: 32,
+    height: 32,
     alignItems: 'center',
     justifyContent: 'center',
+    backgroundColor: 'transparent',
   },
-  editBtn: {
-    backgroundColor: '#F5F5F5',
-  },
-  deleteBtn: {
-    backgroundColor: '#FFEBEE',
-  },
+  editBtn: {},
+  deleteBtn: {},
 });

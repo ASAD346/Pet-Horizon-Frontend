@@ -26,40 +26,43 @@ export function ScheduleSectionCard({
   const brandBg = isPremium ? Palette.premium.emeraldLight : Palette.successLight;
 
   return (
-    <View style={scheduleFieldStyles.sectionCard}>
-      <View style={scheduleFieldStyles.sectionHeader}>
-        <View
-          style={[
-            scheduleFieldStyles.sectionIconWrap,
-            { backgroundColor: brandBg },
-          ]}
-        >
-          <MaterialCommunityIcons
-            name={section.icon}
-            size={22}
-            color={brandColor}
-          />
+    <View style={styles.sectionCard}>
+      <View style={styles.sectionHeader}>
+        <View style={[styles.sectionIconWrap, { backgroundColor: brandBg }]}>
+          <MaterialCommunityIcons name={section.icon} size={17} color={brandColor} />
         </View>
         <View style={styles.titleBlock}>
-          <AppText
-            variant="bodySmall"
-            weight="800"
-            color={HomeTheme.text}
-          >
+          <AppText variant="bodySmall" weight="700" color="#2B2A28">
             {section.title}
           </AppText>
         </View>
       </View>
-      {children ? (
-        <View style={[scheduleFieldStyles.sectionBody, { backgroundColor: '#F8FAF8', paddingBottom: 28 }]}>
-          {children}
-        </View>
-      ) : null}
+      {children ? <View style={styles.sectionBody}>{children}</View> : null}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
+  sectionCard: {
+    marginBottom: 18,
+  },
+  sectionHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    marginBottom: 4,
+    paddingHorizontal: 2,
+  },
+  sectionIconWrap: {
+    width: 30,
+    height: 30,
+    borderRadius: 15,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  sectionBody: {
+    backgroundColor: 'transparent',
+  },
   titleBlock: {
     flex: 1,
   },
