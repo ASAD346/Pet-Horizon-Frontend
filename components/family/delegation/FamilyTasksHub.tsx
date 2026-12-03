@@ -2,6 +2,7 @@ import React, { useState, useEffect, useCallback, useMemo } from 'react';
 import { View, StyleSheet, TouchableOpacity, ActivityIndicator, Platform, ScrollView } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { AppText } from '@/components/ui/AppText';
+import { MascotView } from '@/components/ui/MascotView';
 import { Palette, Radius, Spacing } from '@/constants/theme';
 import { TeamGoalCard } from './TeamGoalCard';
 import { ActiveSwapBanner } from './ActiveSwapBanner';
@@ -286,23 +287,21 @@ export function FamilyTasksHub({
           >
             <AppText
               variant="caption"
-              weight={filter === 'all' ? '700' : '600'}
-              color={filter === 'all' ? '#FFFFFF' : Palette.gray[700]}
+              weight={filter === 'all' ? '700' : '500'}
+              color={filter === 'all' ? '#1E4D35' : '#8A8178'}
               numberOfLines={1}
             >
               All Chores
             </AppText>
-            <View style={[styles.filterCountBadge, filter === 'all' && styles.filterCountBadgeActive]}>
-              <AppText
-                variant="caption"
-                weight="700"
-                color={filter === 'all' ? '#184F2E' : Palette.gray[600]}
-                style={styles.badgeText}
-                numberOfLines={1}
-              >
-                {tasks.length}
-              </AppText>
-            </View>
+            <AppText
+              variant="caption"
+              weight={filter === 'all' ? '700' : '500'}
+              color={filter === 'all' ? '#1E4D35' : '#B9AFA2'}
+              style={styles.badgeText}
+              numberOfLines={1}
+            >
+              {tasks.length}
+            </AppText>
           </TouchableOpacity>
 
           <TouchableOpacity
@@ -312,23 +311,21 @@ export function FamilyTasksHub({
           >
             <AppText
               variant="caption"
-              weight={filter === 'mine' ? '700' : '600'}
-              color={filter === 'mine' ? '#FFFFFF' : Palette.gray[700]}
+              weight={filter === 'mine' ? '700' : '500'}
+              color={filter === 'mine' ? '#1E4D35' : '#8A8178'}
               numberOfLines={1}
             >
               My Tasks
             </AppText>
-            <View style={[styles.filterCountBadge, filter === 'mine' && styles.filterCountBadgeActive]}>
-              <AppText
-                variant="caption"
-                weight="700"
-                color={filter === 'mine' ? '#184F2E' : Palette.gray[600]}
-                style={styles.badgeText}
-                numberOfLines={1}
-              >
-                {myTasksCount}
-              </AppText>
-            </View>
+            <AppText
+              variant="caption"
+              weight={filter === 'mine' ? '700' : '500'}
+              color={filter === 'mine' ? '#1E4D35' : '#B9AFA2'}
+              style={styles.badgeText}
+              numberOfLines={1}
+            >
+              {myTasksCount}
+            </AppText>
           </TouchableOpacity>
 
           <TouchableOpacity
@@ -338,23 +335,21 @@ export function FamilyTasksHub({
           >
             <AppText
               variant="caption"
-              weight={filter === 'unassigned' ? '700' : '600'}
-              color={filter === 'unassigned' ? '#FFFFFF' : Palette.gray[700]}
+              weight={filter === 'unassigned' ? '700' : '500'}
+              color={filter === 'unassigned' ? '#1E4D35' : '#8A8178'}
               numberOfLines={1}
             >
               Open to Family
             </AppText>
-            <View style={[styles.filterCountBadge, filter === 'unassigned' && styles.filterCountBadgeActive]}>
-              <AppText
-                variant="caption"
-                weight="700"
-                color={filter === 'unassigned' ? '#184F2E' : Palette.gray[600]}
-                style={styles.badgeText}
-                numberOfLines={1}
-              >
-                {unassignedTasksCount}
-              </AppText>
-            </View>
+            <AppText
+              variant="caption"
+              weight={filter === 'unassigned' ? '700' : '500'}
+              color={filter === 'unassigned' ? '#1E4D35' : '#B9AFA2'}
+              style={styles.badgeText}
+              numberOfLines={1}
+            >
+              {unassignedTasksCount}
+            </AppText>
           </TouchableOpacity>
         </ScrollView>
       </View>
@@ -388,13 +383,11 @@ export function FamilyTasksHub({
         ))
       ) : (
         <View style={styles.emptyState}>
-          <View style={styles.emptyIconCircle}>
-            <Ionicons name="calendar-outline" size={24} color="#2E7D32" />
-          </View>
-          <AppText variant="body" weight="800" color="#1A2B4E">
+          <MascotView mascot="calendar_empty" size={96} />
+          <AppText variant="body" weight="700" color="#2B2A28">
             No Chores for Today
           </AppText>
-          <AppText variant="caption" color={Palette.gray[600]} style={styles.emptySubtitle}>
+          <AppText variant="caption" color="#8A8178" style={styles.emptySubtitle}>
             Scheduled tasks from your daily care calendar appear here automatically for family delegation and coverage.
           </AppText>
         </View>
@@ -500,39 +493,15 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    gap: 7,
-    paddingHorizontal: 14,
-    height: 38,
-    borderRadius: Radius.full,
-    backgroundColor: '#FFFFFF',
-    borderWidth: 1,
-    borderColor: '#E2E8F0',
+    gap: 5,
+    paddingHorizontal: 12,
+    height: 34,
+    borderRadius: 14,
+    backgroundColor: 'transparent',
     flexShrink: 0,
-    ...Platform.select({
-      ios: {
-        shadowColor: '#0F172A',
-        shadowOffset: { width: 0, height: 1 },
-        shadowOpacity: 0.05,
-        shadowRadius: 2,
-      },
-      android: { elevation: 1 },
-    }),
   },
   filterChipActive: {
-    backgroundColor: '#184F2E',
-    borderColor: '#184F2E',
-  },
-  filterCountBadge: {
-    backgroundColor: '#F1F5F9',
-    paddingHorizontal: 7,
-    paddingVertical: 2,
-    borderRadius: Radius.full,
-    minWidth: 20,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  filterCountBadgeActive: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: 'rgba(30, 77, 53, 0.10)',
   },
   badgeText: {
     fontSize: 11,
@@ -548,20 +517,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: Spacing.xl,
     gap: 8,
     marginHorizontal: Spacing.lg,
-    backgroundColor: '#FFFFFF',
-    borderRadius: 18,
-    borderWidth: 1,
-    borderColor: '#E2E8F0',
     marginBottom: Spacing.md,
-  },
-  emptyIconCircle: {
-    width: 48,
-    height: 48,
-    borderRadius: 24,
-    backgroundColor: '#E8F5E9',
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginBottom: 2,
   },
   emptySubtitle: {
     textAlign: 'center',

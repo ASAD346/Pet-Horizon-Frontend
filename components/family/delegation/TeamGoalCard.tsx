@@ -33,13 +33,13 @@ export function TeamGoalCard({ stats, onEditGoals, isOwner }: TeamGoalCardProps)
       <View style={styles.headerRow}>
         <View style={styles.titleWrap}>
           <View style={styles.iconCircle}>
-            <Ionicons name="paw" size={16} color="#2E7D32" />
+            <Ionicons name="paw" size={16} color="#1E4D35" />
           </View>
           <View style={styles.textCol}>
-            <AppText variant="body" weight="800" color="#1A2B4E">
+            <AppText variant="body" weight="700" color="#2B2A28">
               Weekly Walking Goal
             </AppText>
-            <AppText variant="caption" color={Palette.gray[600]}>
+            <AppText variant="caption" color="#8A8178">
               Shared family activity target
             </AppText>
           </View>
@@ -47,8 +47,8 @@ export function TeamGoalCard({ stats, onEditGoals, isOwner }: TeamGoalCardProps)
 
         {isOwner && onEditGoals ? (
           <TouchableOpacity style={styles.editBtn} onPress={onEditGoals} activeOpacity={0.75}>
-            <Ionicons name="options-outline" size={14} color="#64748B" />
-            <AppText variant="caption" weight="700" color="#64748B">
+            <Ionicons name="options-outline" size={14} color="#8A8178" />
+            <AppText variant="caption" weight="500" color="#8A8178">
               Edit
             </AppText>
           </TouchableOpacity>
@@ -65,7 +65,7 @@ export function TeamGoalCard({ stats, onEditGoals, isOwner }: TeamGoalCardProps)
               cx={size / 2}
               cy={size / 2}
               r={radius}
-              stroke="#F1F5F9"
+              stroke="#E6DCCD"
               strokeWidth={strokeWidth}
               fill="none"
             />
@@ -74,7 +74,7 @@ export function TeamGoalCard({ stats, onEditGoals, isOwner }: TeamGoalCardProps)
               cx={size / 2}
               cy={size / 2}
               r={radius}
-              stroke="#2E7D32"
+              stroke="#1E4D35"
               strokeWidth={strokeWidth}
               strokeDasharray={`${circumference} ${circumference}`}
               strokeDashoffset={strokeDashoffset}
@@ -86,11 +86,11 @@ export function TeamGoalCard({ stats, onEditGoals, isOwner }: TeamGoalCardProps)
 
           {/* Inner Ring Text */}
           <View style={styles.ringCenterText}>
-            <AppText variant="body" weight="800" color="#1A2B4E">
+            <AppText variant="body" weight="700" color="#2B2A28">
               {percent}%
             </AppText>
-            <AppText variant="caption" color={Palette.gray[500]} style={{ fontSize: 9 }}>
-              OF GOAL
+            <AppText variant="caption" color="#8A8178" style={{ fontSize: 9 }}>
+              of goal
             </AppText>
           </View>
         </View>
@@ -98,15 +98,15 @@ export function TeamGoalCard({ stats, onEditGoals, isOwner }: TeamGoalCardProps)
         {/* Metrics Column */}
         <View style={styles.metricsCol}>
           <View style={styles.headlineRow}>
-            <AppText variant="h2" weight="800" color="#1A2B4E" style={styles.numberBig}>
+            <AppText variant="h2" weight="700" color="#2B2A28" style={styles.numberBig}>
               {currentMinutes}
             </AppText>
-            <AppText variant="body" color={Palette.gray[600]} style={{ marginBottom: 3 }}>
+            <AppText variant="body" color="#8A8178" style={{ marginBottom: 3 }}>
               {' '}/ {weeklyTarget} mins
             </AppText>
           </View>
 
-          <AppText variant="caption" color={Palette.gray[600]} style={styles.subStatus}>
+          <AppText variant="caption" color="#8A8178" style={styles.subStatus}>
             {percent >= 100
               ? 'Weekly goal completed!'
               : `${Math.max(0, weeklyTarget - currentMinutes)} mins remaining this week`}
@@ -123,19 +123,19 @@ export function TeamGoalCard({ stats, onEditGoals, isOwner }: TeamGoalCardProps)
                       {media ? (
                         <Image source={{ uri: media }} style={styles.avatarImg} contentFit="cover" />
                       ) : (
-                        <AppText variant="caption" weight="800" color="#184F2E" style={{ fontSize: 10 }}>
+                        <AppText variant="caption" weight="700" color="#1E4D35" style={{ fontSize: 10 }}>
                           {m.name.charAt(0).toUpperCase()}
                         </AppText>
                       )}
                     </View>
-                    <AppText variant="caption" weight="700" color="#1A2B4E" style={{ fontSize: 11 }}>
+                    <AppText variant="caption" weight="600" color="#6B6257" style={{ fontSize: 11 }}>
                       {m.minutesWalked}m
                     </AppText>
                   </View>
                 );
               })
             ) : (
-              <AppText variant="caption" color={Palette.gray[500]}>
+              <AppText variant="caption" color="#8A8178">
                 Log a walk to record shared progress
               </AppText>
             )}
@@ -148,22 +148,10 @@ export function TeamGoalCard({ stats, onEditGoals, isOwner }: TeamGoalCardProps)
 
 const styles = StyleSheet.create({
   card: {
-    backgroundColor: '#FFFFFF',
-    borderRadius: 18,
-    borderWidth: 1,
-    borderColor: '#E2E8F0',
-    padding: Spacing.md,
+    backgroundColor: 'transparent',
+    paddingVertical: Spacing.sm,
     marginHorizontal: Spacing.lg,
     marginBottom: Spacing.md,
-    ...Platform.select({
-      ios: {
-        shadowColor: '#1A2B4E',
-        shadowOffset: { width: 0, height: 3 },
-        shadowOpacity: 0.05,
-        shadowRadius: 6,
-      },
-      android: { elevation: 2 },
-    }),
   },
   headerRow: {
     flexDirection: 'row',
@@ -177,10 +165,10 @@ const styles = StyleSheet.create({
     gap: Spacing.sm,
   },
   iconCircle: {
-    width: 34,
-    height: 34,
-    borderRadius: 17,
-    backgroundColor: '#E8F5E9',
+    width: 30,
+    height: 30,
+    borderRadius: 15,
+    backgroundColor: '#E3EFE6',
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -191,10 +179,8 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 4,
-    backgroundColor: '#F1F5F9',
-    paddingHorizontal: 10,
-    paddingVertical: 5,
-    borderRadius: Radius.full,
+    paddingHorizontal: 4,
+    paddingVertical: 4,
   },
   contentRow: {
     flexDirection: 'row',
@@ -238,19 +224,15 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 5,
-    backgroundColor: '#F8FAFC',
-    borderWidth: 1,
-    borderColor: '#E2E8F0',
-    paddingRight: 8,
-    paddingLeft: 3,
+    paddingRight: 4,
+    paddingLeft: 0,
     paddingVertical: 3,
-    borderRadius: Radius.full,
   },
   avatarMini: {
     width: 18,
     height: 18,
     borderRadius: 9,
-    backgroundColor: '#E8F5E9',
+    backgroundColor: '#E3EFE6',
     alignItems: 'center',
     justifyContent: 'center',
     overflow: 'hidden',

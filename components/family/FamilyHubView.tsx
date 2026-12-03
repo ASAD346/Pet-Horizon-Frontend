@@ -306,12 +306,12 @@ export function FamilyHubView() {
                 <Ionicons
                   name={activeTab === 'team' ? 'people' : 'people-outline'}
                   size={17}
-                  color={activeTab === 'team' ? '#184F2E' : '#64748B'}
+                  color={activeTab === 'team' ? '#1E4D35' : '#8A8178'}
                 />
                 <AppText
                   variant="bodySmall"
-                  weight={activeTab === 'team' ? '700' : '600'}
-                  color={activeTab === 'team' ? '#184F2E' : '#64748B'}
+                  weight={activeTab === 'team' ? '700' : '500'}
+                  color={activeTab === 'team' ? '#1E4D35' : '#8A8178'}
                 >
                   Care Team
                 </AppText>
@@ -325,12 +325,12 @@ export function FamilyHubView() {
                 <Ionicons
                   name={activeTab === 'chores' ? 'checkbox' : 'checkbox-outline'}
                   size={17}
-                  color={activeTab === 'chores' ? '#184F2E' : '#64748B'}
+                  color={activeTab === 'chores' ? '#1E4D35' : '#8A8178'}
                 />
                 <AppText
                   variant="bodySmall"
-                  weight={activeTab === 'chores' ? '700' : '600'}
-                  color={activeTab === 'chores' ? '#184F2E' : '#64748B'}
+                  weight={activeTab === 'chores' ? '700' : '500'}
+                  color={activeTab === 'chores' ? '#1E4D35' : '#8A8178'}
                 >
                   Daily Chores
                 </AppText>
@@ -382,7 +382,7 @@ export function FamilyHubView() {
                 {isOwner ? (
                   <>
                     <View style={styles.sectionHeader}>
-                      <AppText variant="body" weight="800" color={HomeTheme.text} style={styles.sectionTitle}>
+                      <AppText variant="body" weight="700" color="#2B2A28" style={styles.sectionTitle}>
                         Collaborate
                       </AppText>
                     </View>
@@ -392,17 +392,17 @@ export function FamilyHubView() {
                       activeOpacity={0.85}
                     >
                       <View style={styles.joinIconBg}>
-                        <Ionicons name="qr-code-outline" size={24} color="#3A8F3B" />
+                        <Ionicons name="qr-code-outline" size={22} color="#1E4D35" />
                       </View>
                       <View style={styles.joinTextContainer}>
-                        <AppText variant="bodySmall" weight="800" color={HomeTheme.text}>
+                        <AppText variant="bodySmall" weight="700" color="#2B2A28">
                           Join Another Family
                         </AppText>
-                        <AppText variant="caption" color={HomeTheme.textMuted}>
+                        <AppText variant="caption" color="#8A8178">
                           Scan a QR invitation to co-manage another pet.
                         </AppText>
                       </View>
-                      <Ionicons name="chevron-forward" size={18} color={HomeTheme.textMuted} />
+                      <Ionicons name="chevron-forward" size={18} color="#B9AFA2" />
                     </TouchableOpacity>
                   </>
                 ) : null}
@@ -499,7 +499,7 @@ export function FamilyHubView() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#F1F7F1', // Soft green background
+    backgroundColor: '#EDF2EA',
   },
   scrollContent: {
     paddingTop: Spacing.lg,
@@ -514,30 +514,20 @@ const styles = StyleSheet.create({
   joinFamilyCard: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#FFFFFF',
-    borderRadius: Radius.lg,
-    padding: Spacing.md,
+    backgroundColor: 'transparent',
+    paddingVertical: 12,
     marginHorizontal: Spacing.lg,
     marginTop: 0,
     marginBottom: Spacing.lg,
-    borderWidth: 1,
-    borderColor: '#E2E8F0',
-    gap: Spacing.md,
-    ...Platform.select({
-      ios: {
-        shadowColor: '#2E7D32',
-        shadowOffset: { width: 0, height: 4 },
-        shadowOpacity: 0.04,
-        shadowRadius: 6,
-      },
-      android: { elevation: 1 },
-    }),
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderBottomColor: '#E1D7C7',
+    gap: Spacing.sm,
   },
   joinIconBg: {
-    width: 44,
-    height: 44,
-    borderRadius: 22,
-    backgroundColor: '#E8F5E9',
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    backgroundColor: '#E3EFE6',
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -590,13 +580,11 @@ const styles = StyleSheet.create({
   },
   topSegmentContainer: {
     flexDirection: 'row',
-    backgroundColor: '#F1F5F9',
-    borderRadius: 14,
-    padding: 4,
+    backgroundColor: 'transparent',
+    padding: 0,
+    gap: 6,
     marginHorizontal: Spacing.lg,
     marginBottom: Spacing.md,
-    borderWidth: 1,
-    borderColor: '#E2E8F0',
   },
   topSegmentButton: {
     flex: 1,
@@ -605,19 +593,10 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     gap: 8,
     paddingVertical: 10,
-    borderRadius: 10,
+    borderRadius: 12,
   },
   topSegmentActive: {
-    backgroundColor: '#FFFFFF',
-    ...Platform.select({
-      ios: {
-        shadowColor: '#0F172A',
-        shadowOffset: { width: 0, height: 2 },
-        shadowOpacity: 0.08,
-        shadowRadius: 4,
-      },
-      android: { elevation: 2 },
-    }),
+    backgroundColor: 'rgba(30, 77, 53, 0.10)',
   },
   proSmallBadge: {
     backgroundColor: '#FFFDF0',

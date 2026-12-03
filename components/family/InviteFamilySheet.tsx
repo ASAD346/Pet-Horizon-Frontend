@@ -149,7 +149,7 @@ export function InviteFamilySheet({
     }
   };
 
-  const activeGreen = isPremium ? '#184F2E' : '#3A8F3B';
+  const activeGreen = '#1E4D35';
 
   return (
     <FormSheetShell
@@ -191,12 +191,12 @@ export function InviteFamilySheet({
         <View style={styles.gridContainer}>
           {INVITE_PERMISSION_OPTIONS.map((option) => {
             const enabled = modules.includes(option.id);
-            const activeColor = isPremium ? '#166534' : '#15803D';
-            const borderColor = enabled ? (isPremium ? '#166534' : '#22C55E') : '#E2E8F0';
-            const backgroundColor = enabled ? '#F0FDF4' : '#FFFFFF';
-            const textColor = enabled ? '#0F172A' : '#475569';
-            const iconBg = enabled ? '#DCFCE7' : '#F1F5F9';
-            const iconColor = enabled ? activeColor : '#64748B';
+            const activeColor = '#1E4D35';
+            const borderColor = enabled ? 'rgba(30, 77, 53, 0.18)' : 'transparent';
+            const backgroundColor = enabled ? 'rgba(30, 77, 53, 0.08)' : 'transparent';
+            const textColor = enabled ? '#1E4D35' : '#6B6257';
+            const iconBg = 'transparent';
+            const iconColor = enabled ? '#1E4D35' : '#8A8178';
 
             return (
               <TouchableOpacity
@@ -244,7 +244,7 @@ export function InviteFamilySheet({
         </View>
 
         <View style={styles.infoBox}>
-          <Ionicons name="information-circle-outline" size={15} color="#0284C7" />
+          <Ionicons name="information-circle-outline" size={15} color="#8A8178" />
           <AppText style={styles.infoText}>
             Journal and Expenses access is included automatically.
           </AppText>
@@ -293,40 +293,17 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     paddingVertical: 10,
-    paddingHorizontal: 10,
-    borderRadius: Radius.lg,
-    borderWidth: 1.5,
-    minHeight: 52,
-    gap: 8,
-    ...Platform.select({
-      ios: {
-        shadowColor: '#0F172A',
-        shadowOffset: { width: 0, height: 1 },
-        shadowOpacity: 0.03,
-        shadowRadius: 3,
-      },
-      android: {
-        elevation: 1,
-      },
-    }),
+    paddingHorizontal: 8,
+    borderRadius: 12,
+    minHeight: 48,
+    gap: 6,
   },
   permissionCardActive: {
-    ...Platform.select({
-      ios: {
-        shadowColor: '#16A34A',
-        shadowOffset: { width: 0, height: 2 },
-        shadowOpacity: 0.08,
-        shadowRadius: 4,
-      },
-      android: {
-        elevation: 1.5,
-      },
-    }),
+    backgroundColor: 'rgba(30, 77, 53, 0.08)',
   },
   iconWrap: {
-    width: 32,
-    height: 32,
-    borderRadius: Radius.md,
+    width: 28,
+    height: 28,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -350,34 +327,23 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 6,
-    backgroundColor: '#F0F9FF',
-    borderRadius: Radius.md,
-    borderWidth: 1,
-    borderColor: '#BAE6FD',
-    paddingHorizontal: 10,
+    paddingHorizontal: 0,
     paddingVertical: 8,
-    marginTop: 10,
+    marginTop: 8,
   },
   infoText: {
     flex: 1,
-    color: '#0369A1',
+    color: '#8A8178',
     fontSize: 11,
-    fontWeight: '600',
+    fontWeight: '500',
     lineHeight: 15,
   },
   qrWrap: {
     alignSelf: 'center',
-    backgroundColor: HomeTheme.white,
-    borderRadius: Radius.lg,
-    borderWidth: 1,
-    borderColor: 'rgba(148, 163, 184, 0.15)',
+    backgroundColor: '#FFFFFF',
+    borderRadius: 16,
     padding: Spacing.md,
     marginBottom: Spacing.sm,
-    shadowColor: '#0F172A',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.03,
-    shadowRadius: 10,
-    elevation: 1,
   },
   qrPlaceholder: {
     width: 180,

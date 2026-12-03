@@ -335,7 +335,7 @@ export function MemberPermissionsSheet({
         <View style={styles.memberHeaderRow}>
           <MemberAvatarLarge name={memberName} pictureUrl={memberPicture} />
           <View style={styles.memberInfoCol}>
-            <AppText variant="h3" weight="800" color="#0F172A" numberOfLines={1}>
+            <AppText variant="h3" weight="700" color="#2B2A28" numberOfLines={1}>
               {memberName}
             </AppText>
 
@@ -367,9 +367,9 @@ export function MemberPermissionsSheet({
         {/* 2. Section Header */}
         <View style={styles.sectionHeaderRow}>
           <View style={styles.sectionHeaderIconWrap}>
-            <MaterialCommunityIcons name="shield-account-outline" size={14} color="#166534" />
+            <MaterialCommunityIcons name="shield-account-outline" size={14} color="#1E4D35" />
           </View>
-          <AppText style={styles.sectionHeaderTitle}>ACCESS LEVEL</AppText>
+          <AppText style={styles.sectionHeaderTitle}>Access level</AppText>
         </View>
 
         <View style={styles.accessLevelRow}>
@@ -383,7 +383,7 @@ export function MemberPermissionsSheet({
                 style={[styles.accessLevelChip, active && styles.accessLevelChipActive]}
                 activeOpacity={0.8}
               >
-                <AppText variant="caption" weight="700" color={active ? '#FFFFFF' : '#475569'}>
+                <AppText variant="caption" weight={active ? '700' : '500'} color={active ? '#1E4D35' : '#8A8178'}>
                   {level === 'edit' ? 'Editor' : 'Read-only'}
                 </AppText>
               </TouchableOpacity>
@@ -394,9 +394,9 @@ export function MemberPermissionsSheet({
         {/* 2. Section Header */}
         <View style={styles.sectionHeaderRow}>
           <View style={styles.sectionHeaderIconWrap}>
-            <MaterialCommunityIcons name="view-grid-outline" size={14} color="#166534" />
+            <MaterialCommunityIcons name="view-grid-outline" size={14} color="#1E4D35" />
           </View>
-          <AppText style={styles.sectionHeaderTitle}>MODULE ACCESS</AppText>
+          <AppText style={styles.sectionHeaderTitle}>Module access</AppText>
         </View>
 
         {/* 3. Module Permissions List */}
@@ -416,24 +416,24 @@ export function MemberPermissionsSheet({
                   >
                     <MaterialCommunityIcons
                       name={mod.icon}
-                      size={18}
-                      color={enabled ? '#166534' : '#94A3B8'}
+                      size={17}
+                      color={enabled ? '#1E4D35' : '#8A8178'}
                     />
                   </View>
 
                   <View style={styles.modTextCol}>
                     <AppText
                       variant="bodySmall"
-                      weight="700"
-                      color={enabled ? '#0F172A' : '#64748B'}
+                      weight="600"
+                      color={enabled ? '#2B2A28' : '#8A8178'}
                       style={{ fontSize: 14 }}
                     >
                       {mod.label}
                     </AppText>
                     <AppText
                       variant="caption"
-                      weight="600"
-                      style={{ color: enabled ? '#15803D' : '#94A3B8', fontSize: 11 }}
+                      weight="500"
+                      style={{ color: enabled ? '#5F7F68' : '#A39A8E', fontSize: 11 }}
                     >
                       {enabled ? 'Allowed access' : 'Restricted access'}
                     </AppText>
@@ -442,9 +442,9 @@ export function MemberPermissionsSheet({
                   <Switch
                     value={enabled}
                     onValueChange={() => toggle(mod.id)}
-                    trackColor={{ false: '#E2E8F0', true: '#BBF7D0' }}
-                    thumbColor={enabled ? '#166534' : '#CBD5E1'}
-                    ios_backgroundColor="#E2E8F0"
+                    trackColor={{ false: '#E3DED4', true: 'rgba(30, 77, 53, 0.35)' }}
+                    thumbColor={enabled ? '#1E4D35' : '#FFFFFF'}
+                    ios_backgroundColor="#E3DED4"
                     disabled={isReadOnly}
                   />
                 </View>
@@ -457,7 +457,7 @@ export function MemberPermissionsSheet({
 
         {/* 4. Integrated Note Box */}
         <View style={styles.infoBox}>
-          <Ionicons name="information-circle-outline" size={16} color="#0284C7" />
+          <Ionicons name="information-circle-outline" size={15} color="#8A8178" />
           <AppText style={styles.infoText}>
             Journal and Expenses modules are always enabled for all family members.
           </AppText>
@@ -492,38 +492,22 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: 'center',
     paddingVertical: 8,
-    borderRadius: 10,
-    backgroundColor: '#F8FAFC',
-    borderWidth: 1,
-    borderColor: '#E2E8F0',
+    borderRadius: 12,
+    backgroundColor: 'transparent',
   },
   accessLevelChipActive: {
-    backgroundColor: '#166534',
-    borderColor: '#166534',
+    backgroundColor: 'rgba(30, 77, 53, 0.10)',
   },
   unifiedCard: {
-    backgroundColor: '#FFFFFF',
-    borderRadius: Radius.lg,
-    borderWidth: 1,
-    borderColor: '#E2E8F0',
-    padding: Spacing.md,
-    ...Platform.select({
-      ios: {
-        shadowColor: '#0F172A',
-        shadowOffset: { width: 0, height: 2 },
-        shadowOpacity: 0.04,
-        shadowRadius: 8,
-      },
-      android: { elevation: 1.5 },
-    }),
+    backgroundColor: 'transparent',
   },
   memberHeaderRow: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 12,
     paddingBottom: 12,
-    borderBottomWidth: 1,
-    borderBottomColor: '#F1F5F9',
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderBottomColor: '#EFE6D8',
   },
   memberInfoCol: {
     flex: 1,
@@ -533,9 +517,7 @@ const styles = StyleSheet.create({
     width: 48,
     height: 48,
     borderRadius: 24,
-    borderWidth: 1.5,
-    borderColor: '#E2E8F0',
-    backgroundColor: '#F8FAFC',
+    backgroundColor: '#E3EFE6',
     overflow: 'hidden',
     justifyContent: 'center',
     alignItems: 'center',
@@ -565,24 +547,18 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 5,
-    backgroundColor: '#F0FDF4',
-    borderRadius: 12,
-    paddingHorizontal: 8,
-    paddingVertical: 2,
-    borderWidth: 1,
-    borderColor: '#DCFCE7',
     alignSelf: 'flex-start',
   },
   memberDot: {
     width: 6,
     height: 6,
     borderRadius: 3,
-    backgroundColor: '#16A34A',
+    backgroundColor: '#1E4D35',
   },
   memberBadgeText: {
-    color: '#15803D',
+    color: '#8A8178',
     fontSize: 11,
-    fontWeight: '700',
+    fontWeight: '500',
   },
 
   // Section Header
@@ -596,16 +572,14 @@ const styles = StyleSheet.create({
   sectionHeaderIconWrap: {
     width: 20,
     height: 20,
-    borderRadius: 6,
-    backgroundColor: '#E8F5E9',
     alignItems: 'center',
     justifyContent: 'center',
   },
   sectionHeaderTitle: {
     fontSize: 11,
-    fontWeight: '800',
-    color: '#64748B',
-    letterSpacing: 0.6,
+    fontWeight: '600',
+    color: '#8A8178',
+    letterSpacing: 0.4,
   },
 
   // Modules list
@@ -619,60 +593,48 @@ const styles = StyleSheet.create({
     gap: 12,
   },
   modIcon: {
-    width: 36,
-    height: 36,
-    borderRadius: 10,
+    width: 32,
+    height: 32,
     alignItems: 'center',
     justifyContent: 'center',
-    borderWidth: 1,
   },
   modIconActive: {
-    backgroundColor: '#F0FDF4',
-    borderColor: '#DCFCE7',
+    backgroundColor: 'transparent',
   },
   modIconInactive: {
-    backgroundColor: '#F8FAFC',
-    borderColor: '#E2E8F0',
+    backgroundColor: 'transparent',
   },
   modTextCol: {
     flex: 1,
     gap: 1,
   },
   modDivider: {
-    height: 1,
-    backgroundColor: '#F1F5F9',
-    marginLeft: 48,
+    height: StyleSheet.hairlineWidth,
+    backgroundColor: '#EFE6D8',
+    marginLeft: 44,
   },
   infoBox: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 8,
-    backgroundColor: '#F0F9FF',
-    borderRadius: Radius.md,
-    borderWidth: 1,
-    borderColor: '#BAE6FD',
-    paddingHorizontal: 12,
-    paddingVertical: 10,
-    marginTop: 10,
+    gap: 6,
+    paddingVertical: 8,
+    marginTop: 8,
   },
   infoText: {
     flex: 1,
-    color: '#0369A1',
-    fontSize: 12,
-    fontWeight: '600',
+    color: '#8A8178',
+    fontSize: 11,
+    fontWeight: '500',
     lineHeight: 16,
   },
 
   // Header Remove Button
   headerRemoveBtn: {
-    width: 32,
-    height: 32,
-    borderRadius: 16,
-    backgroundColor: '#FEF2F2',
-    borderWidth: 1,
-    borderColor: '#FEE2E2',
+    width: 30,
+    height: 30,
     alignItems: 'center',
     justifyContent: 'center',
     alignSelf: 'center',
+    backgroundColor: 'transparent',
   },
 });

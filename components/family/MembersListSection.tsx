@@ -64,25 +64,19 @@ export function MembersListSection({
 }: MembersListSectionProps) {
   const activeCount = members.length;
 
-  const cardBorderColor = isPremium
-    ? 'rgba(212, 160, 23, 0.35)'  // Gold trim for premium
-    : 'rgba(46, 125, 50, 0.12)';  // Soft green border
-
-  const themeGreen = isPremium ? '#184F2E' : '#3A8F3B';
+  const themeGreen = '#1E4D35';
 
   return (
     <View style={styles.section}>
       <View style={styles.sectionHeader}>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-          <AppText variant="body" weight="800" color={HomeTheme.text} style={styles.sectionTitle}>
+          <AppText variant="body" weight="700" color="#2B2A28" style={styles.sectionTitle}>
             Care Team
           </AppText>
         </View>
-        <View style={[styles.activeBadge, { backgroundColor: isPremium ? '#E8F5E9' : '#EEF8EE' }]}>
-          <AppText variant="caption" weight="800" color={themeGreen}>
-            {activeCount} {activeCount === 1 ? 'MEMBER' : 'MEMBERS'}
-          </AppText>
-        </View>
+        <AppText variant="caption" weight="500" color="#8A8178">
+          {activeCount} {activeCount === 1 ? 'member' : 'members'}
+        </AppText>
       </View>
 
       {loading ? (
@@ -90,10 +84,10 @@ export function MembersListSection({
       ) : members.length === 0 ? (
         <View style={styles.emptyMembersCard}>
           <MascotView mascot="family" size="compact" />
-          <AppText variant="bodySmall" weight="700" color={HomeTheme.text} style={styles.emptyMembersTitle}>
+          <AppText variant="bodySmall" weight="700" color="#2B2A28" style={styles.emptyMembersTitle}>
             No members yet
           </AppText>
-          <AppText variant="caption" color={HomeTheme.textMuted} style={styles.emptyMembersDesc}>
+          <AppText variant="caption" color="#8A8178" style={styles.emptyMembersDesc}>
             {"Invite family members or caregivers to help manage your pet's daily routine."}
           </AppText>
         </View>
@@ -121,10 +115,7 @@ export function MembersListSection({
           return (
             <CardContainer
               key={member.id}
-              style={[
-                styles.memberCard,
-                { borderWidth: 1, borderColor: cardBorderColor, flexDirection: 'column', alignItems: 'stretch' }
-              ]}
+              style={styles.memberCard}
               activeOpacity={isPressable ? 0.85 : 1}
               onPress={isPressable ? () => onMemberSettingsPress?.(member.id) : undefined}
             >
@@ -132,11 +123,11 @@ export function MembersListSection({
                 <MemberAvatar color={member.avatarColor} pictureUrl={member.profilePicture} />
                 
                 <View style={styles.memberInfo}>
-                  <AppText variant="body" weight="800" color={HomeTheme.text}>
+                  <AppText variant="body" weight="700" color="#2B2A28">
                     {member.name}
                   </AppText>
                   
-                  <AppText variant="caption" weight="500" color={HomeTheme.textMuted} numberOfLines={1}>
+                  <AppText variant="caption" weight="500" color="#8A8178" numberOfLines={1}>
                     {member.subtitle}
                   </AppText>
 
@@ -152,17 +143,17 @@ export function MembersListSection({
 
                  <View style={styles.rightActionRow}>
                   {member.isAdmin ? (
-                    <View style={[styles.roleBadge, { backgroundColor: isPremium ? 'rgba(212, 160, 23, 0.12)' : '#E8F5E9', borderColor: isPremium ? 'rgba(212, 160, 23, 0.25)' : 'rgba(92, 179, 93, 0.18)' }]}>
-                      <Ionicons name="shield-checkmark" size={11} color={isPremium ? '#D4A017' : HomeTheme.cardGreen} />
-                      <AppText variant="caption" weight="800" color={isPremium ? '#D4A017' : HomeTheme.cardGreen} style={styles.roleText}>
-                        ADMIN
+                    <View style={styles.roleInline}>
+                      <Ionicons name="shield-checkmark" size={11} color="#1E4D35" />
+                      <AppText variant="caption" weight="600" color="#1E4D35" style={styles.roleText}>
+                        Admin
                       </AppText>
                     </View>
                   ) : (
-                    <View style={[styles.roleBadgeNormal, { borderColor: '#DBEAFE', backgroundColor: '#EFF6FF', borderWidth: 1, flexDirection: 'row', alignItems: 'center', gap: 3, paddingHorizontal: 8, paddingVertical: 3, borderRadius: Radius.full }]}>
-                      <Ionicons name="person-outline" size={11} color="#2563EB" />
-                      <AppText variant="caption" weight="800" color="#2563EB" style={styles.roleText}>
-                        MEMBER
+                    <View style={styles.roleInline}>
+                      <Ionicons name="person-outline" size={11} color="#8A8178" />
+                      <AppText variant="caption" weight="500" color="#8A8178" style={styles.roleText}>
+                        Member
                       </AppText>
                     </View>
                   )}
@@ -174,7 +165,7 @@ export function MembersListSection({
                       accessibilityLabel="Member settings"
                       onPress={() => onMemberSettingsPress?.(member.id)}
                     >
-                      <Ionicons name="settings-sharp" size={16} color="#64748B" />
+                      <Ionicons name="settings-outline" size={16} color="#8A8178" />
                     </TouchableOpacity>
                   ) : null}
                 </View>
@@ -211,20 +202,11 @@ const styles = StyleSheet.create({
     paddingVertical: 4,
   },
   memberCard: {
-    backgroundColor: '#FFFFFF',
-    borderRadius: Radius.lg,
-    paddingHorizontal: Spacing.md,
-    paddingVertical: Spacing.md,
-    marginBottom: Spacing.sm,
-    ...Platform.select({
-      ios: {
-        shadowColor: '#2D7A2D',
-        shadowOffset: { width: 0, height: 4 },
-        shadowOpacity: 0.05,
-        shadowRadius: 6,
-      },
-      android: { elevation: 2 },
-    }),
+    backgroundColor: 'transparent',
+    paddingHorizontal: 0,
+    paddingVertical: 12,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderBottomColor: '#E1D7C7',
   },
   avatarOuter: {
     width: 44,
@@ -261,38 +243,33 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 3,
-    borderWidth: 1,
-    paddingHorizontal: 8,
-    paddingVertical: 3,
-    borderRadius: Radius.full,
   },
   roleBadgeNormal: {
-    backgroundColor: '#F1F5F9',
-    paddingHorizontal: 8,
-    paddingVertical: 4,
-    borderRadius: Radius.full,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 3,
+  },
+  roleInline: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 3,
   },
   roleText: {
-    fontSize: 9,
-    letterSpacing: 0.6,
+    fontSize: 10,
   },
   settingsBtn: {
-    width: 32,
-    height: 32,
-    borderRadius: 16,
-    backgroundColor: '#F1F5F9',
+    width: 28,
+    height: 28,
     alignItems: 'center',
     justifyContent: 'center',
+    backgroundColor: 'transparent',
   },
   emptyMembersCard: {
     alignItems: 'center',
-    backgroundColor: '#FFFFFF',
-    borderRadius: Radius.lg,
+    backgroundColor: 'transparent',
     paddingVertical: Spacing.xl,
     paddingHorizontal: Spacing.lg,
     gap: Spacing.xs,
-    borderWidth: 1,
-    borderColor: 'rgba(46, 125, 50, 0.1)',
   },
   emptyMembersTitle: {
     marginTop: 4,

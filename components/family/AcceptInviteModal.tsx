@@ -134,14 +134,14 @@ export function AcceptInviteModal({
     >
       <View style={styles.overlay}>
         <View style={styles.card}>
-          <AppText variant="h2" weight="800" color={HomeTheme.text} style={styles.title}>
+          <AppText variant="h2" weight="700" color="#2B2A28" style={styles.title}>
             Family Invitation
           </AppText>
 
           {loading ? (
             <View style={styles.loaderContainer}>
-              <ActivityIndicator color="#3A8F3B" size="large" />
-              <AppText variant="bodySmall" color={HomeTheme.textMuted} style={styles.loaderText}>
+              <ActivityIndicator color="#1E4D35" size="large" />
+              <AppText variant="bodySmall" color="#8A8178" style={styles.loaderText}>
                 Fetching invitation details...
               </AppText>
             </View>
@@ -163,20 +163,20 @@ export function AcceptInviteModal({
                 )}
               </View>
 
-              <AppText variant="h3" weight="800" color={HomeTheme.text} style={styles.petName}>
+              <AppText variant="h3" weight="700" color="#2B2A28" style={styles.petName}>
                 {info.pet?.name ?? 'Pet'}
               </AppText>
               
-              <AppText variant="bodySmall" color={HomeTheme.textMuted} style={styles.inviterText}>
+              <AppText variant="bodySmall" color="#8A8178" style={styles.inviterText}>
                 Invited by {info.inviterName ?? 'a family member'}
               </AppText>
 
               {info.permissions?.allowedModules?.length ? (
                 <View style={styles.accessWrap}>
-                  <AppText variant="caption" weight="700" color={HomeTheme.textMuted} style={styles.accessLabel}>
-                    ASSIGNED MODULES
+                  <AppText variant="caption" weight="500" color="#8A8178" style={styles.accessLabel}>
+                    Assigned modules
                   </AppText>
-                  <AppText variant="caption" weight="800" color={HomeTheme.text} style={styles.accessValues} align="center">
+                  <AppText variant="caption" weight="600" color="#2B2A28" style={styles.accessValues} align="center">
                     {formatInviteModules(info.permissions.allowedModules)}
                   </AppText>
                 </View>
@@ -209,23 +209,18 @@ export function AcceptInviteModal({
 const styles = StyleSheet.create({
   overlay: {
     flex: 1,
-    backgroundColor: 'rgba(26, 43, 78, 0.5)',
+    backgroundColor: 'rgba(20, 35, 28, 0.42)',
     justifyContent: 'center',
     alignItems: 'center',
     padding: Spacing.lg,
   },
   card: {
-    backgroundColor: HomeTheme.surface,
-    borderRadius: Radius.xl,
+    backgroundColor: '#FFFDF9',
+    borderRadius: 22,
     padding: Spacing.lg,
     width: '100%',
     maxWidth: 340,
     alignItems: 'center',
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 10 },
-    shadowOpacity: 0.15,
-    shadowRadius: 20,
-    elevation: 10,
   },
   title: {
     marginBottom: Spacing.md,
@@ -269,20 +264,19 @@ const styles = StyleSheet.create({
   },
   accessWrap: {
     width: '100%',
-    padding: Spacing.sm,
-    backgroundColor: '#F8FAFC',
-    borderRadius: Radius.md,
-    borderWidth: 1,
-    borderColor: '#E2E8F0',
+    paddingVertical: Spacing.sm,
     alignItems: 'center',
     marginBottom: Spacing.lg,
     gap: 4,
+    borderTopWidth: StyleSheet.hairlineWidth,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderColor: '#EFE6D8',
   },
   accessLabel: {
-    letterSpacing: 0.8,
+    letterSpacing: 0.2,
   },
   accessValues: {
-    textTransform: 'uppercase',
+    textTransform: 'none',
   },
   btnRow: {
     width: '100%',
@@ -290,12 +284,12 @@ const styles = StyleSheet.create({
   },
   acceptBtn: {
     width: '100%',
-    borderRadius: Radius.full,
+    borderRadius: 14,
     height: 48,
   },
   cancelBtn: {
     width: '100%',
-    borderRadius: Radius.full,
+    borderRadius: 14,
     height: 48,
   },
 });

@@ -33,73 +33,26 @@ export function FamilyOverviewCard({
   onInvitePress,
   onUpgradePress,
 }: FamilyOverviewCardProps) {
-  // Deep Forest Emerald gradient for Premium with gold trim, vibrant brand green for Free
-  const gradientColors = isPremium 
-    ? (['#0E331E', '#184F2E', '#226D3F'] as const)
-    : (['#2E7D32', '#3D8C40'] as const);
-
-  const shadowColor = isPremium ? '#081D11' : '#1B5E20';
-  const borderColor = isPremium ? '#D4A017' : 'rgba(255, 255, 255, 0.15)';
-  const themeGreen = isPremium ? '#184F2E' : '#2E7D32';
-
-  const cardShadow = Platform.select({
-    ios: {
-      shadowOffset: { width: 0, height: 6 },
-      shadowOpacity: 0.12,
-      shadowRadius: 8,
-    },
-    android: { elevation: 4 },
-  });
+  // Single flat deep-green card for every tier.
+  const gradientColors = ['#1E4D35', '#1E4D35'] as const;
+  const themeGreen = '#1E4D35';
 
   return (
-    <View style={[styles.card, { shadowColor, ...cardShadow }]}>
+    <View style={styles.card}>
       <LinearGradient
         colors={gradientColors}
         start={{ x: 0, y: 0 }}
         end={{ x: 1, y: 1 }}
         style={[
           styles.gradient,
-          {
-            borderWidth: isPremium ? 1.5 : 1,
-            borderColor,
-            paddingVertical: showInviteSection ? 18 : 12,
-          }
+          { paddingVertical: showInviteSection ? 18 : 14 },
         ]}
       >
-        {/* Soft Background Accent Circles */}
-        <View style={styles.bgCircle1} />
-        <View style={styles.bgCircle2} />
-
-        {/* Decorative Paw Watermark */}
-        <MaterialCommunityIcons name="paw" size={68} color="rgba(255, 255, 255, 0.05)" style={styles.watermark} />
-
         <View style={styles.content}>
           <View style={styles.headerRow}>
-            <AppText variant="h3" weight="800" color="#FFFFFF" style={styles.familyName} ellipsizeMode="tail" numberOfLines={1}>
+            <AppText variant="h3" weight="700" color="#FFFFFF" style={styles.familyName} ellipsizeMode="tail" numberOfLines={1}>
               {familyName}
             </AppText>
-            {isPremium ? (
-              <View style={styles.premiumPill}>
-                <MaterialCommunityIcons name="crown" size={10} color="#D4A017" style={{ marginRight: 3 }} />
-                <AppText variant="caption" weight="800" color="#D4A017" style={styles.pillText}>
-                  PREMIUM
-                </AppText>
-              </View>
-            ) : (
-              <TouchableOpacity
-                style={[styles.freePill, onUpgradePress && styles.freePillInteractive]}
-                onPress={onUpgradePress}
-                activeOpacity={0.7}
-                disabled={!onUpgradePress}
-                accessibilityRole="button"
-                accessibilityLabel="Upgrade to Premium"
-              >
-                <MaterialCommunityIcons name="crown-outline" size={11} color="#FFF176" style={{ marginRight: 3 }} />
-                <AppText variant="caption" weight="800" color="#FFF176" style={styles.pillText}>
-                  FREE • UPGRADE
-                </AppText>
-              </TouchableOpacity>
-            )}
           </View>
 
           <View style={[styles.statsRow, { marginBottom: showInviteSection ? Spacing.md : 0 }]}>
@@ -120,13 +73,13 @@ export function FamilyOverviewCard({
             <>
               <View style={styles.codeBox}>
                 <View style={styles.codeTextBlock}>
-                  <AppText variant="caption" weight="800" color={isPremium ? '#FFF9E6' : 'rgba(255, 255, 255, 0.7)'} style={styles.codeLabel}>
-                    INVITATION CODE
+                  <AppText variant="caption" weight="500" color="rgba(255,255,255,0.6)" style={styles.codeLabel}>
+                    Invitation code
                   </AppText>
                   {loadingInvite ? (
                     <SkeletonCodeBlock />
                   ) : joinCode ? (
-                    <AppText variant="h3" weight="800" color="#FFFFFF" style={styles.codeValue}>
+                    <AppText variant="h3" weight="700" color="#FFFFFF" style={styles.codeValue}>
                       {joinCode}
                     </AppText>
                   ) : (
@@ -142,7 +95,7 @@ export function FamilyOverviewCard({
                   activeOpacity={0.7}
                   accessibilityLabel="Share join code"
                 >
-                  <Ionicons name="share-outline" size={18} color="#FFFFFF" />
+                  <Ionicons name="share-outline" size={18} color="rgba(255,255,255,0.8)" />
                 </TouchableOpacity>
               </View>
 
@@ -153,11 +106,19 @@ export function FamilyOverviewCard({
                 activeOpacity={0.9}
               >
                 <Ionicons name="person-add-outline" size={16} color={themeGreen} />
-                <AppText variant="bodySmall" weight="800" color={themeGreen}>
+                <AppText variant="bodySmall" weight="700" color={themeGreen}>
                   Invite Member
                 </AppText>
               </TouchableOpacity>
             </>
+          ) : null}
+
+          {!isPremium && onUpgradePress ? (
+            <TouchableOpacity onPress={onUpgradePress} activeOpacity={0.7} style={styles.upgradeLink}>
+              <AppText variant="caption" weight="600" color="rgba(255,255,255,0.75)">
+                Upgrade to invite family
+              </AppText>
+            </TouchableOpacity>
           ) : null}
         </View>
       </LinearGradient>
@@ -169,12 +130,12 @@ const styles = StyleSheet.create({
   card: {
     marginHorizontal: Spacing.lg,
     marginBottom: Spacing.md,
-    borderRadius: 20,
-    backgroundColor: '#FFFFFF',
+    borderRadius: 18,
+    backgroundColor: '#1E4D35',
     overflow: 'hidden',
   },
   gradient: {
-    borderRadius: 20,
+    borderRadius: 18,
     padding: 18,
     position: 'relative',
   },
@@ -261,21 +222,19 @@ const styles = StyleSheet.create({
   codeBox: {
     flexDirection: 'row',
     alignItems: 'center',
-    borderRadius: Radius.md,
-    paddingHorizontal: Spacing.md,
-    paddingVertical: Spacing.sm,
+    paddingHorizontal: 0,
+    paddingVertical: 10,
     marginBottom: Spacing.md,
-    borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.15)',
-    backgroundColor: 'rgba(255, 255, 255, 0.1)',
+    borderTopWidth: StyleSheet.hairlineWidth,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderColor: 'rgba(255, 255, 255, 0.16)',
   },
   codeTextBlock: {
     flex: 1,
   },
   codeLabel: {
-    letterSpacing: 1,
     marginBottom: 2,
-    fontSize: 9,
+    fontSize: 10,
   },
   codeValue: {
     letterSpacing: 1.5,
@@ -289,12 +248,8 @@ const styles = StyleSheet.create({
     marginTop: 2,
   },
   shareBtn: {
-    width: 36,
-    height: 36,
-    borderRadius: Radius.sm,
-    backgroundColor: 'rgba(255, 255, 255, 0.15)',
-    borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.15)',
+    width: 32,
+    height: 32,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -302,10 +257,14 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#FFFFFF',
-    borderRadius: Radius.md,
+    backgroundColor: '#FFFDF9',
+    borderRadius: 14,
     paddingVertical: Spacing.sm,
     gap: Spacing.sm,
     minHeight: 44,
+  },
+  upgradeLink: {
+    alignSelf: 'center',
+    marginTop: 12,
   },
 });
