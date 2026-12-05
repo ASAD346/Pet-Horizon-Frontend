@@ -577,6 +577,14 @@ export default function HomeScreen() {
     await completeVaccination(scheduleId);
   }, [completeVaccination]);
 
+  const invalidateScheduleCaches = useCallback(() => {
+    void refetchDashboard();
+    if (effectivePet?._id) {
+      void queryClient.invalidateQueries({ queryKey: ['schedules', effectivePet._id] });
+      void queryClient.invalidateQueries({ queryKey: ['familyDelegation', effectivePet._id] });
+    }
+  }, [refetchDashboard, queryClient, effectivePet?._id]);
+
   const handleDeleteTodaySchedule = useCallback(
     (id: string, kind: 'feeding' | 'walk' | 'medicine' | 'grooming' | 'vaccination') => {
       if (!token) return;
@@ -597,7 +605,7 @@ export default function HomeScreen() {
                   else if (kind === 'grooming') await deleteGroomingRecord(token, id);
                   else if (kind === 'vaccination') await deleteVaccinationSchedule(token, id);
                   showToast('Schedule deleted.');
-                  void refetchDashboard();
+                  invalidateScheduleCaches();
                 } catch (err) {
                   showToast(getErrorMessage(err, 'Failed to delete schedule.'), 'error');
                 }
@@ -607,7 +615,7 @@ export default function HomeScreen() {
         ]
       );
     },
-    [token, refetchDashboard]
+    [token, invalidateScheduleCaches]
   );
 
   const handleReopenTask = useCallback(async (id: string, kind: 'feeding' | 'walk' | 'medicine' | 'grooming' | 'vaccination') => {
@@ -744,9 +752,7 @@ export default function HomeScreen() {
           petId={effectivePet?._id ?? null}
           token={token}
           mode="schedule"
-          onSaved={() => {
-            void refetchDashboard();
-          }}
+          onSaved={invalidateScheduleCaches}
           hasPermission={canEdit('feeding')}
         />
 
@@ -756,9 +762,7 @@ export default function HomeScreen() {
           petId={effectivePet?._id ?? null}
           token={token}
           isReadOnly={!canEdit('walks')}
-          onSaved={() => {
-            void refetchDashboard();
-          }}
+          onSaved={invalidateScheduleCaches}
         />
 
         <LogMedicineSheet
@@ -767,9 +771,7 @@ export default function HomeScreen() {
           petId={effectivePet?._id ?? null}
           token={token}
           isReadOnly={!canEdit('medicine')}
-          onSaved={() => {
-            void refetchDashboard();
-          }}
+          onSaved={invalidateScheduleCaches}
         />
 
         <LogGroomingSheet
@@ -779,9 +781,7 @@ export default function HomeScreen() {
           token={token}
           species={effectivePet?.species}
           isReadOnly={!canEdit('grooming')}
-          onSaved={() => {
-            void refetchDashboard();
-          }}
+          onSaved={invalidateScheduleCaches}
         />
 
         <LogVaccinationSheet
@@ -790,9 +790,7 @@ export default function HomeScreen() {
           petId={effectivePet?._id ?? null}
           token={token}
           isReadOnly={!canEdit('vaccination')}
-          onSaved={() => {
-            void refetchDashboard();
-          }}
+          onSaved={invalidateScheduleCaches}
         />
 
         <LogJournalSheet
@@ -809,7 +807,7 @@ export default function HomeScreen() {
             setGroomingManageVisible(false);
             setGroomingManageRecord(null);
           }}
-          onUpdated={() => void refetchDashboard()}
+          onUpdated={invalidateScheduleCaches}
         />
 
         <PetSwitcherSheet
