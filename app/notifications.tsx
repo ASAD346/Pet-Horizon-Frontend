@@ -453,7 +453,7 @@ export default function NotificationsScreen() {
                       direction="up"
                       staggerMs={45}
                       distance={20}
-                      style={{ marginBottom: 8 }}
+                      style={{ marginBottom: 0 }}
                     >
                       <Swipeable
                         renderRightActions={renderRightActions(item._id)}
@@ -533,8 +533,8 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
   },
   headerGradient: {
-    paddingBottom: 12,
-    paddingHorizontal: Spacing.lg,
+    paddingBottom: 6,
+    paddingHorizontal: Spacing.md,
   },
   bgRing1: {
     position: 'absolute',
@@ -598,9 +598,9 @@ const styles = StyleSheet.create({
     marginTop: Spacing.xxl,
   },
   content: {
-    paddingHorizontal: Spacing.lg,
-    paddingTop: Spacing.md,
-    paddingBottom: Spacing.xxl,
+    paddingHorizontal: Spacing.md,
+    paddingTop: 4,
+    paddingBottom: Spacing.lg,
     flexGrow: 1,
   },
   emptyWrap: {
@@ -630,22 +630,22 @@ const styles = StyleSheet.create({
     maxWidth: 240,
   },
   sectionContainer: {
-    marginBottom: Spacing.md,
+    marginBottom: Spacing.sm,
   },
   sectionHeader: {
     fontSize: 12,
     letterSpacing: 0.2,
     marginLeft: 2,
     marginBottom: 4,
-    marginTop: 6,
+    marginTop: 2,
   },
   card: {
     backgroundColor: 'transparent',
-    paddingVertical: 14,
+    paddingVertical: 10,
     paddingHorizontal: 2,
     flexDirection: 'row',
     alignItems: 'flex-start',
-    gap: 12,
+    gap: 10,
     borderBottomWidth: StyleSheet.hairlineWidth,
     borderBottomColor: '#E1D7C7',
   },
@@ -698,7 +698,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    marginBottom: 4,
+    marginBottom: 2,
   },
   body: {
     fontSize: 12.5,
