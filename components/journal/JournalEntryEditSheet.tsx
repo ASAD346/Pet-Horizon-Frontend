@@ -120,6 +120,7 @@ export function JournalEntryEditSheet({
       saveDisabled={deleting || resolvedReadOnly || !note.trim()}
       error={error}
       isReadOnly={resolvedReadOnly}
+      onDelete={!resolvedReadOnly ? () => setConfirmDeleteVisible(true) : undefined}
       compact
     >
       <View style={styles.container}>
@@ -153,20 +154,6 @@ export function JournalEntryEditSheet({
           placeholder="What happened?"
           multiline
         />
-
-        {!resolvedReadOnly ? (
-          <TouchableOpacity
-            onPress={() => setConfirmDeleteVisible(true)}
-            disabled={saving || deleting}
-            style={styles.deleteBtn}
-            activeOpacity={0.75}
-          >
-            <Ionicons name="trash-outline" size={16} color="#DC2626" />
-            <AppText variant="bodySmall" weight="700" color="#DC2626">
-              {deleting ? 'Deleting...' : 'Delete Journal Entry'}
-            </AppText>
-          </TouchableOpacity>
-        ) : null}
       </View>
 
       <AppConfirmModal
@@ -204,15 +191,5 @@ const styles = StyleSheet.create({
   },
   chipActive: {
     backgroundColor: '#2D9D6E',
-  },
-  deleteBtn: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: 6,
-    paddingVertical: 11,
-    borderRadius: 12,
-    backgroundColor: '#FEF2F2',
-    marginTop: 4,
   },
 });
