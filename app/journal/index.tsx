@@ -2,11 +2,13 @@ import React, { useCallback } from 'react';
 import { StyleSheet, View, TouchableOpacity } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
+import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
 import { useDebouncedRouter } from '@/hooks/useDebounce';
 import { AppText } from '@/components/ui/AppText';
 import { JournalContent } from '@/components/journal';
 import { Spacing } from '@/constants/theme';
+import { Colors } from '@/constants/colors';
 
 /** Standalone route fallback with back navigation. */
 export default function PetJournalScreen() {
@@ -23,8 +25,13 @@ export default function PetJournalScreen() {
 
   return (
     <SafeAreaView style={styles.safeArea} edges={['bottom']}>
-      <StatusBar style="light" />
-      <View style={[styles.header, { paddingTop: insets.top + 10 }]}>
+      <StatusBar style="dark" />
+      <LinearGradient
+        colors={Colors.headerGradient}
+        start={{ x: 0, y: 0 }}
+        end={{ x: 0, y: 1 }}
+        style={[styles.header, { paddingTop: insets.top + 10 }]}
+      >
         <TouchableOpacity
           onPress={handleBack}
           style={styles.backButton}
@@ -32,13 +39,13 @@ export default function PetJournalScreen() {
           accessibilityLabel="Go back"
           accessibilityRole="button"
         >
-          <Ionicons name="chevron-back" size={18} color="#FFFFFF" />
+          <Ionicons name="chevron-back" size={18} color={Colors.headerAccent} />
         </TouchableOpacity>
-        <AppText variant="h3" weight="700" color="#FFFFFF" style={styles.headerTitle}>
+        <AppText variant="h3" weight="700" color={Colors.headerTitle} style={styles.headerTitle}>
           Pet Journal
         </AppText>
         <View style={styles.placeholder} />
-      </View>
+      </LinearGradient>
       <View style={styles.content}>
         <JournalContent active onClose={handleBack} />
       </View>
@@ -57,15 +64,12 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     paddingHorizontal: Spacing.lg,
     paddingBottom: 12,
-    backgroundColor: '#1E4D35',
-    borderBottomLeftRadius: 18,
-    borderBottomRightRadius: 18,
   },
   backButton: {
     width: 32,
     height: 32,
     borderRadius: 16,
-    backgroundColor: 'rgba(255,255,255,0.16)',
+    backgroundColor: Colors.headerPillBg,
     alignItems: 'center',
     justifyContent: 'center',
   },

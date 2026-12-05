@@ -11,7 +11,7 @@ export default function ExpenseTrackerScreen() {
 
   return (
     <>
-      <StatusBar style="light" />
+      <StatusBar style="dark" />
       <ExpenseTrackerView
         onJournalPress={() => setJournalVisible(true)}
         onNotificationsPress={() => router.navigate('/notifications' as Href)}

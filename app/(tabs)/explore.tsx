@@ -15,7 +15,7 @@ export default function ScheduleScreen() {
 
   return (
     <>
-      <StatusBar style="light" />
+      <StatusBar style="dark" />
       <ScheduleSetupView
         onJournalPress={() => setJournalVisible(true)}
         onNotificationsPress={() => router.navigate('/notifications' as Href)}

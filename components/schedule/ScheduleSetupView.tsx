@@ -1,4 +1,4 @@
-﻿import React, { useCallback, useEffect, useRef, useState, useMemo } from 'react';
+import React, { useCallback, useEffect, useRef, useState, useMemo } from 'react';
 import {
   View,
   ScrollView,
@@ -811,7 +811,7 @@ export function ScheduleSetupView({
   if (awaitingPet) {
     return (
       <View style={styles.container}>
-        <StatusBar style="light" />
+        <StatusBar style="dark" />
         <ScheduleScreenHeader
           notificationCount={unreadCount}
           onNotificationsPress={onNotificationsPress}
@@ -827,7 +827,7 @@ export function ScheduleSetupView({
 
   return (
     <View style={styles.container}>
-      <StatusBar style="light" />
+      <StatusBar style="dark" />
       <ScheduleScreenHeader
         notificationCount={unreadCount}
         onNotificationsPress={onNotificationsPress}

@@ -1,4 +1,4 @@
-﻿import React, { useEffect, useMemo, useState, useRef, useCallback } from 'react';
+import React, { useEffect, useMemo, useState, useRef, useCallback } from 'react';
 import { Alert, ScrollView, StyleSheet, View, AppState, RefreshControl, ActivityIndicator } from 'react-native';
 import { AppText } from '@/components/ui/AppText';
 import { useAppDispatch } from '@/redux/store';
@@ -588,7 +588,7 @@ export default function HomeScreen() {
   if (petCardLoading && !effectivePet) {
     return (
       <View style={styles.root}>
-        <StatusBar style="light" />
+        <StatusBar style="dark" />
         <HomeHeader
           userName={userName}
           dateLabel={formatDateLabel(new Date(), timezone)}
@@ -608,7 +608,7 @@ export default function HomeScreen() {
 
   return (
     <View style={styles.root}>
-      <StatusBar style="light" />
+      <StatusBar style="dark" />
 
       {/* Sticky header â€” lives outside ScrollView, extends behind status bar */}
       <HomeHeader

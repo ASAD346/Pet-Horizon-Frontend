@@ -1,4 +1,4 @@
-﻿import React, { useCallback } from 'react';
+import React, { useCallback } from 'react';
 import {
   Platform,
   RefreshControl,
@@ -287,7 +287,7 @@ export default function NotificationsScreen() {
   const { user } = useAuth();
   const isPremium = user?.premiumStatus === 'premium';
 
-  const gradientColors = ['#1E4D35', '#1E4D35'] as const;
+  const gradientColors = ['#E3ECE5', '#F5F6F8'] as const;
 
   const screenBg = HomeTheme.background;
   const emptyCircleBg = isPremium ? 'rgba(212, 160, 23, 0.1)' : '#F3F4F6';
@@ -299,13 +299,13 @@ export default function NotificationsScreen() {
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
       <SafeAreaView style={[styles.container, { backgroundColor: screenBg }]} edges={[]}>
-      <StatusBar style="light" />
+      <StatusBar style="dark" />
       <View style={styles.headerWrapper}>
         <View style={styles.curveClipper}>
           <LinearGradient
             colors={gradientColors}
             start={{ x: 0, y: 0 }}
-            end={{ x: 1, y: 1 }}
+            end={{ x: 0, y: 1 }}
             style={[styles.headerGradient, { paddingTop: Math.max(insets.top, Spacing.sm) + 8 }]}
           >
             <View style={styles.headerRow}>
@@ -319,22 +319,22 @@ export default function NotificationsScreen() {
                 }}
                 style={styles.backButton}
               >
-                <Ionicons name="chevron-back" size={16} color="#FFFFFF" />
+                <Ionicons name="chevron-back" size={16} color="#1E4D35" />
               </TouchableOpacity>
               
               <View style={styles.titleContainer}>
-                <AppText variant="h3" weight="800" color="#FFFFFF" style={styles.headerTitle}>
+                <AppText variant="h3" weight="800" color="#212121" style={styles.headerTitle}>
                   Notifications
                 </AppText>
                 {unreadCount > 0 && (
-                  <AppText variant="caption" weight="600" color="rgba(255, 255, 255, 0.8)">
+                  <AppText variant="caption" weight="600" color="#616161">
                     {unreadCount} unread alert{unreadCount !== 1 ? 's' : ''}
                   </AppText>
                 )}
               </View>
               
               <TouchableOpacity onPress={debouncedMarkAllRead} hitSlop={12} style={styles.markAllReadBtn}>
-                <AppText variant="bodySmall" weight="600" color="#F4EBDD">
+                <AppText variant="bodySmall" weight="600" color="#1E4D35">
                   Mark all read
                 </AppText>
               </TouchableOpacity>
@@ -526,21 +526,12 @@ const styles = StyleSheet.create({
   },
   headerWrapper: {
     width: '100%',
-    borderBottomLeftRadius: 18,
-    borderBottomRightRadius: 18,
-    overflow: 'hidden',
   },
   curveClipper: {
-    borderBottomLeftRadius: 18,
-    borderBottomRightRadius: 18,
     overflow: 'hidden',
-    backgroundColor: '#1E4D35',
   },
   headerGradient: {
     paddingBottom: 12,
-    borderBottomLeftRadius: 18,
-    borderBottomRightRadius: 18,
-    overflow: 'hidden',
     paddingHorizontal: Spacing.lg,
   },
   bgRing1: {
@@ -573,7 +564,7 @@ const styles = StyleSheet.create({
     width: 32,
     height: 32,
     borderRadius: 16,
-    backgroundColor: 'rgba(255,255,255,0.16)',
+    backgroundColor: 'rgba(30, 77, 53, 0.08)',
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -583,7 +574,7 @@ const styles = StyleSheet.create({
   },
   headerTitle: {
     fontSize: 18,
-    color: '#FFFFFF',
+    color: '#212121',
     textAlign: 'center',
   },
   markAllReadBtn: {

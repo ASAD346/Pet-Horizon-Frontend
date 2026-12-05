@@ -1,4 +1,4 @@
-﻿import React, { useCallback, useMemo, useState } from 'react';
+import React, { useCallback, useMemo, useState } from 'react';
 import {
   Platform,
   RefreshControl,
@@ -94,19 +94,19 @@ export default function PetHealthCardScreen() {
     }
   }, [router]);
 
-  // Matching Notifications header gradient colors
-  const gradientColors = ['#1E4D35', '#1E4D35'] as const;
+  // Flat sage-to-background header gradient
+  const gradientColors = ['#E3ECE5', '#F5F6F8'] as const;
 
   return (
     <View style={styles.root}>
-      <StatusBar style="light" />
+      <StatusBar style="dark" />
 
-      {/* TOP HEADER: Compact subtle brand forest-green top app bar */}
+      {/* TOP HEADER: Flat sage-to-background gradient bar */}
       <View style={styles.headerWrapper}>
         <LinearGradient
           colors={gradientColors}
           start={{ x: 0, y: 0 }}
-          end={{ x: 1, y: 0 }}
+          end={{ x: 0, y: 1 }}
           style={[styles.headerGradient, { paddingTop: Math.max(insets.top, Spacing.sm) + 2 }]}
         >
           <View style={styles.headerRow}>
@@ -117,15 +117,15 @@ export default function PetHealthCardScreen() {
               hitSlop={12}
               accessibilityLabel="Go back"
             >
-              <Ionicons name="chevron-back" size={16} color="#FFFFFF" />
+              <Ionicons name="chevron-back" size={16} color="#1E4D35" />
             </TouchableOpacity>
 
             {/* Center: Title & Subtitle */}
             <View style={styles.headerTitleContainer}>
-              <AppText variant="h3" weight="700" color="#FFFFFF" numberOfLines={1}>
+              <AppText variant="h3" weight="700" color="#212121" numberOfLines={1}>
                 {effectivePet?.name ? `${effectivePet.name}'s Health Passport` : 'Pet Health Passport'}
               </AppText>
-              <AppText variant="caption" weight="600" color="rgba(255, 255, 255, 0.85)">
+              <AppText variant="caption" weight="600" color="#616161">
                 Clinical Reference & Care Log
               </AppText>
             </View>
@@ -137,7 +137,7 @@ export default function PetHealthCardScreen() {
               hitSlop={12}
               accessibilityLabel="Show vet summary view"
             >
-              <Ionicons name="medkit" size={16} color="#FFFFFF" />
+              <Ionicons name="medkit" size={16} color="#1E4D35" />
             </TouchableOpacity>
           </View>
         </LinearGradient>
@@ -228,16 +228,10 @@ const styles = StyleSheet.create({
   headerWrapper: {
     width: '100%',
     zIndex: 10,
-    backgroundColor: '#1E4D35',
-    borderBottomLeftRadius: 18,
-    borderBottomRightRadius: 18,
-    overflow: 'hidden',
   },
   headerGradient: {
     paddingHorizontal: Spacing.lg,
     paddingBottom: 12,
-    borderBottomLeftRadius: 18,
-    borderBottomRightRadius: 18,
   },
   headerRow: {
     flexDirection: 'row',
@@ -250,7 +244,7 @@ const styles = StyleSheet.create({
     width: 32,
     height: 32,
     borderRadius: 16,
-    backgroundColor: 'rgba(255,255,255,0.16)',
+    backgroundColor: 'rgba(30, 77, 53, 0.08)',
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -258,7 +252,7 @@ const styles = StyleSheet.create({
     width: 32,
     height: 32,
     borderRadius: 16,
-    backgroundColor: 'rgba(255,255,255,0.16)',
+    backgroundColor: 'rgba(30, 77, 53, 0.08)',
     alignItems: 'center',
     justifyContent: 'center',
   },
