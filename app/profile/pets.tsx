@@ -205,10 +205,15 @@ function PetCardItem({
                 style={[
                   styles.avatar,
                   styles.placeholderAvatar,
-                  { borderColor: isActive ? '#2D9D6E' : 'transparent' },
+                  {
+                    backgroundColor: '#2D9D6E',
+                    borderColor: isActive ? '#1B5E4A' : 'transparent',
+                  },
                 ]}
               >
-                <MaterialCommunityIcons name="paw" size={26} color="#2D9D6E" />
+                <AppText variant="h3" weight="700" color="#FFFFFF">
+                  {(pet.name || 'P').trim().charAt(0).toUpperCase() || 'P'}
+                </AppText>
               </View>
             )}
           </View>
@@ -511,48 +516,27 @@ export default function ManagePetsScreen() {
           />
         }
       >
-        {/* Hero Banner: Register New Companion */}
-        <LinearGradient
-          colors={['#2D9D6E', '#2D9D6E']}
-          start={{ x: 0, y: 0 }}
-          end={{ x: 1, y: 1 }}
-          style={styles.heroCard}
-        >
-          <View style={styles.heroContent}>
-            <View style={styles.heroTextContainer}>
-              <AppText variant="caption" weight="500" color="rgba(255,255,255,0.62)" style={styles.heroTagText}>
-                {isPremium ? 'Premium unlimited' : `${pets.length} of 1 pet registered`}
-              </AppText>
-              <AppText variant="h3" weight="700" color="#FFFFFF" style={styles.heroTitle}>
-                Register New Pet
-              </AppText>
-              <AppText variant="caption" color="rgba(255, 255, 255, 0.72)" style={styles.heroSubtitle}>
-                Add companions to track health logs, schedules & expenses.
-              </AppText>
-            </View>
-
-            {/* Add Pet Button */}
-            <TouchableOpacity
-              style={styles.heroAddBtn}
-              onPress={handleAddPet}
-              activeOpacity={0.85}
-            >
-              <Ionicons name="add" size={18} color="#2D9D6E" />
-              <AppText variant="bodySmall" weight="600" color="#2D9D6E">
-                Add Pet
-              </AppText>
-            </TouchableOpacity>
-          </View>
-        </LinearGradient>
-
-        {/* Section Header */}
+        {/* Section Header with compact + Add Pet pill */}
         <View style={styles.sectionHeaderRow}>
-          <AppText variant="caption" weight="600" color="#8A8178" style={styles.sectionTitle}>
-            Your pets ({pets.length})
-          </AppText>
-          <AppText variant="caption" color="#B9AFA2">
-            Tap a pet to switch profile
-          </AppText>
+          <View>
+            <AppText variant="body" weight="700" color="#2B2A28" style={styles.sectionTitle}>
+              Your Pets ({pets.length})
+            </AppText>
+            <AppText variant="caption" color="#8A8178">
+              Tap a pet to switch active profile
+            </AppText>
+          </View>
+
+          <TouchableOpacity
+            style={styles.compactAddPetPill}
+            onPress={handleAddPet}
+            activeOpacity={0.8}
+          >
+            <Ionicons name="add" size={16} color="#FFFFFF" />
+            <AppText variant="caption" weight="700" color="#FFFFFF">
+              Add Pet
+            </AppText>
+          </TouchableOpacity>
         </View>
 
         {/* Pet List */}
@@ -672,11 +656,23 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    marginBottom: Spacing.sm,
-    paddingHorizontal: Spacing.xs,
+    marginTop: Spacing.xs,
+    marginBottom: Spacing.md,
+    paddingBottom: Spacing.sm,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderBottomColor: 'rgba(43, 42, 40, 0.10)',
   },
   sectionTitle: {
-    fontSize: 12,
+    fontSize: 16,
+  },
+  compactAddPetPill: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+    backgroundColor: '#2D9D6E',
+    paddingHorizontal: 13,
+    paddingVertical: 7,
+    borderRadius: 999,
   },
   loadingContainer: {
     paddingVertical: Spacing.xxl,

@@ -71,6 +71,18 @@ export function ProfileHubView() {
   const [deleteConfirmVisible, setDeleteConfirmVisible] = useState(false);
   const [deleting, setDeleting] = useState(false);
 
+  const [avatarFailed, setAvatarFailed] = useState(false);
+  const resolvedProfileAvatar = user?.profileImage ? resolveMediaUrl(user.profileImage) : null;
+  const userInitial = (displayName || 'P').trim().charAt(0).toUpperCase() || 'P';
+
+  React.useEffect(() => {
+    setAvatarFailed(false);
+  }, [user?.profileImage]);
+
+  const hasActivePremium =
+    Boolean(isPremium) &&
+    (!premiumStatus?.expiresAt || new Date(premiumStatus.expiresAt).getTime() > Date.now());
+
   const { shouldBlockUI, markLoaded, reset } = useStaleLoadScope(user?._id ?? null);
 
   const scrollY = useRef(new Animated.Value(0)).current;
@@ -211,11 +223,18 @@ export function ProfileHubView() {
               ]}
             >
               <View style={styles.avatarOuterRing}>
-                {user?.profileImage ? (
-                  <Image source={{ uri: resolveMediaUrl(user.profileImage) }} style={styles.largeAvatar} contentFit="cover" />
+                {resolvedProfileAvatar && !avatarFailed ? (
+                  <Image
+                    source={{ uri: resolvedProfileAvatar }}
+                    style={styles.largeAvatar}
+                    contentFit="cover"
+                    onError={() => setAvatarFailed(true)}
+                  />
                 ) : (
                   <View style={[styles.largeAvatar, styles.avatarFallbackLarge]}>
-                    <Ionicons name="person" size={32} color="#2D9D6E" />
+                    <AppText variant="h1" weight="700" color="#FFFFFF" style={styles.avatarInitialLarge}>
+                      {userInitial}
+                    </AppText>
                   </View>
                 )}
               </View>
@@ -258,11 +277,18 @@ export function ProfileHubView() {
                   },
                 ]}
               >
-                {user?.profileImage ? (
-                  <Image source={{ uri: resolveMediaUrl(user.profileImage) }} style={styles.miniAvatar} contentFit="cover" />
+                {resolvedProfileAvatar && !avatarFailed ? (
+                  <Image
+                    source={{ uri: resolvedProfileAvatar }}
+                    style={styles.miniAvatar}
+                    contentFit="cover"
+                    onError={() => setAvatarFailed(true)}
+                  />
                 ) : (
                   <View style={[styles.miniAvatar, styles.avatarFallbackMini]}>
-                    <Ionicons name="person" size={14} color="#2D9D6E" />
+                    <AppText variant="caption" weight="700" color="#FFFFFF">
+                      {userInitial}
+                    </AppText>
                   </View>
                 )}
                 <AppText variant="body" weight="700" color="#212121" numberOfLines={1} style={styles.miniName}>
@@ -308,16 +334,14 @@ export function ProfileHubView() {
           />
         }
       >
-        {/* Subscription Section */}
-        {isPremium ? (
+        {/* Subscription Section (only shown when subscription is active) */}
+        {hasActivePremium ? (
           <PremiumActiveCard
             planName={premiumStatus?.plan ?? undefined}
             expiresAt={premiumStatus?.expiresAt ?? undefined}
             autoRenew={premiumStatus?.autoRenew}
           />
-        ) : (
-          <PremiumUpgradeBanner onUpgradePress={() => router.navigate('/profile/premium' as Href)} />
-        )}
+        ) : null}
 
         <ProfileMenuSection title="Account & security">
           <ProfileMenuRow
@@ -490,14 +514,16 @@ const styles = StyleSheet.create({
     borderRadius: Radius.full,
   },
   avatarFallbackLarge: {
-    backgroundColor: 'rgba(45, 157, 110, 0.10)',
-    borderWidth: 1,
-    borderColor: 'rgba(45, 157, 110, 0.16)',
+    backgroundColor: '#2D9D6E',
     width: 64,
     height: 64,
     borderRadius: 32,
     alignItems: 'center',
     justifyContent: 'center',
+  },
+  avatarInitialLarge: {
+    fontSize: 26,
+    lineHeight: 32,
   },
   nameRow: {
     flexDirection: 'row',
@@ -554,7 +580,7 @@ const styles = StyleSheet.create({
     borderColor: 'rgba(45, 157, 110, 0.22)',
   },
   avatarFallbackMini: {
-    backgroundColor: 'rgba(45, 157, 110, 0.10)',
+    backgroundColor: '#2D9D6E',
     width: 32,
     height: 32,
     borderRadius: 16,

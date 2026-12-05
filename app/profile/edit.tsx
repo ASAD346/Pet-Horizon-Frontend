@@ -30,8 +30,8 @@ import {
   deleteAccount,
 } from '@/services/users/userApi';
 import { uploadUserAvatar } from '@/services/users/uploadUserAvatar';
-import { AppInput } from '@/components/ui/AppInput';
 import { AppConfirmModal } from '@/components/ui/AppConfirmModal';
+import { FormTextInput } from '@/components/sheets';
 
 // ─── Password Strength Estimator ─────────────────────────────────────────────
 function getStrength(pwd: string): { level: number; label: string; color: string } {
@@ -252,7 +252,7 @@ export default function EditProfileScreen() {
 
           {/* Form Section */}
           <View style={styles.formSection}>
-            <AppInput
+            <FormTextInput
               label="Full Name"
               required
               value={fullName}
@@ -260,16 +260,15 @@ export default function EditProfileScreen() {
               placeholder="Your full name"
             />
 
-            <View>
-              <AppInput
-                label="Email Address"
-                required
-                value={email}
-                placeholder="you@example.com"
-                keyboardType="email-address"
-                editable={false}
-              />
-            </View>
+            <FormTextInput
+              label="Email Address"
+              required
+              value={email}
+              onChangeText={() => {}}
+              placeholder="you@example.com"
+              keyboardType="email-address"
+              editable={false}
+            />
           </View>
 
           {/* Collapsible Security & Password Section Card */}
@@ -305,7 +304,7 @@ export default function EditProfileScreen() {
                   Update your security details. Fill all three fields below to change your account password.
                 </AppText>
 
-                <AppInput
+                <FormTextInput
                   label="Current Password"
                   required
                   value={currentPassword}
@@ -314,7 +313,7 @@ export default function EditProfileScreen() {
                   secureTextEntry
                 />
 
-                <AppInput
+                <FormTextInput
                   label="New Password"
                   required
                   value={newPassword}
@@ -331,7 +330,7 @@ export default function EditProfileScreen() {
                   </AppText>
                 )}
 
-                <AppInput
+                <FormTextInput
                   label="Confirm New Password"
                   required
                   value={confirmPassword}
