@@ -507,43 +507,6 @@ export default function RegisterPetScreen() {
             </View>
           </View>
         </SafeAreaView>
-      ) : !dataLoaded ? (
-        /* Clean hydration skeleton loader to prevent flashes */
-        <SafeAreaView style={styles.safeArea} edges={['bottom']}>
-          <LinearGradient
-            colors={Colors.headerGradient}
-            start={{ x: 0, y: 0 }}
-            end={{ x: 0, y: 1 }}
-            style={[styles.headerOuter, { paddingTop: insets.top + 10 }]}
-          >
-            <View style={styles.headerRow}>
-              <TouchableOpacity
-                onPress={() => {
-                  if (chosenTrack === 'add' && !isEditMode && !isAddMode) {
-                    setChosenTrack('none');
-                  } else if (router.canGoBack()) {
-                    router.back();
-                  } else {
-                    router.replace('/(tabs)');
-                  }
-                }}
-                style={styles.backButton}
-                hitSlop={{ top: 12, bottom: 12, left: 12, right: 12 }}
-                accessibilityLabel="Go back"
-              >
-                <Ionicons name="chevron-back" size={18} color={Colors.headerAccent} />
-              </TouchableOpacity>
-              <View style={styles.headerTextContainer}>
-                <AppText variant="h3" weight="800" color={Colors.headerTitle} style={styles.title}>
-                  Loading pet profile...
-                </AppText>
-              </View>
-            </View>
-          </LinearGradient>
-          <View style={styles.loadingContainer}>
-            <ActivityIndicator size="large" color="#2D9D6E" />
-          </View>
-        </SafeAreaView>
       ) : (
         <SafeAreaView style={styles.safeArea} edges={['bottom']}>
           <KeyboardAvoidingView

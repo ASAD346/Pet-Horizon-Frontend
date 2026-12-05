@@ -748,9 +748,7 @@ export default function BillingScreen() {
         </AppText>
 
         <View style={styles.historyCard}>
-          {loading ? (
-            <SkeletonBillingHistory count={3} />
-          ) : invoices.length === 0 ? (
+          {invoices.length === 0 ? (
             <View style={styles.emptyContainer}>
               <Ionicons name="document-text-outline" size={28} color="#CBD5E1" style={{ marginBottom: 8 }} />
               <AppText variant="bodySmall" color="#94A3B8">

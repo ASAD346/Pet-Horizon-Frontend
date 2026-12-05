@@ -345,9 +345,6 @@ export default function NotificationsScreen() {
         </View>
       </View>
 
-      {loading && !hasLoaded && items.length === 0 ? (
-        <SkeletonNotificationList />
-      ) : (
         <ScrollView
           contentContainerStyle={styles.content}
           refreshControl={
@@ -515,7 +512,6 @@ export default function NotificationsScreen() {
             ))
           )}
         </ScrollView>
-      )}
     </SafeAreaView>
     </GestureHandlerRootView>
   );
