@@ -27,20 +27,10 @@ interface HomeHeaderProps {
 
 function getGreeting(userName: string): string {
   const name = userName.trim();
-  const displayName =
-    !name || name.toLowerCase() === 'there' || name.toLowerCase() === 'friend' ? '' : `, ${name}`;
-
-  const hour = new Date().getHours();
-  const part =
-    hour >= 5 && hour < 12
-      ? 'Good morning'
-      : hour >= 12 && hour < 17
-        ? 'Good afternoon'
-        : hour >= 17 && hour < 22
-          ? 'Good evening'
-          : 'Hello';
-
-  return `${part}${displayName}`;
+  const isGeneric =
+    !name || name.toLowerCase() === 'there' || name.toLowerCase() === 'friend';
+  if (isGeneric) return 'Welcome back';
+  return `Hi, ${name}`;
 }
 
 export function HomeHeader({
@@ -103,7 +93,14 @@ export function HomeHeader({
         </Pressable>
 
         <View style={styles.textBlock}>
-          <AppText style={styles.greetingText} weight="700" color={Colors.headerTitle} numberOfLines={1}>
+          <AppText
+            style={styles.greetingText}
+            weight="700"
+            color={Colors.headerTitle}
+            numberOfLines={1}
+            adjustsFontSizeToFit
+            minimumFontScale={0.8}
+          >
             {greeting}
           </AppText>
           <View style={styles.dateRow}>
@@ -172,8 +169,8 @@ const styles = StyleSheet.create({
     gap: 2,
   },
   greetingText: {
-    fontSize: 20,
-    lineHeight: 24,
+    fontSize: 18,
+    lineHeight: 22,
     letterSpacing: -0.3,
   },
   dateRow: {
