@@ -16,6 +16,7 @@ import { useToast } from '@/hooks/useToast';
 import { FamilyHubHeader } from './FamilyHubHeader';
 import { FamilyOverviewCard } from '@/components/family/FamilyOverviewCard';
 import { InviteFamilySheet } from '@/components/family/InviteFamilySheet';
+import { CareTeamSheet } from '@/components/family/CareTeamSheet';
 import { MemberPermissionsSheet } from '@/components/family/MemberPermissionsSheet';
 import { MembersListSection } from '@/components/family/MembersListSection';
 import { FamilyTasksHub } from '@/components/family/delegation';
@@ -87,6 +88,7 @@ export function FamilyHubView() {
   const [acceptModalVisible, setAcceptModalVisible] = useState(false);
 
   const [inviteSheetVisible, setInviteSheetVisible] = useState(false);
+  const [careTeamSheetVisible, setCareTeamSheetVisible] = useState(false);
   const [invite, setInvite] = useState<GenerateInviteResponse | null>(null);
   const [guestMembers, setGuestMembers] = useState<FamilyMemberDisplay[]>([]);
   const [guestLoading, setGuestLoading] = useState(false);
@@ -211,12 +213,8 @@ export function FamilyHubView() {
   }, [token, reloadPet, reloadMembers, loadGuestAccess, refetchPremium]);
 
   const handleInvitePress = useCallback(() => {
-    if (!isPremium) {
-      dispatch(showUpgradePromptAction({ feature: 'family' }));
-      return;
-    }
     setInviteSheetVisible(true);
-  }, [isPremium, dispatch]);
+  }, []);
 
   const handleShareCode = useCallback(async () => {
     if (!isPremium) {
@@ -292,116 +290,93 @@ export function FamilyHubView() {
               onUpgradePress={() => dispatch(showUpgradePromptAction({ feature: 'family' }))}
             />
 
-            {!isPremium && (isOwner || userHasOwnedPet) ? (
-              <View style={styles.bannerWrap}>
-                <AuthInfoBanner message="Upgrade to Premium to generate invite links and add family members to care for your pet." />
-              </View>
-            ) : null}
-
-            <MembersListSection
-              members={displayMembers}
-              loading={membersLoading || guestLoading}
-              manageableIds={isOwner ? manageableMemberIds : []}
-              isPremium={isPremium}
-              isOwner={isOwner}
-              hostName={ownerName}
-              currentUserId={user?._id}
-              onMemberSettingsPress={(memberId) => {
-                const found = members.find(
-                  (m) => String(m.userId?._id || (m as any).id || (m as any)._id) === String(memberId)
-                );
-                if (found) {
-                  setSelectedMember(found);
-                  setPermissionsVisible(true);
-                }
-              }}
-            />
-
-            {/* Daily Chores when a team exists (2+ members), or Family Sharing highlights when solo */}
-            {displayMembers.length > 1 ? (
-              <FamilyTasksHub
-                token={token}
-                petId={activePetId ?? pet?._id ?? null}
-                currentUserId={user?._id}
-                isOwner={isOwner}
-                isPremium={isPremium}
-                familyName={familyName}
-                onUpgradePress={() => router.push('/profile/billing')}
-              />
-            ) : (
-              <View style={styles.featuresSection}>
-                <View style={styles.featuresHeaderRow}>
-                  <AppText variant="body" weight="700" color="#2B2A28" style={styles.featuresTitle}>
-                    Family Sharing
-                  </AppText>
-                  <View style={styles.premiumPill}>
-                    <View style={styles.activeDot} />
-                    <AppText variant="caption" weight="700" color="#2D9D6E" style={styles.premiumPillText}>
-                      {isPremium ? 'Active' : 'Pro'}
+            {/* Compact Care Team bar — opens CareTeamSheet to view & manage all members */}
+            <TouchableOpacity
+              style={styles.careTeamRow}
+              onPress={() => setCareTeamSheetVisible(true)}
+              activeOpacity={0.75}
+            >
+              <View style={styles.avatarStack}>
+                {displayMembers.slice(0, 4).map((m, idx) => {
+                  const initial = (m.name || 'P').trim().slice(0, 1).toUpperCase();
+                  const bg = m.avatarColor && m.avatarColor !== '#FFFFFF' ? m.avatarColor : '#2D9D6E';
+                  return (
+                    <View
+                      key={m.id}
+                      style={[
+                        styles.miniAvatar,
+                        { backgroundColor: bg, marginLeft: idx === 0 ? 0 : -10, zIndex: 10 - idx },
+                      ]}
+                    >
+                      <AppText variant="caption" weight="700" color="#FFFFFF" style={styles.miniAvatarText}>
+                        {initial}
+                      </AppText>
+                    </View>
+                  );
+                })}
+                {displayMembers.length > 4 ? (
+                  <View style={[styles.miniAvatar, styles.miniAvatarMore, { marginLeft: -10 }]}>
+                    <AppText variant="caption" weight="700" color="#2D9D6E" style={styles.miniAvatarText}>
+                      +{displayMembers.length - 4}
                     </AppText>
                   </View>
-                </View>
-
-                <View style={styles.featureRow}>
-                  <View style={styles.featureIconCircle}>
-                    <Ionicons name="checkmark-done-outline" size={18} color="#2D9D6E" />
-                  </View>
-                  <View style={styles.featureTextWrap}>
-                    <AppText variant="bodySmall" weight="700" color="#2B2A28">
-                      Delegate Daily Chores
-                    </AppText>
-                    <AppText variant="caption" color="#8A8178" style={styles.featureDesc}>
-                      {`Assign walks, feedings, and meds for ${pet?.name || 'your pet'} to family or sitters.`}
-                    </AppText>
-                  </View>
-                </View>
-
-                <View style={styles.featureRow}>
-                  <View style={styles.featureIconCircle}>
-                    <Ionicons name="sync-outline" size={18} color="#2D9D6E" />
-                  </View>
-                  <View style={styles.featureTextWrap}>
-                    <AppText variant="bodySmall" weight="700" color="#2B2A28">
-                      Live Care Sync
-                    </AppText>
-                    <AppText variant="caption" color="#8A8178" style={styles.featureDesc}>
-                      Everyone sees completed routines, notes, and schedules in real time.
-                    </AppText>
-                  </View>
-                </View>
-
-                <View style={[styles.featureRow, styles.featureRowLast]}>
-                  <View style={styles.featureIconCircle}>
-                    <Ionicons name="shield-checkmark-outline" size={18} color="#2D9D6E" />
-                  </View>
-                  <View style={styles.featureTextWrap}>
-                    <AppText variant="bodySmall" weight="700" color="#2B2A28">
-                      Custom Access & QR Invites
-                    </AppText>
-                    <AppText variant="caption" color="#8A8178" style={styles.featureDesc}>
-                      Control what each member can view or edit, and invite in seconds.
-                    </AppText>
-                  </View>
-                </View>
-
-                {isOwner ? (
-                  <TouchableOpacity
-                    style={styles.scanJoinRow}
-                    onPress={() => setQrScannerVisible(true)}
-                    activeOpacity={0.75}
-                  >
-                    <Ionicons name="scan-outline" size={17} color="#2D9D6E" />
-                    <AppText variant="bodySmall" weight="600" color="#2D9D6E" style={styles.scanJoinText}>
-                      Have an invite? Scan QR to join a family
-                    </AppText>
-                    <Ionicons name="chevron-forward" size={16} color="#B9AFA2" />
-                  </TouchableOpacity>
                 ) : null}
               </View>
-            )}
+
+              <View style={styles.careTeamInfo}>
+                <AppText variant="bodySmall" weight="700" color="#2B2A28">
+                  Care Team
+                </AppText>
+                <AppText variant="caption" color="#8A8178" numberOfLines={1}>
+                  {displayMembers.length === 1
+                    ? `${displayMembers[0].name} · Tap to view`
+                    : `${displayMembers.length} members · Tap to manage`}
+                </AppText>
+              </View>
+
+              <View style={styles.managePill}>
+                <AppText variant="caption" weight="600" color="#2D9D6E">
+                  Manage
+                </AppText>
+                <Ionicons name="chevron-forward" size={14} color="#2D9D6E" />
+              </View>
+            </TouchableOpacity>
+
+            {/* Daily Chores directly on the Family screen */}
+            <FamilyTasksHub
+              token={token}
+              petId={activePetId ?? pet?._id ?? null}
+              currentUserId={user?._id}
+              isOwner={isOwner}
+              isPremium={isPremium}
+              familyName={familyName}
+              onUpgradePress={() => router.push('/profile/billing')}
+              onAddSchedulePress={() => router.push('/explore')}
+            />
           </>
         ) : null}
       </ScrollView>
+
+      <CareTeamSheet
+        visible={careTeamSheetVisible}
+        onClose={() => setCareTeamSheetVisible(false)}
+        members={displayMembers}
+        loading={membersLoading || guestLoading}
+        manageableIds={isOwner ? manageableMemberIds : []}
+        isPremium={isPremium}
+        isOwner={isOwner}
+        hostName={ownerName}
+        currentUserId={user?._id}
+        onMemberSettingsPress={(memberId) => {
+          const found = members.find(
+            (m) => String(m.userId?._id || (m as any).id || (m as any)._id) === String(memberId)
+          );
+          if (found) {
+            setSelectedMember(found);
+            setPermissionsVisible(true);
+          }
+        }}
+      />
 
       <InviteFamilySheet
         visible={inviteSheetVisible}
@@ -416,6 +391,7 @@ export function FamilyHubView() {
           setInviteSheetVisible(false);
           setQrScannerVisible(true);
         }}
+        onUpgradePress={() => dispatch(showUpgradePromptAction({ feature: 'family' }))}
       />
 
       <MemberPermissionsSheet
@@ -591,74 +567,46 @@ const styles = StyleSheet.create({
     paddingVertical: 1,
     borderRadius: Radius.full,
   },
-  featuresSection: {
-    paddingHorizontal: Spacing.lg,
-    paddingTop: Spacing.md,
-    paddingBottom: Spacing.lg,
-  },
-  featuresHeaderRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    marginBottom: Spacing.sm,
-  },
-  featuresTitle: {
-    fontSize: 16,
-  },
-  premiumPill: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 5,
-    backgroundColor: 'rgba(45, 157, 110, 0.12)',
-    paddingHorizontal: 9,
-    paddingVertical: 3,
-    borderRadius: Radius.full,
-  },
-  activeDot: {
-    width: 6,
-    height: 6,
-    borderRadius: 3,
-    backgroundColor: '#2D9D6E',
-  },
-  premiumPillText: {
-    fontSize: 11,
-  },
-  featureRow: {
+  careTeamRow: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 12,
-    paddingVertical: 13,
+    paddingHorizontal: Spacing.lg,
+    paddingVertical: 14,
     borderBottomWidth: StyleSheet.hairlineWidth,
     borderBottomColor: 'rgba(43, 42, 40, 0.10)',
   },
-  featureRowLast: {
-    borderBottomWidth: 0,
-  },
-  featureIconCircle: {
-    width: 38,
-    height: 38,
-    borderRadius: 19,
-    backgroundColor: 'rgba(45, 157, 110, 0.12)',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  featureTextWrap: {
-    flex: 1,
-    gap: 2,
-  },
-  featureDesc: {
-    lineHeight: 17,
-  },
-  scanJoinRow: {
+  avatarStack: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 8,
-    paddingVertical: 14,
-    marginTop: Spacing.sm,
-    borderTopWidth: StyleSheet.hairlineWidth,
-    borderTopColor: 'rgba(43, 42, 40, 0.10)',
   },
-  scanJoinText: {
+  miniAvatar: {
+    width: 34,
+    height: 34,
+    borderRadius: 17,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderWidth: 2,
+    borderColor: '#EDF2EA',
+  },
+  miniAvatarMore: {
+    backgroundColor: 'rgba(45, 157, 110, 0.14)',
+  },
+  miniAvatarText: {
+    fontSize: 12,
+    lineHeight: 15,
+  },
+  careTeamInfo: {
     flex: 1,
+    gap: 1,
+  },
+  managePill: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 2,
+    backgroundColor: 'rgba(45, 157, 110, 0.10)',
+    paddingHorizontal: 10,
+    paddingVertical: 5,
+    borderRadius: Radius.full,
   },
 });

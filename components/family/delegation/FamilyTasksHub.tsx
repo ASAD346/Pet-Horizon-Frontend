@@ -44,6 +44,7 @@ interface FamilyTasksHubProps {
   isPremium?: boolean;
   familyName?: string;
   onUpgradePress?: () => void;
+  onAddSchedulePress?: () => void;
 }
 
 type FilterTab = 'all' | 'mine' | 'unassigned';
@@ -56,6 +57,7 @@ export function FamilyTasksHub({
   isPremium = false,
   familyName = 'Household',
   onUpgradePress,
+  onAddSchedulePress,
 }: FamilyTasksHubProps) {
   const { showToast, showErrorToast } = useToast();
   const queryClient = useQueryClient();
@@ -393,13 +395,36 @@ export function FamilyTasksHub({
         ))
       ) : (
         <View style={styles.emptyState}>
-          <MascotView mascot="schedule_empty" size={64} />
-          <AppText variant="bodySmall" weight="700" color="#2B2A28">
+          <MascotView mascot="schedule_empty" size={112} />
+          <AppText variant="body" weight="700" color="#2B2A28" style={styles.emptyTitle}>
             No Chores for Today
           </AppText>
-          <AppText variant="caption" color="#8A8178" style={styles.emptySubtitle}>
-            Daily care tasks appear here for family delegation.
+          <AppText variant="bodySmall" color="#8A8178" style={styles.emptySubtitle}>
+            Scheduled walks, feedings, meds, and grooming appear here so your family can claim, assign, or swap tasks.
           </AppText>
+
+          <View style={styles.previewPillsRow}>
+            {(['Walks', 'Feeding', 'Meds', 'Grooming'] as const).map((label) => (
+              <View key={label} style={styles.previewPill}>
+                <AppText variant="caption" weight="600" color="#2D9D6E" style={styles.previewPillText}>
+                  {label}
+                </AppText>
+              </View>
+            ))}
+          </View>
+
+          {onAddSchedulePress ? (
+            <TouchableOpacity
+              style={styles.addScheduleBtn}
+              onPress={onAddSchedulePress}
+              activeOpacity={0.85}
+            >
+              <Ionicons name="calendar-outline" size={16} color="#FFFFFF" />
+              <AppText variant="bodySmall" weight="700" color="#FFFFFF">
+                Add Daily Schedule
+              </AppText>
+            </TouchableOpacity>
+          ) : null}
         </View>
       )}
 
@@ -530,14 +555,47 @@ const styles = StyleSheet.create({
   },
   emptyState: {
     alignItems: 'center',
-    paddingVertical: Spacing.md,
+    justifyContent: 'center',
+    minHeight: 340,
+    paddingVertical: Spacing.xl,
     paddingHorizontal: Spacing.xl,
-    gap: 6,
+    gap: 8,
     marginHorizontal: Spacing.lg,
-    marginBottom: Spacing.sm,
+  },
+  emptyTitle: {
+    marginTop: 4,
+    textAlign: 'center',
   },
   emptySubtitle: {
     textAlign: 'center',
-    lineHeight: 18,
+    lineHeight: 20,
+    maxWidth: 300,
+  },
+  previewPillsRow: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'center',
+    gap: 6,
+    marginTop: 6,
+  },
+  previewPill: {
+    backgroundColor: 'rgba(45, 157, 110, 0.10)',
+    paddingHorizontal: 10,
+    paddingVertical: 4,
+    borderRadius: Radius.full,
+  },
+  previewPillText: {
+    fontSize: 11,
+  },
+  addScheduleBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 7,
+    backgroundColor: '#2D9D6E',
+    paddingHorizontal: 20,
+    paddingVertical: 11,
+    borderRadius: Radius.full,
+    marginTop: 10,
   },
 });

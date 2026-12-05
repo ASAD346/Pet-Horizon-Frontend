@@ -37,6 +37,7 @@ interface InviteFamilySheetProps {
   isPremium?: boolean;
   onInviteGenerated?: (invite: GenerateInviteResponse) => void;
   onScanQrPress?: () => void;
+  onUpgradePress?: () => void;
 }
 
 export function InviteFamilySheet({
@@ -47,6 +48,7 @@ export function InviteFamilySheet({
   isPremium = false,
   onInviteGenerated,
   onScanQrPress,
+  onUpgradePress,
 }: InviteFamilySheetProps) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -57,6 +59,7 @@ export function InviteFamilySheet({
   const requestIdRef = useRef(0);
   const regenerateTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const copiedTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const hasLoadedOnceRef = useRef(false);
 
   useEffect(() => {
     onInviteGeneratedRef.current = onInviteGenerated;
@@ -96,13 +99,21 @@ export function InviteFamilySheet({
   }, [petId, token, modules]);
 
   useEffect(() => {
-    if (!visible) return;
+    if (!visible) {
+      hasLoadedOnceRef.current = false;
+      return;
+    }
 
     setModules(DEFAULT_INVITE_MODULES);
     setInvite(null);
     setError(null);
     setCopied(false);
-  }, [visible]);
+    if (isPremium && petId && token) {
+      setLoading(true);
+    } else {
+      setLoading(false);
+    }
+  }, [visible, petId, token, isPremium]);
 
   useEffect(() => {
     return () => {
@@ -113,22 +124,26 @@ export function InviteFamilySheet({
   }, []);
 
   useEffect(() => {
-    if (!visible || !petId || !token) return;
+    if (!visible || !petId || !token || !isPremium) return;
 
     if (regenerateTimerRef.current) {
       clearTimeout(regenerateTimerRef.current);
     }
 
+    const delay = hasLoadedOnceRef.current ? 350 : 0;
+    hasLoadedOnceRef.current = true;
+    setLoading(true);
+
     regenerateTimerRef.current = setTimeout(() => {
       void loadInvite();
-    }, 350);
+    }, delay);
 
     return () => {
       if (regenerateTimerRef.current) {
         clearTimeout(regenerateTimerRef.current);
       }
     };
-  }, [visible, petId, token, modules, loadInvite]);
+  }, [visible, petId, token, modules, isPremium, loadInvite]);
 
   const toggleModule = (moduleId: string) => {
     setModules((current) =>
@@ -148,7 +163,8 @@ export function InviteFamilySheet({
     [invite],
   );
 
-  const shareLink = webLink || appLink;
+  const shareLink = isPremium ? webLink || appLink : 'https://pethorizon.app/join/family/••••••';
+  const isLockedPreview = !isPremium;
 
   const handleCopyLink = async () => {
     if (!shareLink) return;
@@ -186,15 +202,37 @@ export function InviteFamilySheet({
       visible={visible}
       onClose={onClose}
       title="Invite Family Member"
-      subtitle="Share access with caregivers"
+      subtitle={isLockedPreview ? 'Preview · Upgrade to share access' : 'Share access with caregivers'}
       icon="account-group-outline"
-      saveLabel="Send Invitation"
-      onSave={handleShare}
-      saving={loading}
-      saveDisabled={loading || !invite}
-      error={error}
+      saveLabel={isLockedPreview ? 'Upgrade to Invite' : 'Send Invitation'}
+      onSave={
+        isLockedPreview
+          ? () => {
+              onClose();
+              onUpgradePress?.();
+            }
+          : handleShare
+      }
+      saving={isPremium ? loading : false}
+      saveDisabled={isPremium ? loading || !invite : false}
+      error={isPremium ? error : null}
       compact
     >
+      {isLockedPreview ? (
+        <View style={styles.upgradeBanner}>
+          <Ionicons name="lock-closed-outline" size={18} color="#2D9D6E" />
+          <View style={styles.upgradeTextCol}>
+            <AppText variant="bodySmall" weight="700" color="#2B2A28">
+              Family Invites require Premium
+            </AppText>
+            <AppText variant="caption" color="#8A8178" style={styles.upgradeSub}>
+              Upgrade your plan to generate invite links, QR codes, and add caregivers.
+            </AppText>
+          </View>
+        </View>
+      ) : null}
+
+      <View style={isLockedPreview ? styles.disabledPreviewWrap : undefined} pointerEvents={isLockedPreview ? 'none' : 'auto'}>
       <FormSection title="Permissions" icon="shield-account-outline">
         <View style={styles.permissionsHeaderRow}>
           <AppText variant="caption" color={HomeTheme.textMuted} style={styles.permissionsCountText}>
@@ -284,18 +322,26 @@ export function InviteFamilySheet({
           <AppText
             variant="caption"
             weight="500"
-            color={shareLink ? '#2B2A28' : HomeTheme.textMuted}
+            color={shareLink && !isLockedPreview ? '#2B2A28' : HomeTheme.textMuted}
             numberOfLines={1}
             ellipsizeMode="middle"
             style={styles.linkText}
           >
-            {loading ? 'Generating invite link...' : shareLink || 'Invite link unavailable'}
+            {isLockedPreview
+              ? shareLink
+              : loading
+                ? 'Generating invite link...'
+                : shareLink || 'Invite link unavailable'}
           </AppText>
 
           <TouchableOpacity
-            style={[styles.copyPill, copied && styles.copyPillDone, !shareLink && styles.actionDisabled]}
+            style={[
+              styles.copyPill,
+              copied && styles.copyPillDone,
+              (!shareLink || isLockedPreview) && styles.actionDisabled,
+            ]}
             onPress={handleCopyLink}
-            disabled={!shareLink || loading}
+            disabled={!shareLink || loading || isLockedPreview}
             activeOpacity={0.75}
           >
             <Ionicons
@@ -313,9 +359,12 @@ export function InviteFamilySheet({
           </TouchableOpacity>
 
           <TouchableOpacity
-            style={[styles.shareIconBtn, !shareLink && styles.actionDisabled]}
+            style={[
+              styles.shareIconBtn,
+              (!shareLink || isLockedPreview) && styles.actionDisabled,
+            ]}
             onPress={handleShare}
-            disabled={!shareLink || loading}
+            disabled={!shareLink || loading || isLockedPreview}
             activeOpacity={0.75}
             accessibilityLabel="Share invite link"
           >
@@ -326,11 +375,20 @@ export function InviteFamilySheet({
 
       <FormSection title="Scan QR Code" icon="qrcode-scan">
         <View style={styles.qrWrap}>
-          {webLink ? (
+          {webLink && !isLockedPreview ? (
             <InviteQrCode value={webLink} size={156} />
           ) : (
             <View style={styles.qrPlaceholder}>
-              <Ionicons name="qr-code-outline" size={48} color={HomeTheme.textMuted} />
+              <Ionicons
+                name={isLockedPreview ? 'lock-closed-outline' : 'qr-code-outline'}
+                size={44}
+                color={HomeTheme.textMuted}
+              />
+              {isLockedPreview ? (
+                <AppText variant="caption" color={HomeTheme.textMuted} style={styles.qrLockedText}>
+                  Unlock Premium to generate QR
+                </AppText>
+              ) : null}
             </View>
           )}
         </View>
@@ -338,6 +396,7 @@ export function InviteFamilySheet({
           Scan to open the app and join family
         </AppText>
       </FormSection>
+      </View>
 
       {onScanQrPress ? (
         <TouchableOpacity
@@ -466,6 +525,29 @@ const styles = StyleSheet.create({
   },
   actionDisabled: {
     opacity: 0.45,
+  },
+  upgradeBanner: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    gap: 10,
+    backgroundColor: 'rgba(45, 157, 110, 0.10)',
+    borderRadius: 12,
+    paddingHorizontal: 12,
+    paddingVertical: 11,
+    marginBottom: Spacing.sm,
+  },
+  upgradeTextCol: {
+    flex: 1,
+    gap: 2,
+  },
+  upgradeSub: {
+    lineHeight: 16,
+  },
+  disabledPreviewWrap: {
+    opacity: 0.52,
+  },
+  qrLockedText: {
+    marginTop: 8,
   },
   qrPlaceholder: {
     width: 180,
