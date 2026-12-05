@@ -95,6 +95,7 @@ export function ScreenHeader({
             onJournalPress={onJournalPress}
             onNotificationsPress={onNotificationsPress}
             showJournal={showJournal}
+            plain
             dark={false}
           />
         )}

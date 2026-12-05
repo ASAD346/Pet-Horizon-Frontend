@@ -280,6 +280,7 @@ export function ProfileHubView() {
           notificationCount={notificationCount}
           onNotificationsPress={onNotificationsPress}
           showJournal={false}
+          plain
           dark={false}
         />
       </View>

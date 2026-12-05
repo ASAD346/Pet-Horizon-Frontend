@@ -79,6 +79,7 @@ export function ExpenseTrackerHeader({
             onJournalPress={onJournalPress}
             onNotificationsPress={onNotificationsPress}
             showJournal={showJournal}
+            plain
             dark={false}
           />
         </View>

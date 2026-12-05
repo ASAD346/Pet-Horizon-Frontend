@@ -65,6 +65,7 @@ export function FamilyHubHeader({
             onNotificationsPress={onNotificationsPress}
             onJournalPress={onJournalPress}
             showJournal={showJournal}
+            plain
             dark={false}
           />
         </View>
