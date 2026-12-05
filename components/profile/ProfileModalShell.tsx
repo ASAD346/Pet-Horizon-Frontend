@@ -1,4 +1,4 @@
-﻿import React from 'react';
+import React from 'react';
 import { View, StyleSheet, Pressable } from 'react-native';
 import { SafeModal } from '@/components/ui/SafeModal';
 import { Ionicons } from '@expo/vector-icons';
@@ -14,7 +14,7 @@ interface ProfileModalShellProps {
   children: React.ReactNode;
 }
 
-const GREEN = '#1E4D35';
+const GREEN = '#2D9D6E';
 const GREEN_MUTED = 'rgba(46,125,50,0.08)';
 
 export function ProfileModalShell({

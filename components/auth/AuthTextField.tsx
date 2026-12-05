@@ -75,7 +75,7 @@ export function AuthTextField({
         <Ionicons 
           name={icon} 
           size={18} 
-          color={error ? '#C62828' : isFocused ? '#1E4D35' : '#A39A8E'} 
+          color={error ? '#C62828' : isFocused ? '#2D9D6E' : '#A39A8E'} 
           style={styles.icon} 
         />
         <TextInput
@@ -139,7 +139,7 @@ const styles = StyleSheet.create({
     height: 46,
   },
   containerFocused: {
-    borderColor: '#1E4D35',
+    borderColor: '#2D9D6E',
   },
   containerError: {
     borderColor: '#EF9A9A',

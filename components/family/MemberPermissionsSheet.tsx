@@ -367,7 +367,7 @@ export function MemberPermissionsSheet({
         {/* 2. Section Header */}
         <View style={styles.sectionHeaderRow}>
           <View style={styles.sectionHeaderIconWrap}>
-            <MaterialCommunityIcons name="shield-account-outline" size={14} color="#1E4D35" />
+            <MaterialCommunityIcons name="shield-account-outline" size={14} color="#2D9D6E" />
           </View>
           <AppText style={styles.sectionHeaderTitle}>Access level</AppText>
         </View>
@@ -383,7 +383,7 @@ export function MemberPermissionsSheet({
                 style={[styles.accessLevelChip, active && styles.accessLevelChipActive]}
                 activeOpacity={0.8}
               >
-                <AppText variant="caption" weight={active ? '700' : '500'} color={active ? '#1E4D35' : '#8A8178'}>
+                <AppText variant="caption" weight={active ? '700' : '500'} color={active ? '#2D9D6E' : '#8A8178'}>
                   {level === 'edit' ? 'Editor' : 'Read-only'}
                 </AppText>
               </TouchableOpacity>
@@ -394,7 +394,7 @@ export function MemberPermissionsSheet({
         {/* 2. Section Header */}
         <View style={styles.sectionHeaderRow}>
           <View style={styles.sectionHeaderIconWrap}>
-            <MaterialCommunityIcons name="view-grid-outline" size={14} color="#1E4D35" />
+            <MaterialCommunityIcons name="view-grid-outline" size={14} color="#2D9D6E" />
           </View>
           <AppText style={styles.sectionHeaderTitle}>Module access</AppText>
         </View>
@@ -417,7 +417,7 @@ export function MemberPermissionsSheet({
                     <MaterialCommunityIcons
                       name={mod.icon}
                       size={17}
-                      color={enabled ? '#1E4D35' : '#8A8178'}
+                      color={enabled ? '#2D9D6E' : '#8A8178'}
                     />
                   </View>
 
@@ -442,8 +442,8 @@ export function MemberPermissionsSheet({
                   <Switch
                     value={enabled}
                     onValueChange={() => toggle(mod.id)}
-                    trackColor={{ false: '#E3DED4', true: 'rgba(30, 77, 53, 0.35)' }}
-                    thumbColor={enabled ? '#1E4D35' : '#FFFFFF'}
+                    trackColor={{ false: '#E3DED4', true: 'rgba(45, 157, 110, 0.35)' }}
+                    thumbColor={enabled ? '#2D9D6E' : '#FFFFFF'}
                     ios_backgroundColor="#E3DED4"
                     disabled={isReadOnly}
                   />
@@ -496,7 +496,7 @@ const styles = StyleSheet.create({
     backgroundColor: 'transparent',
   },
   accessLevelChipActive: {
-    backgroundColor: 'rgba(30, 77, 53, 0.10)',
+    backgroundColor: 'rgba(45, 157, 110, 0.10)',
   },
   unifiedCard: {
     backgroundColor: 'transparent',
@@ -517,7 +517,7 @@ const styles = StyleSheet.create({
     width: 48,
     height: 48,
     borderRadius: 24,
-    backgroundColor: '#E3EFE6',
+    backgroundColor: '#D9F2E6',
     overflow: 'hidden',
     justifyContent: 'center',
     alignItems: 'center',
@@ -553,7 +553,7 @@ const styles = StyleSheet.create({
     width: 6,
     height: 6,
     borderRadius: 3,
-    backgroundColor: '#1E4D35',
+    backgroundColor: '#2D9D6E',
   },
   memberBadgeText: {
     color: '#8A8178',

@@ -1,4 +1,4 @@
-﻿import React from 'react';
+import React from 'react';
 import {
   ActivityIndicator,
   Modal,
@@ -104,11 +104,11 @@ export function PetSwitcherSheet({
                         />
                       ) : (
                         <View style={[styles.avatar, styles.placeholderAvatar]}>
-                          <Ionicons name="paw" size={20} color="#1E4D35" />
+                          <Ionicons name="paw" size={20} color="#2D9D6E" />
                         </View>
                       )}
                       <View style={styles.info}>
-                        <AppText variant="body" weight="700" color={active ? '#1E4D35' : '#2B2A28'}>
+                        <AppText variant="body" weight="700" color={active ? '#2D9D6E' : '#2B2A28'}>
                           {pet.name}
                         </AppText>
                         <AppText variant="caption" color="#8A8178">
@@ -118,9 +118,9 @@ export function PetSwitcherSheet({
                         </AppText>
                       </View>
                       {busy ? (
-                        <ActivityIndicator size="small" color="#1E4D35" />
+                        <ActivityIndicator size="small" color="#2D9D6E" />
                       ) : active ? (
-                        <Ionicons name="checkmark-circle" size={22} color="#1E4D35" />
+                        <Ionicons name="checkmark-circle" size={22} color="#2D9D6E" />
                       ) : (
                         <Ionicons name="chevron-forward" size={18} color="#B9AFA2" />
                       )}
@@ -208,7 +208,7 @@ const styles = StyleSheet.create({
     marginRight: Spacing.sm,
   },
   placeholderAvatar: {
-    backgroundColor: '#E3EFE6',
+    backgroundColor: '#D9F2E6',
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -226,6 +226,6 @@ const styles = StyleSheet.create({
     gap: Spacing.xs,
     height: 50,
     borderRadius: 14,
-    backgroundColor: '#1E4D35',
+    backgroundColor: '#2D9D6E',
   },
 });

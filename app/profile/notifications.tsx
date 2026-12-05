@@ -1,4 +1,4 @@
-﻿import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import {
   ActivityIndicator,
   Platform,
@@ -119,7 +119,7 @@ export default function NotificationSettingsScreen() {
               <Ionicons
                 name={hasPermission ? 'notifications' : 'notifications-off-outline'}
                 size={20}
-                color={hasPermission ? '#1E4D35' : '#E65100'}
+                color={hasPermission ? '#2D9D6E' : '#E65100'}
               />
             </View>
 
@@ -137,11 +137,11 @@ export default function NotificationSettingsScreen() {
             </View>
 
             {checkingPerm ? (
-              <ActivityIndicator size="small" color="#1E4D35" />
+              <ActivityIndicator size="small" color="#2D9D6E" />
             ) : hasPermission ? (
               <View style={styles.grantedBadge}>
-                <Ionicons name="checkmark-circle" size={14} color="#1E4D35" />
-                <AppText variant="caption" weight="700" color="#1E4D35" style={{ marginLeft: 3 }}>
+                <Ionicons name="checkmark-circle" size={14} color="#2D9D6E" />
+                <AppText variant="caption" weight="700" color="#2D9D6E" style={{ marginLeft: 3 }}>
                   Active
                 </AppText>
               </View>
@@ -173,7 +173,7 @@ export default function NotificationSettingsScreen() {
           {/* Upcoming Tasks */}
           <View style={styles.row}>
             <View style={[styles.iconWrap, { backgroundColor: 'rgba(46, 125, 50, 0.08)' }]}>
-              <Ionicons name="alarm-outline" size={18} color="#1E4D35" />
+              <Ionicons name="alarm-outline" size={18} color="#2D9D6E" />
             </View>
             <View style={styles.infoWrap}>
               <AppText variant="body" weight="600" color="#2B2A28">
@@ -187,7 +187,7 @@ export default function NotificationSettingsScreen() {
               value={prefs.upcomingTasks}
               onValueChange={() => togglePref('upcomingTasks')}
               trackColor={{ false: '#E2E8F0', true: '#81C784' }}
-              thumbColor={prefs.upcomingTasks ? '#1E4D35' : '#FFFDF9'}
+              thumbColor={prefs.upcomingTasks ? '#2D9D6E' : '#FFFDF9'}
             />
           </View>
 
@@ -210,7 +210,7 @@ export default function NotificationSettingsScreen() {
               value={prefs.missedTasks}
               onValueChange={() => togglePref('missedTasks')}
               trackColor={{ false: '#E2E8F0', true: '#81C784' }}
-              thumbColor={prefs.missedTasks ? '#1E4D35' : '#FFFDF9'}
+              thumbColor={prefs.missedTasks ? '#2D9D6E' : '#FFFDF9'}
             />
           </View>
 
@@ -233,7 +233,7 @@ export default function NotificationSettingsScreen() {
               value={prefs.healthAlerts}
               onValueChange={() => togglePref('healthAlerts')}
               trackColor={{ false: '#E2E8F0', true: '#81C784' }}
-              thumbColor={prefs.healthAlerts ? '#1E4D35' : '#FFFDF9'}
+              thumbColor={prefs.healthAlerts ? '#2D9D6E' : '#FFFDF9'}
             />
           </View>
 
@@ -256,7 +256,7 @@ export default function NotificationSettingsScreen() {
               value={prefs.dailyDigest}
               onValueChange={() => togglePref('dailyDigest')}
               trackColor={{ false: '#E2E8F0', true: '#81C784' }}
-              thumbColor={prefs.dailyDigest ? '#1E4D35' : '#FFFDF9'}
+              thumbColor={prefs.dailyDigest ? '#2D9D6E' : '#FFFDF9'}
             />
           </View>
         </View>
@@ -284,7 +284,7 @@ export default function NotificationSettingsScreen() {
               value={prefs.familyActivity}
               onValueChange={() => togglePref('familyActivity')}
               trackColor={{ false: '#E2E8F0', true: '#81C784' }}
-              thumbColor={prefs.familyActivity ? '#1E4D35' : '#FFFDF9'}
+              thumbColor={prefs.familyActivity ? '#2D9D6E' : '#FFFDF9'}
             />
           </View>
 
@@ -307,7 +307,7 @@ export default function NotificationSettingsScreen() {
               value={prefs.delegationAlerts}
               onValueChange={() => togglePref('delegationAlerts')}
               trackColor={{ false: '#E2E8F0', true: '#81C784' }}
-              thumbColor={prefs.delegationAlerts ? '#1E4D35' : '#FFFDF9'}
+              thumbColor={prefs.delegationAlerts ? '#2D9D6E' : '#FFFDF9'}
             />
           </View>
         </View>
@@ -335,7 +335,7 @@ export default function NotificationSettingsScreen() {
               value={prefs.quietHours}
               onValueChange={() => togglePref('quietHours')}
               trackColor={{ false: '#E2E8F0', true: '#81C784' }}
-              thumbColor={prefs.quietHours ? '#1E4D35' : '#FFFDF9'}
+              thumbColor={prefs.quietHours ? '#2D9D6E' : '#FFFDF9'}
             />
           </View>
 
@@ -358,7 +358,7 @@ export default function NotificationSettingsScreen() {
               value={prefs.criticalBypass}
               onValueChange={() => togglePref('criticalBypass')}
               trackColor={{ false: '#E2E8F0', true: '#81C784' }}
-              thumbColor={prefs.criticalBypass ? '#1E4D35' : '#FFFDF9'}
+              thumbColor={prefs.criticalBypass ? '#2D9D6E' : '#FFFDF9'}
             />
           </View>
         </View>
@@ -422,7 +422,7 @@ const styles = StyleSheet.create({
     paddingVertical: 4,
   },
   enableButton: {
-    backgroundColor: '#1E4D35',
+    backgroundColor: '#2D9D6E',
     paddingHorizontal: 14,
     paddingVertical: 7,
     borderRadius: 12,

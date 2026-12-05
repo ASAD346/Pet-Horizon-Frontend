@@ -149,7 +149,7 @@ export function InviteFamilySheet({
     }
   };
 
-  const activeGreen = '#1E4D35';
+  const activeGreen = '#2D9D6E';
 
   return (
     <FormSheetShell
@@ -191,12 +191,12 @@ export function InviteFamilySheet({
         <View style={styles.gridContainer}>
           {INVITE_PERMISSION_OPTIONS.map((option) => {
             const enabled = modules.includes(option.id);
-            const activeColor = '#1E4D35';
-            const borderColor = enabled ? 'rgba(30, 77, 53, 0.18)' : 'transparent';
-            const backgroundColor = enabled ? 'rgba(30, 77, 53, 0.08)' : 'transparent';
-            const textColor = enabled ? '#1E4D35' : '#6B6257';
+            const activeColor = '#2D9D6E';
+            const borderColor = enabled ? 'rgba(45, 157, 110, 0.18)' : 'transparent';
+            const backgroundColor = enabled ? 'rgba(45, 157, 110, 0.08)' : 'transparent';
+            const textColor = enabled ? '#2D9D6E' : '#6B6257';
             const iconBg = 'transparent';
-            const iconColor = enabled ? '#1E4D35' : '#8A8178';
+            const iconColor = enabled ? '#2D9D6E' : '#8A8178';
 
             return (
               <TouchableOpacity
@@ -299,7 +299,7 @@ const styles = StyleSheet.create({
     gap: 6,
   },
   permissionCardActive: {
-    backgroundColor: 'rgba(30, 77, 53, 0.08)',
+    backgroundColor: 'rgba(45, 157, 110, 0.08)',
   },
   iconWrap: {
     width: 28,

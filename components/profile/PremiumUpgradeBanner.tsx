@@ -15,7 +15,7 @@ export function PremiumUpgradeBanner({ onUpgradePress }: PremiumUpgradeBannerPro
   return (
     <View style={styles.wrapper}>
       <LinearGradient
-        colors={['#1E4D35', '#1E4D35']}
+        colors={['#2D9D6E', '#2D9D6E']}
         start={{ x: 0, y: 0 }}
         end={{ x: 1, y: 1 }}
         style={styles.banner}
@@ -39,10 +39,10 @@ export function PremiumUpgradeBanner({ onUpgradePress }: PremiumUpgradeBannerPro
           onPress={debouncedUpgradePress}
           activeOpacity={0.85}
         >
-          <AppText variant="caption" weight="700" color="#1E4D35" style={styles.ctaText}>
+          <AppText variant="caption" weight="700" color="#2D9D6E" style={styles.ctaText}>
             Upgrade
           </AppText>
-          <Ionicons name="arrow-forward" size={11} color="#1E4D35" />
+          <Ionicons name="arrow-forward" size={11} color="#2D9D6E" />
         </TouchableOpacity>
       </LinearGradient>
     </View>

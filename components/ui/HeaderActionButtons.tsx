@@ -157,7 +157,7 @@ const styles = StyleSheet.create({
   iconBtnLight: {
     backgroundColor: 'rgba(255, 255, 255, 0.72)',
     borderWidth: 1,
-    borderColor: 'rgba(30, 77, 53, 0.10)',
+    borderColor: 'rgba(45, 157, 110, 0.10)',
   },
   // Dark mode: translucent white on navy
   iconBtnDark: {

@@ -1,4 +1,4 @@
-﻿import React, { useMemo, useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { View, StyleSheet, TouchableOpacity, ScrollView, Platform } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { type Href } from 'expo-router';
@@ -17,7 +17,7 @@ import { AnimatedStackItem } from '../ui/AnimatedStackItem';
 import type { ExpenseTrackerCategory, ExpenseTransaction } from './expenseTrackerData';
 import { getExpenseTimestamp } from './expenseTrackerData';
 
-const BRAND_GREEN = '#1E4D35';
+const BRAND_GREEN = '#2D9D6E';
 const INITIAL_LIMIT = 5;
 
 export type TimeFilter = 'today' | 'week' | 'month';
@@ -114,7 +114,7 @@ export function RecentTransactionsSection({
   const visibleItems = expanded ? filtered : filtered.slice(0, INITIAL_LIMIT);
   const overflowCount = filtered.length - INITIAL_LIMIT;
 
-  const brandColor = '#1E4D35';
+  const brandColor = '#2D9D6E';
 
   const handleTimeFilterSelect = (tabId: TimeFilter) => {
     if (Platform.OS !== 'web') {
@@ -178,7 +178,7 @@ export function RecentTransactionsSection({
                 <AppText
                   variant="caption"
                   weight={active ? '700' : '500'}
-                  color={active ? '#1E4D35' : '#8A8178'}
+                  color={active ? '#2D9D6E' : '#8A8178'}
                   numberOfLines={1}
                   style={styles.timePillText}
                 >
@@ -345,7 +345,7 @@ const styles = StyleSheet.create({
     flexShrink: 0,
   },
   timePillActive: {
-    backgroundColor: 'rgba(30, 77, 53, 0.10)',
+    backgroundColor: 'rgba(45, 157, 110, 0.10)',
   },
   timePillText: {
     fontSize: 11.5,

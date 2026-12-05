@@ -1,4 +1,4 @@
-﻿import { AppText } from '@/components/ui/AppText';
+import { AppText } from '@/components/ui/AppText';
 import { Radius, Spacing } from '@/constants/theme';
 import { resolveMediaUrl } from '@/lib/mediaUrl';
 import type { HealthCardPet, HealthCardSummaryStats } from '@/services/pets/healthCardApi';
@@ -148,7 +148,7 @@ export function HealthPassportCard({
             <Ionicons
               name={pet.allergies ? 'alert-circle' : 'shield-checkmark-outline'}
               size={15}
-              color={pet.allergies ? '#D32F2F' : '#1E4D35'}
+              color={pet.allergies ? '#D32F2F' : '#2D9D6E'}
             />
           </View>
           <View style={styles.rowContent}>
@@ -238,7 +238,7 @@ const styles = StyleSheet.create({
     width: 56,
     height: 56,
     borderRadius: 28,
-    backgroundColor: '#E3EFE6',
+    backgroundColor: '#D9F2E6',
     alignItems: 'center',
     justifyContent: 'center',
   },

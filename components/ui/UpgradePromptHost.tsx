@@ -1,4 +1,4 @@
-﻿import React, { useCallback, useMemo } from 'react';
+import React, { useCallback, useMemo } from 'react';
 import { StyleSheet, View, Animated, Pressable } from 'react-native';
 import { router, type Href } from 'expo-router';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
@@ -192,7 +192,7 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   upgradeBtn: {
-    backgroundColor: '#1E4D35',
+    backgroundColor: '#2D9D6E',
   },
   upgradeBtnText: {
     color: '#FFFDF9',

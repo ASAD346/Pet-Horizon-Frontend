@@ -64,7 +64,7 @@ export function CompleteTaskModal({
           {/* Header */}
           <View style={styles.header}>
             <View style={styles.iconCircle}>
-              <Ionicons name="checkmark-done" size={22} color="#1E4D35" />
+              <Ionicons name="checkmark-done" size={22} color="#2D9D6E" />
             </View>
             <View style={styles.headerTitles}>
               <AppText variant="h3" weight="700" color="#2B2A28">
@@ -245,7 +245,7 @@ const styles = StyleSheet.create({
     gap: 6,
     paddingVertical: 12,
     borderRadius: 12,
-    backgroundColor: '#1E4D35',
+    backgroundColor: '#2D9D6E',
   },
   btnDisabled: {
     opacity: 0.6,

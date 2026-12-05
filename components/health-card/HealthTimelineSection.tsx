@@ -113,12 +113,12 @@ export function HealthTimelineSection({
               <MaterialCommunityIcons
                 name={chip.icon as any}
                 size={14}
-                color={isSelected ? '#1E4D35' : '#8A8178'}
+                color={isSelected ? '#2D9D6E' : '#8A8178'}
               />
               <AppText
                 variant="caption"
                 weight={isSelected ? '700' : '500'}
-                color={isSelected ? '#1E4D35' : '#8A8178'}
+                color={isSelected ? '#2D9D6E' : '#8A8178'}
                 style={styles.chipText}
               >
                 {chip.label}
@@ -249,7 +249,7 @@ const styles = StyleSheet.create({
     gap: 6,
   },
   chipActive: {
-    backgroundColor: 'rgba(30, 77, 53, 0.10)',
+    backgroundColor: 'rgba(45, 157, 110, 0.10)',
   },
   chipText: {
     fontSize: 12,

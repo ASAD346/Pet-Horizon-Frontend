@@ -62,7 +62,7 @@ export function EditGoalsModal({
           {/* Header */}
           <View style={styles.header}>
             <View style={styles.iconCircle}>
-              <Ionicons name="trophy-outline" size={20} color="#1E4D35" />
+              <Ionicons name="trophy-outline" size={20} color="#2D9D6E" />
             </View>
             <View style={styles.headerTitles}>
               <AppText variant="h3" weight="700" color="#2B2A28">
@@ -211,7 +211,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     paddingVertical: 12,
     borderRadius: 12,
-    backgroundColor: '#1E4D35',
+    backgroundColor: '#2D9D6E',
   },
   btnDisabled: {
     opacity: 0.6,

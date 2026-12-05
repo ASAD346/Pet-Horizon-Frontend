@@ -1,4 +1,4 @@
-﻿import React, { useEffect, useState, useRef } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import { StyleSheet, View, Pressable, ActivityIndicator, Platform, Animated } from 'react-native';
 import Svg, { Circle } from 'react-native-svg';
 import { Ionicons } from '@expo/vector-icons';
@@ -259,14 +259,14 @@ export function ActiveWalkHeroCard({ onComplete, onSkip, onCancelWalk }: ActiveW
         cardBg: ['#FFFFFF', '#F6FBF7'] as const,
         borderColor: 'rgba(46, 125, 50, 0.25)',
         ringTrack: 'rgba(46, 125, 50, 0.12)',
-        ringFill: '#1E4D35',
-        badgeBg: '#E8F5E9',
-        iconColor: '#1E4D35',
-        accentBadgeBg: '#E8F5E9',
-        accentBadgeText: '#1B5E20',
-        timerColor: '#1B5E20',
+        ringFill: '#2D9D6E',
+        badgeBg: '#D9F2E6',
+        iconColor: '#2D9D6E',
+        accentBadgeBg: '#D9F2E6',
+        accentBadgeText: '#23825B',
+        timerColor: '#23825B',
         trackBg: '#F0FDF4',
-        btnBg: ['#1E4D35', '#1B5E20'] as const,
+        btnBg: ['#2D9D6E', '#23825B'] as const,
         btnTextColor: '#FFFFFF',
       };
 

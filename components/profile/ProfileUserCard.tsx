@@ -19,7 +19,7 @@ export function ProfileUserCard({ name, email, imageUrl }: ProfileUserCardProps)
           <Image source={{ uri: imageUrl }} style={styles.avatar} contentFit="cover" />
         ) : (
           <View style={[styles.avatar, styles.avatarFallback]}>
-            <Ionicons name="person" size={32} color="#1E4D35" />
+            <Ionicons name="person" size={32} color="#2D9D6E" />
           </View>
         )}
         <View style={styles.info}>
@@ -55,7 +55,7 @@ const styles = StyleSheet.create({
     marginRight: Spacing.md,
   },
   avatarFallback: {
-    backgroundColor: '#E3EFE6',
+    backgroundColor: '#D9F2E6',
     alignItems: 'center',
     justifyContent: 'center',
   },

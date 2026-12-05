@@ -1,4 +1,4 @@
-﻿import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import {
   ActivityIndicator,
   Alert,
@@ -317,8 +317,8 @@ export function ScheduleDetailSheet({
   const meta = KIND_METADATA[row.kind] || {
     label: 'Schedule Task',
     icon: 'calendar-check',
-    color: '#1E4D35',
-    bg: '#E8F5E9',
+    color: '#2D9D6E',
+    bg: '#D9F2E6',
     border: '#C8E6C9',
   };
 
@@ -921,7 +921,7 @@ export function ScheduleDetailSheet({
                   <Pressable
                     style={({ pressed }) => [
                       styles.completeBtn,
-                      { backgroundColor: '#1E4D35' },
+                      { backgroundColor: '#2D9D6E' },
                       pressed && styles.btnPressed,
                     ]}
                     disabled={walkBusy}
@@ -952,7 +952,7 @@ export function ScheduleDetailSheet({
                     <AppText
                       style={styles.walkTimerText}
                       weight="800"
-                      color={walkElapsedSeconds >= walkTargetDuration * 60 ? '#16A34A' : '#1E4D35'}
+                      color={walkElapsedSeconds >= walkTargetDuration * 60 ? '#16A34A' : '#2D9D6E'}
                     >
                       {formatWalkTime(walkElapsedSeconds)}
                     </AppText>
@@ -960,7 +960,7 @@ export function ScheduleDetailSheet({
                   <Pressable
                     style={({ pressed }) => [
                       styles.completeBtn,
-                      { backgroundColor: '#1E4D35' },
+                      { backgroundColor: '#2D9D6E' },
                       pressed && styles.btnPressed,
                     ]}
                     disabled={walkBusy}
@@ -1004,7 +1004,7 @@ export function ScheduleDetailSheet({
                   style={({ pressed }) => [
                     styles.completeBtn,
                     {
-                      backgroundColor: '#1E4D35',
+                      backgroundColor: '#2D9D6E',
                     },
                     pressed && styles.btnPressed,
                   ]}
@@ -1035,11 +1035,11 @@ export function ScheduleDetailSheet({
                 onPress={handleReopen}
               >
                 {reopenBusy ? (
-                  <ActivityIndicator size="small" color="#1E4D35" />
+                  <ActivityIndicator size="small" color="#2D9D6E" />
                 ) : (
                   <View style={styles.reopenBtnContent}>
-                    <Ionicons name="refresh-outline" size={18} color="#1E4D35" />
-                    <AppText style={styles.reopenBtnText} weight="700" color="#1E4D35">
+                    <Ionicons name="refresh-outline" size={18} color="#2D9D6E" />
+                    <AppText style={styles.reopenBtnText} weight="700" color="#2D9D6E">
                       Reopen Task
                     </AppText>
                   </View>

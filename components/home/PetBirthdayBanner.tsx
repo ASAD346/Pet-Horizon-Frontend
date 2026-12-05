@@ -91,7 +91,7 @@ export function PetBirthdayBanner({ petName, birthday, species, isPremium = fals
   const bannerContent = (
     <View style={styles.banner}>
       <View style={styles.iconWrap}>
-        <Ionicons name="gift" size={18} color="#1E4D35" />
+        <Ionicons name="gift" size={18} color="#2D9D6E" />
       </View>
       <View style={styles.textWrap}>
         <AppText variant="bodySmall" weight="700" color="#2B2A28">
@@ -171,7 +171,7 @@ const styles = StyleSheet.create({
     width: 34,
     height: 34,
     borderRadius: 17,
-    backgroundColor: '#E3EFE6',
+    backgroundColor: '#D9F2E6',
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -226,7 +226,7 @@ const styles = StyleSheet.create({
     width: '100%',
     height: 48,
     borderRadius: 14,
-    backgroundColor: '#1E4D35',
+    backgroundColor: '#2D9D6E',
     alignItems: 'center',
     justifyContent: 'center',
   },

@@ -11,9 +11,9 @@ export interface LogSheetTheme {
 }
 
 export const LOG_SHEET_THEMES = {
-  food: { color: '#1E4D35', bg: '#E3ECE5', icon: 'silverware-fork-knife', gradient: ['#1E4D35', '#2E6B4B'] as const },
-  walk: { color: '#1E4D35', bg: '#E3ECE5', icon: 'paw', gradient: ['#1E4D35', '#2E6B4B'] as const },
-  medicine: { color: '#1E4D35', bg: '#E3ECE5', icon: 'pill', gradient: ['#1E4D35', '#2E6B4B'] as const },
-  grooming: { color: '#1E4D35', bg: '#E3ECE5', icon: 'content-cut', gradient: ['#1E4D35', '#2E6B4B'] as const },
-  vaccination: { color: '#1E4D35', bg: '#E3ECE5', icon: 'needle', gradient: ['#1E4D35', '#2E6B4B'] as const },
+  food: { color: '#2D9D6E', bg: '#D9F2E6', icon: 'silverware-fork-knife', gradient: ['#2D9D6E', '#25855D'] as const },
+  walk: { color: '#2D9D6E', bg: '#D9F2E6', icon: 'paw', gradient: ['#2D9D6E', '#25855D'] as const },
+  medicine: { color: '#2D9D6E', bg: '#D9F2E6', icon: 'pill', gradient: ['#2D9D6E', '#25855D'] as const },
+  grooming: { color: '#2D9D6E', bg: '#D9F2E6', icon: 'content-cut', gradient: ['#2D9D6E', '#25855D'] as const },
+  vaccination: { color: '#2D9D6E', bg: '#D9F2E6', icon: 'needle', gradient: ['#2D9D6E', '#25855D'] as const },
 } as const satisfies Record<string, LogSheetTheme>;

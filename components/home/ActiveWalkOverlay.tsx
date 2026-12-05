@@ -206,7 +206,7 @@ export function ActiveWalkOverlay() {
   };
 
   const theme = {
-    cardBg: ['#1E4D35', '#1E4D35'] as const,
+    cardBg: ['#2D9D6E', '#2D9D6E'] as const,
     borderColor: 'rgba(255, 255, 255, 0.08)',
     ringTrack: 'rgba(255, 255, 255, 0.18)',
     ringFill: '#D8E8DA',
@@ -217,7 +217,7 @@ export function ActiveWalkOverlay() {
     subtextColor: 'rgba(255, 255, 255, 0.62)',
     progressFillBg: '#D8E8DA',
     btnBg: ['#FFFDF9', '#FFFDF9'] as const,
-    btnTextColor: '#1E4D35',
+    btnTextColor: '#2D9D6E',
     liveDotColor: '#D8E8DA',
   };
 

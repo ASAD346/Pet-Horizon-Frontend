@@ -86,7 +86,7 @@ export function PetProfileCard({
           activeOpacity={0.7}
           hitSlop={8}
         >
-          <MaterialCommunityIcons name="pencil" size={14} color="#1E4D35" />
+          <MaterialCommunityIcons name="pencil" size={14} color="#2D9D6E" />
         </TouchableOpacity>
       ) : null}
 

@@ -492,7 +492,7 @@ const styles = StyleSheet.create({
   },
   segmentedContainer: {
     flexDirection: 'row',
-    backgroundColor: 'rgba(30, 77, 53, 0.06)',
+    backgroundColor: 'rgba(45, 157, 110, 0.06)',
     borderRadius: 12,
     padding: 3,
     width: '100%',
@@ -505,7 +505,7 @@ const styles = StyleSheet.create({
     borderRadius: 10,
   },
   segmentButtonActive: {
-    backgroundColor: 'rgba(30, 77, 53, 0.10)',
+    backgroundColor: 'rgba(45, 157, 110, 0.10)',
   },
   segmentText: {
     fontSize: 13,

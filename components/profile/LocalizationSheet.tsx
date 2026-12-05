@@ -115,10 +115,10 @@ export function LocalizationSheet({ visible, onClose }: LocalizationSheetProps) 
                     <AppText variant="body" style={{ marginRight: 4 }}>
                       {item.flag}
                     </AppText>
-                    <AppText variant="body" weight="600" color={selected ? '#1E4D35' : '#2B2A28'}>
+                    <AppText variant="body" weight="600" color={selected ? '#2D9D6E' : '#2B2A28'}>
                       {item.value}
                     </AppText>
-                    <AppText variant="caption" weight="500" color={selected ? '#1E4D35' : '#8A8178'}>
+                    <AppText variant="caption" weight="500" color={selected ? '#2D9D6E' : '#8A8178'}>
                       {item.symbol}
                     </AppText>
                   </View>
@@ -128,7 +128,7 @@ export function LocalizationSheet({ visible, onClose }: LocalizationSheetProps) 
                 </View>
 
                 {selected ? (
-                  <Ionicons name="checkmark-circle" size={22} color="#1E4D35" />
+                  <Ionicons name="checkmark-circle" size={22} color="#2D9D6E" />
                 ) : (
                   <Ionicons name="ellipse-outline" size={22} color="#D8CDBC" />
                 )}

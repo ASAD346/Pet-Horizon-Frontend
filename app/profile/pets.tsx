@@ -1,4 +1,4 @@
-﻿import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   ActivityIndicator,
   Animated,
@@ -193,7 +193,7 @@ function PetCardItem({
                 source={{ uri: resolvedUri }}
                 style={[
                   styles.avatar,
-                  { borderColor: isActive ? '#1E4D35' : 'transparent' },
+                  { borderColor: isActive ? '#2D9D6E' : 'transparent' },
                 ]}
                 contentFit="cover"
                 cachePolicy="disk"
@@ -205,10 +205,10 @@ function PetCardItem({
                 style={[
                   styles.avatar,
                   styles.placeholderAvatar,
-                  { borderColor: isActive ? '#1E4D35' : 'transparent' },
+                  { borderColor: isActive ? '#2D9D6E' : 'transparent' },
                 ]}
               >
-                <MaterialCommunityIcons name="paw" size={26} color="#1E4D35" />
+                <MaterialCommunityIcons name="paw" size={26} color="#2D9D6E" />
               </View>
             )}
           </View>
@@ -288,11 +288,11 @@ function PetCardItem({
                 activeOpacity={0.75}
               >
                 {isBusy ? (
-                  <ActivityIndicator size="small" color="#1E4D35" />
+                  <ActivityIndicator size="small" color="#2D9D6E" />
                 ) : (
                   <>
-                    <Ionicons name="swap-horizontal" size={14} color="#1E4D35" />
-                    <AppText variant="caption" weight="600" color="#1E4D35">
+                    <Ionicons name="swap-horizontal" size={14} color="#2D9D6E" />
+                    <AppText variant="caption" weight="600" color="#2D9D6E">
                       Set as Active
                     </AppText>
                   </>
@@ -300,8 +300,8 @@ function PetCardItem({
               </TouchableOpacity>
             ) : (
               <View style={styles.activeStatusHint}>
-                <Ionicons name="checkmark-circle" size={16} color="#1E4D35" />
-                <AppText variant="caption" weight="600" color="#1E4D35">
+                <Ionicons name="checkmark-circle" size={16} color="#2D9D6E" />
+                <AppText variant="caption" weight="600" color="#2D9D6E">
                   Currently Selected
                 </AppText>
               </View>
@@ -513,7 +513,7 @@ export default function ManagePetsScreen() {
       >
         {/* Hero Banner: Register New Companion */}
         <LinearGradient
-          colors={['#1E4D35', '#1E4D35']}
+          colors={['#2D9D6E', '#2D9D6E']}
           start={{ x: 0, y: 0 }}
           end={{ x: 1, y: 1 }}
           style={styles.heroCard}
@@ -537,8 +537,8 @@ export default function ManagePetsScreen() {
               onPress={handleAddPet}
               activeOpacity={0.85}
             >
-              <Ionicons name="add" size={18} color="#1E4D35" />
-              <AppText variant="bodySmall" weight="600" color="#1E4D35">
+              <Ionicons name="add" size={18} color="#2D9D6E" />
+              <AppText variant="bodySmall" weight="600" color="#2D9D6E">
                 Add Pet
               </AppText>
             </TouchableOpacity>
@@ -566,7 +566,7 @@ export default function ManagePetsScreen() {
         ) : pets.length === 0 ? (
           <View style={styles.emptyContainer}>
             <View style={styles.emptyIconCircle}>
-              <MaterialCommunityIcons name="paw" size={32} color="#1E4D35" />
+              <MaterialCommunityIcons name="paw" size={32} color="#2D9D6E" />
             </View>
             <AppText variant="h3" weight="700" color="#2B2A28" style={styles.emptyTitle}>
               No Pets Registered
@@ -700,7 +700,7 @@ const styles = StyleSheet.create({
     width: 60,
     height: 60,
     borderRadius: 30,
-    backgroundColor: '#E3EFE6',
+    backgroundColor: '#D9F2E6',
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: Spacing.md,
@@ -773,7 +773,7 @@ const styles = StyleSheet.create({
     borderWidth: 2,
   },
   placeholderAvatar: {
-    backgroundColor: '#E3EFE6',
+    backgroundColor: '#D9F2E6',
     alignItems: 'center',
     justifyContent: 'center',
   },

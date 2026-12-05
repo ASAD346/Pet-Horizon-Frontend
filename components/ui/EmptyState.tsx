@@ -1,4 +1,4 @@
-﻿import React from 'react';
+import React from 'react';
 import { ImageSourcePropType, Platform, StyleSheet, TouchableOpacity, View } from 'react-native';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -50,11 +50,11 @@ export function EmptyState({
   const resolvedPress = onButtonPress ?? onActionPress;
 
   const VARIANT_COLORS: Record<string, { bg: string; text: string; border: string }> = {
-    primary: { bg: '#1E4D35', text: '#FFFDF9', border: '#1E4D35' },
-    success: { bg: '#1E4D35', text: '#FFFDF9', border: '#1E4D35' },
+    primary: { bg: '#2D9D6E', text: '#FFFDF9', border: '#2D9D6E' },
+    success: { bg: '#2D9D6E', text: '#FFFDF9', border: '#2D9D6E' },
     secondary: { bg: 'transparent', text: '#8A8178', border: 'transparent' },
     danger: { bg: '#B4534B', text: '#FFFDF9', border: '#B4534B' },
-    outline: { bg: 'transparent', text: '#1E4D35', border: '#1E4D35' },
+    outline: { bg: 'transparent', text: '#2D9D6E', border: '#2D9D6E' },
     ghost: { bg: 'transparent', text: '#8A8178', border: 'transparent' },
   };
 
@@ -72,7 +72,7 @@ export function EmptyState({
         </View>
       ) : (
         <View style={styles.iconCircle}>
-          <MaterialCommunityIcons name={icon} size={30} color="#1E4D35" />
+          <MaterialCommunityIcons name={icon} size={30} color="#2D9D6E" />
         </View>
       )}
 
@@ -129,7 +129,7 @@ const styles = StyleSheet.create({
     width: 60,
     height: 60,
     borderRadius: 30,
-    backgroundColor: '#E3EFE6',
+    backgroundColor: '#D9F2E6',
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: Spacing.md,

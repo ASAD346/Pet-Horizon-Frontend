@@ -1,4 +1,4 @@
-﻿import React from 'react';
+import React from 'react';
 import { View, StyleSheet, Dimensions } from 'react-native';
 
 const { width } = Dimensions.get('window');
@@ -21,12 +21,12 @@ const styles = StyleSheet.create({
     opacity: 0.12,
   },
   glowGreen: {
-    backgroundColor: '#1E4D35',
+    backgroundColor: '#2D9D6E',
     top: -width * 0.35,
     right: -width * 0.25,
   },
   glowOrange: {
-    backgroundColor: '#1E4D35',
+    backgroundColor: '#2D9D6E',
     bottom: -width * 0.4,
     left: -width * 0.3,
     width: width * 0.9,

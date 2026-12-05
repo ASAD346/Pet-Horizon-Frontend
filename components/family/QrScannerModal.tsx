@@ -1,4 +1,4 @@
-﻿import React, { useState } from 'react';
+import React, { useState } from 'react';
 import { StyleSheet, View, TouchableOpacity, Modal, ActivityIndicator, Dimensions, Platform } from 'react-native';
 import { CameraView, useCameraPermissions } from 'expo-camera';
 import { Ionicons } from '@expo/vector-icons';
@@ -53,12 +53,12 @@ export function QrScannerModal({ visible, onClose, onScanSuccess }: QrScannerMod
         {/* Permission Request View */}
         {!permission ? (
           <View style={styles.centered}>
-            <ActivityIndicator size="large" color="#1E4D35" />
+            <ActivityIndicator size="large" color="#2D9D6E" />
           </View>
         ) : !permission.granted ? (
           <View style={styles.permissionContainer}>
             <View style={styles.permIconContainer}>
-              <Ionicons name="camera" size={40} color="#1E4D35" />
+              <Ionicons name="camera" size={40} color="#2D9D6E" />
             </View>
             <AppText variant="h2" weight="700" color="#2B2A28" align="center" style={styles.permTitle}>
               Camera Permission
@@ -200,7 +200,7 @@ const styles = StyleSheet.create({
     width: 80,
     height: 80,
     borderRadius: 40,
-    backgroundColor: '#E3EFE6',
+    backgroundColor: '#D9F2E6',
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: 24,
@@ -214,7 +214,7 @@ const styles = StyleSheet.create({
     maxWidth: 260,
   },
   btn: {
-    backgroundColor: '#1E4D35',
+    backgroundColor: '#2D9D6E',
     paddingVertical: 14,
     paddingHorizontal: 40,
     borderRadius: 14,

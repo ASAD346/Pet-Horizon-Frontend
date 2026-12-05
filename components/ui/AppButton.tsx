@@ -1,4 +1,4 @@
-﻿import React from 'react';
+import React from 'react';
 import {
   TouchableOpacity,
   StyleSheet,
@@ -207,7 +207,7 @@ const styles = StyleSheet.create({
 
 // ---------------------------------------------------------------------------
 // CustomButton â€” Tier-aware, unified design-system button
-// Automatically switches between Free (solid #1E4D35) and Premium (deep
+// Automatically switches between Free (solid #2D9D6E) and Premium (deep
 // emerald gradient #0A2419 â†’ #1A5C35) based on the user's premiumStatus.
 // Zero gold, zero mustard. Only GREEN. Always.
 // ---------------------------------------------------------------------------
@@ -227,11 +227,11 @@ export interface CustomButtonProps {
 
 // â”€â”€ Tier color constants â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 /** Free tier: solid brand green */
-const FREE_GREEN = '#1E4D35';
+const FREE_GREEN = '#2D9D6E';
 /** Premium tier: same deep green, no tier split */
-const PREMIUM_GRADIENT: readonly [string, string, string] = ['#1E4D35', '#1E4D35', '#1E4D35'];
+const PREMIUM_GRADIENT: readonly [string, string, string] = ['#2D9D6E', '#2D9D6E', '#2D9D6E'];
 /** Shared accent for outline/text variants */
-const ACCENT_GREEN = '#1E4D35';
+const ACCENT_GREEN = '#2D9D6E';
 
 export function CustomButton({
   title,

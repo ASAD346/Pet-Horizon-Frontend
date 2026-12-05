@@ -91,8 +91,8 @@ export function SheetOptionPicker({
             <View style={styles.richList}>
               {options.map((option) => {
                 const selected = option.value === selectedValue;
-                const accentColor = option.color ?? '#1E4D35';
-                const bgColor = option.bg ?? '#E3EFE6';
+                const accentColor = option.color ?? '#2D9D6E';
+                const bgColor = option.bg ?? '#D9F2E6';
                 return (
                   <TouchableOpacity
                     key={option.value}
@@ -166,12 +166,12 @@ export function SheetOptionPicker({
                   <AppText
                     variant="bodySmall"
                     weight={selected ? '700' : '500'}
-                    color={selected ? '#1E4D35' : '#2B2A28'}
+                    color={selected ? '#2D9D6E' : '#2B2A28'}
                   >
                     {option.label}
                   </AppText>
                   {selected ? (
-                    <Ionicons name="checkmark" size={20} color="#1E4D35" />
+                    <Ionicons name="checkmark" size={20} color="#2D9D6E" />
                   ) : null}
                 </TouchableOpacity>
               );

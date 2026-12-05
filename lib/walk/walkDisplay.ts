@@ -3,7 +3,7 @@ import { getWalkTimeLabel } from '@/lib/walk/walkForm';
 import type { WalkScheduleItem } from '@/types/walk';
 
 const WALK_TIME_COLORS: Record<string, { color: string; bg: string }> = {
-  morning: { color: '#5CB35D', bg: '#E8F5E9' },
+  morning: { color: '#5CB35D', bg: '#D9F2E6' },
   afternoon: { color: '#F5A623', bg: '#FFF8E1' },
   evening: { color: '#5B9BD5', bg: '#E3F2FD' },
   night: { color: '#7E57C2', bg: '#EDE7F6' },
@@ -33,7 +33,7 @@ export function walkScheduleSubtitle(item: WalkScheduleItem): string {
 
 export function walkScheduleColors(item: WalkScheduleItem) {
   const key = (item.metadata?.walkTime ?? '').toLowerCase();
-  return WALK_TIME_COLORS[key] ?? { color: '#5CB35D', bg: '#E8F5E9' };
+  return WALK_TIME_COLORS[key] ?? { color: '#5CB35D', bg: '#D9F2E6' };
 }
 
 export function sortWalkByTime(items: WalkScheduleItem[]): WalkScheduleItem[] {

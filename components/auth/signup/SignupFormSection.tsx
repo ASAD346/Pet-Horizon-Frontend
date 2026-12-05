@@ -1,4 +1,4 @@
-﻿import React from 'react';
+import React from 'react';
 import { View, StyleSheet, TouchableOpacity } from 'react-native';
 import { AppText } from '../../ui/AppText';
 import { CustomButton } from '../../ui/AppButton';
@@ -42,7 +42,7 @@ export function SignupFormSection({
       {/* Form Section Header */}
       <View style={styles.headerBlock}>
         <AppText variant="h3" color="#2B2A28" weight="800" style={styles.formTitle}>
-          Create Account <Ionicons name="paw" size={18} color="#1E4D35" />
+          Create Account <Ionicons name="paw" size={18} color="#2D9D6E" />
         </AppText>
 
         {/* Soft rounded accent line */}
@@ -113,7 +113,7 @@ export function SignupFormSection({
           Already have an account?{' '}
         </AppText>
         <TouchableOpacity onPress={onLogin} disabled={loading}>
-          <AppText variant="bodySmall" color="#1E4D35" weight="800">
+          <AppText variant="bodySmall" color="#2D9D6E" weight="800">
             Login
           </AppText>
         </TouchableOpacity>
@@ -139,7 +139,7 @@ const styles = StyleSheet.create({
     width: 32,
     height: 4,
     borderRadius: 2,
-    backgroundColor: '#1E4D35',
+    backgroundColor: '#2D9D6E',
     marginTop: 6,
     marginBottom: Spacing.sm,
   },

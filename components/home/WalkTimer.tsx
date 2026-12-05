@@ -237,7 +237,7 @@ export function WalkTimer({
     return (
       <View style={styles.inProgressPill}>
         <Animated.View style={[styles.inProgressDot, { opacity: pulseAnim }]} />
-        <AppText variant="caption" weight="600" color="#1E4D35" numberOfLines={1} style={styles.inProgressText}>
+        <AppText variant="caption" weight="600" color="#2D9D6E" numberOfLines={1} style={styles.inProgressText}>
           {displayName} is walking
         </AppText>
       </View>
@@ -266,7 +266,7 @@ export function WalkTimer({
         <Pressable
           style={({ pressed }) => [
             styles.doneBtn,
-            { backgroundColor: '#1E4D35', borderColor: '#1E4D35' },
+            { backgroundColor: '#2D9D6E', borderColor: '#2D9D6E' },
             pressed && styles.pressedBtn
           ]}
           onPress={handleStart}
@@ -279,8 +279,8 @@ export function WalkTimer({
 
   const timerExpired = elapsedSeconds >= targetDuration * 60;
 
-  const doneBtnBg = '#1E4D35';
-  const doneBtnBorder = '#1E4D35';
+  const doneBtnBg = '#2D9D6E';
+  const doneBtnBorder = '#2D9D6E';
 
   return (
     <View style={styles.actionRow}>
@@ -299,7 +299,7 @@ export function WalkTimer({
         <AppText
           variant="caption"
           weight="800"
-          color="#1E4D35"
+          color="#2D9D6E"
           style={styles.timerText}
         >
           {formatTime(elapsedSeconds)}
@@ -373,7 +373,7 @@ const styles = StyleSheet.create({
     width: 6,
     height: 6,
     borderRadius: 3,
-    backgroundColor: '#1E4D35',
+    backgroundColor: '#2D9D6E',
   },
   timerText: {
     fontVariant: ['tabular-nums'],
@@ -390,7 +390,7 @@ const styles = StyleSheet.create({
     width: 7,
     height: 7,
     borderRadius: 4,
-    backgroundColor: '#1E4D35',
+    backgroundColor: '#2D9D6E',
     flexShrink: 0,
   },
   inProgressText: {

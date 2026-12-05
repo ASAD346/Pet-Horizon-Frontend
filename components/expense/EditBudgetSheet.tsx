@@ -182,13 +182,13 @@ export function EditBudgetSheet({
             onPress={() => amountRef.current?.focus()}
             style={[
               styles.amountField,
-              isAmountFocused && { borderBottomColor: '#1E4D35' },
+              isAmountFocused && { borderBottomColor: '#2D9D6E' },
             ]}
           >
             <AppText
               variant="h2"
               weight="700"
-              color={isAmountFocused ? '#1E4D35' : '#8A8178'}
+              color={isAmountFocused ? '#2D9D6E' : '#8A8178'}
               style={styles.currency}
             >
               {currencySymbol}
@@ -219,7 +219,7 @@ export function EditBudgetSheet({
             <Ionicons
               name="refresh"
               size={18}
-              color={autoRenew ? '#1E4D35' : '#A39A8E'}
+              color={autoRenew ? '#2D9D6E' : '#A39A8E'}
             />
           </View>
 
@@ -242,8 +242,8 @@ export function EditBudgetSheet({
           <Switch
             value={autoRenew}
             onValueChange={setAutoRenew}
-            trackColor={{ false: '#E3DED4', true: 'rgba(30, 77, 53, 0.35)' }}
-            thumbColor={autoRenew ? '#1E4D35' : '#FFFFFF'}
+            trackColor={{ false: '#E3DED4', true: 'rgba(45, 157, 110, 0.35)' }}
+            thumbColor={autoRenew ? '#2D9D6E' : '#FFFFFF'}
             ios_backgroundColor="#E3DED4"
             disabled={resolvedReadOnly}
           />

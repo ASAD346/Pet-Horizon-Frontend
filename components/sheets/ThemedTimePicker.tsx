@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import {
   View,
   StyleSheet,
@@ -494,7 +494,7 @@ const styles = StyleSheet.create({
     borderColor: '#E2E8F0',
   },
   timeSegmentButtonActive: {
-    backgroundColor: '#E8F5E9',
+    backgroundColor: '#D9F2E6',
     borderColor: '#81C784',
   },
   periodSwitcher: {
@@ -535,7 +535,7 @@ const styles = StyleSheet.create({
     borderColor: '#E2E8F0',
   },
   presetChipActive: {
-    backgroundColor: '#E8F5E9',
+    backgroundColor: '#D9F2E6',
     borderColor: '#81C784',
   },
   tabSelectorRow: {
@@ -614,7 +614,7 @@ const styles = StyleSheet.create({
   exactMinuteBadge: {
     paddingHorizontal: 10,
     paddingVertical: 5,
-    backgroundColor: '#E8F5E9',
+    backgroundColor: '#D9F2E6',
     borderRadius: 8,
     
     borderColor: '#C8E6C9',

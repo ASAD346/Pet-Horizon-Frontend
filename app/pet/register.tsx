@@ -456,7 +456,7 @@ export default function RegisterPetScreen() {
                 hitSlop={{ top: 12, bottom: 12, left: 12, right: 12 }}
                 accessibilityLabel="Go back"
               >
-                <Ionicons name="chevron-back" size={16} color="#1E4D35" />
+                <Ionicons name="chevron-back" size={16} color="#2D9D6E" />
               </TouchableOpacity>
             </View>
           )}
@@ -477,8 +477,8 @@ export default function RegisterPetScreen() {
                 activeOpacity={0.88}
                 onPress={() => setChosenTrack('add')}
               >
-                <View style={[styles.trackIconBg, { backgroundColor: '#E3EFE6' }]}>
-                  <Ionicons name="paw" size={32} color="#1E4D35" />
+                <View style={[styles.trackIconBg, { backgroundColor: '#D9F2E6' }]}>
+                  <Ionicons name="paw" size={32} color="#2D9D6E" />
                 </View>
                 <AppText variant="body" weight="800" color="#2B2A28" style={styles.trackCardTitle}>
                   Add New Pet
@@ -541,7 +541,7 @@ export default function RegisterPetScreen() {
             </View>
           </LinearGradient>
           <View style={styles.loadingContainer}>
-            <ActivityIndicator size="large" color="#1E4D35" />
+            <ActivityIndicator size="large" color="#2D9D6E" />
           </View>
         </SafeAreaView>
       ) : (
@@ -882,7 +882,7 @@ const styles = StyleSheet.create({
     borderRadius: 17,
     backgroundColor: 'rgba(255, 255, 255, 0.78)',
     borderWidth: 1,
-    borderColor: 'rgba(30, 77, 53, 0.14)',
+    borderColor: 'rgba(45, 157, 110, 0.14)',
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -892,7 +892,7 @@ const styles = StyleSheet.create({
     borderRadius: 17,
     backgroundColor: 'rgba(255, 255, 255, 0.78)',
     borderWidth: 1,
-    borderColor: 'rgba(30, 77, 53, 0.14)',
+    borderColor: 'rgba(45, 157, 110, 0.14)',
     alignItems: 'center',
     justifyContent: 'center',
   },

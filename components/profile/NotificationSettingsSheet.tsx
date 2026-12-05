@@ -106,7 +106,7 @@ export function NotificationSettingsSheet({ visible, onClose }: NotificationSett
               <Ionicons
                 name={hasPermission ? 'notifications' : 'notifications-off-outline'}
                 size={22}
-                color={hasPermission ? '#1E4D35' : '#E65100'}
+                color={hasPermission ? '#2D9D6E' : '#E65100'}
               />
             </View>
             <View style={styles.statusTextWrap}>
@@ -123,11 +123,11 @@ export function NotificationSettingsSheet({ visible, onClose }: NotificationSett
             </View>
 
             {checkingPerm ? (
-              <ActivityIndicator size="small" color="#1E4D35" />
+              <ActivityIndicator size="small" color="#2D9D6E" />
             ) : hasPermission ? (
               <View style={styles.grantedBadge}>
-                <Ionicons name="checkmark-circle" size={14} color="#1E4D35" />
-                <AppText variant="caption" weight="700" color="#1E4D35" style={{ marginLeft: 3 }}>
+                <Ionicons name="checkmark-circle" size={14} color="#2D9D6E" />
+                <AppText variant="caption" weight="700" color="#2D9D6E" style={{ marginLeft: 3 }}>
                   Active
                 </AppText>
               </View>
@@ -158,7 +158,7 @@ export function NotificationSettingsSheet({ visible, onClose }: NotificationSett
           <View style={styles.prefRow}>
             <View style={styles.prefInfo}>
               <View style={styles.prefIconLabel}>
-                <Ionicons name="alarm-outline" size={18} color="#1E4D35" style={styles.iconMargin} />
+                <Ionicons name="alarm-outline" size={18} color="#2D9D6E" style={styles.iconMargin} />
                 <AppText variant="body" weight="600" color="#1E293B">
                   Upcoming Tasks
                 </AppText>
@@ -171,7 +171,7 @@ export function NotificationSettingsSheet({ visible, onClose }: NotificationSett
               value={prefs.upcomingTasks}
               onValueChange={() => togglePref('upcomingTasks')}
               trackColor={{ false: '#E2E8F0', true: '#81C784' }}
-              thumbColor={prefs.upcomingTasks ? '#1E4D35' : '#FFFFFF'}
+              thumbColor={prefs.upcomingTasks ? '#2D9D6E' : '#FFFFFF'}
             />
           </View>
 
@@ -193,7 +193,7 @@ export function NotificationSettingsSheet({ visible, onClose }: NotificationSett
               value={prefs.missedTasks}
               onValueChange={() => togglePref('missedTasks')}
               trackColor={{ false: '#E2E8F0', true: '#81C784' }}
-              thumbColor={prefs.missedTasks ? '#1E4D35' : '#FFFFFF'}
+              thumbColor={prefs.missedTasks ? '#2D9D6E' : '#FFFFFF'}
             />
           </View>
 
@@ -215,7 +215,7 @@ export function NotificationSettingsSheet({ visible, onClose }: NotificationSett
               value={prefs.familyActivity}
               onValueChange={() => togglePref('familyActivity')}
               trackColor={{ false: '#E2E8F0', true: '#81C784' }}
-              thumbColor={prefs.familyActivity ? '#1E4D35' : '#FFFFFF'}
+              thumbColor={prefs.familyActivity ? '#2D9D6E' : '#FFFFFF'}
             />
           </View>
 
@@ -237,7 +237,7 @@ export function NotificationSettingsSheet({ visible, onClose }: NotificationSett
               value={prefs.healthAlerts}
               onValueChange={() => togglePref('healthAlerts')}
               trackColor={{ false: '#E2E8F0', true: '#81C784' }}
-              thumbColor={prefs.healthAlerts ? '#1E4D35' : '#FFFFFF'}
+              thumbColor={prefs.healthAlerts ? '#2D9D6E' : '#FFFFFF'}
             />
           </View>
         </View>
@@ -307,7 +307,7 @@ const styles = StyleSheet.create({
     paddingVertical: 4,
   },
   enableButton: {
-    backgroundColor: '#1E4D35',
+    backgroundColor: '#2D9D6E',
     paddingHorizontal: 14,
     paddingVertical: 7,
     borderRadius: 12,

@@ -111,7 +111,7 @@ const styles = StyleSheet.create({
     paddingVertical: Spacing.xs,
   },
   cardSelected: {
-    backgroundColor: '#1E4D35',
+    backgroundColor: '#2D9D6E',
   },
   dateNum: {
     marginTop: 2,

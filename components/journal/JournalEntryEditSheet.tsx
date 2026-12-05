@@ -228,7 +228,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#F3F5F2',
   },
   chipActive: {
-    backgroundColor: '#1E4D35',
+    backgroundColor: '#2D9D6E',
   },
   deleteBtn: {
     flexDirection: 'row',

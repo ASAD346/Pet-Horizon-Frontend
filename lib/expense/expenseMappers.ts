@@ -67,7 +67,7 @@ const CATEGORY_STYLE: Record<
   Exclude<ExpenseTrackerCategory, 'all'>,
   { color: string; bg: string; icon: MciIcon }
 > = {
-  food: { color: '#5CB35D', bg: '#E8F5E9', icon: 'silverware-fork-knife' },
+  food: { color: '#5CB35D', bg: '#D9F2E6', icon: 'silverware-fork-knife' },
   vet: { color: '#5B9BD5', bg: '#E3F2FD', icon: 'medical-bag' },
   grooming: { color: '#9C27B0', bg: '#F3E5F5', icon: 'content-cut' },
   medicine: { color: '#FF9800', bg: '#FFF3E0', icon: 'pill' },

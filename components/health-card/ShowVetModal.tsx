@@ -1,4 +1,4 @@
-﻿import React, { useMemo } from 'react';
+import React, { useMemo } from 'react';
 import {
   Modal,
   View,
@@ -109,7 +109,7 @@ export function ShowVetModal({ visible, onClose, pet, timeline }: ShowVetModalPr
                   <Image source={{ uri: imageUrl }} style={styles.patientAvatar} contentFit="cover" />
                 ) : (
                   <View style={styles.patientAvatarFallback}>
-                    <MaterialCommunityIcons name="paw" size={28} color="#1E4D35" />
+                    <MaterialCommunityIcons name="paw" size={28} color="#2D9D6E" />
                   </View>
                 )}
               </View>
@@ -120,7 +120,7 @@ export function ShowVetModal({ visible, onClose, pet, timeline }: ShowVetModalPr
                     {pet.name}
                   </AppText>
                   <View style={styles.canineTag}>
-                    <AppText variant="caption" weight="800" color="#1B5E20">
+                    <AppText variant="caption" weight="800" color="#23825B">
                       {pet.species ? pet.species.toUpperCase() : 'PATIENT'}
                     </AppText>
                   </View>
@@ -177,7 +177,7 @@ export function ShowVetModal({ visible, onClose, pet, timeline }: ShowVetModalPr
                   <AppText
                     variant="bodySmall"
                     weight="800"
-                    color={pet.allergies ? '#D32F2F' : '#1E4D35'}
+                    color={pet.allergies ? '#D32F2F' : '#2D9D6E'}
                     style={{ flex: 1 }}
                   >
                     {pet.allergies || 'No known allergies reported'}
@@ -323,7 +323,7 @@ export function ShowVetModal({ visible, onClose, pet, timeline }: ShowVetModalPr
                           <AppText
                             variant="caption"
                             weight="800"
-                            color={isDone ? '#1B5E20' : '#B78103'}
+                            color={isDone ? '#23825B' : '#B78103'}
                           >
                             {v.status.toUpperCase()}
                           </AppText>
@@ -393,7 +393,7 @@ const styles = StyleSheet.create({
     width: 36,
     height: 36,
     borderRadius: 18,
-    backgroundColor: '#E8F5E9',
+    backgroundColor: '#D9F2E6',
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -439,7 +439,7 @@ const styles = StyleSheet.create({
     width: 58,
     height: 58,
     borderRadius: 29,
-    backgroundColor: '#E8F5E9',
+    backgroundColor: '#D9F2E6',
     alignItems: 'center',
     justifyContent: 'center',
     
@@ -454,7 +454,7 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   canineTag: {
-    backgroundColor: '#E8F5E9',
+    backgroundColor: '#D9F2E6',
     paddingHorizontal: 6,
     paddingVertical: 2,
     borderRadius: Radius.xs,
@@ -550,7 +550,7 @@ const styles = StyleSheet.create({
     borderRadius: Radius.xs,
   },
   statusDone: {
-    backgroundColor: '#E8F5E9',
+    backgroundColor: '#D9F2E6',
   },
   statusDue: {
     backgroundColor: '#FFF8E1',

@@ -76,7 +76,7 @@ export function LoginFormSection({
 
       {showVerifyAction && onVerifyEmail ? (
         <TouchableOpacity style={styles.verifyRow} onPress={onVerifyEmail}>
-          <AppText variant="bodySmall" color="#1E4D35" weight="700">
+          <AppText variant="bodySmall" color="#2D9D6E" weight="700">
             Verify your email to continue
           </AppText>
         </TouchableOpacity>
@@ -85,7 +85,7 @@ export function LoginFormSection({
       <View style={styles.actionsRow}>
         <View style={{ flex: 1 }} />
         <TouchableOpacity onPress={onForgotPassword}>
-          <AppText variant="bodySmall" color="#1E4D35" weight="700">
+          <AppText variant="bodySmall" color="#2D9D6E" weight="700">
             Forgot Password?
           </AppText>
         </TouchableOpacity>
@@ -104,7 +104,7 @@ export function LoginFormSection({
           {"Don't have an account? "}
         </AppText>
         <TouchableOpacity onPress={onSignup} disabled={loading}>
-          <AppText variant="bodySmall" color="#1E4D35" weight="800">
+          <AppText variant="bodySmall" color="#2D9D6E" weight="800">
             Sign Up
           </AppText>
         </TouchableOpacity>
@@ -130,7 +130,7 @@ const styles = StyleSheet.create({
     width: 32,
     height: 4,
     borderRadius: 2,
-    backgroundColor: '#1E4D35',
+    backgroundColor: '#2D9D6E',
     marginTop: 6,
     marginBottom: Spacing.sm,
   },

@@ -1,4 +1,4 @@
-﻿import React, { useCallback, useState } from 'react';
+import React, { useCallback, useState } from 'react';
 import { View, StyleSheet, TouchableOpacity, Alert, Platform } from 'react-native';
 import { Image } from 'expo-image';
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
@@ -137,7 +137,7 @@ export function PetPhotoPicker({ imageUri, onImageChange, readOnly }: PetPhotoPi
           ) : (
             <View style={styles.placeholderContainer}>
               <MaterialCommunityIcons name="paw" size={38} color="#81C784" />
-              <Ionicons name="camera" size={16} color="#1E4D35" style={styles.placeholderCamera} />
+              <Ionicons name="camera" size={16} color="#2D9D6E" style={styles.placeholderCamera} />
             </View>
           )}
         </TouchableOpacity>
@@ -193,11 +193,11 @@ const styles = StyleSheet.create({
     }),
   },
   circleReadOnly: {
-    borderColor: '#1E4D35', // Emerald green border
+    borderColor: '#2D9D6E', // Emerald green border
     borderWidth: 3.5,
     ...Platform.select({
       ios: {
-        shadowColor: '#1E4D35',
+        shadowColor: '#2D9D6E',
         shadowOffset: { width: 0, height: 6 },
         shadowOpacity: 0.22,
         shadowRadius: 10,
@@ -218,7 +218,7 @@ const styles = StyleSheet.create({
     width: 26,
     height: 26,
     borderRadius: 13,
-    backgroundColor: '#1E4D35',
+    backgroundColor: '#2D9D6E',
     justifyContent: 'center',
     alignItems: 'center',
     borderWidth: 2,
@@ -229,7 +229,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     width: '100%',
     height: '100%',
-    backgroundColor: '#E3EFE6',
+    backgroundColor: '#D9F2E6',
   },
   placeholderCamera: {
     position: 'absolute',

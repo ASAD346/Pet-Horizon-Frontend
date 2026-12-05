@@ -1,4 +1,4 @@
-﻿import React, { useState } from 'react';
+import React, { useState } from 'react';
 import { View, StyleSheet, TextInput, TouchableOpacity, Platform } from 'react-native';
 import { AppText } from '../ui/AppText';
 import { Palette, Radius, Spacing } from '../../constants/theme';
@@ -83,7 +83,7 @@ export function WeightInput({ value, unit, onValueChange, onUnitChange, readOnly
             <AppText
               variant="bodySmall"
               weight="700"
-              color={unit === 'kg' ? '#1E4D35' : '#8A8178'}
+              color={unit === 'kg' ? '#2D9D6E' : '#8A8178'}
             >
               KG
             </AppText>
@@ -96,7 +96,7 @@ export function WeightInput({ value, unit, onValueChange, onUnitChange, readOnly
             <AppText
               variant="bodySmall"
               weight="700"
-              color={unit === 'lbs' ? '#1E4D35' : '#8A8178'}
+              color={unit === 'lbs' ? '#2D9D6E' : '#8A8178'}
             >
               LBS
             </AppText>
@@ -136,7 +136,7 @@ const styles = StyleSheet.create({
     elevation: 0,
   },
   containerFocused: {
-    borderBottomColor: '#1E4D35',
+    borderBottomColor: '#2D9D6E',
     backgroundColor: 'transparent',
   },
   valueInput: {

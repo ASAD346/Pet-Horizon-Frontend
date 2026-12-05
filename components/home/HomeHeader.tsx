@@ -150,7 +150,7 @@ const styles = StyleSheet.create({
     borderRadius: 19,
     backgroundColor: Colors.headerPillBg,
     borderWidth: 1,
-    borderColor: 'rgba(30, 77, 53, 0.14)',
+    borderColor: 'rgba(45, 157, 110, 0.14)',
     alignItems: 'center',
     justifyContent: 'center',
     overflow: 'hidden',

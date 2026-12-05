@@ -61,7 +61,7 @@ const styles = StyleSheet.create({
   brandPet: {
     fontSize: 28,
     fontWeight: '300',
-    color: '#1E4D35',
+    color: '#2D9D6E',
     letterSpacing: -0.5,
   },
   brandHorizon: {

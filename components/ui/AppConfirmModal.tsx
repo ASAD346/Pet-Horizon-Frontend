@@ -1,4 +1,4 @@
-﻿import React from 'react';
+import React from 'react';
 import { Pressable, StyleSheet, View, Animated } from 'react-native';
 import { SafeModal } from './SafeModal';
 import { AppButton } from './AppButton';
@@ -45,24 +45,24 @@ export function AppConfirmModal({
           iconName: 'alert-circle-outline' as const,
           iconColor: '#8A8178',
           iconBg: '#F3EDE2',
-          btnBg: '#1E4D35',
+          btnBg: '#2D9D6E',
           btnText: '#FFFDF9',
         };
       case 'success':
         return {
           iconName: 'checkmark-circle-outline' as const,
-          iconColor: '#1E4D35',
-          iconBg: '#E3EFE6',
-          btnBg: '#1E4D35',
+          iconColor: '#2D9D6E',
+          iconBg: '#D9F2E6',
+          btnBg: '#2D9D6E',
           btnText: '#FFFDF9',
         };
       case 'primary':
       default:
         return {
           iconName: 'information-circle-outline' as const,
-          iconColor: '#1E4D35',
-          iconBg: '#E3EFE6',
-          btnBg: '#1E4D35',
+          iconColor: '#2D9D6E',
+          iconBg: '#D9F2E6',
+          btnBg: '#2D9D6E',
           btnText: '#FFFDF9',
         };
     }

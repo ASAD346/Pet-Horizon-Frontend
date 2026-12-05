@@ -65,7 +65,7 @@ const styles = StyleSheet.create({
     marginBottom: Spacing.md,
   },
   banner: {
-    backgroundColor: '#1E4D35',
+    backgroundColor: '#2D9D6E',
     borderRadius: 16,
     paddingVertical: 12,
     paddingHorizontal: 14,

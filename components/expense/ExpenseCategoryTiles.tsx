@@ -11,7 +11,7 @@ interface ExpenseCategoryTilesProps {
   onSelect: (id: ExpenseTrackerCategory) => void;
 }
 
-const BRAND_GREEN = '#1E4D35';
+const BRAND_GREEN = '#2D9D6E';
 
 export function ExpenseCategoryTiles({ selected, onSelect }: ExpenseCategoryTilesProps) {
   return (
@@ -45,12 +45,12 @@ export function ExpenseCategoryTiles({ selected, onSelect }: ExpenseCategoryTile
                 <MaterialCommunityIcons
                   name={item.materialIcon}
                   size={16}
-                  color={active ? '#1E4D35' : '#8A8178'}
+                  color={active ? '#2D9D6E' : '#8A8178'}
                 />
                 <AppText
                   variant="caption"
                   weight={active ? '700' : '500'}
-                  color={active ? '#1E4D35' : '#8A8178'}
+                  color={active ? '#2D9D6E' : '#8A8178'}
                   style={styles.label}
                   numberOfLines={1}
                   ellipsizeMode="tail"
@@ -100,7 +100,7 @@ const styles = StyleSheet.create({
     borderRadius: 14,
   },
   tileActive: {
-    backgroundColor: 'rgba(30, 77, 53, 0.10)',
+    backgroundColor: 'rgba(45, 157, 110, 0.10)',
   },
   label: {
     fontSize: 12,

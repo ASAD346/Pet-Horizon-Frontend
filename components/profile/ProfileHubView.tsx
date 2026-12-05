@@ -147,7 +147,7 @@ export function ProfileHubView() {
   const displayName = user?.fullName?.trim() || user?.email?.split('@')[0] || 'User';
 
   // Flat sage-to-background header gradient (melts into #EDF2EA).
-  const gradientColors = ['#DCE8DF', '#EDF2EA'] as const;
+  const gradientColors = ['#D9EDE2', '#EDF2EA'] as const;
 
   // Animation Mappings
   const headerTranslateY = scrollY.interpolate({
@@ -223,7 +223,7 @@ export function ProfileHubView() {
                   <Image source={{ uri: resolveMediaUrl(user.profileImage) }} style={styles.largeAvatar} contentFit="cover" />
                 ) : (
                   <View style={[styles.largeAvatar, styles.avatarFallbackLarge]}>
-                    <Ionicons name="person" size={32} color="#1E4D35" />
+                    <Ionicons name="person" size={32} color="#2D9D6E" />
                   </View>
                 )}
               </View>
@@ -270,7 +270,7 @@ export function ProfileHubView() {
                   <Image source={{ uri: resolveMediaUrl(user.profileImage) }} style={styles.miniAvatar} contentFit="cover" />
                 ) : (
                   <View style={[styles.miniAvatar, styles.avatarFallbackMini]}>
-                    <Ionicons name="person" size={14} color="#1E4D35" />
+                    <Ionicons name="person" size={14} color="#2D9D6E" />
                   </View>
                 )}
                 <AppText variant="body" weight="700" color="#212121" numberOfLines={1} style={styles.miniName}>
@@ -497,9 +497,9 @@ const styles = StyleSheet.create({
     borderRadius: Radius.full,
   },
   avatarFallbackLarge: {
-    backgroundColor: 'rgba(30, 77, 53, 0.10)',
+    backgroundColor: 'rgba(45, 157, 110, 0.10)',
     borderWidth: 1,
-    borderColor: 'rgba(30, 77, 53, 0.16)',
+    borderColor: 'rgba(45, 157, 110, 0.16)',
     width: 64,
     height: 64,
     borderRadius: 32,
@@ -558,10 +558,10 @@ const styles = StyleSheet.create({
     height: 32,
     borderRadius: Radius.full,
     borderWidth: 1,
-    borderColor: 'rgba(30, 77, 53, 0.22)',
+    borderColor: 'rgba(45, 157, 110, 0.22)',
   },
   avatarFallbackMini: {
-    backgroundColor: 'rgba(30, 77, 53, 0.10)',
+    backgroundColor: 'rgba(45, 157, 110, 0.10)',
     width: 32,
     height: 32,
     borderRadius: 16,

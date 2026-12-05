@@ -228,12 +228,12 @@ export function AddExpenseView({
                   <MaterialCommunityIcons
                     name={item.icon}
                     size={18}
-                    color={isSelected ? '#1E4D35' : '#8A8178'}
+                    color={isSelected ? '#2D9D6E' : '#8A8178'}
                   />
                   <AppText
                     variant="caption"
                     weight={isSelected ? '700' : '500'}
-                    color={isSelected ? '#1E4D35' : '#6B6257'}
+                    color={isSelected ? '#2D9D6E' : '#6B6257'}
                     style={styles.chipText}
                   >
                     {item.label}
@@ -253,13 +253,13 @@ export function AddExpenseView({
             onPress={() => amountRef.current?.focus()}
             style={[
               styles.amountField,
-              activeField === 'amount' && { borderBottomColor: '#1E4D35' },
+              activeField === 'amount' && { borderBottomColor: '#2D9D6E' },
             ]}
           >
             <AppText
               variant="h2"
               weight="700"
-              color={activeField === 'amount' ? '#1E4D35' : '#8A8178'}
+              color={activeField === 'amount' ? '#2D9D6E' : '#8A8178'}
               style={styles.currency}
             >
               {currencySymbol}
@@ -334,7 +334,7 @@ const styles = StyleSheet.create({
     backgroundColor: 'transparent',
   },
   chipCardActive: {
-    backgroundColor: 'rgba(30, 77, 53, 0.10)',
+    backgroundColor: 'rgba(45, 157, 110, 0.10)',
   },
   chipText: {
     fontSize: 12,

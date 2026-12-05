@@ -33,7 +33,7 @@ export function TeamGoalCard({ stats, onEditGoals, isOwner }: TeamGoalCardProps)
       <View style={styles.headerRow}>
         <View style={styles.titleWrap}>
           <View style={styles.iconCircle}>
-            <Ionicons name="paw" size={16} color="#1E4D35" />
+            <Ionicons name="paw" size={16} color="#2D9D6E" />
           </View>
           <View style={styles.textCol}>
             <AppText variant="body" weight="700" color="#2B2A28">
@@ -74,7 +74,7 @@ export function TeamGoalCard({ stats, onEditGoals, isOwner }: TeamGoalCardProps)
               cx={size / 2}
               cy={size / 2}
               r={radius}
-              stroke="#1E4D35"
+              stroke="#2D9D6E"
               strokeWidth={strokeWidth}
               strokeDasharray={`${circumference} ${circumference}`}
               strokeDashoffset={strokeDashoffset}
@@ -123,7 +123,7 @@ export function TeamGoalCard({ stats, onEditGoals, isOwner }: TeamGoalCardProps)
                       {media ? (
                         <Image source={{ uri: media }} style={styles.avatarImg} contentFit="cover" />
                       ) : (
-                        <AppText variant="caption" weight="700" color="#1E4D35" style={{ fontSize: 10 }}>
+                        <AppText variant="caption" weight="700" color="#2D9D6E" style={{ fontSize: 10 }}>
                           {m.name.charAt(0).toUpperCase()}
                         </AppText>
                       )}
@@ -168,7 +168,7 @@ const styles = StyleSheet.create({
     width: 30,
     height: 30,
     borderRadius: 15,
-    backgroundColor: '#E3EFE6',
+    backgroundColor: '#D9F2E6',
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -232,7 +232,7 @@ const styles = StyleSheet.create({
     width: 18,
     height: 18,
     borderRadius: 9,
-    backgroundColor: '#E3EFE6',
+    backgroundColor: '#D9F2E6',
     alignItems: 'center',
     justifyContent: 'center',
     overflow: 'hidden',

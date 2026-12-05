@@ -140,7 +140,7 @@ export function AcceptInviteModal({
 
           {loading ? (
             <View style={styles.loaderContainer}>
-              <ActivityIndicator color="#1E4D35" size="large" />
+              <ActivityIndicator color="#2D9D6E" size="large" />
               <AppText variant="bodySmall" color="#8A8178" style={styles.loaderText}>
                 Fetching invitation details...
               </AppText>

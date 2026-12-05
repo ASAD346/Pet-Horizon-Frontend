@@ -166,11 +166,11 @@ export function formatCompletedAt(iso: string): string {
 }
 
 const MEAL_TYPE_COLORS: Record<string, { color: string; bg: string }> = {
-  breakfast: { color: '#5CB35D', bg: '#E8F5E9' },
+  breakfast: { color: '#5CB35D', bg: '#D9F2E6' },
   lunch: { color: '#F5A623', bg: '#FFF8E1' },
   dinner: { color: '#E57373', bg: '#FFEBEE' },
   snacks: { color: '#FF9800', bg: '#FFF3E0' },
-  morning_feed: { color: '#5CB35D', bg: '#E8F5E9' },
+  morning_feed: { color: '#5CB35D', bg: '#D9F2E6' },
   evening_feed: { color: '#E57373', bg: '#FFEBEE' },
   automatic_feeder: { color: '#5B9BD5', bg: '#E3F2FD' },
 };

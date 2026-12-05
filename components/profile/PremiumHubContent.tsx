@@ -72,7 +72,7 @@ const BENEFITS = [
     icon: 'notifications' as const,
     label: 'Smart Reminders',
     desc: 'Advanced alerts for meals, meds & walks',
-    color: '#1E4D35',
+    color: '#2D9D6E',
     bg: '#F6F1E7',
   },
   {
@@ -86,7 +86,7 @@ const BENEFITS = [
     icon: 'wallet' as const,
     label: 'Expense Insights',
     desc: 'Detailed budgeting and category trends',
-    color: '#1E4D35',
+    color: '#2D9D6E',
     bg: '#F6F1E7',
   },
   {
@@ -100,7 +100,7 @@ const BENEFITS = [
     icon: 'flash' as const,
     label: 'Early Access',
     desc: 'First to try every new feature we ship',
-    color: '#1E4D35',
+    color: '#2D9D6E',
     bg: '#F6F1E7',
   },
   {
@@ -650,7 +650,7 @@ export function PremiumHubContent() {
           {/* Recommended banner */}
           {isRecommended && (
             <LinearGradient
-              colors={['#1E4D35', '#D8C8A8']}
+              colors={['#2D9D6E', '#D8C8A8']}
               start={{ x: 0, y: 0 }}
               end={{ x: 1, y: 0 }}
               style={styles.recommendedBanner}
@@ -1197,10 +1197,10 @@ const styles = StyleSheet.create({
     borderBottomColor: '#E1D7C7',
   },
   planCardSelected: {
-    backgroundColor: 'rgba(30, 77, 53, 0.05)',
+    backgroundColor: 'rgba(45, 157, 110, 0.05)',
   },
   planCardRecommendedSelected: {
-    backgroundColor: 'rgba(30, 77, 53, 0.05)',
+    backgroundColor: 'rgba(45, 157, 110, 0.05)',
   },
   planCardUnselected: {
     backgroundColor: 'transparent',

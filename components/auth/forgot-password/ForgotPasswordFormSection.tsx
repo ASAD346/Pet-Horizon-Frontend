@@ -1,4 +1,4 @@
-﻿import React from 'react';
+import React from 'react';
 import { View, StyleSheet, TouchableOpacity } from 'react-native';
 import { AppText } from '../../ui/AppText';
 import { CustomButton } from '../../ui/AppButton';
@@ -58,7 +58,7 @@ export function ForgotPasswordFormSection({
           Remember your password?{' '}
         </AppText>
         <TouchableOpacity onPress={onLogin} disabled={loading}>
-          <AppText variant="bodySmall" color="#1E4D35" weight="800">
+          <AppText variant="bodySmall" color="#2D9D6E" weight="800">
             Login
           </AppText>
         </TouchableOpacity>

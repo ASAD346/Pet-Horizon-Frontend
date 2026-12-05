@@ -70,7 +70,7 @@ export function FeedbackSheet({ visible, onClose, token }: FeedbackSheetProps) {
               key={star}
               name={star <= rating ? 'star' : 'star-outline'}
               size={32}
-              color={star <= rating ? '#1E4D35' : '#D8CDBC'}
+              color={star <= rating ? '#2D9D6E' : '#D8CDBC'}
               onPress={() => setRating(star)}
               suppressHighlighting
             />

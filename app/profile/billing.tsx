@@ -1,4 +1,4 @@
-﻿import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import {
   Alert,
   ScrollView,
@@ -69,7 +69,7 @@ function PremiumPerksCard() {
     <View style={styles.perksCard}>
       <View style={styles.perksHeader}>
         <View style={styles.perksHeaderIcon}>
-          <MaterialCommunityIcons name="crown" size={15} color="#1E4D35" />
+          <MaterialCommunityIcons name="crown" size={15} color="#2D9D6E" />
         </View>
         <AppText variant="bodySmall" weight="600" color="#8A8178" style={styles.perksTitle}>
           Premium benefits
@@ -80,7 +80,7 @@ function PremiumPerksCard() {
         {PREMIUM_PERKS.map((perk, index) => (
           <View key={index} style={styles.perkRow}>
             <View style={styles.perkIconCircle}>
-              <MaterialCommunityIcons name={perk.icon as any} size={15} color="#1E4D35" />
+              <MaterialCommunityIcons name={perk.icon as any} size={15} color="#2D9D6E" />
             </View>
             <View style={styles.perkContent}>
               <AppText variant="bodySmall" weight="600" color="#2B2A28">
@@ -146,7 +146,7 @@ function PlanOptionCard({
           )}
           {isCurrentActive && (
             <View style={styles.currentActiveBadge}>
-              <AppText variant="caption" weight="800" color="#1E4D35" style={{ fontSize: 9 }}>
+              <AppText variant="caption" weight="800" color="#2D9D6E" style={{ fontSize: 9 }}>
                 CURRENT
               </AppText>
             </View>
@@ -577,7 +577,7 @@ export default function BillingScreen() {
                 </AppText>
               </View>
               <View style={styles.detailsActiveBadge}>
-                <AppText variant="caption" weight="800" color="#1E4D35" style={{ fontSize: 9 }}>
+                <AppText variant="caption" weight="800" color="#2D9D6E" style={{ fontSize: 9 }}>
                   ACTIVE
                 </AppText>
               </View>
@@ -855,7 +855,7 @@ const styles = StyleSheet.create({
     borderBottomColor: '#E1D7C7',
   },
   selectorCardSelected: {
-    backgroundColor: 'rgba(30, 77, 53, 0.05)',
+    backgroundColor: 'rgba(45, 157, 110, 0.05)',
   },
   selectorCardActive: {
     backgroundColor: 'transparent',
@@ -870,13 +870,13 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   radioCircleSelected: {
-    borderColor: '#1E4D35',
+    borderColor: '#2D9D6E',
   },
   radioInnerDot: {
     width: 10,
     height: 10,
     borderRadius: 5,
-    backgroundColor: '#1E4D35',
+    backgroundColor: '#2D9D6E',
   },
   selectorCenter: {
     flex: 1,
@@ -904,7 +904,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#1E4D35',
+    backgroundColor: '#2D9D6E',
     borderRadius: 12,
     paddingVertical: 15,
     paddingHorizontal: Spacing.md,

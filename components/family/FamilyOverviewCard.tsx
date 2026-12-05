@@ -34,8 +34,8 @@ export function FamilyOverviewCard({
   onUpgradePress,
 }: FamilyOverviewCardProps) {
   // Single flat deep-green card for every tier.
-  const gradientColors = ['#1E4D35', '#1E4D35'] as const;
-  const themeGreen = '#1E4D35';
+  const gradientColors = ['#2D9D6E', '#2D9D6E'] as const;
+  const themeGreen = '#2D9D6E';
 
   return (
     <View style={styles.card}>
@@ -131,7 +131,7 @@ const styles = StyleSheet.create({
     marginHorizontal: Spacing.lg,
     marginBottom: Spacing.md,
     borderRadius: 18,
-    backgroundColor: '#1E4D35',
+    backgroundColor: '#2D9D6E',
     overflow: 'hidden',
   },
   gradient: {

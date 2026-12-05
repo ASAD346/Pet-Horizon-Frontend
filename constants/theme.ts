@@ -11,8 +11,8 @@ export const Palette = {
     light: '#FFF5EB',
     contrast: '#FFFFFF',
   },
-  success: '#2E7D32', // Premium Deep Brand Green
-  successLight: '#E8F5E9',
+  success: '#2D9D6E', // Premium Deep Brand Green
+  successLight: '#D9F2E6',
   error: '#D32F2F', // Clean error red
   errorLight: '#FFEBEE',
   warning: '#F57C00',
@@ -115,8 +115,8 @@ export const Radius = {
 
 /** Login screen design tokens (matches Pet Horizon mockup) */
 export const LoginTheme = {
-  green: '#2E7D32',
-  greenDark: '#1B5E20',
+  green: '#2D9D6E',
+  greenDark: '#23825B',
   charcoal: '#212121',
   inputBg: '#F5F5F5',
   inputPlaceholder: '#757575',
@@ -126,15 +126,15 @@ export const LoginTheme = {
   brandHorizon: '#1A2B4E',
   screenBg: '#FAFAFA',
   dividerLine: '#E0E0E0',
-  buttonShadow: '#1B5E20',
+  buttonShadow: '#23825B',
   footerText: '#616161',
 } as const;
 
 /** Home dashboard design tokens */
 export const HomeTheme = {
   background: '#F5F6F8',
-  cardGreen: '#2E7D32',
-  cardGreenDark: '#1B5E20',
+  cardGreen: '#2D9D6E',
+  cardGreenDark: '#23825B',
   warningBg: '#FFFDE7',
   warningAccent: '#F57C00',
   infoBg: '#E3F2FD',
@@ -144,7 +144,7 @@ export const HomeTheme = {
   surfaceMuted: '#F5F5F5',
   text: '#212121',
   textMuted: '#616161',
-  green: '#2E7D32',
+  green: '#2D9D6E',
   white: '#FFFFFF',
   badgeRed: '#D32F2F',
   dividerOnGreen: 'rgba(255,255,255,0.2)',
@@ -170,6 +170,6 @@ export const JournalTheme = {
   medicineBg: '#E3F2FD',
   grooming: '#D81B60',
   groomingBg: '#FCE4F0',
-  completed: '#2E7D32',
+  completed: '#2D9D6E',
   photoPlaceholder: '#EEEEEE',
 } as const;

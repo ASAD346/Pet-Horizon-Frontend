@@ -95,7 +95,7 @@ export default function PetHealthCardScreen() {
   }, [router]);
 
   // Flat sage-to-background header gradient (melts into #EDF2EA)
-  const gradientColors = ['#DCE8DF', '#EDF2EA'] as const;
+  const gradientColors = ['#D9EDE2', '#EDF2EA'] as const;
 
   return (
     <View style={styles.root}>
@@ -117,7 +117,7 @@ export default function PetHealthCardScreen() {
               hitSlop={12}
               accessibilityLabel="Go back"
             >
-              <Ionicons name="chevron-back" size={16} color="#1E4D35" />
+              <Ionicons name="chevron-back" size={16} color="#2D9D6E" />
             </TouchableOpacity>
 
             {/* Center: Title & Subtitle */}
@@ -137,7 +137,7 @@ export default function PetHealthCardScreen() {
               hitSlop={12}
               accessibilityLabel="Show vet summary view"
             >
-              <Ionicons name="medkit" size={16} color="#1E4D35" />
+              <Ionicons name="medkit" size={16} color="#2D9D6E" />
             </TouchableOpacity>
           </View>
         </LinearGradient>
@@ -172,7 +172,7 @@ export default function PetHealthCardScreen() {
             <RefreshControl
               refreshing={isRefetching}
               onRefresh={refetch}
-              tintColor={isPremium ? '#1E4D35' : '#1E4D35'}
+              tintColor={isPremium ? '#2D9D6E' : '#2D9D6E'}
             />
           }
         >
@@ -244,7 +244,7 @@ const styles = StyleSheet.create({
     width: 32,
     height: 32,
     borderRadius: 16,
-    backgroundColor: 'rgba(30, 77, 53, 0.08)',
+    backgroundColor: 'rgba(45, 157, 110, 0.08)',
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -252,7 +252,7 @@ const styles = StyleSheet.create({
     width: 32,
     height: 32,
     borderRadius: 16,
-    backgroundColor: 'rgba(30, 77, 53, 0.08)',
+    backgroundColor: 'rgba(45, 157, 110, 0.08)',
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -283,7 +283,7 @@ const styles = StyleSheet.create({
     width: 68,
     height: 68,
     borderRadius: 34,
-    backgroundColor: '#E8F5E9',
+    backgroundColor: '#D9F2E6',
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -295,7 +295,7 @@ const styles = StyleSheet.create({
   },
   emptyRegisterBtn: {
     marginTop: Spacing.lg,
-    backgroundColor: '#1E4D35',
+    backgroundColor: '#2D9D6E',
     paddingHorizontal: Spacing.xl,
     paddingVertical: 12,
     borderRadius: 14,

@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { View, StyleSheet, TouchableOpacity } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { AppText } from '../../ui/AppText';
@@ -109,7 +109,7 @@ export function VerifyEmailFormSection({
           </AppText>
         ) : (
           <TouchableOpacity onPress={handleResend} disabled={resendLoading}>
-            <AppText variant="bodySmall" color="#1E4D35" weight="800">
+            <AppText variant="bodySmall" color="#2D9D6E" weight="800">
               {resendLoading ? 'Resending codeâ€¦' : 'Resend code'}
             </AppText>
           </TouchableOpacity>

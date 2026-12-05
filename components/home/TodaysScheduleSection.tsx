@@ -290,7 +290,7 @@ const ScheduleRowCard = React.memo(function ScheduleRowCard({
     vaccination: { color: '#DB2777', bg: '#FCE7F3' },
   };
 
-  const activeColors = ROW_COLORS[row.kind] || { color: '#1E4D35', bg: 'rgba(46, 125, 50, 0.06)' };
+  const activeColors = ROW_COLORS[row.kind] || { color: '#2D9D6E', bg: 'rgba(46, 125, 50, 0.06)' };
   const iconColor = activeColors.color;
   const iconBg = activeColors.bg;
 

@@ -1,4 +1,4 @@
-﻿import React, { useState } from 'react';
+import React, { useState } from 'react';
 import {
   Modal,
   View,
@@ -294,7 +294,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   saveBtn: {
-    backgroundColor: '#1E4D35',
+    backgroundColor: '#2D9D6E',
     paddingHorizontal: Spacing.md,
     paddingVertical: 7,
     borderRadius: Radius.full,

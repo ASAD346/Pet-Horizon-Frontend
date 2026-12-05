@@ -281,7 +281,7 @@ export default function EditProfileScreen() {
             >
               <View style={styles.accordionTitleRow}>
                 <View style={styles.actionIconWrap}>
-                  <Ionicons name="lock-closed-outline" size={19} color="#1E4D35" />
+                  <Ionicons name="lock-closed-outline" size={19} color="#2D9D6E" />
                 </View>
                 <View style={styles.actionTextBlock}>
                   <AppText variant="body" weight="600" color="#2B2A28">

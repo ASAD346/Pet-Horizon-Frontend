@@ -269,7 +269,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: Spacing.lg,
     paddingTop: Spacing.sm,
     paddingBottom: Spacing.sm,
-    backgroundColor: '#1E4D35',
+    backgroundColor: '#2D9D6E',
     borderBottomLeftRadius: 18,
     borderBottomRightRadius: 18,
   },
@@ -307,7 +307,7 @@ const styles = StyleSheet.create({
     marginBottom: Spacing.md,
   },
   photoFallback: {
-    backgroundColor: '#E3EFE6',
+    backgroundColor: '#D9F2E6',
     alignItems: 'center',
     justifyContent: 'center',
   },

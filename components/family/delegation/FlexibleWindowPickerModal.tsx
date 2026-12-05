@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   View,
   StyleSheet,
@@ -57,8 +57,8 @@ const PRESETS: Array<{
     endTime: '17:00',
     desc: '2:00 PM â€“ 5:00 PM',
     icon: 'paw-outline',
-    color: '#1E4D35',
-    bg: '#E8F5E9',
+    color: '#2D9D6E',
+    bg: '#D9F2E6',
   },
   {
     id: 'evening',
@@ -135,7 +135,7 @@ export function FlexibleWindowPickerModal({
           {/* Header */}
           <View style={styles.header}>
             <View style={styles.iconCircle}>
-              <Ionicons name="time-outline" size={20} color="#1E4D35" />
+              <Ionicons name="time-outline" size={20} color="#2D9D6E" />
             </View>
             <View style={styles.headerTitles}>
               <AppText variant="h3" weight="700" color="#2B2A28">
@@ -157,12 +157,12 @@ export function FlexibleWindowPickerModal({
               <Ionicons
                 name="hourglass-outline"
                 size={14}
-                color={mode === 'window' ? '#1E4D35' : '#8A8178'}
+                color={mode === 'window' ? '#2D9D6E' : '#8A8178'}
               />
               <AppText
                 variant="bodySmall"
                 weight={mode === 'window' ? '700' : '500'}
-                color={mode === 'window' ? '#1E4D35' : '#8A8178'}
+                color={mode === 'window' ? '#2D9D6E' : '#8A8178'}
               >
                 Flexible Window
               </AppText>
@@ -176,12 +176,12 @@ export function FlexibleWindowPickerModal({
               <Ionicons
                 name="alarm-outline"
                 size={14}
-                color={mode === 'exact' ? '#1E4D35' : '#8A8178'}
+                color={mode === 'exact' ? '#2D9D6E' : '#8A8178'}
               />
               <AppText
                 variant="bodySmall"
                 weight={mode === 'exact' ? '700' : '500'}
-                color={mode === 'exact' ? '#1E4D35' : '#8A8178'}
+                color={mode === 'exact' ? '#2D9D6E' : '#8A8178'}
               >
                 Exact Time
               </AppText>
@@ -205,13 +205,13 @@ export function FlexibleWindowPickerModal({
                     activeOpacity={0.75}
                   >
                     <View style={styles.presetIconWrap}>
-                      <Ionicons name={p.icon} size={18} color={isSelected ? '#1E4D35' : '#8A8178'} />
+                      <Ionicons name={p.icon} size={18} color={isSelected ? '#2D9D6E' : '#8A8178'} />
                     </View>
                     <View style={styles.presetTextWrap}>
                       <AppText
                         variant="bodySmall"
                         weight={isSelected ? '700' : '600'}
-                        color={isSelected ? '#1E4D35' : '#2B2A28'}
+                        color={isSelected ? '#2D9D6E' : '#2B2A28'}
                       >
                         {p.title}
                       </AppText>
@@ -220,7 +220,7 @@ export function FlexibleWindowPickerModal({
                       </AppText>
                     </View>
                     {isSelected ? (
-                      <Ionicons name="checkmark-circle" size={22} color="#1E4D35" />
+                      <Ionicons name="checkmark-circle" size={22} color="#2D9D6E" />
                     ) : null}
                   </TouchableOpacity>
                 );
@@ -232,8 +232,8 @@ export function FlexibleWindowPickerModal({
                 Set a specific clock time for this chore (ideal for medications or strict veterinary diets).
               </AppText>
               <View style={styles.exactTimeChip}>
-                <Ionicons name="time-outline" size={20} color="#1E4D35" />
-                <AppText variant="h2" weight="700" color="#1E4D35">
+                <Ionicons name="time-outline" size={20} color="#2D9D6E" />
+                <AppText variant="h2" weight="700" color="#2D9D6E">
                   {exactTime}
                 </AppText>
               </View>
@@ -309,7 +309,7 @@ const styles = StyleSheet.create({
   },
   modeTabs: {
     flexDirection: 'row',
-    backgroundColor: 'rgba(30, 77, 53, 0.06)',
+    backgroundColor: 'rgba(45, 157, 110, 0.06)',
     borderRadius: 12,
     padding: 3,
     marginTop: 4,
@@ -324,7 +324,7 @@ const styles = StyleSheet.create({
     borderRadius: 10,
   },
   modeTabActive: {
-    backgroundColor: 'rgba(30, 77, 53, 0.10)',
+    backgroundColor: 'rgba(45, 157, 110, 0.10)',
   },
   presetsList: {
     maxHeight: 280,
@@ -384,7 +384,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     paddingVertical: 12,
     borderRadius: 12,
-    backgroundColor: '#1E4D35',
+    backgroundColor: '#2D9D6E',
   },
   btnDisabled: {
     opacity: 0.6,

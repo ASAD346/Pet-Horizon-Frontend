@@ -99,7 +99,7 @@ const styles = StyleSheet.create({
     borderColor: '#B9AFA2',
   },
   inputFocused: {
-    borderColor: '#1E4D35',
+    borderColor: '#2D9D6E',
   },
   inputError: {
     borderColor: Palette.error,

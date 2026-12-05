@@ -81,7 +81,7 @@ export function SecureCheckoutSheet({
             )}
 
             <View style={styles.headerCenter}>
-              <Ionicons name="logo-google-playstore" size={16} color="#1E4D35" style={{ marginRight: 6 }} />
+              <Ionicons name="logo-google-playstore" size={16} color="#2D9D6E" style={{ marginRight: 6 }} />
               <AppText variant="bodySmall" weight="800" color="#8A8178" style={styles.headerTitle}>
                 Google Play Billing
               </AppText>
@@ -100,7 +100,7 @@ export function SecureCheckoutSheet({
                 ]}
               >
                 <LinearGradient
-                  colors={['#1E4D35', '#1E4D35']}
+                  colors={['#2D9D6E', '#2D9D6E']}
                   style={styles.processingIconGradient}
                 >
                   <Ionicons name="logo-google-playstore" size={28} color="#FFFFFF" />
@@ -113,7 +113,7 @@ export function SecureCheckoutSheet({
                 Processing your subscription securely. Do not close the app.
               </AppText>
               <View style={styles.processingDotsRow}>
-                <ActivityIndicator size="small" color="#1E4D35" />
+                <ActivityIndicator size="small" color="#2D9D6E" />
               </View>
             </View>
           ) : (
@@ -143,7 +143,7 @@ export function SecureCheckoutSheet({
                       Auto-renews every {plan?.planId === 'yearly' ? 'year' : 'month'}. Cancel anytime.
                     </AppText>
                   </View>
-                  <AppText variant="body" weight="800" color="#1E4D35">
+                  <AppText variant="body" weight="800" color="#2D9D6E">
                     {plan ? formatPlanPrice(plan.price) : ''}
                   </AppText>
                 </View>
@@ -177,7 +177,7 @@ export function SecureCheckoutSheet({
                 activeOpacity={0.85}
               >
                 <LinearGradient
-                  colors={['#1E4D35', '#1E4D35']}
+                  colors={['#2D9D6E', '#2D9D6E']}
                   start={{ x: 0, y: 0 }}
                   end={{ x: 1, y: 0 }}
                   style={styles.payBtnGradient}
@@ -287,7 +287,7 @@ const styles = StyleSheet.create({
     width: 40,
     height: 40,
     borderRadius: 8,
-    backgroundColor: '#1E4D35',
+    backgroundColor: '#2D9D6E',
     alignItems: 'center',
     justifyContent: 'center',
     marginRight: Spacing.md,

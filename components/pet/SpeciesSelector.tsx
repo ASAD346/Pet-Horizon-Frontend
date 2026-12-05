@@ -143,7 +143,7 @@ export function SpeciesSelector({
 
                 <AppText
                   variant="caption"
-                  color={isSelected ? '#1E4D35' : '#6B6257'}
+                  color={isSelected ? '#2D9D6E' : '#6B6257'}
                   weight={isSelected ? '800' : '500'}
                   style={styles.speciesLabel}
                   numberOfLines={1}

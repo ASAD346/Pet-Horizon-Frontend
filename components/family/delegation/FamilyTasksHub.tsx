@@ -288,7 +288,7 @@ export function FamilyTasksHub({
             <AppText
               variant="caption"
               weight={filter === 'all' ? '700' : '500'}
-              color={filter === 'all' ? '#1E4D35' : '#8A8178'}
+              color={filter === 'all' ? '#2D9D6E' : '#8A8178'}
               numberOfLines={1}
             >
               All Chores
@@ -296,7 +296,7 @@ export function FamilyTasksHub({
             <AppText
               variant="caption"
               weight={filter === 'all' ? '700' : '500'}
-              color={filter === 'all' ? '#1E4D35' : '#B9AFA2'}
+              color={filter === 'all' ? '#2D9D6E' : '#B9AFA2'}
               style={styles.badgeText}
               numberOfLines={1}
             >
@@ -312,7 +312,7 @@ export function FamilyTasksHub({
             <AppText
               variant="caption"
               weight={filter === 'mine' ? '700' : '500'}
-              color={filter === 'mine' ? '#1E4D35' : '#8A8178'}
+              color={filter === 'mine' ? '#2D9D6E' : '#8A8178'}
               numberOfLines={1}
             >
               My Tasks
@@ -320,7 +320,7 @@ export function FamilyTasksHub({
             <AppText
               variant="caption"
               weight={filter === 'mine' ? '700' : '500'}
-              color={filter === 'mine' ? '#1E4D35' : '#B9AFA2'}
+              color={filter === 'mine' ? '#2D9D6E' : '#B9AFA2'}
               style={styles.badgeText}
               numberOfLines={1}
             >
@@ -336,7 +336,7 @@ export function FamilyTasksHub({
             <AppText
               variant="caption"
               weight={filter === 'unassigned' ? '700' : '500'}
-              color={filter === 'unassigned' ? '#1E4D35' : '#8A8178'}
+              color={filter === 'unassigned' ? '#2D9D6E' : '#8A8178'}
               numberOfLines={1}
             >
               Open to Family
@@ -344,7 +344,7 @@ export function FamilyTasksHub({
             <AppText
               variant="caption"
               weight={filter === 'unassigned' ? '700' : '500'}
-              color={filter === 'unassigned' ? '#1E4D35' : '#B9AFA2'}
+              color={filter === 'unassigned' ? '#2D9D6E' : '#B9AFA2'}
               style={styles.badgeText}
               numberOfLines={1}
             >
@@ -501,7 +501,7 @@ const styles = StyleSheet.create({
     flexShrink: 0,
   },
   filterChipActive: {
-    backgroundColor: 'rgba(30, 77, 53, 0.10)',
+    backgroundColor: 'rgba(45, 157, 110, 0.10)',
   },
   badgeText: {
     fontSize: 11,

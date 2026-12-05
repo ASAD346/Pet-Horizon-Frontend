@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import {
   View,
   StyleSheet,
@@ -525,7 +525,7 @@ const styles = StyleSheet.create({
   todayButton: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#E8F5E9',
+    backgroundColor: '#D9F2E6',
     paddingHorizontal: 12,
     paddingVertical: 6,
     borderRadius: 16,
@@ -608,7 +608,7 @@ const styles = StyleSheet.create({
     elevation: 6,
   },
   dayCellToday: {
-    backgroundColor: '#E8F5E9',
+    backgroundColor: '#D9F2E6',
     
     borderColor: '#81C784',
   },
@@ -618,7 +618,7 @@ const styles = StyleSheet.create({
     width: 4,
     height: 4,
     borderRadius: 2,
-    backgroundColor: '#1E4D35',
+    backgroundColor: '#2D9D6E',
   },
   yearMonthPickerContainer: {
     height: 270,
@@ -679,7 +679,7 @@ const styles = StyleSheet.create({
     marginBottom: 4,
   },
   yearItemSelected: {
-    backgroundColor: '#E8F5E9',
+    backgroundColor: '#D9F2E6',
   },
   footer: {
     flexDirection: 'row',

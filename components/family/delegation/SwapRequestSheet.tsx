@@ -60,7 +60,7 @@ export function SwapRequestSheet({
           {/* Header */}
           <View style={styles.header}>
             <View style={styles.iconCircle}>
-              <Ionicons name="swap-horizontal" size={20} color="#1E4D35" />
+              <Ionicons name="swap-horizontal" size={20} color="#2D9D6E" />
             </View>
             <View style={styles.headerTitles}>
               <AppText variant="h3" weight="700" color="#2B2A28">
@@ -94,7 +94,7 @@ export function SwapRequestSheet({
               <AppText
                 variant="bodySmall"
                 weight="600"
-                color={selectedTargetId === null ? '#1E4D35' : '#2B2A28'}
+                color={selectedTargetId === null ? '#2D9D6E' : '#2B2A28'}
               >
                 Ask Everyone in Family (Open Call)
               </AppText>
@@ -103,7 +103,7 @@ export function SwapRequestSheet({
               </AppText>
             </View>
             {selectedTargetId === null ? (
-              <Ionicons name="checkmark-circle" size={22} color="#1E4D35" />
+              <Ionicons name="checkmark-circle" size={22} color="#2D9D6E" />
             ) : null}
           </TouchableOpacity>
 
@@ -135,7 +135,7 @@ export function SwapRequestSheet({
                           <Image source={{ uri: media }} style={styles.avatarImg} contentFit="cover" />
                         ) : (
                           <View style={styles.avatarFallback}>
-                            <AppText variant="bodySmall" weight="700" color="#1E4D35">
+                            <AppText variant="bodySmall" weight="700" color="#2D9D6E">
                               {member.name.charAt(0).toUpperCase()}
                             </AppText>
                           </View>
@@ -149,7 +149,7 @@ export function SwapRequestSheet({
                       <AppText
                         variant="caption"
                         weight={isSelected ? '700' : '500'}
-                        color={isSelected ? '#1E4D35' : '#6B6257'}
+                        color={isSelected ? '#2D9D6E' : '#6B6257'}
                         numberOfLines={1}
                         style={styles.memberName}
                       >
@@ -310,7 +310,7 @@ const styles = StyleSheet.create({
     width: 46,
     height: 46,
     borderRadius: 23,
-    backgroundColor: '#E3EFE6',
+    backgroundColor: '#D9F2E6',
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -321,7 +321,7 @@ const styles = StyleSheet.create({
     width: 17,
     height: 17,
     borderRadius: 8.5,
-    backgroundColor: '#1E4D35',
+    backgroundColor: '#2D9D6E',
     alignItems: 'center',
     justifyContent: 'center',
     borderWidth: 1.5,
@@ -372,7 +372,7 @@ const styles = StyleSheet.create({
     gap: 6,
     paddingVertical: 12,
     borderRadius: 12,
-    backgroundColor: '#1E4D35',
+    backgroundColor: '#2D9D6E',
   },
   btnDisabled: {
     opacity: 0.6,

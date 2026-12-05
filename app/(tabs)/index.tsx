@@ -384,7 +384,7 @@ export default function HomeScreen() {
         : (entry.userId?.fullName?.trim()?.charAt(0)?.toUpperCase() || 'F');
 
       const actorColor = isMe
-        ? '#1E4D35' 
+        ? '#2D9D6E' 
         : (entry.userId?.avatarColor || '#5B9BD5');
       
       let actionText = entry.note ? entry.note.trim() : `logged ${category}`;
@@ -705,7 +705,7 @@ export default function HomeScreen() {
                 <RefreshControl
                   refreshing={isPullRefreshing}
                   onRefresh={handlePullRefresh}
-                  tintColor="#1E4D35"
+                  tintColor="#2D9D6E"
                 />
               }
             />

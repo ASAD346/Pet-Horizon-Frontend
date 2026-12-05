@@ -48,10 +48,10 @@ function MyCustomTabBar({ state, descriptors, navigation }: BottomTabBarProps) {
   const { user } = useAuth();
   const isPremium = user?.premiumStatus === 'premium';
 
-  const activeColor = '#1E4D35';
+  const activeColor = '#2D9D6E';
   const inactiveColor = '#8A958C';
   const barBgColor = '#EDF2EA';
-  const borderColor = 'rgba(30, 77, 53, 0.10)';
+  const borderColor = 'rgba(45, 157, 110, 0.10)';
 
   return (
     <>
@@ -121,7 +121,7 @@ function MyCustomTabBar({ state, descriptors, navigation }: BottomTabBarProps) {
               <Text style={[
                 styles.tabLabel,
                 {
-                  color: isFocused ? '#1E4D35' : inactiveColor,
+                  color: isFocused ? '#2D9D6E' : inactiveColor,
                   fontWeight: isFocused ? '700' : '500',
                 }
               ]}>
@@ -212,7 +212,7 @@ const styles = StyleSheet.create({
   },
   iconCircleActiveBg: {
     ...StyleSheet.absoluteFillObject,
-    backgroundColor: '#1E4D35',
+    backgroundColor: '#2D9D6E',
     borderRadius: 15,
   },
   activeDot: {

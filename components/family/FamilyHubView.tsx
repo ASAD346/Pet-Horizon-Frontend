@@ -306,12 +306,12 @@ export function FamilyHubView() {
                 <Ionicons
                   name={activeTab === 'team' ? 'people' : 'people-outline'}
                   size={17}
-                  color={activeTab === 'team' ? '#1E4D35' : '#8A8178'}
+                  color={activeTab === 'team' ? '#2D9D6E' : '#8A8178'}
                 />
                 <AppText
                   variant="bodySmall"
                   weight={activeTab === 'team' ? '700' : '500'}
-                  color={activeTab === 'team' ? '#1E4D35' : '#8A8178'}
+                  color={activeTab === 'team' ? '#2D9D6E' : '#8A8178'}
                 >
                   Care Team
                 </AppText>
@@ -325,12 +325,12 @@ export function FamilyHubView() {
                 <Ionicons
                   name={activeTab === 'chores' ? 'checkbox' : 'checkbox-outline'}
                   size={17}
-                  color={activeTab === 'chores' ? '#1E4D35' : '#8A8178'}
+                  color={activeTab === 'chores' ? '#2D9D6E' : '#8A8178'}
                 />
                 <AppText
                   variant="bodySmall"
                   weight={activeTab === 'chores' ? '700' : '500'}
-                  color={activeTab === 'chores' ? '#1E4D35' : '#8A8178'}
+                  color={activeTab === 'chores' ? '#2D9D6E' : '#8A8178'}
                 >
                   Daily Chores
                 </AppText>
@@ -392,7 +392,7 @@ export function FamilyHubView() {
                       activeOpacity={0.85}
                     >
                       <View style={styles.joinIconBg}>
-                        <Ionicons name="qr-code-outline" size={22} color="#1E4D35" />
+                        <Ionicons name="qr-code-outline" size={22} color="#2D9D6E" />
                       </View>
                       <View style={styles.joinTextContainer}>
                         <AppText variant="bodySmall" weight="700" color="#2B2A28">
@@ -527,7 +527,7 @@ const styles = StyleSheet.create({
     width: 40,
     height: 40,
     borderRadius: 20,
-    backgroundColor: '#E3EFE6',
+    backgroundColor: '#D9F2E6',
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -562,7 +562,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
   },
   chipAllowed: {
-    backgroundColor: '#E8F5E9',
+    backgroundColor: '#D9F2E6',
     borderColor: '#C8E6C9',
   },
   chipDenied: {
@@ -596,7 +596,7 @@ const styles = StyleSheet.create({
     borderRadius: 12,
   },
   topSegmentActive: {
-    backgroundColor: 'rgba(30, 77, 53, 0.10)',
+    backgroundColor: 'rgba(45, 157, 110, 0.10)',
   },
   proSmallBadge: {
     backgroundColor: '#FFFDF0',

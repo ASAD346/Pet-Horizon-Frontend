@@ -12,7 +12,7 @@ export const FormSheetColors = {
   placeholder: '#B9AFA2',
   inputBg: 'transparent',
   inputBorder: '#D8CDBC',
-  inputFocusBorder: '#1E4D35',
+  inputFocusBorder: '#2D9D6E',
   chipBg: 'transparent',
   chipBorder: '#E3DED4',
   divider: '#EFE6D8',

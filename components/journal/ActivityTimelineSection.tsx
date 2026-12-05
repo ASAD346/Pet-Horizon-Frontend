@@ -37,7 +37,7 @@ function TimelineRow({
   const { user } = useAuth();
   const isPremium = user?.premiumStatus === 'premium';
   
-  const brandColor = isPremium ? '#1E4D35' : '#1E4D35';
+  const brandColor = isPremium ? '#2D9D6E' : '#2D9D6E';
   const brandBg = isPremium ? 'rgba(212, 160, 23, 0.08)' : 'rgba(46, 125, 50, 0.06)';
 
   const cardBorderColor = isPremium
@@ -98,7 +98,7 @@ function TimelineRow({
             {event.title.replace(/\s*\(\d+\s*min\)/gi, '')}
           </AppText>
           {event.category === 'walk' && event.durationLabel ? (
-            <AppText variant="caption" weight="600" color="#1E4D35" style={{ marginTop: 1, fontSize: 11 }}>
+            <AppText variant="caption" weight="600" color="#2D9D6E" style={{ marginTop: 1, fontSize: 11 }}>
               Walk Duration: {event.durationLabel}
             </AppText>
           ) : null}

@@ -4,9 +4,9 @@ export function useAppThemeColor() {
   const { user } = useAuth();
   const isPremium = user?.premiumStatus === 'premium';
   
-  const accentColor = '#1E4D35';
-  const accentBg = '#E3EFE6';
-  const gradientColors = ['#1E4D35', '#1E4D35'] as const;
+  const accentColor = '#2D9D6E';
+  const accentBg = '#D9F2E6';
+  const gradientColors = ['#2D9D6E', '#2D9D6E'] as const;
 
   return {
     isPremium,

@@ -14,8 +14,8 @@ export function JournalMonthHeader({ monthLabel, onPrevious, onNext }: JournalMo
   return (
     <View style={styles.row}>
       <View style={styles.monthPill}>
-        <Ionicons name="calendar-outline" size={14} color="#1E4D35" />
-        <AppText variant="bodySmall" weight="600" color="#1E4D35">
+        <Ionicons name="calendar-outline" size={14} color="#2D9D6E" />
+        <AppText variant="bodySmall" weight="600" color="#2D9D6E">
           {monthLabel}
         </AppText>
       </View>
@@ -52,7 +52,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 6,
-    backgroundColor: '#E3ECE5',
+    backgroundColor: '#D9F2E6',
     paddingHorizontal: 10,
     paddingVertical: 5,
     borderRadius: 999,

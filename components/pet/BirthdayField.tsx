@@ -60,7 +60,7 @@ export function BirthdayField({ value, onChange, error, readOnly, required }: Bi
         >
           {value ? formatDate(value) : 'Select Birthday'}
         </AppText>
-        <Ionicons name="calendar-outline" size={20} color="#1E4D35" />
+        <Ionicons name="calendar-outline" size={20} color="#2D9D6E" />
       </TouchableOpacity>
 
       {error ? (
@@ -108,7 +108,7 @@ const styles = StyleSheet.create({
         elevation: 0,
   },
   fieldActive: {
-    borderColor: '#1E4D35',
+    borderColor: '#2D9D6E',
     backgroundColor: Palette.white,
   },
   fieldError: {

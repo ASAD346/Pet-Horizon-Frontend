@@ -7,7 +7,7 @@ import { Skeleton } from '@/components/ui/skeletons';
 import { Radius, Spacing } from '../../constants/theme';
 import { parseSafeDate } from '@/lib/timezone';
 
-const CARD_GRAD: readonly [string, string] = ['#1E4D35', '#1E4D35'];
+const CARD_GRAD: readonly [string, string] = ['#2D9D6E', '#2D9D6E'];
 
 interface WeeklySpendingCardProps {
   periodLabel: string;
@@ -187,8 +187,8 @@ export function WeeklySpendingCard({
               activeOpacity={0.8}
               onPress={() => onEditPress?.(true)}
             >
-              <Ionicons name="add-circle" size={15} color="#1E4D35" />
-              <AppText variant="bodySmall" weight="700" color="#1E4D35">
+              <Ionicons name="add-circle" size={15} color="#2D9D6E" />
+              <AppText variant="bodySmall" weight="700" color="#2D9D6E">
                 Configure Spending Budget
               </AppText>
             </TouchableOpacity>
@@ -204,7 +204,7 @@ const styles = StyleSheet.create({
     borderRadius: 18,
     marginBottom: Spacing.md,
     overflow: 'hidden',
-    backgroundColor: '#1E4D35',
+    backgroundColor: '#2D9D6E',
   },
   card: {
     padding: 18,

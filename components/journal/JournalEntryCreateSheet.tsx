@@ -1,4 +1,4 @@
-﻿import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { StyleSheet, View, TouchableOpacity } from 'react-native';
 import { FormSheetShell, FormTextInput } from '@/components/sheets';
 import { AppText } from '@/components/ui/AppText';
@@ -140,7 +140,7 @@ const styles = StyleSheet.create({
     borderColor: '#E2E8F0',
   },
   chipActive: {
-    backgroundColor: '#1E4D35',
-    borderColor: '#1E4D35',
+    backgroundColor: '#2D9D6E',
+    borderColor: '#2D9D6E',
   },
 });

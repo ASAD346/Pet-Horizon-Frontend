@@ -352,8 +352,8 @@ export function LogFoodSheet({
               <Switch
                 value={repeatDaily}
                 onValueChange={setRepeatDaily}
-                trackColor={{ false: '#E2E8F0', true: '#DCE8DF' }}
-                thumbColor={repeatDaily ? '#1E4D35' : '#94A3B8'}
+                trackColor={{ false: '#E2E8F0', true: '#D9EDE2' }}
+                thumbColor={repeatDaily ? '#2D9D6E' : '#94A3B8'}
               />
             </View>
           ) : null}

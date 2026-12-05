@@ -63,7 +63,7 @@ const styles = StyleSheet.create({
     width: 7,
     height: 7,
     borderRadius: 4,
-    backgroundColor: '#1E4D35',
+    backgroundColor: '#2D9D6E',
   },
   textContainer: {
     flex: 1,

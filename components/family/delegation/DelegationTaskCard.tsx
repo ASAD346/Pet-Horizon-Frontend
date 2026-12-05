@@ -1,4 +1,4 @@
-﻿import React from 'react';
+import React from 'react';
 import { View, StyleSheet, TouchableOpacity, Platform } from 'react-native';
 import { Image } from 'expo-image';
 import { Ionicons } from '@expo/vector-icons';
@@ -55,7 +55,7 @@ export function DelegationTaskCard({
       <View
         style={[
           styles.leftAccentBar,
-          { backgroundColor: isCompleted ? '#B9AFA2' : '#1E4D35' },
+          { backgroundColor: isCompleted ? '#B9AFA2' : '#2D9D6E' },
         ]}
       />
 
@@ -121,8 +121,8 @@ export function DelegationTaskCard({
               avatarMedia ? (
                 <Image source={{ uri: avatarMedia }} style={styles.avatarImg} contentFit="cover" />
               ) : (
-                <View style={[styles.avatarFallback, isAssignedToMe && { backgroundColor: '#1E4D35' }]}>
-                  <AppText variant="caption" weight="800" color={isAssignedToMe ? '#FFFFFF' : '#1E4D35'} style={{ fontSize: 10 }}>
+                <View style={[styles.avatarFallback, isAssignedToMe && { backgroundColor: '#2D9D6E' }]}>
+                  <AppText variant="caption" weight="800" color={isAssignedToMe ? '#FFFFFF' : '#2D9D6E'} style={{ fontSize: 10 }}>
                     {task.assignment.name.charAt(0).toUpperCase()}
                   </AppText>
                 </View>
@@ -136,7 +136,7 @@ export function DelegationTaskCard({
             <AppText
               variant="caption"
               weight="600"
-              color={isAssignedToMe ? '#1E4D35' : !isAssigned ? '#8A8178' : '#6B6257'}
+              color={isAssignedToMe ? '#2D9D6E' : !isAssigned ? '#8A8178' : '#6B6257'}
               numberOfLines={1}
             >
               {isAssignedToMe ? 'Assigned to You' : task.assignment?.name || 'Open to Family'}
@@ -171,7 +171,7 @@ export function DelegationTaskCard({
         {/* Footer: Completed vs Active actions */}
         {isCompleted ? (
           <View style={styles.completedBanner}>
-            <Ionicons name="checkmark-circle" size={17} color="#1E4D35" />
+            <Ionicons name="checkmark-circle" size={17} color="#2D9D6E" />
             <AppText variant="caption" weight="500" color="#8A8178">
               Completed by {task.completion?.performedBy?.name || 'Family Member'}
               {task.completion?.wasCovered ? ' (Covered)' : ''}
@@ -196,8 +196,8 @@ export function DelegationTaskCard({
                 onPress={() => onTakeChorePress(task)}
                 activeOpacity={0.75}
               >
-                <Ionicons name="hand-right-outline" size={13} color="#1E4D35" />
-                <AppText variant="caption" weight="600" color="#1E4D35">
+                <Ionicons name="hand-right-outline" size={13} color="#2D9D6E" />
+                <AppText variant="caption" weight="600" color="#2D9D6E">
                   I'll Take This
                 </AppText>
               </TouchableOpacity>
@@ -297,7 +297,7 @@ const styles = StyleSheet.create({
     width: 22,
     height: 22,
     borderRadius: 11,
-    backgroundColor: '#E3EFE6',
+    backgroundColor: '#D9F2E6',
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -356,7 +356,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 5,
-    backgroundColor: '#1E4D35',
+    backgroundColor: '#2D9D6E',
     paddingVertical: 7,
     paddingHorizontal: 14,
     borderRadius: 12,

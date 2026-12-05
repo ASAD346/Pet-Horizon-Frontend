@@ -1,4 +1,4 @@
-﻿import React from 'react';
+import React from 'react';
 import { View, StyleSheet } from 'react-native';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { AppText } from '@/components/ui/AppText';
@@ -17,8 +17,8 @@ export function FormSheetHero({ icon, title, subtitle }: FormSheetHeroProps) {
   const { user } = useAuth();
   const isPremium = user?.premiumStatus === 'premium';
 
-  const brandColor = isPremium ? '#1E4D35' : '#3A8F3B';
-  const brandBg = isPremium ? '#E8F5E9' : '#EEF8EE';
+  const brandColor = isPremium ? '#2D9D6E' : '#3A8F3B';
+  const brandBg = isPremium ? '#D9F2E6' : '#EEF8EE';
 
   return (
     <View style={[formSheetStyles.hero, { backgroundColor: brandBg, borderColor: `${brandColor}22` }]}>

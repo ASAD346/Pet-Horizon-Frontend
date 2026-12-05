@@ -23,7 +23,7 @@ export function HouseholdLeaderboard({ stats, familyName = 'Household' }: Househ
       {/* Inspiring Positive Adherence Card */}
       <View style={styles.adherenceBanner}>
         <View style={styles.trophyIconWrap}>
-          <Ionicons name="trophy-outline" size={18} color="#1E4D35" />
+          <Ionicons name="trophy-outline" size={18} color="#2D9D6E" />
         </View>
         <View style={styles.bannerTextCol}>
           <AppText variant="bodySmall" weight="700" color="#2B2A28">
@@ -55,7 +55,7 @@ export function HouseholdLeaderboard({ stats, familyName = 'Household' }: Househ
             >
               <View style={styles.rankWrap}>
                 {isFirst ? (
-                  <Ionicons name="ribbon" size={18} color="#1E4D35" />
+                  <Ionicons name="ribbon" size={18} color="#2D9D6E" />
                 ) : (
                   <AppText variant="caption" weight="500" color="#B9AFA2">
                     #{index + 1}
@@ -69,7 +69,7 @@ export function HouseholdLeaderboard({ stats, familyName = 'Household' }: Househ
                   <Image source={{ uri: media }} style={styles.avatarImg} contentFit="cover" />
                 ) : (
                   <View style={styles.avatarFallback}>
-                    <AppText variant="caption" weight="700" color="#1E4D35">
+                    <AppText variant="caption" weight="700" color="#2D9D6E">
                       {member.name.charAt(0).toUpperCase()}
                     </AppText>
                   </View>
@@ -93,11 +93,11 @@ export function HouseholdLeaderboard({ stats, familyName = 'Household' }: Househ
               {/* Stats */}
               <View style={styles.metricWrap}>
                 {member.minutesWalked > 0 ? (
-                  <AppText variant="bodySmall" weight="700" color="#1E4D35">
+                  <AppText variant="bodySmall" weight="700" color="#2D9D6E">
                     {member.minutesWalked} mins
                   </AppText>
                 ) : (
-                  <AppText variant="bodySmall" weight="700" color="#1E4D35">
+                  <AppText variant="bodySmall" weight="700" color="#2D9D6E">
                     {member.totalTasksCount} tasks
                   </AppText>
                 )}
@@ -129,7 +129,7 @@ const styles = StyleSheet.create({
     width: 32,
     height: 32,
     borderRadius: 16,
-    backgroundColor: '#E3EFE6',
+    backgroundColor: '#D9F2E6',
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -177,7 +177,7 @@ const styles = StyleSheet.create({
     width: 36,
     height: 36,
     borderRadius: 18,
-    backgroundColor: '#E3EFE6',
+    backgroundColor: '#D9F2E6',
     alignItems: 'center',
     justifyContent: 'center',
   },

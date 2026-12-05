@@ -287,7 +287,7 @@ export default function NotificationsScreen() {
   const { user } = useAuth();
   const isPremium = user?.premiumStatus === 'premium';
 
-  const gradientColors = ['#DCE8DF', '#EDF2EA'] as const;
+  const gradientColors = ['#D9EDE2', '#EDF2EA'] as const;
 
   const screenBg = '#EDF2EA';
   const emptyCircleBg = isPremium ? 'rgba(212, 160, 23, 0.1)' : '#F3F4F6';
@@ -321,7 +321,7 @@ export default function NotificationsScreen() {
                 hitSlop={12}
                 accessibilityLabel="Go back"
               >
-                <Ionicons name="chevron-back" size={18} color="#1E4D35" />
+                <Ionicons name="chevron-back" size={18} color="#2D9D6E" />
               </TouchableOpacity>
               
               <View style={styles.titleContainer}>
@@ -336,7 +336,7 @@ export default function NotificationsScreen() {
               </View>
               
               <TouchableOpacity onPress={debouncedMarkAllRead} hitSlop={12} style={styles.markAllReadBtn}>
-                <AppText variant="bodySmall" weight="600" color="#1E4D35">
+                <AppText variant="bodySmall" weight="600" color="#2D9D6E">
                   Mark all read
                 </AppText>
               </TouchableOpacity>
@@ -568,7 +568,7 @@ const styles = StyleSheet.create({
     borderRadius: 17,
     backgroundColor: 'rgba(255, 255, 255, 0.78)',
     borderWidth: 1,
-    borderColor: 'rgba(30, 77, 53, 0.14)',
+    borderColor: 'rgba(45, 157, 110, 0.14)',
     alignItems: 'center',
     justifyContent: 'center',
     zIndex: 2,

@@ -1,4 +1,4 @@
-﻿import React, { useRef, useState, useEffect } from 'react';
+import React, { useRef, useState, useEffect } from 'react';
 import { useRouter } from 'expo-router';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Dimensions, StyleSheet, View, TouchableOpacity, Platform } from 'react-native';
@@ -22,7 +22,7 @@ import Animated, {
 
 const { width } = Dimensions.get('window');
 
-const BRAND_ACCENT = '#1E4D35'; // Pet Horizon Signature Deep Brand Green
+const BRAND_ACCENT = '#2D9D6E'; // Pet Horizon Signature Deep Brand Green
 
 const SLIDES: SlideData[] = [
   {

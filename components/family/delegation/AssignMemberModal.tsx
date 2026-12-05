@@ -39,7 +39,7 @@ export function AssignMemberModal({
           {/* Header */}
           <View style={styles.header}>
             <View style={styles.iconCircle}>
-              <Ionicons name="person-outline" size={20} color="#1E4D35" />
+              <Ionicons name="person-outline" size={20} color="#2D9D6E" />
             </View>
             <View style={styles.headerTitles}>
               <AppText variant="h3" weight="700" color="#2B2A28">
@@ -74,7 +74,7 @@ export function AssignMemberModal({
                 </AppText>
               </View>
               {!currentAssignedId ? (
-                <Ionicons name="checkmark-circle" size={22} color="#1E4D35" />
+                <Ionicons name="checkmark-circle" size={22} color="#2D9D6E" />
               ) : null}
             </TouchableOpacity>
 
@@ -99,7 +99,7 @@ export function AssignMemberModal({
                       <Image source={{ uri: media }} style={styles.avatarImg} contentFit="cover" />
                     ) : (
                       <View style={styles.avatarFallback}>
-                        <AppText variant="bodySmall" weight="700" color="#1E4D35">
+                        <AppText variant="bodySmall" weight="700" color="#2D9D6E">
                           {member.name.charAt(0).toUpperCase()}
                         </AppText>
                       </View>
@@ -125,7 +125,7 @@ export function AssignMemberModal({
                   </View>
 
                   {isSelected ? (
-                    <Ionicons name="checkmark-circle" size={22} color="#1E4D35" />
+                    <Ionicons name="checkmark-circle" size={22} color="#2D9D6E" />
                   ) : null}
                 </TouchableOpacity>
               );
@@ -220,7 +220,7 @@ const styles = StyleSheet.create({
     width: 36,
     height: 36,
     borderRadius: 18,
-    backgroundColor: '#E3EFE6',
+    backgroundColor: '#D9F2E6',
     alignItems: 'center',
     justifyContent: 'center',
   },

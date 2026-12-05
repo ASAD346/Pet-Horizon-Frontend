@@ -1,4 +1,4 @@
-﻿import React, { useState } from 'react';
+import React, { useState } from 'react';
 import {
   View,
   StyleSheet,
@@ -54,7 +54,7 @@ export function GenderSelect({ value, onChange, readOnly, required }: GenderSele
         <AppText variant="body" color={Palette.gray[800]} weight="600">
           {value}
         </AppText>
-        <Ionicons name="chevron-down" size={18} color="#1E4D35" />
+        <Ionicons name="chevron-down" size={18} color="#2D9D6E" />
       </TouchableOpacity>
 
       <Modal visible={open} transparent animationType="fade" onRequestClose={() => setOpen(false)}>
@@ -72,12 +72,12 @@ export function GenderSelect({ value, onChange, readOnly, required }: GenderSele
                 <AppText
                   variant="body"
                   weight={value === option ? '700' : '600'}
-                  color={value === option ? '#1E4D35' : Palette.gray[800]}
+                  color={value === option ? '#2D9D6E' : Palette.gray[800]}
                 >
                   {option}
                 </AppText>
                 {value === option && (
-                  <Ionicons name="checkmark" size={18} color="#1E4D35" />
+                  <Ionicons name="checkmark" size={18} color="#2D9D6E" />
                 )}
               </TouchableOpacity>
             ))}
@@ -113,7 +113,7 @@ const styles = StyleSheet.create({
     elevation: 0,
   },
   fieldActive: {
-    borderColor: '#1E4D35',
+    borderColor: '#2D9D6E',
     backgroundColor: Palette.white,
   },
   overlay: {
@@ -138,7 +138,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: Spacing.lg,
   },
   optionActive: {
-    backgroundColor: 'rgba(30, 77, 53, 0.08)',
+    backgroundColor: 'rgba(45, 157, 110, 0.08)',
   },
   // â”€â”€ Read-only info card â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   readOnlyCard: {

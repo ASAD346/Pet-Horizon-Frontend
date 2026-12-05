@@ -64,7 +64,7 @@ export function MembersListSection({
 }: MembersListSectionProps) {
   const activeCount = members.length;
 
-  const themeGreen = '#1E4D35';
+  const themeGreen = '#2D9D6E';
 
   return (
     <View style={styles.section}>
@@ -144,8 +144,8 @@ export function MembersListSection({
                  <View style={styles.rightActionRow}>
                   {member.isAdmin ? (
                     <View style={styles.roleInline}>
-                      <Ionicons name="shield-checkmark" size={11} color="#1E4D35" />
-                      <AppText variant="caption" weight="600" color="#1E4D35" style={styles.roleText}>
+                      <Ionicons name="shield-checkmark" size={11} color="#2D9D6E" />
+                      <AppText variant="caption" weight="600" color="#2D9D6E" style={styles.roleText}>
                         Admin
                       </AppText>
                     </View>
@@ -326,7 +326,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
   },
   chipAllowed: {
-    backgroundColor: '#E8F5E9',
+    backgroundColor: '#D9F2E6',
     borderColor: '#C8E6C9',
   },
   chipDenied: {
@@ -348,7 +348,7 @@ const styles = StyleSheet.create({
     gap: 4,
   },
   miniChip: {
-    backgroundColor: '#E8F5E9',
+    backgroundColor: '#D9F2E6',
     paddingHorizontal: 8,
     paddingVertical: 3,
     borderRadius: Radius.md,

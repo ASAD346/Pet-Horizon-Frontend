@@ -102,7 +102,7 @@ export function ExpenseTrackerView({
 
   const { unreadCount } = useNotifications(token);
   const isPremium = user?.premiumStatus === 'premium';
-  const brandColor = '#1E4D35';
+  const brandColor = '#2D9D6E';
 
   const [category, setCategory] = useState<ExpenseTrackerCategory>('all');
   const [refreshing, setRefreshing] = useState(false);

@@ -1,4 +1,4 @@
-﻿import React, { useState } from 'react';
+import React, { useState } from 'react';
 import {
   View,
   TextInput,
@@ -84,7 +84,7 @@ const styles = StyleSheet.create({
     elevation: 0,
   },
   containerFocused: {
-    borderBottomColor: '#1E4D35',
+    borderBottomColor: '#2D9D6E',
     backgroundColor: 'transparent',
   },
   input: {
@@ -102,12 +102,12 @@ const styles = StyleSheet.create({
     
     borderColor: '#D1FAE5',
     borderLeftWidth: 3,
-    borderLeftColor: '#1E4D35',
+    borderLeftColor: '#2D9D6E',
     paddingHorizontal: Spacing.md,
     justifyContent: 'center',
     ...Platform.select({
       ios: {
-        shadowColor: '#1E4D35',
+        shadowColor: '#2D9D6E',
         shadowOffset: { width: 0, height: 1 },
         shadowOpacity: 0.06,
         shadowRadius: 4,

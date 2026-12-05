@@ -141,7 +141,7 @@ export function ToastHost() {
 
   // --- colour theme per type ---
   let title = 'Pet Horizon';
-  let badgeColor = '#1E4D35';
+  let badgeColor = '#2D9D6E';
 
   if (type === 'error') {
     title = 'Alert';

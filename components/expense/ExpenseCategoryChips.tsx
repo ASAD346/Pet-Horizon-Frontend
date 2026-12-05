@@ -1,4 +1,4 @@
-﻿import React from 'react';
+import React from 'react';
 import { StyleSheet, TouchableOpacity, ScrollView } from 'react-native';
 import { AppText } from '../ui/AppText';
 import { HomeTheme, Radius, Spacing } from '../../constants/theme';
@@ -58,6 +58,6 @@ const styles = StyleSheet.create({
     backgroundColor: SheetColors.chipBg,
   },
   chipActive: {
-    backgroundColor: '#1E4D35', // Matches Form BRAND_GREEN
+    backgroundColor: '#2D9D6E', // Matches Form BRAND_GREEN
   },
 });

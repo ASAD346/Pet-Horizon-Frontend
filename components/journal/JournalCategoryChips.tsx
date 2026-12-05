@@ -40,7 +40,7 @@ export function JournalCategoryChips({ chips, selected, onSelect, themeColor }: 
               <AppText
                 variant="bodySmall"
                 weight={active ? '700' : '500'}
-                color={active ? '#1E4D35' : '#8A8178'}
+                color={active ? '#2D9D6E' : '#8A8178'}
               >
                 {chip.label}
               </AppText>
@@ -70,6 +70,6 @@ const styles = StyleSheet.create({
     backgroundColor: 'transparent',
   },
   chipActive: {
-    backgroundColor: 'rgba(30, 77, 53, 0.10)',
+    backgroundColor: 'rgba(45, 157, 110, 0.10)',
   },
 });

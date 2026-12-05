@@ -25,11 +25,11 @@ export const Colors = {
   premiumBg: Palette.premium.emerald,
 
   // Flat Sage-to-Background Header Tokens (melts seamlessly into #EDF2EA)
-  headerGradient: ['#DCE8DF', '#EDF2EA'] as const,
+  headerGradient: ['#D9EDE2', '#EDF2EA'] as const,
   headerTitle: '#212121',
   headerSubtitle: '#616161',
-  headerAccent: '#1E4D35',
-  headerPillBg: 'rgba(30, 77, 53, 0.08)',
+  headerAccent: '#2D9D6E',
+  headerPillBg: 'rgba(45, 157, 110, 0.08)',
 } as const;
 
 export type ColorType = typeof Colors[keyof typeof Colors];

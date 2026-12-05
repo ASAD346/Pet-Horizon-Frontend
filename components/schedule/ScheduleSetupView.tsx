@@ -307,12 +307,12 @@ function AnimatedChip({ label, icon, isSelected, onPress }: AnimatedChipProps) {
       <MaterialCommunityIcons
         name={icon}
         size={16}
-        color={isSelected ? '#1E4D35' : '#8A8178'}
+        color={isSelected ? '#2D9D6E' : '#8A8178'}
       />
       <AppText
         style={styles.chipLabel}
         weight={isSelected ? '700' : '500'}
-        color={isSelected ? '#1E4D35' : '#8A8178'}
+        color={isSelected ? '#2D9D6E' : '#8A8178'}
         numberOfLines={1}
       >
         {label}
@@ -971,7 +971,7 @@ export function ScheduleSetupView({
       {/* Floating Action Button (FAB) */}
       {pet && canViewAnySchedule && visibleSections.some((s) => canEditSchedule(s.key)) && (
         <TouchableOpacity
-          style={[styles.fab, { backgroundColor: '#1E4D35', bottom: fabBottom }]}
+          style={[styles.fab, { backgroundColor: '#2D9D6E', bottom: fabBottom }]}
           onPress={() => {
             if (selectedCategory !== 'all') {
               const meta = SCHEDULE_SECTIONS.find((s) => s.key === selectedCategory);
@@ -1236,7 +1236,7 @@ const styles = StyleSheet.create({
     backgroundColor: 'transparent',
   },
   chipButtonActive: {
-    backgroundColor: 'rgba(30, 77, 53, 0.10)',
+    backgroundColor: 'rgba(45, 157, 110, 0.10)',
   },
   chipLabel: {
     fontSize: 12,

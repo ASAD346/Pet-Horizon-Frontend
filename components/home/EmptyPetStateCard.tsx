@@ -17,7 +17,7 @@ export function EmptyPetStateCard({
   onScanQrPress,
   isPremium = false,
 }: EmptyPetStateCardProps) {
-  const brandColor = '#1E4D35';
+  const brandColor = '#2D9D6E';
   const debouncedAddPet = useDebouncedCallback(onAddPetPress, 600);
   const debouncedScanQr = useDebouncedCallback(onScanQrPress, 600);
 

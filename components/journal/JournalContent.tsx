@@ -290,7 +290,7 @@ export function JournalContent({
     );
   }
 
-  const themeColor = '#1E4D35';
+  const themeColor = '#2D9D6E';
 
   if (isLoading && entries.length === 0) {
     return <SkeletonJournalScreen />;
@@ -441,7 +441,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignSelf: 'flex-start',
     gap: 6,
-    backgroundColor: '#1E4D35',
+    backgroundColor: '#2D9D6E',
     paddingHorizontal: 14,
     paddingVertical: 9,
     borderRadius: 14,

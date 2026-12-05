@@ -16,7 +16,7 @@ interface ProfileScreenHeaderProps {
   rightDisabled?: boolean;
 }
 
-const GREEN = '#1E4D35';
+const GREEN = '#2D9D6E';
 const GREEN_MUTED = 'rgba(46,125,50,0.12)';
 
 export function ProfileScreenHeader({

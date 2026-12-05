@@ -95,7 +95,7 @@ export function HelpSupportSheet({ visible, onClose }: HelpSupportSheetProps) {
             </AppText>
           </View>
           <TouchableOpacity style={styles.emailBtn} onPress={handleContactSupport} activeOpacity={0.8}>
-            <AppText variant="bodySmall" weight="600" color="#1E4D35">
+            <AppText variant="bodySmall" weight="600" color="#2D9D6E">
               pethorizon2026@gmail.com
             </AppText>
           </TouchableOpacity>

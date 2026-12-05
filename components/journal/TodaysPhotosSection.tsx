@@ -32,7 +32,7 @@ export function TodaysPhotosSection({
   uploading = false,
   onAddPhoto,
   onPhotoPress,
-  themeColor = '#1E4D35',
+  themeColor = '#2D9D6E',
   isPremium = false,
   maxPhotos,
 }: TodaysPhotosSectionProps) {
@@ -141,8 +141,8 @@ export function TodaysPhotosSection({
             </View>
           ) : (
             <View style={styles.compactEmptyRow}>
-              <View style={[styles.emptyIconCircle, { backgroundColor: '#E3ECE5' }]}>
-                <Ionicons name="camera" size={22} color="#1E4D35" />
+              <View style={[styles.emptyIconCircle, { backgroundColor: '#D9F2E6' }]}>
+                <Ionicons name="camera" size={22} color="#2D9D6E" />
               </View>
               <View style={styles.compactEmptyText}>
                 <AppText variant="bodySmall" weight="700" color={JournalTheme.text}>
@@ -152,7 +152,7 @@ export function TodaysPhotosSection({
                   Tap to capture or choose from gallery
                 </AppText>
               </View>
-              <Ionicons name="add-circle" size={22} color="#1E4D35" />
+              <Ionicons name="add-circle" size={22} color="#2D9D6E" />
             </View>
           )}
         </TouchableOpacity>

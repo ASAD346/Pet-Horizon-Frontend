@@ -1,4 +1,4 @@
-﻿import React, { useState } from 'react';
+import React, { useState } from 'react';
 import {
   View,
   StyleSheet,
@@ -86,7 +86,7 @@ export function BreedSelector({
         >
           {displayValue}
         </AppText>
-        <Ionicons name="chevron-down" size={20} color="#1E4D35" />
+        <Ionicons name="chevron-down" size={20} color="#2D9D6E" />
       </TouchableOpacity>
       )}
 
@@ -137,7 +137,7 @@ const styles = StyleSheet.create({
     elevation: 0,
   },
   fieldActive: {
-    borderColor: '#1E4D35',
+    borderColor: '#2D9D6E',
     backgroundColor: Palette.white,
   },
   fieldError: {
