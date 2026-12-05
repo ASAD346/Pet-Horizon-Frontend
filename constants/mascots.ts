@@ -23,6 +23,7 @@ export const MascotImages = {
   species_bird: require('@/assets/images/mascots/species_bird.png'),
   species_fish: require('@/assets/images/mascots/species_fish.png'),
   species_reptile: require('@/assets/images/mascots/species_reptile.png'),
+  species_hamster: require('@/assets/images/mascots/species_hamster.png'),
   species_other: require('@/assets/images/mascots/species_other.png'),
 } as const;
 
@@ -52,6 +53,7 @@ export type MascotKey =
   | 'species_bird'
   | 'species_fish'
   | 'species_reptile'
+  | 'species_hamster'
   | 'species_other';
 
 /**
@@ -104,6 +106,8 @@ export function getMascotSource(key: MascotKey): ImageSourcePropType {
       return MascotImages.species_fish;
     case 'species_reptile':
       return MascotImages.species_reptile;
+    case 'species_hamster':
+      return MascotImages.species_hamster;
     case 'species_other':
       return MascotImages.species_other;
     default:
@@ -144,6 +148,17 @@ export function getSpeciesMascot(species?: string | null): ImageSourcePropType {
     s.includes('snake')
   ) {
     return MascotImages.species_reptile;
+  }
+
+  if (
+    s.includes('hamster') ||
+    s.includes('guinea') ||
+    s.includes('gerbil') ||
+    s.includes('mouse') ||
+    s.includes('rat') ||
+    s.includes('rodent')
+  ) {
+    return MascotImages.species_hamster;
   }
 
   // Fallback to "Other" species mascot (cozy pet carrier)
