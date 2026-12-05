@@ -51,25 +51,23 @@ export function DelegationTaskCard({
 
   return (
     <View style={[styles.card, isCompleted && styles.cardCompleted]}>
-      {/* 4px Left Organic Accent Bar */}
-      <View
-        style={[
-          styles.leftAccentBar,
-          { backgroundColor: isCompleted ? '#B9AFA2' : '#2D9D6E' },
-        ]}
-      />
+      <View style={[styles.iconWrap, { backgroundColor: categoryConfig.bg }]}>
+        <Ionicons name={categoryConfig.icon} size={16} color={categoryConfig.color} />
+      </View>
 
       <View style={styles.inner}>
-        {/* Top Meta Line: Category Badge + Time Window Pill */}
+        {/* Top Row: Task Title + Time Window */}
         <View style={styles.topMetaRow}>
-          <View style={styles.categoryPill}>
-            <Ionicons name={categoryConfig.icon} size={13} color={categoryConfig.color} />
-            <AppText variant="caption" weight="600" color="#6B6257" style={{ fontSize: 11 }}>
-              {categoryConfig.label}
-            </AppText>
-          </View>
+          <AppText
+            variant="bodySmall"
+            weight="600"
+            color={isCompleted ? '#A39A8E' : '#2B2A28'}
+            numberOfLines={1}
+            style={[styles.title, isCompleted && styles.titleCompleted]}
+          >
+            {task.title || categoryConfig.label}
+          </AppText>
 
-          {/* Time Window Pill */}
           <TouchableOpacity
             style={styles.windowPill}
             onPress={() => onWindowPress(task)}
@@ -78,14 +76,14 @@ export function DelegationTaskCard({
           >
             <Ionicons
               name={task.timingMode === 'window' ? 'hourglass-outline' : 'alarm-outline'}
-              size={12}
+              size={11}
               color="#8A8178"
             />
             <AppText
               variant="caption"
               weight="500"
               color="#8A8178"
-              style={{ fontSize: 11 }}
+              style={styles.metaText}
             >
               {windowLabel}
             </AppText>
@@ -95,24 +93,16 @@ export function DelegationTaskCard({
           </TouchableOpacity>
         </View>
 
-        {/* Task Title */}
-        <AppText
-          variant="body"
-          weight="700"
-          color={isCompleted ? '#A39A8E' : '#2B2A28'}
-          style={[styles.title, isCompleted && styles.titleCompleted]}
-        >
-          {task.title || categoryConfig.label}
-        </AppText>
-
-        {/* Caretaker Assignment & Swap Status */}
+        {/* Middle Meta Line: Category · Assignee · Swap Tag */}
         <View style={styles.assigneeLine}>
+          <AppText variant="caption" weight="500" color="#8A8178" style={styles.metaText}>
+            {categoryConfig.label}
+          </AppText>
+          <AppText variant="caption" color="#C5BBAE" style={styles.metaText}>
+            ·
+          </AppText>
           <TouchableOpacity
-            style={[
-              styles.assigneeChip,
-              isAssignedToMe && styles.assigneeChipMe,
-              !isAssigned && styles.assigneeChipUnassigned,
-            ]}
+            style={styles.assigneeChip}
             onPress={() => onAssignPress(task)}
             activeOpacity={0.75}
             disabled={isCompleted}
@@ -121,48 +111,52 @@ export function DelegationTaskCard({
               avatarMedia ? (
                 <Image source={{ uri: avatarMedia }} style={styles.avatarImg} contentFit="cover" />
               ) : (
-                <View style={[styles.avatarFallback, isAssignedToMe && { backgroundColor: '#2D9D6E' }]}>
-                  <AppText variant="caption" weight="800" color={isAssignedToMe ? '#FFFFFF' : '#2D9D6E'} style={{ fontSize: 10 }}>
+                <View style={[styles.avatarFallback, isAssignedToMe && { backgroundColor: '#2F6B4F' }]}>
+                  <AppText variant="caption" weight="800" color={isAssignedToMe ? '#FFFFFF' : '#2F6B4F'} style={{ fontSize: 9 }}>
                     {task.assignment.name.charAt(0).toUpperCase()}
                   </AppText>
                 </View>
               )
             ) : (
-              <View style={[styles.unassignedIcon]}>
-                <Ionicons name="person-add" size={11} color="#8A8178" />
-              </View>
+              <Ionicons name="person-add-outline" size={12} color="#8A8178" />
             )}
 
             <AppText
               variant="caption"
               weight="600"
-              color={isAssignedToMe ? '#2D9D6E' : !isAssigned ? '#8A8178' : '#6B6257'}
+              color={isAssignedToMe ? '#2F6B4F' : !isAssigned ? '#8A8178' : '#6B6257'}
+              style={styles.metaText}
               numberOfLines={1}
             >
               {isAssignedToMe ? 'Assigned to You' : task.assignment?.name || 'Open to Family'}
             </AppText>
 
             {!isCompleted ? (
-              <Ionicons name="swap-vertical" size={11} color="#B9AFA2" />
+              <Ionicons name="swap-vertical" size={10} color="#B9AFA2" />
             ) : null}
           </TouchableOpacity>
 
           {/* Pending Swap Tag */}
           {task.activeSwap?.isRequested ? (
-            <View style={styles.swapRequestedTag}>
-              <Ionicons name="swap-horizontal" size={12} color="#8A8178" />
-              <AppText variant="caption" weight="600" color="#8A8178" style={{ fontSize: 11 }}>
-                Swap Requested
+            <>
+              <AppText variant="caption" color="#C5BBAE" style={styles.metaText}>
+                ·
               </AppText>
-            </View>
+              <View style={styles.swapRequestedTag}>
+                <Ionicons name="swap-horizontal" size={11} color="#8A8178" />
+                <AppText variant="caption" weight="600" color="#8A8178" style={{ fontSize: 11 }}>
+                  Swap Requested
+                </AppText>
+              </View>
+            </>
           ) : null}
         </View>
 
         {/* Real-time concurrency lock alert */}
         {isLockedByOther ? (
           <View style={styles.lockNotice}>
-            <Ionicons name="hand-right" size={13} color="#8A8178" />
-            <AppText variant="caption" weight="500" color="#8A8178">
+            <Ionicons name="hand-right" size={12} color="#8A8178" />
+            <AppText variant="caption" weight="500" color="#8A8178" style={styles.metaText}>
               {task.inProgressLock?.lockedByName || 'A family member'} is doing this right now
             </AppText>
           </View>
@@ -171,8 +165,8 @@ export function DelegationTaskCard({
         {/* Footer: Completed vs Active actions */}
         {isCompleted ? (
           <View style={styles.completedBanner}>
-            <Ionicons name="checkmark-circle" size={17} color="#2D9D6E" />
-            <AppText variant="caption" weight="500" color="#8A8178">
+            <Ionicons name="checkmark-circle" size={14} color="#2F6B4F" />
+            <AppText variant="caption" weight="500" color="#8A8178" style={styles.metaText}>
               Completed by {task.completion?.performedBy?.name || 'Family Member'}
               {task.completion?.wasCovered ? ' (Covered)' : ''}
             </AppText>
@@ -185,7 +179,7 @@ export function DelegationTaskCard({
                 onPress={() => onSwapPress(task)}
                 activeOpacity={0.7}
               >
-                <Ionicons name="swap-horizontal" size={14} color="#8A8178" />
+                <Ionicons name="swap-horizontal" size={13} color="#8A8178" />
                 <AppText variant="caption" weight="500" color="#8A8178">
                   Request Swap
                 </AppText>
@@ -196,8 +190,8 @@ export function DelegationTaskCard({
                 onPress={() => onTakeChorePress(task)}
                 activeOpacity={0.75}
               >
-                <Ionicons name="hand-right-outline" size={13} color="#2D9D6E" />
-                <AppText variant="caption" weight="600" color="#2D9D6E">
+                <Ionicons name="hand-right-outline" size={13} color="#2F6B4F" />
+                <AppText variant="caption" weight="600" color="#2F6B4F">
                   I'll Take This
                 </AppText>
               </TouchableOpacity>
@@ -211,11 +205,19 @@ export function DelegationTaskCard({
                 isLockedByOther && styles.markDoneDisabled,
               ]}
               onPress={() => onCompletePress(task)}
-              activeOpacity={0.8}
+              activeOpacity={0.7}
               disabled={isLockedByOther}
             >
-              <Ionicons name="checkmark" size={14} color="#FFFFFF" />
-              <AppText variant="caption" weight="600" color="#FFFFFF">
+              <Ionicons
+                name="checkmark"
+                size={14}
+                color={isLockedByOther ? '#B9AFA2' : '#2F6B4F'}
+              />
+              <AppText
+                variant="caption"
+                weight="700"
+                color={isLockedByOther ? '#B9AFA2' : '#2F6B4F'}
+              >
                 Mark Done
               </AppText>
             </TouchableOpacity>
@@ -230,138 +232,116 @@ const styles = StyleSheet.create({
   card: {
     backgroundColor: 'transparent',
     flexDirection: 'row',
-    overflow: 'hidden',
+    alignItems: 'flex-start',
     marginHorizontal: Spacing.lg,
-    paddingBottom: 8,
+    paddingVertical: 10,
+    gap: 10,
     borderBottomWidth: StyleSheet.hairlineWidth,
     borderBottomColor: '#E1D7C7',
   },
   cardCompleted: {
-    opacity: 0.75,
+    opacity: 0.72,
   },
-  leftAccentBar: {
-    width: 3,
-    borderRadius: 2,
+  iconWrap: {
+    width: 30,
+    height: 30,
+    borderRadius: 15,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginTop: 1,
   },
   inner: {
     flex: 1,
-    paddingHorizontal: 10,
-    paddingVertical: 8,
-    gap: 8,
+    gap: 3,
   },
   topMetaRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-  },
-  categoryPill: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 5,
+    gap: 8,
   },
   windowPill: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 4,
+    gap: 3,
   },
   title: {
-    fontSize: 16,
-    lineHeight: 20,
+    flex: 1,
   },
   titleCompleted: {
     textDecorationLine: 'line-through',
   },
+  metaText: {
+    fontSize: 11.5,
+  },
   assigneeLine: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: Spacing.sm,
+    flexWrap: 'wrap',
+    gap: 5,
   },
   assigneeChip: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 6,
-    paddingVertical: 2,
-  },
-  assigneeChipMe: {
-    backgroundColor: 'transparent',
-  },
-  assigneeChipUnassigned: {
-    backgroundColor: 'transparent',
+    gap: 4,
   },
   avatarImg: {
-    width: 22,
-    height: 22,
-    borderRadius: 11,
+    width: 16,
+    height: 16,
+    borderRadius: 8,
   },
   avatarFallback: {
-    width: 22,
-    height: 22,
-    borderRadius: 11,
+    width: 16,
+    height: 16,
+    borderRadius: 8,
     backgroundColor: '#D9F2E6',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  unassignedIcon: {
-    width: 22,
-    height: 22,
-    borderRadius: 11,
-    backgroundColor: 'transparent',
     alignItems: 'center',
     justifyContent: 'center',
   },
   swapRequestedTag: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 4,
+    gap: 3,
   },
   lockNotice: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 6,
-    paddingVertical: 2,
+    gap: 5,
+    paddingTop: 1,
   },
   completedBanner: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 6,
-    marginTop: 2,
-    paddingTop: 8,
-    borderTopWidth: StyleSheet.hairlineWidth,
-    borderTopColor: '#EFE6D8',
+    gap: 5,
+    marginTop: 3,
   },
   actionRow: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    marginTop: 2,
-    paddingTop: 8,
-    borderTopWidth: StyleSheet.hairlineWidth,
-    borderTopColor: '#EFE6D8',
+    marginTop: 4,
   },
   requestSwapBtn: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 4,
-    paddingVertical: 5,
-    paddingHorizontal: 0,
+    paddingVertical: 2,
   },
   takeChoreBtn: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 5,
-    paddingVertical: 6,
-    paddingHorizontal: 0,
+    gap: 4,
+    paddingVertical: 2,
   },
   markDoneBtn: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 5,
-    backgroundColor: '#2D9D6E',
-    paddingVertical: 7,
-    paddingHorizontal: 14,
-    borderRadius: 12,
+    gap: 4,
+    paddingVertical: 2,
+    paddingHorizontal: 4,
+    backgroundColor: 'transparent',
   },
   markDoneDisabled: {
-    backgroundColor: '#B9AFA2',
+    opacity: 0.6,
   },
 });

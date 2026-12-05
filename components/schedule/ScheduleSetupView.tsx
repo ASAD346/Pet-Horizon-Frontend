@@ -1219,7 +1219,7 @@ const styles = StyleSheet.create({
   },
   content: {
     paddingHorizontal: Spacing.lg,
-    paddingTop: Spacing.sm,
+    paddingTop: 4,
   },
   subtitle: {
     marginBottom: Spacing.lg,
@@ -1257,11 +1257,11 @@ const styles = StyleSheet.create({
     opacity: 0.85,
   },
   chipsContainer: {
-    marginBottom: Spacing.md,
-    maxHeight: 44,
+    marginBottom: 6,
+    maxHeight: 38,
   },
   chipsContent: {
-    gap: 8,
+    gap: 6,
     paddingRight: Spacing.lg,
     alignItems: 'center',
   },
@@ -1270,7 +1270,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 6,
     paddingHorizontal: 10,
-    paddingVertical: 8,
+    paddingVertical: 6,
     borderRadius: 14,
     backgroundColor: 'transparent',
   },
@@ -1281,8 +1281,8 @@ const styles = StyleSheet.create({
     fontSize: 12,
   },
   timelineList: {
-    gap: Spacing.sm,
-    paddingBottom: 80,
+    gap: 0,
+    paddingBottom: 72,
   },
   fab: {
     position: 'absolute',

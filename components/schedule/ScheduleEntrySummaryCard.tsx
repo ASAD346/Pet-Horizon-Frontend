@@ -35,7 +35,7 @@ export function ScheduleEntrySummaryCard({
   const content = (
     <>
       <View style={[styles.iconWrap, { backgroundColor: accentBg }]}>
-        <MaterialCommunityIcons name={iconName} size={20} color={accentColor} />
+        <MaterialCommunityIcons name={iconName} size={18} color={accentColor} />
       </View>
       <View style={styles.body}>
         <AppText variant="bodySmall" weight="600" color="#2B2A28" numberOfLines={1}>
@@ -92,30 +92,30 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     backgroundColor: 'transparent',
-    paddingVertical: 12,
+    paddingVertical: 8,
     paddingHorizontal: 2,
-    gap: 12,
+    gap: 10,
     borderBottomWidth: StyleSheet.hairlineWidth,
     borderBottomColor: '#E1D7C7',
   },
   iconWrap: {
-    width: 34,
-    height: 34,
-    borderRadius: 17,
+    width: 32,
+    height: 32,
+    borderRadius: 16,
     alignItems: 'center',
     justifyContent: 'center',
   },
   body: {
     flex: 1,
-    gap: 2,
+    gap: 1,
   },
   actions: {
     flexDirection: 'row',
-    gap: 4,
+    gap: 2,
   },
   actionBtn: {
-    width: 32,
-    height: 32,
+    width: 30,
+    height: 30,
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: 'transparent',
