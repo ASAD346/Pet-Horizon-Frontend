@@ -43,8 +43,9 @@ interface FamilyTasksHubProps {
   isOwner?: boolean;
   isPremium?: boolean;
   familyName?: string;
+  memberCount?: number;
   onUpgradePress?: () => void;
-  onAddSchedulePress?: () => void;
+  onInvitePress?: () => void;
 }
 
 type FilterTab = 'all' | 'mine' | 'unassigned';
@@ -56,8 +57,9 @@ export function FamilyTasksHub({
   isOwner = false,
   isPremium = false,
   familyName = 'Household',
+  memberCount = 1,
   onUpgradePress,
-  onAddSchedulePress,
+  onInvitePress,
 }: FamilyTasksHubProps) {
   const { showToast, showErrorToast } = useToast();
   const queryClient = useQueryClient();
@@ -397,14 +399,14 @@ export function FamilyTasksHub({
         <View style={styles.emptyState}>
           <MascotView mascot="schedule_empty" size={112} />
           <AppText variant="body" weight="700" color="#2B2A28" style={styles.emptyTitle}>
-            No Chores for Today
+            No Shared Chores Yet
           </AppText>
           <AppText variant="bodySmall" color="#8A8178" style={styles.emptySubtitle}>
-            Scheduled walks, feedings, meds, and grooming appear here so your family can claim, assign, or swap tasks.
+            Coordinate household handoffs, claim open pet duties, and swap coverage with your care team.
           </AppText>
 
           <View style={styles.previewPillsRow}>
-            {(['Walks', 'Feeding', 'Meds', 'Grooming'] as const).map((label) => (
+            {(['Claim Duties', 'Assign Care', 'Swap Coverage'] as const).map((label) => (
               <View key={label} style={styles.previewPill}>
                 <AppText variant="caption" weight="600" color="#2D9D6E" style={styles.previewPillText}>
                   {label}
@@ -413,15 +415,15 @@ export function FamilyTasksHub({
             ))}
           </View>
 
-          {onAddSchedulePress ? (
+          {isOwner && memberCount <= 1 && onInvitePress ? (
             <TouchableOpacity
               style={styles.addScheduleBtn}
-              onPress={onAddSchedulePress}
+              onPress={onInvitePress}
               activeOpacity={0.85}
             >
-              <Ionicons name="calendar-outline" size={16} color="#FFFFFF" />
+              <Ionicons name="person-add-outline" size={16} color="#FFFFFF" />
               <AppText variant="bodySmall" weight="700" color="#FFFFFF">
-                Add Daily Schedule
+                Invite Caregiver
               </AppText>
             </TouchableOpacity>
           ) : null}

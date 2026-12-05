@@ -350,8 +350,9 @@ export function FamilyHubView() {
               isOwner={isOwner}
               isPremium={isPremium}
               familyName={familyName}
+              memberCount={displayMembers.length}
               onUpgradePress={() => router.push('/profile/billing')}
-              onAddSchedulePress={() => router.push('/explore')}
+              onInvitePress={handleInvitePress}
             />
           </>
         ) : null}
