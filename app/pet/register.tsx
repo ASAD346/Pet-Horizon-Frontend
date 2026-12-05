@@ -1,4 +1,4 @@
-﻿import { AcceptInviteModal } from '@/components/family/AcceptInviteModal';
+import { AcceptInviteModal } from '@/components/family/AcceptInviteModal';
 import { QrScannerModal } from '@/components/family/QrScannerModal';
 import {
   BirthdayField,
@@ -17,6 +17,8 @@ import { CustomButton } from '@/components/ui/AppButton';
 import { AppConfirmModal } from '@/components/ui/AppConfirmModal';
 import { AppText } from '@/components/ui/AppText';
 import { Palette, Spacing } from '@/constants/theme';
+import { Colors } from '@/constants/colors';
+import { LinearGradient } from 'expo-linear-gradient';
 import { useAuth } from '@/hooks/useAuth';
 import { useToast } from '@/hooks/useToast';
 import { useAppDispatch } from '@/redux/store';
@@ -411,7 +413,7 @@ export default function RegisterPetScreen() {
 
   return (
     <View style={styles.root}>
-      <StatusBar style={chosenTrack === 'none' ? 'dark' : 'light'} />
+      <StatusBar style="dark" />
 
       {/* QR Scanner modal â€” shown from either entry track */}
       <QrScannerModal
@@ -508,7 +510,12 @@ export default function RegisterPetScreen() {
       ) : !dataLoaded ? (
         /* Clean hydration skeleton loader to prevent flashes */
         <SafeAreaView style={styles.safeArea} edges={['bottom']}>
-          <View style={[styles.headerOuter, { paddingTop: insets.top + 10 }]}>
+          <LinearGradient
+            colors={Colors.headerGradient}
+            start={{ x: 0, y: 0 }}
+            end={{ x: 0, y: 1 }}
+            style={[styles.headerOuter, { paddingTop: insets.top + 10 }]}
+          >
             <View style={styles.headerRow}>
               <TouchableOpacity
                 onPress={() => {
@@ -524,15 +531,15 @@ export default function RegisterPetScreen() {
                 hitSlop={{ top: 12, bottom: 12, left: 12, right: 12 }}
                 accessibilityLabel="Go back"
               >
-                <Ionicons name="chevron-back" size={16} color="#FFFFFF" />
+                <Ionicons name="chevron-back" size={18} color={Colors.headerAccent} />
               </TouchableOpacity>
               <View style={styles.headerTextContainer}>
-                <AppText variant="h3" weight="800" color="#FFFFFF" style={styles.title}>
+                <AppText variant="h3" weight="800" color={Colors.headerTitle} style={styles.title}>
                   Loading pet profile...
                 </AppText>
               </View>
             </View>
-          </View>
+          </LinearGradient>
           <View style={styles.loadingContainer}>
             <ActivityIndicator size="large" color="#1E4D35" />
           </View>
@@ -544,7 +551,12 @@ export default function RegisterPetScreen() {
             style={styles.flex}
           >
             {/* Fixed Top Header */}
-            <View style={[styles.headerOuter, { paddingTop: insets.top + 10 }]}>
+            <LinearGradient
+              colors={Colors.headerGradient}
+              start={{ x: 0, y: 0 }}
+              end={{ x: 0, y: 1 }}
+              style={[styles.headerOuter, { paddingTop: insets.top + 10 }]}
+            >
               <View style={styles.headerRow}>
                 {(isEditMode || isAddMode || !hasEditPermission || chosenTrack === 'add' || router.canGoBack()) && (
                   <TouchableOpacity
@@ -561,29 +573,31 @@ export default function RegisterPetScreen() {
                     hitSlop={{ top: 12, bottom: 12, left: 12, right: 12 }}
                     accessibilityLabel="Go back"
                   >
-                    <Ionicons name="chevron-back" size={16} color="#FFFFFF" />
+                    <Ionicons name="chevron-back" size={18} color={Colors.headerAccent} />
                   </TouchableOpacity>
                 )}
                 <View style={styles.headerTextContainer}>
-                  <AppText variant="h3" weight="800" color="#FFFFFF" style={styles.title}>
+                  <AppText variant="h3" weight="800" color={Colors.headerTitle} style={styles.title}>
                     {!hasEditPermission
                       ? (petName ? `${petName}'s Profile` : 'Companion Details')
                       : (isEditMode ? 'Edit Pet Profile' : isAddMode ? 'Add Another Pet' : 'Tell us about your furry friend!')}
                   </AppText>
-                  <AppText variant="bodySmall" color="rgba(255,255,255,0.72)" style={styles.subtitle}>
+                  <AppText variant="bodySmall" color={Colors.headerSubtitle} style={styles.subtitle}>
                     {!hasEditPermission
                       ? 'Verified Companion Information'
                       : "Let's create a profile to help you track their healthy lifestyle."}
                   </AppText>
                 </View>
               </View>
-            </View>
+            </LinearGradient>
 
             <ScrollView
               style={styles.flex}
               contentContainerStyle={styles.scrollContent}
               keyboardShouldPersistTaps="handled"
               showsVerticalScrollIndicator={false}
+              bounces={false}
+              overScrollMode="never"
             >
               <View style={styles.formContainer}>
 
@@ -838,22 +852,19 @@ const styles = StyleSheet.create({
   },
   scrollContent: {
     paddingHorizontal: Spacing.md,
-    paddingBottom: Spacing.lg,
+    paddingBottom: Spacing.sm,
     flexGrow: 1,
-    paddingTop: 24,
+    paddingTop: 10,
   },
   formContainer: {
     width: '100%',
-    maxWidth: 340,
+    maxWidth: 360,
     alignSelf: 'center',
   },
   headerOuter: {
     paddingHorizontal: Spacing.md,
     paddingTop: Platform.OS === 'ios' ? 12 : 18,
     paddingBottom: 12,
-    backgroundColor: '#1E4D35',
-    borderBottomLeftRadius: 18,
-    borderBottomRightRadius: 18,
     zIndex: 10,
   },
   headerRow: {
@@ -866,32 +877,34 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   backButton: {
-    width: 32,
-    height: 32,
-    borderRadius: 16,
-    backgroundColor: 'rgba(255,255,255,0.16)',
+    width: 34,
+    height: 34,
+    borderRadius: 17,
+    backgroundColor: 'rgba(255, 255, 255, 0.78)',
+    borderWidth: 1,
+    borderColor: 'rgba(30, 77, 53, 0.14)',
     alignItems: 'center',
     justifyContent: 'center',
   },
   backButtonOnLight: {
-    width: 32,
-    height: 32,
-    borderRadius: 16,
-    backgroundColor: '#FFFDF9',
+    width: 34,
+    height: 34,
+    borderRadius: 17,
+    backgroundColor: 'rgba(255, 255, 255, 0.78)',
     borderWidth: 1,
-    borderColor: '#E4DACA',
+    borderColor: 'rgba(30, 77, 53, 0.14)',
     alignItems: 'center',
     justifyContent: 'center',
   },
   title: {
     fontSize: 20,
     lineHeight: 24,
-    color: '#FFFFFF',
+    color: Colors.headerTitle,
     marginBottom: 2,
   },
   subtitle: {
     lineHeight: 16,
-    color: 'rgba(255,255,255,0.72)',
+    color: Colors.headerSubtitle,
     fontSize: 12,
   },
   inlineError: {
@@ -902,8 +915,8 @@ const styles = StyleSheet.create({
   },
   footer: {
     paddingHorizontal: Spacing.md,
-    paddingBottom: 24,
-    paddingTop: Spacing.md,
+    paddingBottom: 14,
+    paddingTop: Spacing.xs,
     backgroundColor: 'transparent',
   },
   addButton: {

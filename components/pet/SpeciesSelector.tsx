@@ -1,4 +1,4 @@
-﻿import React from 'react';
+import React from 'react';
 import {
   View,
   StyleSheet,
@@ -131,24 +131,20 @@ export function SpeciesSelector({
                 activeOpacity={disabled ? 1 : 0.75}
                 disabled={disabled}
               >
-                <View
+                <Image
+                  source={getSpeciesMascot(species)}
                   style={[
-                    styles.speciesImageWrap,
-                    isSelected && styles.speciesImageWrapSelected,
+                    styles.speciesImage,
+                    isSelected ? styles.speciesImageSelected : styles.speciesImageUnselected,
                   ]}
-                >
-                  <Image
-                    source={getSpeciesMascot(species)}
-                    style={styles.speciesImage}
-                    contentFit="contain"
-                    transition={100}
-                  />
-                </View>
+                  contentFit="contain"
+                  transition={100}
+                />
 
                 <AppText
                   variant="caption"
                   color={isSelected ? '#1E4D35' : '#6B6257'}
-                  weight={isSelected ? '700' : '500'}
+                  weight={isSelected ? '800' : '500'}
                   style={styles.speciesLabel}
                   numberOfLines={1}
                 >
@@ -227,29 +223,28 @@ const styles = StyleSheet.create({
   },
   speciesItem: {
     alignItems: 'center',
-    gap: 6,
-    width: 78,
+    justifyContent: 'flex-end',
+    gap: 4,
+    width: 82,
     marginRight: 6,
-  },
-  speciesImageWrap: {
-    width: 68,
-    height: 68,
-    borderRadius: 34,
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderWidth: 2,
-    borderColor: 'transparent',
-  },
-  speciesImageWrapSelected: {
-    borderColor: '#1E4D35',
+    paddingVertical: 2,
   },
   speciesImage: {
-    width: 58,
-    height: 58,
+    width: 68,
+    height: 68,
+  },
+  speciesImageSelected: {
+    transform: [{ scale: 1.12 }],
+    opacity: 1,
+  },
+  speciesImageUnselected: {
+    opacity: 0.72,
   },
   speciesLabel: {
-    fontSize: 11.5,
+    fontSize: 12.5,
+    lineHeight: 16,
     textAlign: 'center',
+    textTransform: 'capitalize',
   },
   readOnlySpecies: {
     flexDirection: 'row',

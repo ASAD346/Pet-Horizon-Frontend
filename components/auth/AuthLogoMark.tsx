@@ -1,6 +1,5 @@
 ﻿import React from 'react';
-import { View, StyleSheet, Platform, type ViewStyle, type StyleProp } from 'react-native';
-import { Image } from 'expo-image';
+import { View, StyleSheet, Platform, Image, type ViewStyle, type StyleProp } from 'react-native';
 import { LoginTheme, Radius } from '@/constants/theme';
 
 const FRAME_SIZE = 112;
@@ -29,9 +28,9 @@ export function AuthLogoMark({ size = 'default', style }: AuthLogoMarkProps) {
       ]}
     >
       <Image
-        source={require('../../assets/images/logo.png')}
+        source={require('../../assets/images/applogo.png')}
         style={{ width: logo, height: logo }}
-        contentFit="contain"
+        resizeMode="contain"
       />
     </View>
   );
