@@ -28,6 +28,7 @@ interface AddExpenseViewProps {
   token?: string | null;
   onClose: () => void;
   onSaved?: (expense: ApiExpense, budgetStatus?: any) => void;
+  onDelete?: () => void;
   isPremium?: boolean;
   initialExpense?: ApiExpense | null;
 }
@@ -55,6 +56,7 @@ export function AddExpenseView({
   token,
   onClose,
   onSaved,
+  onDelete,
   isPremium = false,
   initialExpense = null,
 }: AddExpenseViewProps) {
@@ -174,40 +176,42 @@ export function AddExpenseView({
       compact
     >
       <View style={styles.formContainer}>
-        {/* Category Card */}
-        <View style={styles.sectionCard}>
-          <AppText variant="caption" weight="600" color="#8A8178" style={styles.sectionHeader}>
-            Category <AppText variant="caption" weight="600" color="#C07A72">*</AppText>
-          </AppText>
-          <View style={styles.categoryGrid}>
-            {CATEGORY_ITEMS.map((item) => {
-              const isSelected = category === item.value;
-              return (
-                <TouchableOpacity
-                  key={item.value}
-                  style={[styles.chipCard, isSelected && styles.chipCardActive]}
-                  onPress={() => setCategory(item.value)}
-                  activeOpacity={0.7}
-                  disabled={resolvedReadOnly}
-                >
-                  <MaterialCommunityIcons
-                    name={item.icon}
-                    size={18}
-                    color={isSelected ? '#2D9D6E' : '#8A8178'}
-                  />
-                  <AppText
-                    variant="caption"
-                    weight={isSelected ? '700' : '500'}
-                    color={isSelected ? '#2D9D6E' : '#6B6257'}
-                    style={styles.chipText}
+        {/* Category Card (only when adding a new expense) */}
+        {!isEdit ? (
+          <View style={styles.sectionCard}>
+            <AppText variant="caption" weight="600" color="#8A8178" style={styles.sectionHeader}>
+              Category <AppText variant="caption" weight="600" color="#C07A72">*</AppText>
+            </AppText>
+            <View style={styles.categoryGrid}>
+              {CATEGORY_ITEMS.map((item) => {
+                const isSelected = category === item.value;
+                return (
+                  <TouchableOpacity
+                    key={item.value}
+                    style={[styles.chipCard, isSelected && styles.chipCardActive]}
+                    onPress={() => setCategory(item.value)}
+                    activeOpacity={0.7}
+                    disabled={resolvedReadOnly}
                   >
-                    {item.label}
-                  </AppText>
-                </TouchableOpacity>
-              );
-            })}
+                    <MaterialCommunityIcons
+                      name={item.icon}
+                      size={18}
+                      color={isSelected ? '#2D9D6E' : '#8A8178'}
+                    />
+                    <AppText
+                      variant="caption"
+                      weight={isSelected ? '700' : '500'}
+                      color={isSelected ? '#2D9D6E' : '#6B6257'}
+                      style={styles.chipText}
+                    >
+                      {item.label}
+                    </AppText>
+                  </TouchableOpacity>
+                );
+              })}
+            </View>
           </View>
-        </View>
+        ) : null}
 
         {/* Amount Card */}
         <View style={styles.sectionCard}>
@@ -265,6 +269,19 @@ export function AddExpenseView({
             multiline
           />
         </View>
+
+        {isEdit && onDelete && !resolvedReadOnly ? (
+          <TouchableOpacity
+            style={styles.deleteExpenseRow}
+            onPress={onDelete}
+            activeOpacity={0.75}
+          >
+            <Ionicons name="trash-outline" size={16} color="#B4534B" />
+            <AppText variant="bodySmall" weight="700" color="#B4534B">
+              Delete Expense
+            </AppText>
+          </TouchableOpacity>
+        ) : null}
       </View>
     </FormSheetShell>
   );
@@ -303,6 +320,16 @@ const styles = StyleSheet.create({
   },
   chipText: {
     fontSize: 12,
+  },
+  deleteExpenseRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 6,
+    paddingVertical: 12,
+    marginTop: 4,
+    borderTopWidth: StyleSheet.hairlineWidth,
+    borderTopColor: 'rgba(43, 42, 40, 0.10)',
   },
   amountField: {
     flexDirection: 'row',

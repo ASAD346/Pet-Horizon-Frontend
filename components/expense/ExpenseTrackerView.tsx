@@ -124,6 +124,7 @@ export function ExpenseTrackerView({
   const [isNewBudget, setIsNewBudget] = useState(false);
   const [addExpenseVisible, setAddExpenseVisible] = useState(false);
   const [editingExpense, setEditingExpense] = useState<ApiExpense | null>(null);
+  const [editingTransaction, setEditingTransaction] = useState<ExpenseTransaction | null>(null);
   const [deleteTarget, setDeleteTarget] = useState<ExpenseTransaction | null>(null);
   const [deleting, setDeleting] = useState(false);
 
@@ -137,6 +138,7 @@ export function ExpenseTrackerView({
       note: item.title,
       expenseDate: item.expenseDate ?? '',
     } as ApiExpense);
+    setEditingTransaction(item);
     setEditingExpense(raw);
     setAddExpenseVisible(true);
   }, [pet?._id]);
@@ -223,11 +225,11 @@ export function ExpenseTrackerView({
               selectedMonthLabel={selectedMonthLabel}
               onMonthPress={() => setMonthPickerVisible(true)}
               onAddExpensePress={() => {
+                setEditingTransaction(null);
                 setEditingExpense(null);
                 setAddExpenseVisible(true);
               }}
               onEditExpense={canEditExpenses ? handleEditExpense : undefined}
-              onDeleteExpense={canEditExpenses ? setDeleteTarget : undefined}
               refreshControl={
                 <RefreshControl refreshing={refreshing} onRefresh={handleRefresh} tintColor={HomeTheme.cardGreen} />
               }
@@ -283,10 +285,23 @@ export function ExpenseTrackerView({
           onClose={() => {
             setAddExpenseVisible(false);
             setEditingExpense(null);
+            setEditingTransaction(null);
           }}
+          onDelete={
+            editingTransaction
+              ? () => {
+                  const target = editingTransaction;
+                  setAddExpenseVisible(false);
+                  setEditingExpense(null);
+                  setEditingTransaction(null);
+                  setDeleteTarget(target);
+                }
+              : undefined
+          }
           onSaved={() => {
             setAddExpenseVisible(false);
             setEditingExpense(null);
+            setEditingTransaction(null);
             void reloadExpenses();
             void reloadBudget();
           }}

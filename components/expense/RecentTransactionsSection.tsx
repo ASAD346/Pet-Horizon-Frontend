@@ -188,17 +188,6 @@ export function RecentTransactionsSection({
                       -{formatCurrency(item.amountVal)}
                     </AppText>
                   </TouchableOpacity>
-
-                  {onDeleteExpense ? (
-                    <TouchableOpacity
-                      onPress={() => onDeleteExpense(item)}
-                      hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
-                      style={styles.deleteBtn}
-                      accessibilityLabel="Delete expense"
-                    >
-                      <Ionicons name="trash-outline" size={16} color="#EF4444" />
-                    </TouchableOpacity>
-                  ) : null}
                 </View>
               </AnimatedStackItem>
             ))}
