@@ -683,7 +683,6 @@ export function TodaysScheduleSection({
 
   const MAX_HOME_ITEMS = 3;
   const visibleItems = pendingItems.slice(0, MAX_HOME_ITEMS);
-  const overflowCount = pendingItems.length - MAX_HOME_ITEMS;
 
   const COMPLETED_PREVIEW = 3;
   const visibleCompletedItems = completedItems.slice(0, COMPLETED_PREVIEW);
@@ -749,28 +748,9 @@ export function TodaysScheduleSection({
               />
             </AnimatedStackItem>
           ))}
-          {overflowCount > 0 && onViewAll ? (
-            <TouchableOpacity
-              onPress={onViewAll}
-              style={styles.moreBtn}
-              activeOpacity={0.75}
-            >
-              <AppText variant="caption" weight="700" color={HomeTheme.cardGreen}>
-                {`See More (+${overflowCount})`}
-              </AppText>
-            </TouchableOpacity>
-          ) : null}
-
           {completedItems.length > 0 ? (
             <View style={styles.completedSection}>
-              <View style={styles.completedHeader}>
-                <AppText style={styles.completedTitle} weight="700" color="#3B352F">
-                  Completed today
-                </AppText>
-                <AppText style={styles.completedCount} weight="500" color="#8A8178">
-                  {completedItems.length}
-                </AppText>
-              </View>
+              <SectionHeader title="Completed today" />
 
               {visibleCompletedItems.map((row, index) => (
                 <AnimatedStackItem
@@ -968,27 +948,8 @@ const styles = StyleSheet.create({
   pressedBtn: {
     opacity: 0.65,
   },
-  moreBtn: {
-    alignItems: 'center',
-    paddingVertical: 6,
-    marginTop: 0,
-  },
   completedSection: {
     marginTop: Spacing.md,
-  },
-  completedHeader: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    paddingVertical: 4,
-    paddingHorizontal: 2,
-    marginBottom: 0,
-  },
-  completedTitle: {
-    fontSize: 14,
-  },
-  completedCount: {
-    fontSize: 12,
   },
   showAllBtn: {
     paddingVertical: 6,
