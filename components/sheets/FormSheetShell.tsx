@@ -125,10 +125,17 @@ export function FormSheetShell({
                       </AppText>
                     ) : null}
                   </View>
-                  <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+                  <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
                     {onDelete && !isReadOnly ? (
                       <Pressable
-                        style={[formSheetStyles.closeButton, { backgroundColor: 'rgba(180, 83, 75, 0.10)' }]}
+                        style={{
+                          width: 32,
+                          height: 32,
+                          borderRadius: 10,
+                          backgroundColor: 'rgba(180, 83, 75, 0.10)',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                        }}
                         onPress={onDelete}
                         hitSlop={10}
                         accessibilityLabel="Delete item"

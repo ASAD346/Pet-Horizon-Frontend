@@ -887,10 +887,17 @@ export function ScheduleDetailSheet({
               </View>
             </View>
 
-            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
               {onDelete && (item?._id || item?.id) ? (
                 <TouchableOpacity
-                  style={[styles.closeBtn, { backgroundColor: 'rgba(180, 83, 75, 0.10)' }]}
+                  style={{
+                    width: 32,
+                    height: 32,
+                    borderRadius: 10,
+                    backgroundColor: 'rgba(180, 83, 75, 0.10)',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                  }}
                   onPress={() => {
                     onClose();
                     void onDelete(String(item._id || item.id), row.kind);
