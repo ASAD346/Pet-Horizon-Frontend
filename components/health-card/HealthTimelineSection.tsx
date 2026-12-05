@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, StyleSheet, TouchableOpacity, ScrollView, type RefreshControlProps } from 'react-native';
+import { Modal, Pressable, View, StyleSheet, TouchableOpacity, ScrollView, type RefreshControlProps } from 'react-native';
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { AppText } from '@/components/ui/AppText';
 import { MascotView } from '@/components/ui/MascotView';
@@ -8,14 +8,15 @@ import type { HealthTimelineEvent } from '@/services/pets/healthCardApi';
 
 export type HealthCategory = 'all' | 'vaccination' | 'medicine' | 'grooming';
 
+const MONTH_NAMES = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'] as const;
+
 interface HealthTimelineSectionProps {
   timeline: HealthTimelineEvent[];
   selectedCategory: HealthCategory;
   onSelectCategory: (category: HealthCategory) => void;
   categoryCounts?: Record<string, number>;
   selectedMonth?: Date;
-  onPrevMonth?: () => void;
-  onNextMonth?: () => void;
+  onSelectMonth?: (date: Date) => void;
   petName?: string;
   scrollable?: boolean;
   contentBottomPadding?: number;
@@ -81,19 +82,26 @@ export function HealthTimelineSection({
   onSelectCategory,
   categoryCounts,
   selectedMonth,
-  onPrevMonth,
-  onNextMonth,
+  onSelectMonth,
   petName = 'your pet',
   scrollable = false,
   contentBottomPadding = Spacing.lg,
   refreshControl,
 }: HealthTimelineSectionProps) {
   const [expandedIds, setExpandedIds] = React.useState<Record<string, boolean>>({});
+  const [monthPickerVisible, setMonthPickerVisible] = React.useState(false);
+  const activeMonthDate = selectedMonth ?? new Date();
+  const [pickerYear, setPickerYear] = React.useState(() => activeMonthDate.getFullYear());
+
+  React.useEffect(() => {
+    if (monthPickerVisible) {
+      setPickerYear(activeMonthDate.getFullYear());
+    }
+  }, [monthPickerVisible, activeMonthDate]);
 
   const monthLabel = React.useMemo(() => {
-    const d = selectedMonth ?? new Date();
-    return d.toLocaleDateString(undefined, { month: 'short', year: 'numeric' });
-  }, [selectedMonth]);
+    return activeMonthDate.toLocaleDateString(undefined, { month: 'long', year: 'numeric' });
+  }, [activeMonthDate]);
 
   const filteredEvents = React.useMemo(() => {
     if (selectedCategory === 'all') return timeline;
@@ -155,7 +163,7 @@ export function HealthTimelineSection({
               >
                 <View style={styles.cardHeader}>
                   <View style={styles.titleArea}>
-                    <AppText variant="bodySmall" weight="700" color="#2B2A28" numberOfLines={isExpanded ? 3 : 1}>
+                    <AppText variant="body" weight="700" color="#2B2A28" numberOfLines={isExpanded ? 3 : 1} style={styles.recordTitle}>
                       {item.title}
                     </AppText>
                     <AppText variant="caption" color="#8A8178" style={styles.dateLabel}>
@@ -225,33 +233,23 @@ export function HealthTimelineSection({
 
   return (
     <View style={useScrollable ? styles.containerScrollable : styles.container}>
-      {/* Section Header with Inline Month Switcher */}
+      {/* Section Header with Tappable Month Dropdown */}
       <View style={styles.headerRow}>
-        <AppText variant="h3" weight="700" color="#2B2A28">
+        <AppText variant="h3" weight="700" color="#2B2A28" style={styles.sectionTitleText}>
           Clinical Care & History
         </AppText>
         {selectedMonth ? (
-          <View style={styles.inlineMonthSwitcher}>
-            <TouchableOpacity
-              style={styles.monthNavBtn}
-              activeOpacity={0.7}
-              onPress={onPrevMonth}
-              accessibilityLabel="Previous month"
-            >
-              <Ionicons name="chevron-back" size={14} color="#2B2A28" />
-            </TouchableOpacity>
-            <AppText variant="caption" weight="700" color="#2D9D6E" style={styles.inlineMonthText}>
+          <TouchableOpacity
+            style={styles.monthDropdownBtn}
+            activeOpacity={0.7}
+            onPress={() => setMonthPickerVisible(true)}
+            accessibilityLabel="Select month and year"
+          >
+            <AppText variant="bodySmall" weight="700" color="#2D9D6E" style={styles.monthDropdownText}>
               {monthLabel}
             </AppText>
-            <TouchableOpacity
-              style={styles.monthNavBtn}
-              activeOpacity={0.7}
-              onPress={onNextMonth}
-              accessibilityLabel="Next month"
-            >
-              <Ionicons name="chevron-forward" size={14} color="#2B2A28" />
-            </TouchableOpacity>
-          </View>
+            <Ionicons name="chevron-down" size={14} color="#2D9D6E" />
+          </TouchableOpacity>
         ) : (
           <AppText variant="caption" weight="600" color="#8A8178">
             {filteredEvents.length} {filteredEvents.length === 1 ? 'record' : 'records'}
@@ -308,6 +306,65 @@ export function HealthTimelineSection({
       ) : (
         timelineBody
       )}
+
+      {/* Month & Year Picker Modal */}
+      <Modal
+        visible={monthPickerVisible}
+        transparent
+        animationType="fade"
+        onRequestClose={() => setMonthPickerVisible(false)}
+      >
+        <View style={styles.modalOverlay}>
+          <Pressable style={StyleSheet.absoluteFillObject} onPress={() => setMonthPickerVisible(false)} />
+          <View style={styles.pickerCard}>
+            <View style={styles.pickerYearRow}>
+              <TouchableOpacity
+                style={styles.yearArrowBtn}
+                onPress={() => setPickerYear((y) => y - 1)}
+                activeOpacity={0.7}
+              >
+                <Ionicons name="chevron-back" size={18} color="#2B2A28" />
+              </TouchableOpacity>
+              <AppText variant="h3" weight="800" color="#2B2A28">
+                {pickerYear}
+              </AppText>
+              <TouchableOpacity
+                style={styles.yearArrowBtn}
+                onPress={() => setPickerYear((y) => y + 1)}
+                activeOpacity={0.7}
+              >
+                <Ionicons name="chevron-forward" size={18} color="#2B2A28" />
+              </TouchableOpacity>
+            </View>
+
+            <View style={styles.monthGrid}>
+              {MONTH_NAMES.map((name, idx) => {
+                const isSelectedMonth =
+                  pickerYear === activeMonthDate.getFullYear() && idx === activeMonthDate.getMonth();
+                return (
+                  <TouchableOpacity
+                    key={name}
+                    style={[styles.monthGridCell, isSelectedMonth && styles.monthGridCellActive]}
+                    activeOpacity={0.75}
+                    onPress={() => {
+                      onSelectMonth?.(new Date(pickerYear, idx, 1));
+                      setMonthPickerVisible(false);
+                    }}
+                  >
+                    <AppText
+                      variant="bodySmall"
+                      weight={isSelectedMonth ? '800' : '600'}
+                      color={isSelectedMonth ? '#FFFFFF' : '#2B2A28'}
+                    >
+                      {name}
+                    </AppText>
+                  </TouchableOpacity>
+                );
+              })}
+            </View>
+          </View>
+        </View>
+      </Modal>
     </View>
   );
 }
@@ -331,25 +388,18 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginBottom: Spacing.sm,
   },
-  inlineMonthSwitcher: {
+  sectionTitleText: {
+    fontSize: 17,
+  },
+  monthDropdownBtn: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 4,
-    backgroundColor: '#FFFFFF',
-    paddingHorizontal: 6,
-    paddingVertical: 3,
-    borderRadius: 999,
-  },
-  inlineMonthText: {
-    fontSize: 12,
+    paddingVertical: 4,
     paddingHorizontal: 2,
   },
-  monthNavBtn: {
-    width: 24,
-    height: 24,
-    borderRadius: 12,
-    alignItems: 'center',
-    justifyContent: 'center',
+  monthDropdownText: {
+    fontSize: 13.5,
   },
   countBadge: {
     backgroundColor: 'transparent',
@@ -385,17 +435,17 @@ const styles = StyleSheet.create({
   },
   timelineItem: {
     flexDirection: 'row',
-    marginBottom: Spacing.sm,
+    marginBottom: Spacing.md,
   },
   leftColumn: {
     alignItems: 'center',
-    width: 32,
-    marginRight: Spacing.sm,
+    width: 34,
+    marginRight: Spacing.sm + 2,
   },
   iconCircle: {
-    width: 28,
-    height: 28,
-    borderRadius: 14,
+    width: 32,
+    height: 32,
+    borderRadius: 16,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -410,7 +460,7 @@ const styles = StyleSheet.create({
     backgroundColor: 'transparent',
     paddingHorizontal: 0,
     paddingVertical: 2,
-    paddingBottom: 12,
+    paddingBottom: 14,
     borderBottomWidth: StyleSheet.hairlineWidth,
     borderBottomColor: '#E1D7C7',
   },
@@ -424,9 +474,12 @@ const styles = StyleSheet.create({
     flex: 1,
     marginRight: Spacing.xs,
   },
+  recordTitle: {
+    fontSize: 14.5,
+  },
   dateLabel: {
-    fontSize: 11,
-    marginTop: 1,
+    fontSize: 12,
+    marginTop: 2,
   },
   rightMeta: {
     flexDirection: 'row',
@@ -452,11 +505,11 @@ const styles = StyleSheet.create({
   },
   notesText: {
     marginTop: 4,
-    fontSize: 12,
-    lineHeight: 16,
+    fontSize: 13,
+    lineHeight: 18,
   },
   adminText: {
-    fontSize: 10,
+    fontSize: 11,
     marginTop: 4,
   },
   emptyCard: {
@@ -466,13 +519,58 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   emptyTitle: {
-    fontSize: 14,
+    fontSize: 15,
     marginBottom: 4,
   },
   emptySubtitle: {
-    fontSize: 12,
+    fontSize: 13,
     textAlign: 'center',
-    lineHeight: 18,
+    lineHeight: 19,
     paddingHorizontal: Spacing.md,
+  },
+  modalOverlay: {
+    flex: 1,
+    backgroundColor: 'rgba(20, 35, 28, 0.4)',
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingHorizontal: Spacing.lg,
+  },
+  pickerCard: {
+    width: '100%',
+    maxWidth: 320,
+    backgroundColor: '#FFFFFF',
+    borderRadius: 18,
+    padding: Spacing.md,
+  },
+  pickerYearRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginBottom: Spacing.md,
+  },
+  yearArrowBtn: {
+    width: 34,
+    height: 34,
+    borderRadius: 17,
+    backgroundColor: '#F3F5F2',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  monthGrid: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'space-between',
+    rowGap: 8,
+  },
+  monthGridCell: {
+    width: '31.5%',
+    paddingVertical: 10,
+    borderRadius: 10,
+    backgroundColor: '#F3F5F2',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  monthGridCellActive: {
+    backgroundColor: '#2D9D6E',
   },
 });

@@ -79,13 +79,7 @@ export default function PetHealthCardScreen() {
     return counts;
   }, [monthlyTimeline]);
 
-  const handlePrevMonth = useCallback(() => {
-    setSelectedMonth((prev) => new Date(prev.getFullYear(), prev.getMonth() - 1, 1));
-  }, []);
-
-  const handleNextMonth = useCallback(() => {
-    setSelectedMonth((prev) => new Date(prev.getFullYear(), prev.getMonth() + 1, 1));
-  }, []);
+  // Monthly selection handled via Month/Year dropdown in HealthTimelineSection
 
   // Robust fallback: if server query hasn't finished or is loading, use activePet immediately so screen is NEVER blank
   const effectivePet: HealthCardPet | null = useMemo(() => {
@@ -220,8 +214,7 @@ export default function PetHealthCardScreen() {
             onSelectCategory={setSelectedCategory}
             categoryCounts={stableCategoryCounts}
             selectedMonth={selectedMonth}
-            onPrevMonth={handlePrevMonth}
-            onNextMonth={handleNextMonth}
+            onSelectMonth={setSelectedMonth}
             petName={effectivePet.name}
             scrollable
             contentBottomPadding={Math.max(insets.bottom, Spacing.lg) + 12}
