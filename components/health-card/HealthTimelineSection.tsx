@@ -1,6 +1,6 @@
 import React from 'react';
-import { View, StyleSheet, TouchableOpacity, ScrollView, Platform } from 'react-native';
-import { MaterialCommunityIcons } from '@expo/vector-icons';
+import { View, StyleSheet, TouchableOpacity, ScrollView, type RefreshControlProps } from 'react-native';
+import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { AppText } from '@/components/ui/AppText';
 import { MascotView } from '@/components/ui/MascotView';
 import { Radius, Spacing } from '@/constants/theme';
@@ -14,6 +14,9 @@ interface HealthTimelineSectionProps {
   onSelectCategory: (category: HealthCategory) => void;
   categoryCounts?: Record<string, number>;
   petName?: string;
+  scrollable?: boolean;
+  contentBottomPadding?: number;
+  refreshControl?: React.ReactElement<RefreshControlProps>;
 }
 
 const CATEGORY_CHIPS: { id: HealthCategory; label: string; icon: string }[] = [
@@ -28,29 +31,29 @@ function getCategoryConfig(category: string) {
     case 'vaccination':
       return {
         icon: 'needle',
-        color: '#673AB7',
-        bg: '#EDE7F6',
+        color: '#2D9D6E',
+        bg: '#D9F2E6',
         label: 'Vaccine',
       };
     case 'medicine':
       return {
         icon: 'pill',
-        color: '#0D47A1',
-        bg: '#E3F2FD',
+        color: '#2D9D6E',
+        bg: '#D9F2E6',
         label: 'Medicine',
       };
     case 'grooming':
       return {
         icon: 'content-cut',
-        color: '#8E24AA',
-        bg: '#F3E5F5',
+        color: '#2D9D6E',
+        bg: '#D9F2E6',
         label: 'Grooming',
       };
     default:
       return {
         icon: 'medical-bag',
-        color: '#475569',
-        bg: '#F1F5F9',
+        color: '#2D9D6E',
+        bg: '#D9F2E6',
         label: 'Care Log',
       };
   }
@@ -75,20 +78,148 @@ export function HealthTimelineSection({
   onSelectCategory,
   categoryCounts,
   petName = 'your pet',
+  scrollable = false,
+  contentBottomPadding = Spacing.lg,
+  refreshControl,
 }: HealthTimelineSectionProps) {
+  const [expandedIds, setExpandedIds] = React.useState<Record<string, boolean>>({});
+
   const filteredEvents = React.useMemo(() => {
     if (selectedCategory === 'all') return timeline;
     return timeline.filter((e) => e.category === selectedCategory);
   }, [timeline, selectedCategory]);
 
+  const toggleExpand = (id: string) => {
+    setExpandedIds((prev) => ({ ...prev, [id]: !prev[id] }));
+  };
+
+  const useScrollable = scrollable && filteredEvents.length > 0;
+
+  const timelineBody =
+    filteredEvents.length === 0 ? (
+      <View style={styles.emptyCard}>
+        <MascotView mascot="journal" size={96} />
+        <AppText variant="bodySmall" weight="700" color="#2B2A28" style={styles.emptyTitle}>
+          No Clinical Records Found
+        </AppText>
+        <AppText variant="caption" color="#8A8178" style={styles.emptySubtitle}>
+          {selectedCategory === 'all'
+            ? `Vaccination logs, active prescriptions, and grooming records for ${petName} will appear here.`
+            : `No ${selectedCategory} records found for ${petName} yet.`}
+        </AppText>
+      </View>
+    ) : (
+      <View style={styles.timelineList}>
+        {filteredEvents.map((item, index) => {
+          const itemKey = String(item.id || index);
+          const cfg = getCategoryConfig(item.category);
+          const sStyle = getStatusStyle(item.status);
+          const isExpanded = Boolean(expandedIds[itemKey]);
+          const hasNotes = Boolean(item.notes || item.description || item.dose || item.administeredBy);
+          const dateObj = new Date(item.date);
+          const dateStr = !isNaN(dateObj.getTime())
+            ? dateObj.toLocaleDateString(undefined, {
+                month: 'short',
+                day: 'numeric',
+                year: 'numeric',
+              })
+            : 'Recent';
+
+          return (
+            <View key={itemKey} style={styles.timelineItem}>
+              {/* Left Connector Line & Icon Node */}
+              <View style={styles.leftColumn}>
+                <View style={[styles.iconCircle, { backgroundColor: cfg.bg }]}>
+                  <MaterialCommunityIcons name={cfg.icon as any} size={15} color={cfg.color} />
+                </View>
+                {index < filteredEvents.length - 1 && <View style={styles.verticalLine} />}
+              </View>
+
+              {/* Right Event Card */}
+              <TouchableOpacity
+                activeOpacity={hasNotes ? 0.75 : 1}
+                onPress={() => hasNotes && toggleExpand(itemKey)}
+                disabled={!hasNotes}
+                style={styles.cardContent}
+              >
+                <View style={styles.cardHeader}>
+                  <View style={styles.titleArea}>
+                    <AppText variant="bodySmall" weight="700" color="#2B2A28" numberOfLines={isExpanded ? 3 : 1}>
+                      {item.title}
+                    </AppText>
+                    <AppText variant="caption" color="#8A8178" style={styles.dateLabel}>
+                      {dateStr} • {cfg.label}
+                    </AppText>
+                  </View>
+
+                  <View style={styles.rightMeta}>
+                    <View style={[styles.statusBadge, { backgroundColor: sStyle.bg }]}>
+                      <AppText variant="caption" weight="700" color={sStyle.text} style={styles.statusText}>
+                        {sStyle.label}
+                      </AppText>
+                    </View>
+                    {hasNotes ? (
+                      <Ionicons
+                        name={isExpanded ? 'chevron-up' : 'chevron-down'}
+                        size={14}
+                        color="#8A8178"
+                      />
+                    ) : null}
+                  </View>
+                </View>
+
+                {/* Dose / Administration info */}
+                {item.dose ? (
+                  <View style={styles.detailRow}>
+                    <MaterialCommunityIcons name="information-outline" size={12} color="#2D9D6E" />
+                    <AppText variant="caption" weight="700" color="#2D9D6E" style={styles.detailText}>
+                      Dose: {item.dose}
+                    </AppText>
+                  </View>
+                ) : null}
+
+                {/* Notes / Description */}
+                {item.notes ? (
+                  <AppText
+                    variant="caption"
+                    color="#5F5B54"
+                    style={styles.notesText}
+                    numberOfLines={isExpanded ? undefined : 2}
+                  >
+                    {item.notes}
+                  </AppText>
+                ) : item.description ? (
+                  <AppText
+                    variant="caption"
+                    color="#5F5B54"
+                    style={styles.notesText}
+                    numberOfLines={isExpanded ? undefined : 2}
+                  >
+                    {item.description}
+                  </AppText>
+                ) : null}
+
+                {/* Administered by */}
+                {item.administeredBy && isExpanded ? (
+                  <AppText variant="caption" color="#8A8178" style={styles.adminText}>
+                    Recorded by: {item.administeredBy}
+                  </AppText>
+                ) : null}
+              </TouchableOpacity>
+            </View>
+          );
+        })}
+      </View>
+    );
+
   return (
-    <View style={styles.container}>
+    <View style={useScrollable ? styles.containerScrollable : styles.container}>
       {/* Section Header */}
       <View style={styles.headerRow}>
         <AppText variant="h3" weight="700" color="#2B2A28">
           Clinical Care & History
         </AppText>
-        <AppText variant="caption" weight="500" color="#8A8178">
+        <AppText variant="caption" weight="600" color="#8A8178">
           {filteredEvents.length} {filteredEvents.length === 1 ? 'record' : 'records'}
         </AppText>
       </View>
@@ -97,11 +228,12 @@ export function HealthTimelineSection({
       <ScrollView
         horizontal
         showsHorizontalScrollIndicator={false}
+        style={styles.chipsBar}
         contentContainerStyle={styles.chipsScroll}
       >
         {CATEGORY_CHIPS.map((chip) => {
           const isSelected = selectedCategory === chip.id;
-          const count = categoryCounts ? categoryCounts[chip.id] : undefined;
+          const count = categoryCounts ? categoryCounts[chip.id] ?? 0 : undefined;
 
           return (
             <TouchableOpacity
@@ -118,103 +250,28 @@ export function HealthTimelineSection({
               <AppText
                 variant="caption"
                 weight={isSelected ? '700' : '500'}
-                color={isSelected ? '#2D9D6E' : '#8A8178'}
+                color={isSelected ? '#2D9D6E' : '#6B6257'}
                 style={styles.chipText}
               >
                 {chip.label}
-                {count !== undefined && count > 0 ? ` (${count})` : ''}
+                {count !== undefined ? ` (${count})` : ''}
               </AppText>
             </TouchableOpacity>
           );
         })}
       </ScrollView>
 
-      {/* Timeline Event Feed */}
-      {filteredEvents.length === 0 ? (
-        <View style={styles.emptyCard}>
-          <MascotView mascot="journal" size={112} />
-          <AppText variant="bodySmall" weight="700" color="#2B2A28" style={styles.emptyTitle}>
-            No Clinical Records Found
-          </AppText>
-          <AppText variant="caption" color="#8A8178" style={styles.emptySubtitle}>
-            Vaccination logs, active prescriptions, and veterinary consults for {petName} will appear here chronologically.
-          </AppText>
-        </View>
+      {useScrollable ? (
+        <ScrollView
+          style={styles.innerScroll}
+          contentContainerStyle={{ paddingBottom: contentBottomPadding }}
+          showsVerticalScrollIndicator={false}
+          refreshControl={refreshControl}
+        >
+          {timelineBody}
+        </ScrollView>
       ) : (
-        <View style={styles.timelineList}>
-          {filteredEvents.map((item, index) => {
-            const cfg = getCategoryConfig(item.category);
-            const sStyle = getStatusStyle(item.status);
-            const dateObj = new Date(item.date);
-            const dateStr = !isNaN(dateObj.getTime())
-              ? dateObj.toLocaleDateString(undefined, {
-                  month: 'short',
-                  day: 'numeric',
-                  year: 'numeric',
-                })
-              : 'Recent';
-
-            return (
-              <View key={item.id || index} style={styles.timelineItem}>
-                {/* Left Connector Line & Icon Node */}
-                <View style={styles.leftColumn}>
-                  <View style={[styles.iconCircle, { backgroundColor: cfg.bg }]}>
-                    <MaterialCommunityIcons name={cfg.icon as any} size={15} color={cfg.color} />
-                  </View>
-                  {index < filteredEvents.length - 1 && <View style={styles.verticalLine} />}
-                </View>
-
-                {/* Right Event Card */}
-                <View style={styles.cardContent}>
-                  <View style={styles.cardHeader}>
-                    <View style={styles.titleArea}>
-                      <AppText variant="bodySmall" weight="700" color="#2B2A28" numberOfLines={1}>
-                        {item.title}
-                      </AppText>
-                      <AppText variant="caption" color="#8A8178" style={styles.dateLabel}>
-                        {dateStr}
-                      </AppText>
-                    </View>
-
-                    <View style={styles.statusBadge}>
-                      <AppText variant="caption" weight="600" color={sStyle.text}>
-                        {sStyle.label.toLowerCase()}
-                      </AppText>
-                    </View>
-                  </View>
-
-                  {/* Dose / Administration info */}
-                  {item.dose && (
-                    <View style={styles.detailRow}>
-                      <MaterialCommunityIcons name="information-outline" size={12} color="#0D47A1" />
-                      <AppText variant="caption" weight="700" color="#0D47A1" style={styles.detailText}>
-                        Dose: {item.dose}
-                      </AppText>
-                    </View>
-                  )}
-
-                  {/* Notes / Description */}
-                  {item.notes ? (
-                    <AppText variant="caption" color="#6B6257" style={styles.notesText} numberOfLines={2}>
-                      {item.notes}
-                    </AppText>
-                  ) : item.description ? (
-                    <AppText variant="caption" color="#6B6257" style={styles.notesText} numberOfLines={2}>
-                      {item.description}
-                    </AppText>
-                  ) : null}
-
-                  {/* Administered by */}
-                  {item.administeredBy && (
-                    <AppText variant="caption" color="#A39A8E" style={styles.adminText}>
-                      Recorded by: {item.administeredBy}
-                    </AppText>
-                  )}
-                </View>
-              </View>
-            );
-          })}
-        </View>
+        timelineBody
       )}
     </View>
   );
@@ -224,32 +281,46 @@ const styles = StyleSheet.create({
   container: {
     paddingVertical: Spacing.xs,
   },
+  containerScrollable: {
+    flexGrow: 0,
+    flexShrink: 1,
+    minHeight: 0,
+  },
+  innerScroll: {
+    flexGrow: 0,
+    flexShrink: 1,
+  },
   headerRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginBottom: Spacing.sm,
+    marginBottom: Spacing.xs + 2,
   },
   countBadge: {
     backgroundColor: 'transparent',
     paddingHorizontal: 0,
     paddingVertical: 0,
   },
+  chipsBar: {
+    flexGrow: 0,
+    flexShrink: 0,
+    marginBottom: Spacing.sm,
+  },
   chipsScroll: {
-    gap: 4,
-    paddingBottom: Spacing.md,
+    gap: 6,
+    paddingBottom: 2,
   },
   chip: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingHorizontal: 12,
-    paddingVertical: 8,
-    borderRadius: 14,
-    backgroundColor: 'transparent',
-    gap: 6,
+    paddingHorizontal: 11,
+    paddingVertical: 7,
+    borderRadius: 999,
+    backgroundColor: '#FFFFFF',
+    gap: 5,
   },
   chipActive: {
-    backgroundColor: 'rgba(45, 157, 110, 0.10)',
+    backgroundColor: '#D9F2E6',
   },
   chipText: {
     fontSize: 12,
@@ -302,10 +373,18 @@ const styles = StyleSheet.create({
     fontSize: 11,
     marginTop: 1,
   },
+  rightMeta: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+  },
   statusBadge: {
-    paddingHorizontal: 0,
-    paddingVertical: 0,
-    backgroundColor: 'transparent',
+    paddingHorizontal: 7,
+    paddingVertical: 2,
+    borderRadius: 999,
+  },
+  statusText: {
+    fontSize: 10.5,
   },
   detailRow: {
     flexDirection: 'row',

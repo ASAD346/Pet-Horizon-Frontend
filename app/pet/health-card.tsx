@@ -41,12 +41,29 @@ export default function PetHealthCardScreen() {
 
   const effectivePetId = activePet?._id ?? user?.activePetId;
 
-  // Health Card Server Aggregation Query
+  // Always fetch 'all' once so filter tabs switch instantaneously and counts never reset to 0
   const { data: healthData, isRefetching, refetch } = usePetHealthCard(
     token,
     effectivePetId,
-    selectedCategory
+    'all'
   );
+
+  const fullTimeline = useMemo(() => healthData?.timeline ?? [], [healthData?.timeline]);
+
+  const stableCategoryCounts = useMemo(() => {
+    const counts: Record<string, number> = {
+      all: fullTimeline.length,
+      vaccination: 0,
+      medicine: 0,
+      grooming: 0,
+    };
+    for (const item of fullTimeline) {
+      if (item.category === 'vaccination') counts.vaccination += 1;
+      else if (item.category === 'medicine') counts.medicine += 1;
+      else if (item.category === 'grooming') counts.grooming += 1;
+    }
+    return counts;
+  }, [fullTimeline]);
 
   // Robust fallback: if server query hasn't finished or is loading, use activePet immediately so screen is NEVER blank
   const effectivePet: HealthCardPet | null = useMemo(() => {
@@ -164,18 +181,7 @@ export default function PetHealthCardScreen() {
           </TouchableOpacity>
         </View>
       ) : (
-        <ScrollView
-          style={styles.scroll}
-          contentContainerStyle={styles.scrollContent}
-          showsVerticalScrollIndicator={false}
-          refreshControl={
-            <RefreshControl
-              refreshing={isRefetching}
-              onRefresh={refetch}
-              tintColor={isPremium ? '#2D9D6E' : '#2D9D6E'}
-            />
-          }
-        >
+        <View style={[styles.scroll, styles.scrollContent]}>
           {/* 1. Health Passport Card */}
           <HealthPassportCard
             pet={effectivePet}
@@ -187,13 +193,22 @@ export default function PetHealthCardScreen() {
 
           {/* 2. Chronological Medical History Timeline */}
           <HealthTimelineSection
-            timeline={healthData?.timeline || []}
+            timeline={fullTimeline}
             selectedCategory={selectedCategory}
             onSelectCategory={setSelectedCategory}
-            categoryCounts={healthData?.categoryCounts}
+            categoryCounts={stableCategoryCounts}
             petName={effectivePet.name}
+            scrollable
+            contentBottomPadding={Math.max(insets.bottom, Spacing.lg) + 12}
+            refreshControl={
+              <RefreshControl
+                refreshing={isRefetching}
+                onRefresh={refetch}
+                tintColor="#2D9D6E"
+              />
+            }
           />
-        </ScrollView>
+        </View>
       )}
 
       {/* FULLSCREEN VET SUMMARY MODAL */}
@@ -202,7 +217,7 @@ export default function PetHealthCardScreen() {
           visible={showVetModalVisible}
           onClose={() => setShowVetModalVisible(false)}
           pet={effectivePet}
-          timeline={healthData?.timeline || []}
+          timeline={fullTimeline}
         />
       )}
 
@@ -270,8 +285,9 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   scrollContent: {
-    padding: Spacing.md,
-    paddingBottom: Spacing.xxl * 2,
+    paddingHorizontal: Spacing.md,
+    paddingTop: Spacing.xs,
+    paddingBottom: 0,
   },
   emptyContainer: {
     flex: 1,

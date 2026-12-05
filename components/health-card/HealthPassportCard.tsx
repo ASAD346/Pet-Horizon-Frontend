@@ -18,6 +18,7 @@ interface HealthPassportCardProps {
 
 export function HealthPassportCard({
   pet,
+  stats,
   onEditVitals,
 }: HealthPassportCardProps) {
   const imageUrl = pet.image ? resolveMediaUrl(pet.image) : null;
@@ -26,7 +27,7 @@ export function HealthPassportCard({
   const displayAge = useMemo(() => {
     if (pet.birthday) {
       const formatted = formatPetAge(pet.birthday);
-      if (formatted && formatted !== 'â€”' && formatted !== 'Not set') {
+      if (formatted && formatted !== '—' && formatted !== 'Not set') {
         return formatted;
       }
     }
@@ -36,6 +37,16 @@ export function HealthPassportCard({
     }
     return 'Not set';
   }, [pet.birthday, pet.age]);
+
+  const vaccineLabel = stats?.vaccineStatus?.label || 'No Vaccine Record';
+  const vaccineOk = stats?.vaccineStatus?.status === 'up_to_date';
+  const activeMedsCount = stats?.activeMedsCount ?? 0;
+  const lastGroomedLabel = useMemo(() => {
+    if (!stats?.lastGroomedDate) return 'No Grooming';
+    const d = new Date(stats.lastGroomedDate);
+    if (Number.isNaN(d.getTime())) return 'Groomed';
+    return `Groomed ${d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}`;
+  }, [stats?.lastGroomedDate]);
 
   // Formatted weight
   const displayWeight = formatPetWeight(pet.weight, pet.weightUnit);
@@ -72,8 +83,8 @@ export function HealthPassportCard({
           <AppText variant="h3" weight="800" color="#2B2A28" numberOfLines={1}>
             {pet.name}
           </AppText>
-          <AppText variant="caption" weight="600" color="#8A8178" style={styles.breedText}>
-            {pet.breed ? `${pet.breed} â€¢ ${displaySpecies}` : displaySpecies}
+          <AppText variant="caption" weight="600" color="#6B7280" style={styles.breedText}>
+            {pet.breed ? `${pet.breed} • ${displaySpecies}` : displaySpecies}
           </AppText>
         </View>
 
@@ -85,9 +96,62 @@ export function HealthPassportCard({
             activeOpacity={0.8}
             accessibilityLabel="Edit clinical details"
           >
-            <Ionicons name="create-outline" size={18} color="#2B2A28" />
+            <Ionicons name="create-outline" size={14} color="#2D9D6E" />
+            <AppText variant="caption" weight="700" color="#2D9D6E">
+              Edit
+            </AppText>
           </TouchableOpacity>
         )}
+      </View>
+
+      {/* 3 Quick Clinical Status Pills */}
+      <View style={styles.statusPillsRow}>
+        <View style={[styles.statusPill, vaccineOk ? styles.statusPillMint : styles.statusPillNeutral]}>
+          <MaterialCommunityIcons
+            name="needle"
+            size={12}
+            color={vaccineOk ? '#2D9D6E' : '#64748B'}
+          />
+          <AppText
+            variant="caption"
+            weight="700"
+            color={vaccineOk ? '#2D9D6E' : '#475569'}
+            style={styles.statusPillText}
+            numberOfLines={1}
+          >
+            {vaccineLabel}
+          </AppText>
+        </View>
+
+        <View style={[styles.statusPill, activeMedsCount > 0 ? styles.statusPillMint : styles.statusPillNeutral]}>
+          <MaterialCommunityIcons
+            name="pill"
+            size={12}
+            color={activeMedsCount > 0 ? '#2D9D6E' : '#64748B'}
+          />
+          <AppText
+            variant="caption"
+            weight="700"
+            color={activeMedsCount > 0 ? '#2D9D6E' : '#475569'}
+            style={styles.statusPillText}
+            numberOfLines={1}
+          >
+            {activeMedsCount} {activeMedsCount === 1 ? 'Active Med' : 'Active Meds'}
+          </AppText>
+        </View>
+
+        <View style={[styles.statusPill, styles.statusPillNeutral]}>
+          <MaterialCommunityIcons name="content-cut" size={12} color="#64748B" />
+          <AppText
+            variant="caption"
+            weight="700"
+            color="#475569"
+            style={styles.statusPillText}
+            numberOfLines={1}
+          >
+            {lastGroomedLabel}
+          </AppText>
+        </View>
       </View>
 
       {/* 4-Metric Vitals Grid */}
@@ -216,28 +280,31 @@ export function HealthPassportCard({
 
 const styles = StyleSheet.create({
   cardContainer: {
-    backgroundColor: 'transparent',
-    paddingHorizontal: 2,
-    marginBottom: Spacing.lg,
+    backgroundColor: '#FFFFFF',
+    borderRadius: 18,
+    padding: 14,
+    borderWidth: 1,
+    borderColor: '#DCE5DE',
+    marginBottom: Spacing.md,
   },
   patientHeader: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginBottom: Spacing.md,
+    marginBottom: 10,
   },
   avatarWrapper: {
-    marginRight: Spacing.md,
+    marginRight: Spacing.sm + 2,
   },
   avatar: {
-    width: 56,
-    height: 56,
-    borderRadius: 28,
+    width: 48,
+    height: 48,
+    borderRadius: 24,
     backgroundColor: '#E7E0D4',
   },
   avatarFallback: {
-    width: 56,
-    height: 56,
-    borderRadius: 28,
+    width: 48,
+    height: 48,
+    borderRadius: 24,
     backgroundColor: '#D9F2E6',
     alignItems: 'center',
     justifyContent: 'center',
@@ -246,25 +313,48 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   breedText: {
-    marginTop: 2,
+    marginTop: 1,
   },
   editButton: {
-    width: 34,
-    height: 34,
+    flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: 'transparent',
+    gap: 4,
+    paddingHorizontal: 10,
+    paddingVertical: 6,
+    borderRadius: 999,
+    backgroundColor: '#D9F2E6',
+  },
+  statusPillsRow: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 6,
+    marginBottom: 10,
+  },
+  statusPill: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+    paddingHorizontal: 8,
+    paddingVertical: 4,
+    borderRadius: 999,
+  },
+  statusPillMint: {
+    backgroundColor: '#D9F2E6',
+  },
+  statusPillNeutral: {
+    backgroundColor: '#F3F5F2',
+  },
+  statusPillText: {
+    fontSize: 11,
   },
   vitalsGrid: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: 'transparent',
-    paddingVertical: 12,
-    paddingHorizontal: 0,
-    borderTopWidth: StyleSheet.hairlineWidth,
-    borderBottomWidth: StyleSheet.hairlineWidth,
-    borderColor: '#E6DCCD',
-    marginBottom: Spacing.md,
+    backgroundColor: '#F8FAF7',
+    borderRadius: 12,
+    paddingVertical: 9,
+    paddingHorizontal: 4,
+    marginBottom: 8,
   },
   vitalCol: {
     flex: 1,
@@ -272,24 +362,24 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   vitalLabel: {
-    fontSize: 10,
+    fontSize: 9.5,
     letterSpacing: 0.6,
     marginBottom: 2,
   },
   verticalDivider: {
     width: 1,
-    height: 24,
-    backgroundColor: '#E6DCCD',
+    height: 22,
+    backgroundColor: '#E2E8E1',
   },
   clinicalSection: {
     backgroundColor: 'transparent',
-    paddingHorizontal: 0,
+    paddingHorizontal: 2,
     paddingVertical: 0,
   },
   clinicalRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingVertical: 10,
+    paddingVertical: 7,
   },
   rowIconCircle: {
     width: 30,
