@@ -261,17 +261,16 @@ export function WalkTimer({
           disabled={busy}
           onPress={handleSkip}
         >
-          {busy ? <ActivityIndicator size="small" color="#6B6257" /> : <AppText variant="caption" weight="600" color="#6B6257">Skip</AppText>}
+          {busy ? <ActivityIndicator size="small" color="#8A8178" /> : <AppText variant="caption" weight="600" color="#8A8178">Skip</AppText>}
         </Pressable>
         <Pressable
           style={({ pressed }) => [
             styles.doneBtn,
-            { backgroundColor: '#2D9D6E', borderColor: '#2D9D6E' },
             pressed && styles.pressedBtn
           ]}
           onPress={handleStart}
         >
-          <AppText variant="caption" weight="700" color="#FFFFFF">Start</AppText>
+          <AppText variant="caption" weight="700" color="#2F6B4F">Start</AppText>
         </Pressable>
       </View>
     );

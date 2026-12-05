@@ -439,14 +439,7 @@ const ScheduleRowCard = React.memo(function ScheduleRowCard({
         </View>
       ) : onComplete ? (
         <Pressable
-          style={({ pressed }) => [
-            styles.doneBtn,
-            {
-              backgroundColor: '#2D9D6E',
-              borderColor: '#2D9D6E',
-            },
-            pressed && styles.pressedBtn
-          ]}
+          style={({ pressed }) => [styles.doneBtn, pressed && styles.pressedBtn]}
           disabled={busy}
           onPress={handleComplete}
         >
@@ -630,6 +623,7 @@ export function TodaysScheduleSection({
     activeWalk && (!activeWalk.petId || !activePetId || activeWalk.petId === activePetId)
   );
 
+  const [showAllPending, setShowAllPending] = useState(false);
   const [showAllCompleted, setShowAllCompleted] = useState(false);
 
   const { pendingItems, completedItems } = useMemo(() => {
@@ -688,8 +682,8 @@ export function TodaysScheduleSection({
     activeWalk,
   ]);
 
-  const MAX_HOME_ITEMS = 5;
-  const visibleItems = pendingItems.slice(0, MAX_HOME_ITEMS);
+  const MAX_HOME_ITEMS = 3;
+  const visibleItems = showAllPending ? pendingItems : pendingItems.slice(0, MAX_HOME_ITEMS);
   const overflowCount = pendingItems.length - MAX_HOME_ITEMS;
 
   const COMPLETED_PREVIEW = 3;
@@ -758,14 +752,14 @@ export function TodaysScheduleSection({
               />
             </AnimatedStackItem>
           ))}
-          {overflowCount > 0 && onViewAll ? (
+          {overflowCount > 0 ? (
             <TouchableOpacity
-              onPress={onViewAll}
+              onPress={() => setShowAllPending((prev) => !prev)}
               style={styles.moreBtn}
               activeOpacity={0.75}
             >
               <AppText variant="caption" weight="700" color={HomeTheme.cardGreen}>
-                +{overflowCount} more task{overflowCount !== 1 ? 's' : ''} · View All
+                {showAllPending ? 'Show Less' : `See More (+${overflowCount})`}
               </AppText>
             </TouchableOpacity>
           ) : null}
