@@ -20,6 +20,7 @@ import { Palette, Spacing } from '@/constants/theme';
 import { Colors } from '@/constants/colors';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useAuth } from '@/hooks/useAuth';
+import { useActivePet } from '@/hooks/useActivePet';
 import { useToast } from '@/hooks/useToast';
 import { useAppDispatch } from '@/redux/store';
 import { showUpgradePromptAction } from '@/redux/action';
@@ -71,8 +72,16 @@ export default function RegisterPetScreen() {
   const isEditMode = params.mode === 'edit' && Boolean(params.petId);
   const editPetId = Array.isArray(params.petId) ? params.petId[0] : params.petId;
   const { token, user, logout, setSession } = useAuth();
+  const { pet: activePet } = useActivePet(token);
   const { showToast, showSuccessToast, showErrorToast } = useToast();
   const queryClient = useQueryClient();
+
+  const cachedEditPet = isEditMode && activePet?._id === editPetId ? activePet : null;
+  const cachedSpecies = queryClient.getQueryData<{ species?: string[] }>(['species'])?.species ?? [];
+  const initialSpecies = cachedEditPet?.species ?? cachedSpecies[0] ?? '';
+  const cachedBreeds = initialSpecies
+    ? queryClient.getQueryData<{ breeds?: string[] }>(['breeds', initialSpecies])?.breeds ?? []
+    : [];
 
   useEffect(() => {
     if (!token || !isAddMode) return;
@@ -99,23 +108,35 @@ export default function RegisterPetScreen() {
     };
   }, [token, isAddMode, user?.premiumStatus, dispatch]);
 
-  const [speciesList, setSpeciesList] = useState<string[]>([]);
-  const [breeds, setBreeds] = useState<string[]>([]);
-  const [speciesLoading, setSpeciesLoading] = useState(true);
+  const [speciesList, setSpeciesList] = useState<string[]>(cachedSpecies);
+  const [breeds, setBreeds] = useState<string[]>(cachedBreeds);
+  const [speciesLoading, setSpeciesLoading] = useState(false);
   const [breedsLoading, setBreedsLoading] = useState(false);
 
-  const [petName, setPetName] = useState('');
-  const [gender, setGender] = useState<PetGender>('Male');
-  const [species, setSpecies] = useState('');
-  const [breed, setBreed] = useState('');
-  const [birthday, setBirthday] = useState<Date | null>(null);
-  const [weight, setWeight] = useState('');
-  const [weightUnit, setWeightUnit] = useState<WeightUnit>('kg');
-  const [photoUri, setPhotoUri] = useState<string | null>(null);
+  const [petName, setPetName] = useState(cachedEditPet?.name ?? '');
+  const [gender, setGender] = useState<PetGender>((cachedEditPet?.gender as PetGender) || 'Male');
+  const [species, setSpecies] = useState(initialSpecies);
+  const [breed, setBreed] = useState(cachedEditPet?.breed ?? '');
+  const [birthday, setBirthday] = useState<Date | null>(
+    cachedEditPet?.birthday ? parseSafeDateOrNull(cachedEditPet.birthday) : null
+  );
+  const [weight, setWeight] = useState(
+    cachedEditPet?.weight != null ? String(cachedEditPet.weight) : ''
+  );
+  const [weightUnit, setWeightUnit] = useState<WeightUnit>(
+    cachedEditPet?.weightUnit === 'lbs' || cachedEditPet?.weightUnit === 'kg'
+      ? cachedEditPet.weightUnit
+      : 'kg'
+  );
+  const [photoUri, setPhotoUri] = useState<string | null>(
+    cachedEditPet?.image ? resolveMediaUrl(cachedEditPet.image) ?? null : null
+  );
   const [loading, setLoading] = useState(false);
   const [fieldErrors, setFieldErrors] = useState<RegisterPetFieldErrors>({});
   const [deleteConfirmVisible, setDeleteConfirmVisible] = useState(false);
-  const [hasEditPermission, setHasEditPermission] = useState(true);
+  const [hasEditPermission, setHasEditPermission] = useState(
+    cachedEditPet ? isPetOwner(cachedEditPet.ownerUserId, user?._id) : true
+  );
   const [chosenTrack, setChosenTrack] = useState<'none' | 'add' | 'join'>((isAddMode || isEditMode) ? 'add' : 'none');
   const [scannerVisible, setScannerVisible] = useState(false);
   const [scannedToken, setScannedToken] = useState<string | null>(null);
@@ -176,7 +197,11 @@ export default function RegisterPetScreen() {
 
     (async () => {
       try {
-        const data = await fetchSpecies(token);
+        const data = await queryClient.fetchQuery({
+          queryKey: ['species'],
+          queryFn: () => fetchSpecies(token),
+          staleTime: 1000 * 60 * 30,
+        });
         if (!mounted) return;
 
         const list = data.species ?? [];
@@ -198,7 +223,7 @@ export default function RegisterPetScreen() {
     return () => {
       mounted = false;
     };
-  }, [token, hasEditPermission]);
+  }, [token, hasEditPermission, queryClient]);
 
   useEffect(() => {
     if (!token || !species || !hasEditPermission) {
@@ -207,11 +232,19 @@ export default function RegisterPetScreen() {
     }
 
     let mounted = true;
-    setBreedsLoading(true);
+    const preCached = queryClient.getQueryData<{ breeds?: string[] }>(['breeds', species])?.breeds;
+    if (preCached?.length) {
+      setBreeds(preCached);
+      setBreedsLoading(false);
+    }
 
     (async () => {
       try {
-        const data = await fetchBreeds(token, species);
+        const data = await queryClient.fetchQuery({
+          queryKey: ['breeds', species],
+          queryFn: () => fetchBreeds(token, species),
+          staleTime: 1000 * 60 * 30,
+        });
         if (!mounted) return;
 
         const list = data.breeds ?? [];
@@ -233,7 +266,7 @@ export default function RegisterPetScreen() {
     return () => {
       mounted = false;
     };
-  }, [token, species, hasEditPermission]);
+  }, [token, species, hasEditPermission, queryClient]);
 
   const handleSpeciesChange = useCallback(
     (next: string) => {

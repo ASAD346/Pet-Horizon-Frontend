@@ -5,6 +5,8 @@ import { Image } from 'expo-image';
 import { resolveMediaUrl } from '@/lib/mediaUrl';
 import { fetchJournalEntries } from '@/services/journal/journalApi';
 import { fetchGroomingTypes } from '@/services/grooming/groomingApi';
+import { fetchPetHealthCard } from '@/services/pets/healthCardApi';
+import { fetchBreeds, fetchSpecies } from '@/services/pets/petApi';
 import type { ApiPet } from '@/types/pet';
 
 /** Prefetches unified dashboard queries and preloads images to make transitions feel instant */
@@ -75,6 +77,35 @@ export async function prefetchAllPetTabData(
   // 4. Grooming types prefetch for instant Quick Action sheet opening
   try {
     void fetchGroomingTypes(token, petId);
+  } catch {
+    // Ignore prefetch failure
+  }
+
+  // 5. Health Passport prefetch
+  try {
+    void queryClient.prefetchQuery({
+      queryKey: ['healthCard', petId, 'all'],
+      queryFn: () => fetchPetHealthCard(token, petId, 'all'),
+      staleTime: 1000 * 60 * 5,
+    });
+  } catch {
+    // Ignore prefetch failure
+  }
+
+  // 6. Species & Breeds prefetch for instant Edit/Add Pet screen
+  try {
+    void queryClient.prefetchQuery({
+      queryKey: ['species'],
+      queryFn: () => fetchSpecies(token),
+      staleTime: 1000 * 60 * 30,
+    });
+    if (pet.species) {
+      void queryClient.prefetchQuery({
+        queryKey: ['breeds', pet.species],
+        queryFn: () => fetchBreeds(token, pet.species!),
+        staleTime: 1000 * 60 * 30,
+      });
+    }
   } catch {
     // Ignore prefetch failure
   }
