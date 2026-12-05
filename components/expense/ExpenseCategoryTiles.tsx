@@ -1,4 +1,4 @@
-﻿import React from 'react';
+import React from 'react';
 import { ScrollView, StyleSheet, TouchableOpacity, View } from 'react-native';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { AppText } from '../ui/AppText';
@@ -12,16 +12,6 @@ interface ExpenseCategoryTilesProps {
 }
 
 const BRAND_GREEN = '#1E4D35';
-
-const tileActiveShadow = Platform.select({
-  ios: {
-    shadowColor: BRAND_GREEN,
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.3,
-    shadowRadius: 8,
-  },
-  android: { elevation: 4 },
-});
 
 export function ExpenseCategoryTiles({ selected, onSelect }: ExpenseCategoryTilesProps) {
   return (
