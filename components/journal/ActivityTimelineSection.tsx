@@ -177,7 +177,7 @@ export function ActivityTimelineSection({
           Activity Timeline
         </AppText>
         <AppText variant="caption" weight="500" color="#8A8178">
-          {filtered.length} Events
+          {filtered.length} {filtered.length === 1 ? 'Event' : 'Events'}
         </AppText>
       </View>
 
@@ -203,12 +203,14 @@ const styles = StyleSheet.create({
     marginBottom: Spacing.lg,
   },
   sectionScrollable: {
-    flex: 1,
+    flexGrow: 0,
+    flexShrink: 1,
     minHeight: 0,
     marginBottom: Spacing.sm,
   },
   timelineScroll: {
-    flex: 1,
+    flexGrow: 0,
+    flexShrink: 1,
   },
   header: {
     flexDirection: 'row',

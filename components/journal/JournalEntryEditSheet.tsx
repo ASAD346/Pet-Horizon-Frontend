@@ -1,6 +1,7 @@
 ﻿import React, { useEffect, useState } from 'react';
-import { StyleSheet, View } from 'react-native';
-import { CustomButton } from '@/components/ui/AppButton';
+import { StyleSheet, TouchableOpacity, View } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
+import { AppText } from '@/components/ui/AppText';
 import { AppConfirmModal } from '@/components/ui/AppConfirmModal';
 import {
   FormSheetShell,
@@ -12,6 +13,15 @@ import type { ApiJournalEntry } from '@/types/journal';
 import { usePermissionGuard } from '@/hooks/usePermissionGuard';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { useToast } from '@/hooks/useToast';
+
+const ACTIVITY_TYPES = [
+  { value: 'general', label: 'General' },
+  { value: 'food', label: 'Food' },
+  { value: 'walk', label: 'Walk' },
+  { value: 'medicine', label: 'Medicine' },
+  { value: 'grooming', label: 'Grooming' },
+  { value: 'vaccination', label: 'Vaccination' },
+];
 
 interface JournalEntryEditSheetProps {
   visible: boolean;
@@ -44,7 +54,7 @@ export function JournalEntryEditSheet({
       setSaving(false);
       setDeleting(false);
       setNote(entry.note ?? '');
-      setActivityType(entry.activityType ?? 'General');
+      setActivityType((entry.activityType ?? 'general').toLowerCase());
       setError(null);
     } else {
       setSaving(false);
@@ -127,45 +137,62 @@ export function JournalEntryEditSheet({
       visible={visible}
       onClose={onClose}
       title="Edit Journal Entry"
+      subtitle="Update category or note for this entry"
       icon="book-open"
-      saveLabel={resolvedReadOnly ? undefined : "Save Changes"}
+      saveLabel={resolvedReadOnly ? undefined : 'Save Changes'}
       onSave={handleSave}
       saving={saving}
-      saveDisabled={deleting || resolvedReadOnly}
+      saveDisabled={deleting || resolvedReadOnly || !note.trim()}
       error={error}
       isReadOnly={resolvedReadOnly}
       compact
     >
-      <FormTextInput
-        label="Activity Type"
-        required
-        value={activityType}
-        onChangeText={setActivityType}
-        placeholder="feeding, walk, medicine..."
-      />
-
-      <FormTextInput
-        label="Note"
-        required
-        value={note}
-        onChangeText={setNote}
-        placeholder="What happened?"
-        multiline
-      />
-
-      {!resolvedReadOnly ? (
-        <View style={styles.deleteSection}>
-          <CustomButton
-            title="Delete Journal Entry"
-            onPress={() => setConfirmDeleteVisible(true)}
-            isLoading={deleting}
-            disabled={saving}
-            variant="outline"
-            style={styles.deleteBtn}
-            textStyle={styles.deleteText}
-          />
+      <View style={styles.container}>
+        <AppText variant="caption" weight="700" color="#64748B">
+          CATEGORY
+        </AppText>
+        <View style={styles.chipRow}>
+          {ACTIVITY_TYPES.map((option) => {
+            const active = activityType.trim().toLowerCase() === option.value;
+            return (
+              <TouchableOpacity
+                key={option.value}
+                onPress={() => !resolvedReadOnly && setActivityType(option.value)}
+                style={[styles.chip, active && styles.chipActive]}
+                activeOpacity={0.8}
+                disabled={resolvedReadOnly}
+              >
+                <AppText variant="caption" weight="700" color={active ? '#FFFDF9' : '#475569'}>
+                  {option.label}
+                </AppText>
+              </TouchableOpacity>
+            );
+          })}
         </View>
-      ) : null}
+
+        <FormTextInput
+          label="Note"
+          required
+          value={note}
+          onChangeText={setNote}
+          placeholder="What happened?"
+          multiline
+        />
+
+        {!resolvedReadOnly ? (
+          <TouchableOpacity
+            onPress={() => setConfirmDeleteVisible(true)}
+            disabled={saving || deleting}
+            style={styles.deleteBtn}
+            activeOpacity={0.75}
+          >
+            <Ionicons name="trash-outline" size={16} color="#DC2626" />
+            <AppText variant="bodySmall" weight="700" color="#DC2626">
+              {deleting ? 'Deleting...' : 'Delete Journal Entry'}
+            </AppText>
+          </TouchableOpacity>
+        ) : null}
+      </View>
 
       <AppConfirmModal
         visible={confirmDeleteVisible}
@@ -186,17 +213,31 @@ export function JournalEntryEditSheet({
 }
 
 const styles = StyleSheet.create({
-  deleteSection: {
-    marginTop: 16,
-    paddingHorizontal: 4,
+  container: {
+    gap: 12,
+  },
+  chipRow: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 8,
+  },
+  chip: {
+    paddingHorizontal: 12,
+    paddingVertical: 7,
+    borderRadius: 999,
+    backgroundColor: '#F3F5F2',
+  },
+  chipActive: {
+    backgroundColor: '#1E4D35',
   },
   deleteBtn: {
-    width: '100%',
-    borderColor: '#E53935',
-    
-  },
-  deleteText: {
-    color: '#E53935',
-    fontWeight: '700',
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 6,
+    paddingVertical: 11,
+    borderRadius: 12,
+    backgroundColor: '#FEF2F2',
+    marginTop: 4,
   },
 });

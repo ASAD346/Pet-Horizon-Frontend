@@ -22,6 +22,12 @@ export function LogJournalSheet({ visible, onClose }: LogJournalSheetProps) {
   const [createTrigger, setCreateTrigger] = React.useState(0);
   const [canAddDailyUpdate, setCanAddDailyUpdate] = React.useState(true);
 
+  React.useEffect(() => {
+    if (!visible) {
+      setCreateTrigger(0);
+    }
+  }, [visible]);
+
   return (
     <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}>
       <View style={styles.flex}>
@@ -84,7 +90,7 @@ const styles = StyleSheet.create({
     borderTopLeftRadius: 22,
     borderTopRightRadius: 22,
     maxHeight: '92%',
-    flex: 1,
+    width: '100%',
     paddingTop: Spacing.sm,
   },
   handle: {
@@ -113,7 +119,7 @@ const styles = StyleSheet.create({
     borderRadius: 999,
   },
   body: {
-    flex: 1,
+    flexShrink: 1,
     paddingHorizontal: Spacing.lg,
   },
   headerTitle: {

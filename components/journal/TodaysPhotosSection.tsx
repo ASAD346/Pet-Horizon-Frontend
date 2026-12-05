@@ -170,6 +170,7 @@ export function TodaysPhotosSection({
 
 const styles = StyleSheet.create({
   section: {
+    flexShrink: 0,
     marginBottom: Spacing.xs,
     paddingHorizontal: Spacing.xs,
   },

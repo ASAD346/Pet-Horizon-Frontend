@@ -172,15 +172,25 @@ export function JournalContent({
   const canAddDailyUpdate = canEditJournal && selectedStart >= todayStart;
   const canAddPhoto = isSelectedToday && canEditJournal;
 
+  const lastHandledTriggerRef = React.useRef(createTrigger);
+
   useEffect(() => {
     onCanAddDailyUpdateChange?.(canAddDailyUpdate);
   }, [canAddDailyUpdate, onCanAddDailyUpdateChange]);
 
   useEffect(() => {
-    if (createTrigger > 0 && canAddDailyUpdate) {
-      setCreateVisible(true);
+    if (!active) {
+      setCreateVisible(false);
+      lastHandledTriggerRef.current = createTrigger;
+      return;
     }
-  }, [createTrigger, canAddDailyUpdate]);
+    if (createTrigger > lastHandledTriggerRef.current && canAddDailyUpdate) {
+      lastHandledTriggerRef.current = createTrigger;
+      setCreateVisible(true);
+    } else {
+      lastHandledTriggerRef.current = createTrigger;
+    }
+  }, [active, createTrigger, canAddDailyUpdate]);
 
   useEffect(() => {
     if (!dateStrip.some((item) => item.id === selectedDateId)) {
@@ -438,7 +448,7 @@ const styles = StyleSheet.create({
     marginBottom: 12,
   },
   containerFlex: {
-    flex: 1,
+    flexShrink: 1,
   },
   content: {
     paddingBottom: Spacing.xs,
