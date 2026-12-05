@@ -121,7 +121,7 @@ const styles = StyleSheet.create({
     padding: Spacing.md,
   },
   mascotContainer: {
-    marginBottom: Spacing.md,
+    marginBottom: Spacing.xs,
     alignItems: 'center',
     justifyContent: 'center',
   },

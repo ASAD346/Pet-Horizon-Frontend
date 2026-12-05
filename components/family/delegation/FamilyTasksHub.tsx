@@ -561,11 +561,11 @@ const styles = StyleSheet.create({
     minHeight: 340,
     paddingVertical: Spacing.xl,
     paddingHorizontal: Spacing.xl,
-    gap: 8,
+    gap: 4,
     marginHorizontal: Spacing.lg,
   },
   emptyTitle: {
-    marginTop: 4,
+    marginTop: 0,
     textAlign: 'center',
   },
   emptySubtitle: {
