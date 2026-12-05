@@ -1,4 +1,4 @@
-﻿import { Tabs } from 'expo-router';
+import { Tabs } from 'expo-router';
 import React from 'react';
 import { StyleSheet, View, Text, Platform, TouchableOpacity } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -110,7 +110,8 @@ function MyCustomTabBar({ state, descriptors, navigation }: BottomTabBarProps) {
               activeOpacity={0.7}
               style={styles.tabButton}
             >
-              <View style={[styles.iconCircle, isFocused && styles.iconCircleActive]}>
+              <View style={styles.iconCircle}>
+                {isFocused && <View pointerEvents="none" style={styles.iconCircleActiveBg} />}
                 <Ionicons
                   name={isFocused ? config.activeIcon : config.inactiveIcon}
                   size={19}
@@ -205,11 +206,14 @@ const styles = StyleSheet.create({
     width: 30,
     height: 30,
     borderRadius: 15,
+    overflow: 'hidden',
     alignItems: 'center',
     justifyContent: 'center',
   },
-  iconCircleActive: {
+  iconCircleActiveBg: {
+    ...StyleSheet.absoluteFillObject,
     backgroundColor: '#1E4D35',
+    borderRadius: 15,
   },
   activeDot: {
     position: 'absolute',
