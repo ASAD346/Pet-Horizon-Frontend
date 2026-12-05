@@ -7,12 +7,15 @@ import { Platform } from 'react-native';
  * Paths: must match Pet-Horizon-Backend `src/routes/index.js` (+ `/v1` prefix).
  */
 
+// const PROD_API_BASE_URL = 'http://16.179.142.240/v1';
+const LOCAL_API_BASE_URL = 'http://192.168.100.5:3000/v1';
+
 function getDevApiBaseUrl(): string {
-  return process.env.EXPO_PUBLIC_API_URL || 'http://16.179.142.240/v1';
+  return process.env.EXPO_PUBLIC_API_URL || LOCAL_API_BASE_URL;
 }
 
 /** Root API URL including `/v1` — no trailing slash */
-export const API_BASE_URL = process.env.EXPO_PUBLIC_API_URL || 'http://16.179.142.240/v1';
+export const API_BASE_URL = process.env.EXPO_PUBLIC_API_URL || LOCAL_API_BASE_URL;
 
 /**
  * Relative paths (appended to API_BASE_URL).

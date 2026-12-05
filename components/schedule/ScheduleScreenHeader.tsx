@@ -1,9 +1,11 @@
 ﻿import React from 'react';
 import { View, StyleSheet } from 'react-native';
+import { LinearGradient } from 'expo-linear-gradient';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { AppText } from '../ui/AppText';
 import { HeaderActionButtons } from '../ui/HeaderActionButtons';
 import { Spacing } from '../../constants/theme';
+import { Colors } from '../../constants/colors';
 
 interface ScheduleScreenHeaderProps {
   notificationCount?: number;
@@ -26,7 +28,10 @@ export function ScheduleScreenHeader({
   const safeRight = Math.max(insets.right, Spacing.lg);
 
   return (
-    <View
+    <LinearGradient
+      colors={Colors.headerGradient}
+      start={{ x: 0, y: 0 }}
+      end={{ x: 0, y: 1 }}
       style={[
         styles.wrapper,
         { paddingTop: topInset + 10, paddingLeft: safeLeft, paddingRight: safeRight },
@@ -34,10 +39,10 @@ export function ScheduleScreenHeader({
     >
       <View style={styles.row}>
         <View style={styles.textBlock}>
-          <AppText style={styles.title} weight="700" color="#FFFDF9">
+          <AppText style={styles.title} weight="700" color={Colors.headerTitle}>
             Care Schedules
           </AppText>
-          <AppText style={styles.subtitle} weight="500" color="rgba(255,255,255,0.72)">
+          <AppText style={styles.subtitle} weight="500" color={Colors.headerSubtitle}>
             Daily routine
           </AppText>
         </View>
@@ -48,21 +53,17 @@ export function ScheduleScreenHeader({
           onJournalPress={onJournalPress}
           showJournal={showJournal}
           plain
-          dark
+          dark={false}
         />
       </View>
-    </View>
+    </LinearGradient>
   );
 }
 
 const styles = StyleSheet.create({
   wrapper: {
     width: '100%',
-    backgroundColor: '#1E4D35',
-    borderBottomLeftRadius: 18,
-    borderBottomRightRadius: 18,
     paddingBottom: 12,
-    overflow: 'hidden',
   },
   row: {
     flexDirection: 'row',

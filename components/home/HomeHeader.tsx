@@ -1,10 +1,12 @@
 import React from 'react';
 import { View, StyleSheet, Pressable } from 'react-native';
+import { LinearGradient } from 'expo-linear-gradient';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { AppText } from '../ui/AppText';
 import { HeaderActionButtons } from '../ui/HeaderActionButtons';
 import { Spacing } from '../../constants/theme';
+import { Colors } from '../../constants/colors';
 import { Image } from 'expo-image';
 import { useDebouncedRouter } from '@/hooks/useDebounce';
 import { useAuth } from '@/hooks/useAuth';
@@ -73,7 +75,10 @@ export function HomeHeader({
   };
 
   return (
-    <View
+    <LinearGradient
+      colors={Colors.headerGradient}
+      start={{ x: 0, y: 0 }}
+      end={{ x: 0, y: 1 }}
       style={[
         styles.wrapper,
         { paddingTop: topInset + 10, paddingLeft: safeLeft, paddingRight: safeRight },
@@ -98,16 +103,16 @@ export function HomeHeader({
         </Pressable>
 
         <View style={styles.textBlock}>
-          <AppText style={styles.greetingText} weight="700" color="#FFFFFF" numberOfLines={1}>
+          <AppText style={styles.greetingText} weight="700" color={Colors.headerTitle} numberOfLines={1}>
             {greeting}
           </AppText>
           <View style={styles.dateRow}>
             <MaterialCommunityIcons
               name="calendar-blank-outline"
               size={11}
-              color="rgba(255,255,255,0.6)"
+              color={Colors.headerSubtitle}
             />
-            <AppText style={styles.dateText} weight="500" color="rgba(255,255,255,0.75)">
+            <AppText style={styles.dateText} weight="500" color={Colors.headerSubtitle}>
               {dateLabel}
             </AppText>
           </View>
@@ -121,21 +126,17 @@ export function HomeHeader({
           showJournal={showJournal}
           showHealthCard={showHealthCard}
           plain
-          dark
+          dark={false}
         />
       </View>
-    </View>
+    </LinearGradient>
   );
 }
 
 const styles = StyleSheet.create({
   wrapper: {
     width: '100%',
-    backgroundColor: '#1E4D35',
-    borderBottomLeftRadius: 18,
-    borderBottomRightRadius: 18,
     paddingBottom: 12,
-    overflow: 'hidden',
   },
   row: {
     flexDirection: 'row',
@@ -150,7 +151,9 @@ const styles = StyleSheet.create({
     width: 38,
     height: 38,
     borderRadius: 19,
-    backgroundColor: 'rgba(255,255,255,0.16)',
+    backgroundColor: Colors.headerPillBg,
+    borderWidth: 1,
+    borderColor: 'rgba(30, 77, 53, 0.14)',
     alignItems: 'center',
     justifyContent: 'center',
     overflow: 'hidden',
@@ -162,7 +165,7 @@ const styles = StyleSheet.create({
   avatarText: {
     fontSize: 15,
     lineHeight: 18,
-    color: '#FFFFFF',
+    color: Colors.headerAccent,
   },
   textBlock: {
     flex: 1,

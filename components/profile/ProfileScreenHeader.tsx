@@ -1,8 +1,10 @@
 ﻿import React from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
+import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
 import { AppText } from '@/components/ui/AppText';
 import { Spacing } from '@/constants/theme';
+import { Colors } from '@/constants/colors';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useDebouncedCallback, useDebouncedRouter } from '@/hooks/useDebounce';
 
@@ -41,12 +43,20 @@ export function ProfileScreenHeader({
   const debouncedRightPress = useDebouncedCallback(onRightPress, 600);
 
   return (
-    <View style={styles.container}>
+    <LinearGradient
+      colors={Colors.headerGradient}
+      start={{ x: 0, y: 0 }}
+      end={{ x: 0, y: 1 }}
+      style={[
+        styles.container,
+        { paddingTop: Math.max(insets.top, Spacing.sm) + 6 },
+      ]}
+    >
       <Pressable onPress={debouncedBack} hitSlop={12} style={styles.backBtn}>
-        <Ionicons name="chevron-back" size={16} color="#FFFFFF" />
+        <Ionicons name="chevron-back" size={16} color={Colors.headerAccent} />
       </Pressable>
 
-      <AppText variant="h3" weight="700" color="#FFFFFF" style={styles.title} numberOfLines={1}>
+      <AppText variant="h3" weight="700" color={Colors.headerTitle} style={styles.title} numberOfLines={1}>
         {title}
       </AppText>
 
@@ -58,8 +68,8 @@ export function ProfileScreenHeader({
         >
           <AppText
             variant="bodySmall"
-            weight="600"
-            color={rightDisabled ? 'rgba(255,255,255,0.4)' : '#FFFFFF'}
+            weight="700"
+            color={rightDisabled ? '#B9AFA2' : Colors.headerAccent}
           >
             {rightLabel}
           </AppText>
@@ -67,7 +77,7 @@ export function ProfileScreenHeader({
       ) : (
         <View style={styles.placeholder} />
       )}
-    </View>
+    </LinearGradient>
   );
 }
 
@@ -76,16 +86,13 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     paddingHorizontal: Spacing.lg,
-    paddingVertical: Spacing.md,
-    backgroundColor: '#1E4D35',
-    borderBottomLeftRadius: 18,
-    borderBottomRightRadius: 18,
+    paddingBottom: Spacing.md,
   },
   backBtn: {
-    width: 30,
-    height: 30,
-    borderRadius: 15,
-    backgroundColor: 'rgba(255,255,255,0.16)',
+    width: 32,
+    height: 32,
+    borderRadius: 16,
+    backgroundColor: Colors.headerPillBg,
     alignItems: 'center',
     justifyContent: 'center',
   },

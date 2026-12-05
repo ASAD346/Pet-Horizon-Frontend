@@ -6,6 +6,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { AppText } from '../ui/AppText';
 import { HeaderActionButtons } from '../ui/HeaderActionButtons';
 import { Spacing } from '../../constants/theme';
+import { Colors } from '../../constants/colors';
 
 interface ExpenseTrackerHeaderProps {
   notificationCount?: number;
@@ -37,9 +38,9 @@ export function ExpenseTrackerHeader({
   return (
     <View style={styles.wrapper}>
       <LinearGradient
-        colors={['#1E4D35', '#1E4D35']}
+        colors={Colors.headerGradient}
         start={{ x: 0, y: 0 }}
-        end={{ x: 1, y: 1 }}
+        end={{ x: 0, y: 1 }}
         style={[
           styles.gradient,
           {
@@ -54,7 +55,7 @@ export function ExpenseTrackerHeader({
             <AppText
               variant="h2"
               weight="700"
-              color="#FFFFFF"
+              color={Colors.headerTitle}
               style={styles.title}
               numberOfLines={1}
             >
@@ -65,11 +66,11 @@ export function ExpenseTrackerHeader({
               onPress={onDatePress}
               style={styles.monthRow}
             >
-              <MaterialCommunityIcons name="calendar-today" size={11} color="rgba(255,255,255,0.62)" />
-              <AppText variant="caption" weight="500" color="rgba(255,255,255,0.72)" style={styles.dateText}>
+              <MaterialCommunityIcons name="calendar-today" size={11} color={Colors.headerSubtitle} />
+              <AppText variant="caption" weight="500" color={Colors.headerSubtitle} style={styles.dateText}>
                 {displayMonth}
               </AppText>
-              <MaterialCommunityIcons name="chevron-down" size={13} color="rgba(255,255,255,0.62)" />
+              <MaterialCommunityIcons name="chevron-down" size={13} color={Colors.headerSubtitle} />
             </TouchableOpacity>
           </View>
 
@@ -78,7 +79,7 @@ export function ExpenseTrackerHeader({
             onJournalPress={onJournalPress}
             onNotificationsPress={onNotificationsPress}
             showJournal={showJournal}
-            dark
+            dark={false}
           />
         </View>
       </LinearGradient>
@@ -89,16 +90,9 @@ export function ExpenseTrackerHeader({
 const styles = StyleSheet.create({
   wrapper: {
     width: '100%',
-    borderBottomLeftRadius: 18,
-    borderBottomRightRadius: 18,
-    overflow: 'hidden',
-    backgroundColor: '#1E4D35',
   },
   gradient: {
     paddingBottom: 16,
-    borderBottomLeftRadius: 18,
-    borderBottomRightRadius: 18,
-    overflow: 'hidden',
   },
   row: {
     flexDirection: 'row',

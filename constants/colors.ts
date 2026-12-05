@@ -23,6 +23,13 @@ export const Colors = {
   // Premium Styling
   premiumGold: Palette.premium.gold,
   premiumBg: Palette.premium.emerald,
+
+  // Flat Sage-to-Background Header Tokens
+  headerGradient: ['#E3ECE5', '#F5F6F8'] as const,
+  headerTitle: '#212121',
+  headerSubtitle: '#616161',
+  headerAccent: '#1E4D35',
+  headerPillBg: 'rgba(30, 77, 53, 0.08)',
 } as const;
 
 export type ColorType = typeof Colors[keyof typeof Colors];

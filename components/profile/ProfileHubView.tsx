@@ -146,8 +146,8 @@ export function ProfileHubView() {
 
   const displayName = user?.fullName?.trim() || user?.email?.split('@')[0] || 'User';
 
-  // Single flat deep-green header for every tier.
-  const gradientColors = ['#1E4D35', '#1E4D35'] as const;
+  // Flat sage-to-background header gradient.
+  const gradientColors = ['#E3ECE5', '#F5F6F8'] as const;
 
   // Animation Mappings
   const headerTranslateY = scrollY.interpolate({
@@ -204,7 +204,7 @@ export function ProfileHubView() {
           <LinearGradient
             colors={gradientColors}
             start={{ x: 0, y: 0 }}
-            end={{ x: 1, y: 1 }}
+            end={{ x: 0, y: 1 }}
             style={[styles.headerGradient, { height: MAX_HEADER_HEIGHT, paddingTop: insets.top }]}
           >
 
@@ -223,18 +223,18 @@ export function ProfileHubView() {
                   <Image source={{ uri: resolveMediaUrl(user.profileImage) }} style={styles.largeAvatar} contentFit="cover" />
                 ) : (
                   <View style={[styles.largeAvatar, styles.avatarFallbackLarge]}>
-                    <Ionicons name="person" size={32} color="#FFF" />
+                    <Ionicons name="person" size={32} color="#1E4D35" />
                   </View>
                 )}
               </View>
               
               <View style={styles.nameRow}>
-                <AppText variant="h2" weight="700" color="#FFFFFF" style={styles.largeName}>
+                <AppText variant="h2" weight="700" color="#212121" style={styles.largeName}>
                   {displayName}
                 </AppText>
               </View>
 
-              <AppText variant="bodySmall" color="rgba(255,255,255,0.72)">
+              <AppText variant="bodySmall" color="#616161">
                 {user?.email ?? ''}
               </AppText>
             </Animated.View>
@@ -243,7 +243,7 @@ export function ProfileHubView() {
             <View style={styles.bottomBar}>
               {/* Expanded State title */}
               <Animated.View style={[styles.expandedTitleContainer, { opacity: largeTitleOpacity }]}>
-                <AppText variant="h3" weight="700" color="#FFFFFF" style={styles.pageTitle}>
+                <AppText variant="h3" weight="700" color="#212121" style={styles.pageTitle}>
                   My Profile
                 </AppText>
               </Animated.View>
@@ -270,10 +270,10 @@ export function ProfileHubView() {
                   <Image source={{ uri: resolveMediaUrl(user.profileImage) }} style={styles.miniAvatar} contentFit="cover" />
                 ) : (
                   <View style={[styles.miniAvatar, styles.avatarFallbackMini]}>
-                    <Ionicons name="person" size={14} color="#FFF" />
+                    <Ionicons name="person" size={14} color="#1E4D35" />
                   </View>
                 )}
-                <AppText variant="body" weight="700" color="#FFFFFF" numberOfLines={1} style={styles.miniName}>
+                <AppText variant="body" weight="700" color="#212121" numberOfLines={1} style={styles.miniName}>
                   {displayName}
                 </AppText>
               </Animated.View>
@@ -288,7 +288,7 @@ export function ProfileHubView() {
           notificationCount={notificationCount}
           onNotificationsPress={onNotificationsPress}
           showJournal={false}
-          dark
+          dark={false}
         />
       </View>
 
@@ -443,18 +443,12 @@ const styles = StyleSheet.create({
     left: 0,
     right: 0,
     zIndex: 10,
-    borderBottomLeftRadius: 22,
-    borderBottomRightRadius: 22,
   },
   curveClipper: {
     flex: 1,
-    borderBottomLeftRadius: 22,
-    borderBottomRightRadius: 22,
     overflow: 'hidden',
   },
   headerGradient: {
-    borderBottomLeftRadius: 22,
-    borderBottomRightRadius: 22,
     justifyContent: 'space-between',
     paddingBottom: 0,
   },
@@ -503,7 +497,9 @@ const styles = StyleSheet.create({
     borderRadius: Radius.full,
   },
   avatarFallbackLarge: {
-    backgroundColor: 'rgba(255, 255, 255, 0.2)',
+    backgroundColor: 'rgba(30, 77, 53, 0.10)',
+    borderWidth: 1,
+    borderColor: 'rgba(30, 77, 53, 0.16)',
     width: 64,
     height: 64,
     borderRadius: 32,
@@ -519,7 +515,7 @@ const styles = StyleSheet.create({
   largeName: {
     fontSize: 20,
     lineHeight: 26,
-    color: '#FFFFFF',
+    color: '#212121',
   },
   bottomBar: {
     height: 64,
@@ -562,10 +558,10 @@ const styles = StyleSheet.create({
     height: 32,
     borderRadius: Radius.full,
     borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.5)',
+    borderColor: 'rgba(30, 77, 53, 0.22)',
   },
   avatarFallbackMini: {
-    backgroundColor: 'rgba(255, 255, 255, 0.22)',
+    backgroundColor: 'rgba(30, 77, 53, 0.10)',
     width: 32,
     height: 32,
     borderRadius: 16,
@@ -573,7 +569,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   miniName: {
-    color: '#FFFFFF',
+    color: '#212121',
     fontSize: 16,
   },
   miniCrown: {

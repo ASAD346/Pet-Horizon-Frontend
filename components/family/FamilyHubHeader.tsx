@@ -5,6 +5,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { AppText } from '../ui/AppText';
 import { HeaderActionButtons } from '../ui/HeaderActionButtons';
 import { Spacing } from '../../constants/theme';
+import { Colors } from '../../constants/colors';
 
 interface FamilyHubHeaderProps {
   notificationCount?: number;
@@ -31,9 +32,9 @@ export function FamilyHubHeader({
   return (
     <View style={styles.wrapper}>
       <LinearGradient
-        colors={['#1E4D35', '#1E4D35']}
+        colors={Colors.headerGradient}
         start={{ x: 0, y: 0 }}
-        end={{ x: 1, y: 1 }}
+        end={{ x: 0, y: 1 }}
         style={[
           styles.gradient,
           {
@@ -48,13 +49,13 @@ export function FamilyHubHeader({
             <AppText
               variant="h2"
               weight="700"
-              color="#FFFFFF"
+              color={Colors.headerTitle}
               style={styles.title}
               numberOfLines={1}
             >
               Family
             </AppText>
-            <AppText variant="caption" weight="500" color="rgba(255,255,255,0.72)">
+            <AppText variant="caption" weight="500" color={Colors.headerSubtitle}>
               Your care circle
             </AppText>
           </View>
@@ -64,7 +65,7 @@ export function FamilyHubHeader({
             onNotificationsPress={onNotificationsPress}
             onJournalPress={onJournalPress}
             showJournal={showJournal}
-            dark
+            dark={false}
           />
         </View>
       </LinearGradient>
@@ -75,16 +76,9 @@ export function FamilyHubHeader({
 const styles = StyleSheet.create({
   wrapper: {
     width: '100%',
-    borderBottomLeftRadius: 18,
-    borderBottomRightRadius: 18,
-    overflow: 'hidden',
-    backgroundColor: '#1E4D35',
   },
   gradient: {
     paddingBottom: 16,
-    borderBottomLeftRadius: 18,
-    borderBottomRightRadius: 18,
-    overflow: 'hidden',
   },
   row: {
     flexDirection: 'row',

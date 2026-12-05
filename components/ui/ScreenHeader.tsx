@@ -36,92 +36,70 @@ export function ScreenHeader({
   showJournal = true,
 }: ScreenHeaderProps) {
   const insets = useSafeAreaInsets();
-  const isBranded = variant === 'branded';
 
   const debouncedBack = useDebouncedCallback(onBack, 450);
   const debouncedRightPress = useDebouncedCallback(onRightPress, 600);
 
-  const renderContent = () => (
-    <View style={styles.row}>
-      {onBack ? (
-        <TouchableOpacity
-          onPress={debouncedBack}
-          style={styles.backButton}
-          accessibilityLabel="Go back"
-        >
-          <Ionicons
-            name="chevron-back"
-            size={16}
-            color={isBranded ? '#FFFDF9' : '#1E4D35'}
-          />
-        </TouchableOpacity>
-      ) : null}
-
-      <AppText
-        variant="h3"
-        weight="700"
-        color={isBranded ? '#FFFDF9' : '#2B2A28'}
-        style={styles.title}
-        numberOfLines={1}
-      >
-        {title}
-      </AppText>
-
-      {rightLabel && onRightPress ? (
-        <TouchableOpacity
-          onPress={debouncedRightPress}
-          disabled={rightDisabled}
-          style={styles.rightButton}
-        >
-          <AppText
-            variant="body"
-            weight="800"
-            color={rightDisabled ? '#B9AFA2' : isBranded ? '#FFFDF9' : '#1E4D35'}
-          >
-            {rightLabel}
-          </AppText>
-        </TouchableOpacity>
-      ) : (
-        <HeaderActionButtons
-          notificationCount={notificationCount}
-          onJournalPress={onJournalPress}
-          onNotificationsPress={onNotificationsPress}
-          showJournal={showJournal}
-          dark={isBranded}
-        />
-      )}
-    </View>
-  );
-
-  if (isBranded) {
-    return (
-      <LinearGradient
-        colors={['#1E4D35', '#1E4D35'] as const}
-        start={{ x: 0, y: 0 }}
-        end={{ x: 1, y: 1 }}
-        style={[
-          styles.container,
-          { paddingTop: Math.max(insets.top, Spacing.sm) },
-          styles.branded,
-        ]}
-      >
-        {renderContent()}
-      </LinearGradient>
-    );
-  }
-
   return (
-    <View style={styles.whiteBorder}>
-      <View
-        style={[
-          styles.container,
-          { paddingTop: Math.max(insets.top, Spacing.sm) },
-          styles.white,
-        ]}
-      >
-        {renderContent()}
+    <LinearGradient
+      colors={Colors.headerGradient}
+      start={{ x: 0, y: 0 }}
+      end={{ x: 0, y: 1 }}
+      style={[
+        styles.container,
+        { paddingTop: Math.max(insets.top, Spacing.sm) },
+      ]}
+    >
+      <View style={styles.row}>
+        {onBack ? (
+          <TouchableOpacity
+            onPress={debouncedBack}
+            style={styles.backButton}
+            accessibilityLabel="Go back"
+          >
+            <Ionicons
+              name="chevron-back"
+              size={16}
+              color={Colors.headerAccent}
+            />
+          </TouchableOpacity>
+        ) : null}
+
+        <AppText
+          variant="h3"
+          weight="700"
+          color={Colors.headerTitle}
+          style={styles.title}
+          numberOfLines={1}
+        >
+          {title}
+        </AppText>
+
+        {rightLabel && onRightPress ? (
+          <TouchableOpacity
+            onPress={debouncedRightPress}
+            disabled={rightDisabled}
+            style={styles.rightButton}
+          >
+            <AppText
+              variant="body"
+              weight="800"
+              color={rightDisabled ? '#B9AFA2' : Colors.headerAccent}
+            >
+              {rightLabel}
+            </AppText>
+          </TouchableOpacity>
+        ) : (
+          <HeaderActionButtons
+            notificationCount={notificationCount}
+            onJournalPress={onJournalPress}
+            onNotificationsPress={onNotificationsPress}
+            showJournal={showJournal}
+            dark={false}
+          />
+        )}
       </View>
-    </View>
+    </LinearGradient>
   );
 }
 
@@ -130,13 +108,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: Spacing.lg,
     paddingBottom: Spacing.md,
   },
-  branded: {},
-  white: {
-    backgroundColor: '#EDF2EA',
-  },
-  whiteBorder: {
-    backgroundColor: '#EDF2EA',
-  },
   row: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -144,10 +115,10 @@ const styles = StyleSheet.create({
     gap: Spacing.sm,
   },
   backButton: {
-    width: 30,
-    height: 30,
-    borderRadius: 15,
-    backgroundColor: 'rgba(255,255,255,0.16)',
+    width: 32,
+    height: 32,
+    borderRadius: 16,
+    backgroundColor: Colors.headerPillBg,
     alignItems: 'center',
     justifyContent: 'center',
     marginLeft: -Spacing.xs,
