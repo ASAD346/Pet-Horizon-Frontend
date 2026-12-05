@@ -292,10 +292,6 @@ export function JournalContent({
 
   const themeColor = '#2D9D6E';
 
-  if (isLoading && entries.length === 0) {
-    return <SkeletonJournalScreen />;
-  }
-
   return (
     <>
     <View style={[styles.content, styles.containerFlex]}>

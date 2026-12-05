@@ -556,14 +556,7 @@ export default function ManagePetsScreen() {
         </View>
 
         {/* Pet List */}
-        {loading && pets.length === 0 ? (
-          <View style={styles.loadingContainer}>
-            <ActivityIndicator size="large" color={ProfileTheme.green} />
-            <AppText variant="bodySmall" color="#8A8178" style={{ marginTop: Spacing.sm }}>
-              Loading your pets...
-            </AppText>
-          </View>
-        ) : pets.length === 0 ? (
+        {pets.length === 0 ? (
           <View style={styles.emptyContainer}>
             <View style={styles.emptyIconCircle}>
               <MaterialCommunityIcons name="paw" size={32} color="#2D9D6E" />

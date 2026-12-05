@@ -79,9 +79,7 @@ export function MembersListSection({
         </AppText>
       </View>
 
-      {loading ? (
-        <SkeletonList count={3} cardStyle={styles.memberCard} />
-      ) : members.length === 0 ? (
+      {members.length === 0 ? (
         <View style={styles.emptyMembersCard}>
           <MascotView mascot="family" size="compact" />
           <AppText variant="bodySmall" weight="700" color="#2B2A28" style={styles.emptyMembersTitle}>

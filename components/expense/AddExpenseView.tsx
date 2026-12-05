@@ -167,32 +167,6 @@ export function AddExpenseView({
     }
   }, [visible, initialExpense]);
 
-  if (permissionsLoading) {
-    return (
-      <FormSheetShell
-        visible={visible}
-        onClose={onClose}
-        title="Add Expense"
-        subtitle="Track your pet's daily spending"
-        icon="wallet-outline"
-        saveLabel={undefined}
-        onSave={undefined}
-        saving={false}
-        error={null}
-        isReadOnly={true}
-        isLoading={true}
-        compact
-      >
-        <View style={{ padding: 16, gap: 16 }}>
-          <Skeleton width="40%" height={16} />
-          <Skeleton width="100%" height={48} borderRadius={8} />
-          <Skeleton width="30%" height={16} style={{ marginTop: 8 }} />
-          <Skeleton width="100%" height={48} borderRadius={8} />
-        </View>
-      </FormSheetShell>
-    );
-  }
-
   return (
     <FormSheetShell
       visible={visible}

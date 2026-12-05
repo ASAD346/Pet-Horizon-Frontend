@@ -697,9 +697,7 @@ export function TodaysScheduleSection({
     <>
       <ActiveWalkHeroCard onComplete={onCompleteWalk} onSkip={onSkipWalk} onCancelWalk={onCancelWalk} />
 
-      {loading ? (
-        <SkeletonScheduleSections count={2} />
-      ) : pendingItems.length === 0 && completedItems.length === 0 ? (
+      {pendingItems.length === 0 && completedItems.length === 0 ? (
         hasActiveWalkToday ? null : (
           <View style={{ marginVertical: Spacing.xs }}>
             <EmptyState

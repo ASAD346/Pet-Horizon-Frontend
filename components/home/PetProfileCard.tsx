@@ -45,10 +45,6 @@ export function PetProfileCard({
   const Wrapper = onPress ? TouchableOpacity : View;
   const wrapperProps = onPress ? { onPress: debouncedPress, activeOpacity: 0.94 } : {};
 
-  if (loading) {
-    return <SkeletonPetProfileCard />;
-  }
-
   const meta = isBirthdayToday ? `Birthday today · ${breed}` : `${breed} · ${age}`;
 
   return (

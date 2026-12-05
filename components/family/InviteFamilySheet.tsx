@@ -253,9 +253,7 @@ export function InviteFamilySheet({
 
       <FormSection title="Scan QR Code" icon="qrcode-scan">
         <View style={styles.qrWrap}>
-          {loading ? (
-            <SkeletonQRBox />
-          ) : webLink ? (
+          {webLink ? (
             <InviteQrCode value={webLink} size={180} />
           ) : (
             <View style={styles.qrPlaceholder}>

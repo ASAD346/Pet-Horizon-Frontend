@@ -76,9 +76,7 @@ export function FamilyOverviewCard({
                   <AppText variant="caption" weight="500" color="rgba(255,255,255,0.6)" style={styles.codeLabel}>
                     Invitation code
                   </AppText>
-                  {loadingInvite ? (
-                    <SkeletonCodeBlock />
-                  ) : joinCode ? (
+                  {joinCode ? (
                     <AppText variant="h3" weight="700" color="#FFFFFF" style={styles.codeValue}>
                       {joinCode}
                     </AppText>
