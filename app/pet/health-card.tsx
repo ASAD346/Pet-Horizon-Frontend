@@ -46,11 +46,21 @@ export default function PetHealthCardScreen() {
   const effectivePetId = activePet?._id ?? user?.activePetId;
 
   // Always fetch 'all' once so filter tabs switch instantaneously and counts never reset to 0
-  const { data: healthData, isRefetching, refetch } = usePetHealthCard(
+  const { data: healthData, refetch } = usePetHealthCard(
     token,
     effectivePetId,
     'all'
   );
+  const [manualRefreshing, setManualRefreshing] = useState(false);
+
+  const handlePullRefresh = useCallback(async () => {
+    setManualRefreshing(true);
+    try {
+      await refetch();
+    } finally {
+      setManualRefreshing(false);
+    }
+  }, [refetch]);
 
   const fullTimeline = useMemo(() => healthData?.timeline ?? [], [healthData?.timeline]);
 
@@ -220,8 +230,8 @@ export default function PetHealthCardScreen() {
             contentBottomPadding={Math.max(insets.bottom, Spacing.lg) + 12}
             refreshControl={
               <RefreshControl
-                refreshing={isRefetching}
-                onRefresh={refetch}
+                refreshing={manualRefreshing}
+                onRefresh={handlePullRefresh}
                 tintColor="#2D9D6E"
               />
             }

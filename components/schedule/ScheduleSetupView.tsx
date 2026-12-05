@@ -394,7 +394,7 @@ export function ScheduleSetupView({
     setDefaultGrooming(options.defaultGrooming);
   }, []);
 
-  const { data: querySections, isLoading: schedulesQueryLoading, isFetching: schedulesQueryFetching, refetch: refetchSchedules } = useQuery({
+  const { data: querySections, isLoading: schedulesQueryLoading, refetch: refetchSchedules } = useQuery({
     queryKey: ['schedules', pet?._id],
     queryFn: async () => {
       if (!token || !pet?._id) return createInitialScheduleState();
@@ -805,6 +805,16 @@ export function ScheduleSetupView({
   }, [sections, visibleSections, selectedCategory]);
 
   const insets = useSafeAreaInsets();
+  const [manualRefreshing, setManualRefreshing] = useState(false);
+  const handleManualRefresh = useCallback(async () => {
+    if (!pet?._id) return;
+    setManualRefreshing(true);
+    try {
+      await refetchSchedules();
+    } finally {
+      setManualRefreshing(false);
+    }
+  }, [pet?._id, refetchSchedules]);
 
   return (
     <View style={styles.container}>
@@ -828,10 +838,8 @@ export function ScheduleSetupView({
           keyboardShouldPersistTaps="handled"
           refreshControl={
             <RefreshControl
-              refreshing={schedulesQueryFetching && !schedulesQueryLoading}
-              onRefresh={() => {
-                if (pet?._id) void reloadSchedules(pet._id);
-              }}
+              refreshing={manualRefreshing}
+              onRefresh={handleManualRefresh}
               tintColor={brandColor}
             />
           }
