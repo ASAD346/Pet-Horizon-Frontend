@@ -7,6 +7,7 @@ import {
   View,
 } from 'react-native';
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
+import * as Clipboard from 'expo-clipboard';
 import { AppText } from '@/components/ui/AppText';
 import { InviteQrCode } from '@/components/family/InviteQrCode';
 import {
@@ -51,9 +52,11 @@ export function InviteFamilySheet({
   const [error, setError] = useState<string | null>(null);
   const [invite, setInvite] = useState<GenerateInviteResponse | null>(null);
   const [modules, setModules] = useState<string[]>(DEFAULT_INVITE_MODULES);
+  const [copied, setCopied] = useState(false);
   const onInviteGeneratedRef = useRef(onInviteGenerated);
   const requestIdRef = useRef(0);
   const regenerateTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const copiedTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
     onInviteGeneratedRef.current = onInviteGenerated;
@@ -98,7 +101,16 @@ export function InviteFamilySheet({
     setModules(DEFAULT_INVITE_MODULES);
     setInvite(null);
     setError(null);
+    setCopied(false);
   }, [visible]);
+
+  useEffect(() => {
+    return () => {
+      if (copiedTimerRef.current) {
+        clearTimeout(copiedTimerRef.current);
+      }
+    };
+  }, []);
 
   useEffect(() => {
     if (!visible || !petId || !token) return;
@@ -135,6 +147,22 @@ export function InviteFamilySheet({
     () => (invite ? resolveInviteWebLink(invite) : null),
     [invite],
   );
+
+  const shareLink = webLink || appLink;
+
+  const handleCopyLink = async () => {
+    if (!shareLink) return;
+    try {
+      await Clipboard.setStringAsync(shareLink);
+      setCopied(true);
+      if (copiedTimerRef.current) {
+        clearTimeout(copiedTimerRef.current);
+      }
+      copiedTimerRef.current = setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // Ignore clipboard failure
+    }
+  };
 
   const handleShare = async () => {
     if (!invite) return;
@@ -251,6 +279,51 @@ export function InviteFamilySheet({
         </View>
       </FormSection>
 
+      <FormSection title="Invite Link" icon="link-variant">
+        <View style={styles.linkRow}>
+          <AppText
+            variant="caption"
+            weight="500"
+            color={shareLink ? '#2B2A28' : HomeTheme.textMuted}
+            numberOfLines={1}
+            ellipsizeMode="middle"
+            style={styles.linkText}
+          >
+            {loading ? 'Generating invite link...' : shareLink || 'Invite link unavailable'}
+          </AppText>
+
+          <TouchableOpacity
+            style={[styles.copyPill, copied && styles.copyPillDone, !shareLink && styles.actionDisabled]}
+            onPress={handleCopyLink}
+            disabled={!shareLink || loading}
+            activeOpacity={0.75}
+          >
+            <Ionicons
+              name={copied ? 'checkmark' : 'copy-outline'}
+              size={14}
+              color={copied ? '#FFFFFF' : '#2D9D6E'}
+            />
+            <AppText
+              variant="caption"
+              weight="700"
+              color={copied ? '#FFFFFF' : '#2D9D6E'}
+            >
+              {copied ? 'Copied' : 'Copy'}
+            </AppText>
+          </TouchableOpacity>
+
+          <TouchableOpacity
+            style={[styles.shareIconBtn, !shareLink && styles.actionDisabled]}
+            onPress={handleShare}
+            disabled={!shareLink || loading}
+            activeOpacity={0.75}
+            accessibilityLabel="Share invite link"
+          >
+            <Ionicons name="share-outline" size={16} color="#2D9D6E" />
+          </TouchableOpacity>
+        </View>
+      </FormSection>
+
       <FormSection title="Scan QR Code" icon="qrcode-scan">
         <View style={styles.qrWrap}>
           {webLink ? (
@@ -356,6 +429,43 @@ const styles = StyleSheet.create({
     borderRadius: 16,
     padding: Spacing.md,
     marginBottom: Spacing.sm,
+  },
+  linkRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    backgroundColor: '#F3F5F2',
+    borderRadius: 12,
+    paddingLeft: 12,
+    paddingRight: 8,
+    paddingVertical: 8,
+  },
+  linkText: {
+    flex: 1,
+    fontSize: 12,
+  },
+  copyPill: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+    backgroundColor: 'rgba(45, 157, 110, 0.12)',
+    paddingHorizontal: 10,
+    paddingVertical: 6,
+    borderRadius: 999,
+  },
+  copyPillDone: {
+    backgroundColor: '#2D9D6E',
+  },
+  shareIconBtn: {
+    width: 30,
+    height: 30,
+    borderRadius: 15,
+    backgroundColor: 'rgba(45, 157, 110, 0.12)',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  actionDisabled: {
+    opacity: 0.45,
   },
   qrPlaceholder: {
     width: 180,

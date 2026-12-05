@@ -317,7 +317,7 @@ export function FamilyHubView() {
               }}
             />
 
-            {/* Daily Chores & Shared Care inline below Care Team when a team exists (2+ members) */}
+            {/* Daily Chores when a team exists (2+ members), or Family Sharing highlights when solo */}
             {displayMembers.length > 1 ? (
               <FamilyTasksHub
                 token={token}
@@ -328,7 +328,77 @@ export function FamilyHubView() {
                 familyName={familyName}
                 onUpgradePress={() => router.push('/profile/billing')}
               />
-            ) : null}
+            ) : (
+              <View style={styles.featuresSection}>
+                <View style={styles.featuresHeaderRow}>
+                  <AppText variant="body" weight="700" color="#2B2A28" style={styles.featuresTitle}>
+                    Family Sharing
+                  </AppText>
+                  <View style={styles.premiumPill}>
+                    <View style={styles.activeDot} />
+                    <AppText variant="caption" weight="700" color="#2D9D6E" style={styles.premiumPillText}>
+                      {isPremium ? 'Active' : 'Pro'}
+                    </AppText>
+                  </View>
+                </View>
+
+                <View style={styles.featureRow}>
+                  <View style={styles.featureIconCircle}>
+                    <Ionicons name="checkmark-done-outline" size={18} color="#2D9D6E" />
+                  </View>
+                  <View style={styles.featureTextWrap}>
+                    <AppText variant="bodySmall" weight="700" color="#2B2A28">
+                      Delegate Daily Chores
+                    </AppText>
+                    <AppText variant="caption" color="#8A8178" style={styles.featureDesc}>
+                      {`Assign walks, feedings, and meds for ${pet?.name || 'your pet'} to family or sitters.`}
+                    </AppText>
+                  </View>
+                </View>
+
+                <View style={styles.featureRow}>
+                  <View style={styles.featureIconCircle}>
+                    <Ionicons name="sync-outline" size={18} color="#2D9D6E" />
+                  </View>
+                  <View style={styles.featureTextWrap}>
+                    <AppText variant="bodySmall" weight="700" color="#2B2A28">
+                      Live Care Sync
+                    </AppText>
+                    <AppText variant="caption" color="#8A8178" style={styles.featureDesc}>
+                      Everyone sees completed routines, notes, and schedules in real time.
+                    </AppText>
+                  </View>
+                </View>
+
+                <View style={[styles.featureRow, styles.featureRowLast]}>
+                  <View style={styles.featureIconCircle}>
+                    <Ionicons name="shield-checkmark-outline" size={18} color="#2D9D6E" />
+                  </View>
+                  <View style={styles.featureTextWrap}>
+                    <AppText variant="bodySmall" weight="700" color="#2B2A28">
+                      Custom Access & QR Invites
+                    </AppText>
+                    <AppText variant="caption" color="#8A8178" style={styles.featureDesc}>
+                      Control what each member can view or edit, and invite in seconds.
+                    </AppText>
+                  </View>
+                </View>
+
+                {isOwner ? (
+                  <TouchableOpacity
+                    style={styles.scanJoinRow}
+                    onPress={() => setQrScannerVisible(true)}
+                    activeOpacity={0.75}
+                  >
+                    <Ionicons name="scan-outline" size={17} color="#2D9D6E" />
+                    <AppText variant="bodySmall" weight="600" color="#2D9D6E" style={styles.scanJoinText}>
+                      Have an invite? Scan QR to join a family
+                    </AppText>
+                    <Ionicons name="chevron-forward" size={16} color="#B9AFA2" />
+                  </TouchableOpacity>
+                ) : null}
+              </View>
+            )}
           </>
         ) : null}
       </ScrollView>
@@ -520,5 +590,75 @@ const styles = StyleSheet.create({
     paddingHorizontal: 5,
     paddingVertical: 1,
     borderRadius: Radius.full,
+  },
+  featuresSection: {
+    paddingHorizontal: Spacing.lg,
+    paddingTop: Spacing.md,
+    paddingBottom: Spacing.lg,
+  },
+  featuresHeaderRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginBottom: Spacing.sm,
+  },
+  featuresTitle: {
+    fontSize: 16,
+  },
+  premiumPill: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 5,
+    backgroundColor: 'rgba(45, 157, 110, 0.12)',
+    paddingHorizontal: 9,
+    paddingVertical: 3,
+    borderRadius: Radius.full,
+  },
+  activeDot: {
+    width: 6,
+    height: 6,
+    borderRadius: 3,
+    backgroundColor: '#2D9D6E',
+  },
+  premiumPillText: {
+    fontSize: 11,
+  },
+  featureRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+    paddingVertical: 13,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderBottomColor: 'rgba(43, 42, 40, 0.10)',
+  },
+  featureRowLast: {
+    borderBottomWidth: 0,
+  },
+  featureIconCircle: {
+    width: 38,
+    height: 38,
+    borderRadius: 19,
+    backgroundColor: 'rgba(45, 157, 110, 0.12)',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  featureTextWrap: {
+    flex: 1,
+    gap: 2,
+  },
+  featureDesc: {
+    lineHeight: 17,
+  },
+  scanJoinRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    paddingVertical: 14,
+    marginTop: Spacing.sm,
+    borderTopWidth: StyleSheet.hairlineWidth,
+    borderTopColor: 'rgba(43, 42, 40, 0.10)',
+  },
+  scanJoinText: {
+    flex: 1,
   },
 });

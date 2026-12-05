@@ -23,28 +23,39 @@ interface MembersListSectionProps {
   allowedModules?: string[];
 }
 
-function MemberAvatar({ color, pictureUrl }: { color: string; pictureUrl?: string }) {
-  if (pictureUrl) {
-    const resolvedUrl = resolveMediaUrl(pictureUrl);
-    if (resolvedUrl) {
-      return (
-        <View style={[styles.avatarOuter, { borderColor: color }]}>
-          <Image
-            source={{ uri: resolvedUrl }}
-            style={styles.avatarImage}
-            contentFit="cover"
-            transition={200}
-            cachePolicy="memory-disk"
-          />
-        </View>
-      );
-    }
+function getInitials(name: string): string {
+  const parts = String(name || '').trim().split(/\s+/).filter(Boolean);
+  if (parts.length === 0) return 'P';
+  if (parts.length === 1) return parts[0].slice(0, 1).toUpperCase();
+  return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+}
+
+function MemberAvatar({ name, color, pictureUrl }: { name: string; color: string; pictureUrl?: string }) {
+  const [imgFailed, setImgFailed] = React.useState(false);
+  const resolvedUrl = pictureUrl ? resolveMediaUrl(pictureUrl) : null;
+  const fillBg = color && color !== '#FFFFFF' && color !== 'transparent' ? color : '#2D9D6E';
+
+  if (resolvedUrl && !imgFailed) {
+    return (
+      <View style={[styles.avatarOuter, { borderColor: fillBg, backgroundColor: fillBg }]}>
+        <Image
+          source={{ uri: resolvedUrl }}
+          style={styles.avatarImage}
+          contentFit="cover"
+          transition={200}
+          cachePolicy="memory-disk"
+          onError={() => setImgFailed(true)}
+        />
+      </View>
+    );
   }
 
   return (
-    <View style={[styles.avatarOuter, { borderColor: color }]}>
-      <View style={[styles.avatarInner, { backgroundColor: color }]}>
-        <Ionicons name="person" size={18} color={HomeTheme.white} />
+    <View style={[styles.avatarOuter, { borderColor: fillBg }]}>
+      <View style={[styles.avatarInner, { backgroundColor: fillBg }]}>
+        <AppText variant="bodySmall" weight="700" color="#FFFFFF">
+          {getInitials(name)}
+        </AppText>
       </View>
     </View>
   );
@@ -68,17 +79,6 @@ export function MembersListSection({
 
   return (
     <View style={styles.section}>
-      <View style={styles.sectionHeader}>
-        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-          <AppText variant="body" weight="700" color="#2B2A28" style={styles.sectionTitle}>
-            Care Team
-          </AppText>
-        </View>
-        <AppText variant="caption" weight="500" color="#8A8178">
-          {activeCount} {activeCount === 1 ? 'member' : 'members'}
-        </AppText>
-      </View>
-
       {members.length === 0 ? (
         <View style={styles.emptyMembersCard}>
           <MascotView mascot="family" size="compact" />
@@ -118,16 +118,22 @@ export function MembersListSection({
               onPress={isPressable ? () => onMemberSettingsPress?.(member.id) : undefined}
             >
               <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                <MemberAvatar color={member.avatarColor} pictureUrl={member.profilePicture} />
+                <MemberAvatar name={member.name} color={member.avatarColor} pictureUrl={member.profilePicture} />
                 
                 <View style={styles.memberInfo}>
                   <AppText variant="body" weight="700" color="#2B2A28">
                     {member.name}
                   </AppText>
                   
-                  <AppText variant="caption" weight="500" color="#8A8178" numberOfLines={1}>
-                    {member.subtitle}
-                  </AppText>
+                  {member.subtitle && !/^admin\b/i.test(member.subtitle.trim()) ? (
+                    <AppText variant="caption" weight="500" color="#8A8178" numberOfLines={1}>
+                      {member.subtitle}
+                    </AppText>
+                  ) : member.isAdmin ? (
+                    <AppText variant="caption" weight="500" color="#8A8178" numberOfLines={1}>
+                      Pet Owner
+                    </AppText>
+                  ) : null}
 
                   {member.hostBadge ? (
                     <View style={styles.hostBadgeRow}>
