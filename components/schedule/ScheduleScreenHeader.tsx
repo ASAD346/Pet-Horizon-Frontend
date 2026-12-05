@@ -68,6 +68,7 @@ const styles = StyleSheet.create({
   row: {
     flexDirection: 'row',
     alignItems: 'center',
+    minHeight: 42,
     gap: 12,
   },
   textBlock: {

@@ -44,7 +44,7 @@ export function ExpenseTrackerHeader({
         style={[
           styles.gradient,
           {
-            paddingTop: topInset + 14,
+            paddingTop: topInset + 10,
             paddingLeft: safeLeft,
             paddingRight: safeRight,
           },
@@ -93,31 +93,33 @@ const styles = StyleSheet.create({
     width: '100%',
   },
   gradient: {
-    paddingBottom: 16,
+    paddingBottom: 12,
   },
   row: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
+    minHeight: 42,
+    gap: 12,
   },
   textBlock: {
     flex: 1,
+    gap: 2,
     paddingRight: Spacing.sm,
   },
   title: {
-    fontSize: 22,
-    lineHeight: 28,
+    fontSize: 20,
+    lineHeight: 24,
     letterSpacing: -0.3,
   },
   monthRow: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 4,
-    marginTop: 4,
     alignSelf: 'flex-start',
   },
   dateText: {
-    fontSize: 12,
+    fontSize: 11.5,
     lineHeight: 15,
   },
 });

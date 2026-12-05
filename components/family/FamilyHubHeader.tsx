@@ -38,7 +38,7 @@ export function FamilyHubHeader({
         style={[
           styles.gradient,
           {
-            paddingTop: topInset + 14,
+            paddingTop: topInset + 10,
             paddingLeft: safeLeft,
             paddingRight: safeRight,
           },
@@ -55,7 +55,7 @@ export function FamilyHubHeader({
             >
               Family
             </AppText>
-            <AppText variant="caption" weight="500" color={Colors.headerSubtitle}>
+            <AppText variant="caption" weight="500" color={Colors.headerSubtitle} style={styles.subtitle}>
               Your care circle
             </AppText>
           </View>
@@ -79,20 +79,27 @@ const styles = StyleSheet.create({
     width: '100%',
   },
   gradient: {
-    paddingBottom: 16,
+    paddingBottom: 12,
   },
   row: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
+    minHeight: 42,
+    gap: 12,
   },
   textBlock: {
     flex: 1,
+    gap: 2,
     paddingRight: Spacing.sm,
   },
   title: {
-    fontSize: 22,
-    lineHeight: 28,
+    fontSize: 20,
+    lineHeight: 24,
     letterSpacing: -0.3,
+  },
+  subtitle: {
+    fontSize: 11.5,
+    lineHeight: 15,
   },
 });

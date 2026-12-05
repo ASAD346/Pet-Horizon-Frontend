@@ -275,7 +275,7 @@ export function ProfileHubView() {
       </Animated.View>
 
       {/* Static Top Right Actions Overlay */}
-      <View style={[styles.staticActions, { top: insets.top }]}>
+      <View style={[styles.staticActions, { top: insets.top + 10, right: Math.max(insets.right, Spacing.lg) }]}>
         <HeaderActionButtons
           notificationCount={notificationCount}
           onNotificationsPress={onNotificationsPress}
@@ -523,7 +523,7 @@ const styles = StyleSheet.create({
   staticActions: {
     position: 'absolute',
     right: Spacing.lg,
-    height: 64,
+    height: 42,
     justifyContent: 'center',
     alignItems: 'center',
     zIndex: 12,

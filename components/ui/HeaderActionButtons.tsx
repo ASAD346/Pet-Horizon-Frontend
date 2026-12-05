@@ -31,11 +31,11 @@ export function HeaderActionButtons({
   plain = false,
 }: HeaderActionButtonsProps) {
   const badgeLabel = notificationCount > 99 ? '99+' : String(notificationCount);
-  const btnStyle = plain ? styles.iconBtnPlain : dark ? styles.iconBtnDark : styles.iconBtnLight;
+  const btnStyle = plain ? styles.iconBtnPlainLight : dark ? styles.iconBtnDark : styles.iconBtnLight;
   const iconColor = plain
     ? dark
       ? '#FFFDF9'
-      : '#3B352F'
+      : '#2D9D6E'
     : dark
       ? '#FFFDF9'
       : HomeTheme.text;
@@ -145,13 +145,16 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   actionsPlain: {
-    gap: 2,
+    gap: 8,
   },
   iconBtn: {
     ...baseIconBtn,
   },
   iconBtnPlain: {
     backgroundColor: 'transparent',
+  },
+  iconBtnPlainLight: {
+    backgroundColor: 'rgba(255, 255, 255, 0.84)',
   },
   // Light mode: flat soft frosted pill on sage gradient
   iconBtnLight: {
