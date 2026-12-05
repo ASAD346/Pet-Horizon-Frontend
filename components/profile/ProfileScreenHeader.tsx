@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { AppText } from '@/components/ui/AppText';
@@ -14,7 +14,7 @@ interface ProfileScreenHeaderProps {
   rightDisabled?: boolean;
 }
 
-const GREEN = '#2E7D32';
+const GREEN = '#1E4D35';
 const GREEN_MUTED = 'rgba(46,125,50,0.12)';
 
 export function ProfileScreenHeader({

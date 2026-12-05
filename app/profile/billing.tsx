@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react';
+﻿import React, { useCallback, useEffect, useState } from 'react';
 import {
   Alert,
   ScrollView,
@@ -641,7 +641,7 @@ export default function BillingScreen() {
             title="Yearly Subscription"
             price="$49.99"
             period="/ year"
-            subPrice="$4.16 / mo · Billed annually"
+            subPrice="$4.16 / mo Â· Billed annually"
             badge="SAVE 17%"
             selected={selectedPlanTier === 'yearly'}
             isCurrentActive={isYearlyActive}
@@ -652,7 +652,7 @@ export default function BillingScreen() {
             title="Monthly Subscription"
             price="$4.99"
             period="/ month"
-            subPrice="Flexible · Billed monthly"
+            subPrice="Flexible Â· Billed monthly"
             selected={selectedPlanTier === 'monthly'}
             isCurrentActive={isMonthlyActive}
             onSelect={() => setSelectedPlanTier('monthly')}
@@ -681,8 +681,8 @@ export default function BillingScreen() {
                 <MaterialCommunityIcons name="crown" size={18} color="#FDE047" />
                 <AppText variant="body" weight="800" color="#FFFDF9">
                   {selectedPlanTier === 'yearly'
-                    ? 'Subscribe Yearly • $49.99 / yr'
-                    : 'Subscribe Monthly • $4.99 / mo'}
+                    ? 'Subscribe Yearly â€¢ $49.99 / yr'
+                    : 'Subscribe Monthly â€¢ $4.99 / mo'}
                 </AppText>
               </>
             )}
@@ -692,7 +692,7 @@ export default function BillingScreen() {
         <View style={styles.guaranteeRow}>
           <Ionicons name="shield-checkmark-outline" size={13} color="#64748B" />
           <AppText variant="caption" color="#64748B" style={styles.guaranteeText}>
-            Secured via Google Play • Cancel anytime in store settings
+            Secured via Google Play â€¢ Cancel anytime in store settings
           </AppText>
         </View>
 
@@ -732,7 +732,7 @@ export default function BillingScreen() {
             <Ionicons name="refresh" size={13} color="#64748B" />
           )}
           <AppText variant="caption" color="#64748B" style={styles.restoreText}>
-            {checkoutLoading ? 'Checking purchases…' : 'Restore Purchases'}
+            {checkoutLoading ? 'Checking purchasesâ€¦' : 'Restore Purchases'}
           </AppText>
         </TouchableOpacity>
 
@@ -870,13 +870,13 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   radioCircleSelected: {
-    borderColor: '#184F2E',
+    borderColor: '#1E4D35',
   },
   radioInnerDot: {
     width: 10,
     height: 10,
     borderRadius: 5,
-    backgroundColor: '#184F2E',
+    backgroundColor: '#1E4D35',
   },
   selectorCenter: {
     flex: 1,

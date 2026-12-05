@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { StyleSheet, View, TouchableOpacity, Modal, ActivityIndicator, Dimensions, Platform } from 'react-native';
 import { CameraView, useCameraPermissions } from 'expo-camera';
 import { Ionicons } from '@expo/vector-icons';
@@ -53,7 +53,7 @@ export function QrScannerModal({ visible, onClose, onScanSuccess }: QrScannerMod
         {/* Permission Request View */}
         {!permission ? (
           <View style={styles.centered}>
-            <ActivityIndicator size="large" color="#2E7D32" />
+            <ActivityIndicator size="large" color="#1E4D35" />
           </View>
         ) : !permission.granted ? (
           <View style={styles.permissionContainer}>

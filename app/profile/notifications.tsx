@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react';
+﻿import React, { useCallback, useEffect, useState } from 'react';
 import {
   ActivityIndicator,
   Platform,
@@ -124,15 +124,15 @@ export default function NotificationSettingsScreen() {
             </View>
 
             <View style={styles.statusTextWrap}>
-              <AppText variant="body" weight="700" color="#0E3821">
+              <AppText variant="body" weight="700" color="#2B2A28">
                 Push Notifications
               </AppText>
               <AppText variant="caption" color="#64748B" style={styles.statusSubtitle}>
                 {checkingPerm
                   ? 'Checking system status...'
                   : hasPermission
-                  ? 'Active · Device registered for care alerts'
-                  : 'Disabled · Reminders won’t appear on lockscreen'}
+                  ? 'Active Â· Device registered for care alerts'
+                  : 'Disabled Â· Reminders wonâ€™t appear on lockscreen'}
               </AppText>
             </View>
 
@@ -176,7 +176,7 @@ export default function NotificationSettingsScreen() {
               <Ionicons name="alarm-outline" size={18} color="#1E4D35" />
             </View>
             <View style={styles.infoWrap}>
-              <AppText variant="body" weight="600" color="#0E3821">
+              <AppText variant="body" weight="600" color="#2B2A28">
                 Upcoming Tasks
               </AppText>
               <AppText variant="caption" color="#64748B" style={styles.desc}>
@@ -199,7 +199,7 @@ export default function NotificationSettingsScreen() {
               <Ionicons name="alert-circle-outline" size={18} color="#E65100" />
             </View>
             <View style={styles.infoWrap}>
-              <AppText variant="body" weight="600" color="#0E3821">
+              <AppText variant="body" weight="600" color="#2B2A28">
                 Missed Tasks
               </AppText>
               <AppText variant="caption" color="#64748B" style={styles.desc}>
@@ -222,7 +222,7 @@ export default function NotificationSettingsScreen() {
               <Ionicons name="medkit-outline" size={18} color="#C2185B" />
             </View>
             <View style={styles.infoWrap}>
-              <AppText variant="body" weight="600" color="#0E3821">
+              <AppText variant="body" weight="600" color="#2B2A28">
                 Health & Milestones
               </AppText>
               <AppText variant="caption" color="#64748B" style={styles.desc}>
@@ -245,11 +245,11 @@ export default function NotificationSettingsScreen() {
               <Ionicons name="sunny-outline" size={18} color="#0284C7" />
             </View>
             <View style={styles.infoWrap}>
-              <AppText variant="body" weight="600" color="#0E3821">
+              <AppText variant="body" weight="600" color="#2B2A28">
                 Daily Summary
               </AppText>
               <AppText variant="caption" color="#64748B" style={styles.desc}>
-                Morning overview of today’s scheduled routine for all pets
+                Morning overview of todayâ€™s scheduled routine for all pets
               </AppText>
             </View>
             <Switch
@@ -273,7 +273,7 @@ export default function NotificationSettingsScreen() {
               <Ionicons name="people-outline" size={18} color="#1565C0" />
             </View>
             <View style={styles.infoWrap}>
-              <AppText variant="body" weight="600" color="#0E3821">
+              <AppText variant="body" weight="600" color="#2B2A28">
                 Family Activity
               </AppText>
               <AppText variant="caption" color="#64748B" style={styles.desc}>
@@ -296,7 +296,7 @@ export default function NotificationSettingsScreen() {
               <Ionicons name="git-pull-request-outline" size={18} color="#7C3AED" />
             </View>
             <View style={styles.infoWrap}>
-              <AppText variant="body" weight="600" color="#0E3821">
+              <AppText variant="body" weight="600" color="#2B2A28">
                 Task Delegation
               </AppText>
               <AppText variant="caption" color="#64748B" style={styles.desc}>
@@ -324,7 +324,7 @@ export default function NotificationSettingsScreen() {
               <Ionicons name="moon-outline" size={18} color="#475569" />
             </View>
             <View style={styles.infoWrap}>
-              <AppText variant="body" weight="600" color="#0E3821">
+              <AppText variant="body" weight="600" color="#2B2A28">
                 Quiet Hours
               </AppText>
               <AppText variant="caption" color="#64748B" style={styles.desc}>
@@ -347,7 +347,7 @@ export default function NotificationSettingsScreen() {
               <Ionicons name="shield-checkmark-outline" size={18} color="#DC2626" />
             </View>
             <View style={styles.infoWrap}>
-              <AppText variant="body" weight="600" color="#0E3821">
+              <AppText variant="body" weight="600" color="#2B2A28">
                 Urgent Medical Bypass
               </AppText>
               <AppText variant="caption" color="#64748B" style={styles.desc}>

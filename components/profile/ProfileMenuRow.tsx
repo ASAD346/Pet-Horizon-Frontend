@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { View, StyleSheet, TouchableOpacity } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { AppText } from '@/components/ui/AppText';
@@ -19,7 +19,7 @@ export function ProfileMenuRow({
   title,
   subtitle,
   onPress,
-  iconColor = '#2E7D32',
+  iconColor = '#1E4D35',
   iconBg = 'rgba(46, 125, 50, 0.08)',
 }: ProfileMenuRowProps) {
   const debouncedPress = useDebouncedCallback(onPress, 600);

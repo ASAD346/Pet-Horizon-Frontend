@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { ScrollView, StyleSheet, TouchableOpacity, View } from 'react-native';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { AppText } from '../ui/AppText';
@@ -11,7 +11,7 @@ interface ExpenseCategoryTilesProps {
   onSelect: (id: ExpenseTrackerCategory) => void;
 }
 
-const BRAND_GREEN = '#2E7D32';
+const BRAND_GREEN = '#1E4D35';
 
 const tileActiveShadow = Platform.select({
   ios: {

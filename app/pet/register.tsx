@@ -1,4 +1,4 @@
-import { AcceptInviteModal } from '@/components/family/AcceptInviteModal';
+﻿import { AcceptInviteModal } from '@/components/family/AcceptInviteModal';
 import { QrScannerModal } from '@/components/family/QrScannerModal';
 import {
   BirthdayField,
@@ -252,7 +252,7 @@ export default function RegisterPetScreen() {
     clearErrors();
 
     if (!token) {
-      log.fail('AddPet', 'Submit blocked — no token');
+      log.fail('AddPet', 'Submit blocked â€” no token');
       showErrorToast('Please log in to register a pet.');
       isSubmitting.current = false;
       return;
@@ -331,7 +331,7 @@ export default function RegisterPetScreen() {
       queryClient.invalidateQueries({ queryKey: ['pets'] });
       queryClient.invalidateQueries({ queryKey: ['dashboard'] });
 
-      log.ok('AddPet', 'Done — navigating', { petId: pet._id, isAddMode, isEditMode });
+      log.ok('AddPet', 'Done â€” navigating', { petId: pet._id, isAddMode, isEditMode });
 
       showToast(isEditMode ? 'Pet profile updated' : 'Pet added successfully');
 
@@ -413,7 +413,7 @@ export default function RegisterPetScreen() {
     <View style={styles.root}>
       <StatusBar style={chosenTrack === 'none' ? 'dark' : 'light'} />
 
-      {/* QR Scanner modal — shown from either entry track */}
+      {/* QR Scanner modal â€” shown from either entry track */}
       <QrScannerModal
         visible={scannerVisible}
         onClose={() => setScannerVisible(false)}
@@ -437,7 +437,7 @@ export default function RegisterPetScreen() {
         }}
       />
 
-      {/* ─── Track-selection landing (only on first launch, not add/edit mode) ─── */}
+      {/* â”€â”€â”€ Track-selection landing (only on first launch, not add/edit mode) â”€â”€â”€ */}
       {chosenTrack === 'none' ? (
         <SafeAreaView style={styles.safeArea} edges={['top', 'bottom']}>
           {router.canGoBack() && (
@@ -461,7 +461,7 @@ export default function RegisterPetScreen() {
           <View style={styles.trackContainer}>
             <View style={styles.trackHeader}>
               <AppText variant="h2" weight="800" align="center" color="#2B2A28" style={styles.trackTitle}>
-                Welcome! 🐾
+                Welcome! ðŸ¾
               </AppText>
               <AppText variant="bodySmall" align="center" color="#64748B" style={styles.trackSubtitle}>
                 How would you like to get started?
@@ -534,7 +534,7 @@ export default function RegisterPetScreen() {
             </View>
           </View>
           <View style={styles.loadingContainer}>
-            <ActivityIndicator size="large" color="#5CB35D" />
+            <ActivityIndicator size="large" color="#1E4D35" />
           </View>
         </SafeAreaView>
       ) : (
@@ -587,7 +587,7 @@ export default function RegisterPetScreen() {
             >
               <View style={styles.formContainer}>
 
-                {/* Photo avatar — readOnly hides the + badge */}
+                {/* Photo avatar â€” readOnly hides the + badge */}
                 <PetPhotoPicker
                   imageUri={photoUri}
                   onImageChange={setPhotoUri}
@@ -606,7 +606,7 @@ export default function RegisterPetScreen() {
                           <Ionicons name="paw-outline" size={18} color="#16A34A" />
                         </View>
                         <AppText style={styles.fieldValue} weight="600" color="#2B2A28">
-                          {petName || '—'}
+                          {petName || 'â€”'}
                         </AppText>
                         <Ionicons name="lock-closed-outline" size={14} color="#94A3B8" style={{ marginLeft: 'auto' }} />
                       </View>
@@ -622,7 +622,7 @@ export default function RegisterPetScreen() {
                           <Ionicons name="transgender-outline" size={18} color="#2563EB" />
                         </View>
                         <AppText style={styles.fieldValue} weight="600" color="#2B2A28">
-                          {gender || '—'}
+                          {gender || 'â€”'}
                         </AppText>
                         <Ionicons name="lock-closed-outline" size={14} color="#94A3B8" style={{ marginLeft: 'auto' }} />
                       </View>
@@ -638,7 +638,7 @@ export default function RegisterPetScreen() {
                           <SpeciesIcon species={species || 'other'} size={20} />
                         </View>
                         <AppText style={[styles.fieldValue, { textTransform: 'capitalize' }]} weight="600" color="#2B2A28">
-                          {species || '—'}
+                          {species || 'â€”'}
                         </AppText>
                         <Ionicons name="lock-closed-outline" size={14} color="#94A3B8" style={{ marginLeft: 'auto' }} />
                       </View>
@@ -654,7 +654,7 @@ export default function RegisterPetScreen() {
                           <Ionicons name="git-branch-outline" size={18} color="#D97706" />
                         </View>
                         <AppText style={styles.fieldValue} weight="600" color="#2B2A28">
-                          {breed || '—'}
+                          {breed || 'â€”'}
                         </AppText>
                         <Ionicons name="lock-closed-outline" size={14} color="#94A3B8" style={{ marginLeft: 'auto' }} />
                       </View>
@@ -670,7 +670,7 @@ export default function RegisterPetScreen() {
                           <Ionicons name="calendar-outline" size={18} color="#E11D48" />
                         </View>
                         <AppText style={styles.fieldValue} weight="600" color="#2B2A28">
-                          {birthday ? birthday.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) : '—'}
+                          {birthday ? birthday.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) : 'â€”'}
                         </AppText>
                         <Ionicons name="lock-closed-outline" size={14} color="#94A3B8" style={{ marginLeft: 'auto' }} />
                       </View>
@@ -686,7 +686,7 @@ export default function RegisterPetScreen() {
                           <Ionicons name="scale-outline" size={18} color="#0D9488" />
                         </View>
                         <AppText style={styles.fieldValue} weight="600" color="#2B2A28">
-                          {weight ? `${weight} ${weightUnit.toUpperCase()}` : '—'}
+                          {weight ? `${weight} ${weightUnit.toUpperCase()}` : 'â€”'}
                         </AppText>
                         <Ionicons name="lock-closed-outline" size={14} color="#94A3B8" style={{ marginLeft: 'auto' }} />
                       </View>
@@ -967,7 +967,7 @@ const styles = StyleSheet.create({
   viewOnlyFooterText: {
     fontSize: 14,
   },
-  // ── Read-only card grid design ────────────────────────────────
+  // â”€â”€ Read-only card grid design â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   loadingContainer: {
     flex: 1,
     justifyContent: 'center',
@@ -1068,7 +1068,7 @@ const styles = StyleSheet.create({
     paddingVertical: 4,
     borderRadius: 8,
   },
-  // ── Track-selection landing ──────────────────────────────────
+  // â”€â”€ Track-selection landing â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   trackTopBar: {
     paddingHorizontal: Spacing.lg,
     paddingTop: Spacing.sm,

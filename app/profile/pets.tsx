@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+﻿import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   ActivityIndicator,
   Animated,
@@ -229,7 +229,7 @@ function PetCardItem({
 
             <AppText variant="bodySmall" color="#8A8178" numberOfLines={1} style={styles.speciesBreedText}>
               {pet.species ? pet.species.charAt(0).toUpperCase() + pet.species.slice(1).toLowerCase() : 'Pet'}
-              {pet.breed ? ` • ${pet.breed}` : ''}
+              {pet.breed ? ` â€¢ ${pet.breed}` : ''}
             </AppText>
 
             {/* Info Text Meta Row */}
@@ -245,7 +245,7 @@ function PetCardItem({
 
               {pet.gender && age !== 'Not set' && (
                 <AppText variant="caption" color="#CBD5E1">
-                  •
+                  â€¢
                 </AppText>
               )}
 
@@ -260,7 +260,7 @@ function PetCardItem({
 
               {((pet.gender && age === 'Not set') || age !== 'Not set') && pet.weight != null && (
                 <AppText variant="caption" color="#CBD5E1">
-                  •
+                  â€¢
                 </AppText>
               )}
 
@@ -288,7 +288,7 @@ function PetCardItem({
                 activeOpacity={0.75}
               >
                 {isBusy ? (
-                  <ActivityIndicator size="small" color="#2E7D32" />
+                  <ActivityIndicator size="small" color="#1E4D35" />
                 ) : (
                   <>
                     <Ionicons name="swap-horizontal" size={14} color="#1E4D35" />

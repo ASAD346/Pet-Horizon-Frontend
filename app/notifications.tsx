@@ -1,4 +1,4 @@
-import React, { useCallback } from 'react';
+﻿import React, { useCallback } from 'react';
 import {
   Platform,
   RefreshControl,
@@ -50,7 +50,7 @@ function stripEmojis(str: string): string {
 function cleanTaskLabel(label: string): string {
   if (!label) return '';
   let cleaned = label.replace(/\s+Time$/i, '');
-  cleaned = cleaned.split(/[-—]/)[0].trim();
+  cleaned = cleaned.split(/[-â€”]/)[0].trim();
   return cleaned;
 }
 
@@ -291,7 +291,7 @@ export default function NotificationsScreen() {
 
   const screenBg = HomeTheme.background;
   const emptyCircleBg = isPremium ? 'rgba(212, 160, 23, 0.1)' : '#F3F4F6';
-  const iconColor = isPremium ? '#D4A017' : '#9CA3AF';
+  const iconColor = isPremium ? '#D8C8A8' : '#9CA3AF';
 
   const unreadCount = items.filter(item => !item.isRead).length;
   const groupedData = React.useMemo(() => groupNotifications(items), [items]);

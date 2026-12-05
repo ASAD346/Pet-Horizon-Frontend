@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+﻿import React, { useMemo, useState } from 'react';
 import { View, StyleSheet, TouchableOpacity, ScrollView, Platform } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { type Href } from 'expo-router';
@@ -17,7 +17,7 @@ import { AnimatedStackItem } from '../ui/AnimatedStackItem';
 import type { ExpenseTrackerCategory, ExpenseTransaction } from './expenseTrackerData';
 import { getExpenseTimestamp } from './expenseTrackerData';
 
-const BRAND_GREEN = '#2E7D32';
+const BRAND_GREEN = '#1E4D35';
 const INITIAL_LIMIT = 5;
 
 export type TimeFilter = 'today' | 'week' | 'month';
@@ -284,7 +284,7 @@ export function RecentTransactionsSection({
                   >
                     {expanded
                       ? 'Show Less'
-                      : `+${overflowCount} more transaction${overflowCount !== 1 ? 's' : ''} · See More`}
+                      : `+${overflowCount} more transaction${overflowCount !== 1 ? 's' : ''} Â· See More`}
                   </AppText>
                   <Ionicons
                     name={expanded ? 'chevron-up' : 'chevron-down'}

@@ -1,4 +1,4 @@
-import { SkeletonScheduleSections } from '@/components/ui/skeletons';
+﻿import { SkeletonScheduleSections } from '@/components/ui/skeletons';
 import {
   feedingScheduleColors,
   feedingScheduleSubtitle,
@@ -95,9 +95,9 @@ interface TodaysScheduleSectionProps {
   isPremium?: boolean;
   onViewAll?: () => void;
   onSetUpSchedule?: () => void;
-  /** Current user's id — used to detect walk sessions by other members */
+  /** Current user's id â€” used to detect walk sessions by other members */
   currentUserId?: string;
-  /** Auth token — forwarded to WalkTimer so it can persist walk sessions */
+  /** Auth token â€” forwarded to WalkTimer so it can persist walk sessions */
   token?: string;
 }
 
@@ -284,7 +284,7 @@ const ScheduleRowCard = React.memo(function ScheduleRowCard({
     vaccination: { color: '#DB2777', bg: '#FCE7F3' },
   };
 
-  const activeColors = ROW_COLORS[row.kind] || { color: '#2E7D32', bg: 'rgba(46, 125, 50, 0.06)' };
+  const activeColors = ROW_COLORS[row.kind] || { color: '#1E4D35', bg: 'rgba(46, 125, 50, 0.06)' };
   const iconColor = activeColors.color;
   const iconBg = activeColors.bg;
 
@@ -434,8 +434,8 @@ const ScheduleRowCard = React.memo(function ScheduleRowCard({
           style={({ pressed }) => [
             styles.doneBtn,
             {
-              backgroundColor: isPremium ? '#D4A017' : '#3A8F3B',
-              borderColor: isPremium ? '#D4A017' : '#3A8F3B',
+              backgroundColor: isPremium ? '#D8C8A8' : '#3A8F3B',
+              borderColor: isPremium ? '#D8C8A8' : '#3A8F3B',
             },
             pressed && styles.pressedBtn
           ]}
@@ -754,7 +754,7 @@ export function TodaysScheduleSection({
               activeOpacity={0.75}
             >
               <AppText variant="caption" weight="700" color={HomeTheme.cardGreen}>
-                +{overflowCount} more task{overflowCount !== 1 ? 's' : ''} · View All
+                +{overflowCount} more task{overflowCount !== 1 ? 's' : ''} Â· View All
               </AppText>
             </TouchableOpacity>
           ) : null}

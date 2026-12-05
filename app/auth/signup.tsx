@@ -183,7 +183,7 @@ export default function SignupScreen() {
           hitSlop={{ top: 12, bottom: 12, left: 12, right: 12 }}
           accessibilityLabel="Go back"
         >
-          <Ionicons name="chevron-back" size={18} color="#0E3821" />
+          <Ionicons name="chevron-back" size={18} color="#2B2A28" />
         </TouchableOpacity>
       </View>
 
@@ -288,7 +288,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: '#E2EBE2',
     ...Platform.select({
-      ios: { shadowColor: '#0E3821', shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.06, shadowRadius: 4 },
+      ios: { shadowColor: '#2B2A28', shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.06, shadowRadius: 4 },
       android: { elevation: 2 },
     }),
   },

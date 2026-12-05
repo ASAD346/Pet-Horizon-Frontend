@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState, useRef, useCallback } from 'react';
+﻿import React, { useEffect, useMemo, useState, useRef, useCallback } from 'react';
 import { Alert, ScrollView, StyleSheet, View, AppState, RefreshControl, ActivityIndicator } from 'react-native';
 import { AppText } from '@/components/ui/AppText';
 import { useAppDispatch } from '@/redux/store';
@@ -289,17 +289,17 @@ export default function HomeScreen() {
     if (profileStats && profileStats.petId === effectivePet?._id) {
       baseProfile = {
         ...profileStats,
-        species: profileStats.species || effectivePet?.species || '—',
+        species: profileStats.species || effectivePet?.species || 'â€”',
         birthday: profileStats.birthday || effectivePet?.birthday,
         activity: profileStats.plan ? String(profileStats.plan).toUpperCase() : 'FREE',
-        health: profileStats.weight != null ? `${profileStats.weight} ${String(profileStats.weightUnit || 'kg').toUpperCase()}` : '—',
+        health: profileStats.weight != null ? `${profileStats.weight} ${String(profileStats.weightUnit || 'kg').toUpperCase()}` : 'â€”',
         mood: profileStats.isPremium ? 'Premium' : 'Free',
       };
     } else if (effectivePet) {
       const mapped = petToProfileProps(effectivePet);
       baseProfile = {
         ...mapped,
-        species: effectivePet.species || '—',
+        species: effectivePet.species || 'â€”',
         activity: isPremium ? 'PREMIUM' : 'FREE',
         health: mapped.weight,
         mood: isPremium ? 'Premium' : 'Free',
@@ -307,21 +307,21 @@ export default function HomeScreen() {
     } else if (profileStats) {
       baseProfile = {
         ...profileStats,
-        species: profileStats.species || '—',
+        species: profileStats.species || 'â€”',
         activity: profileStats.plan ? String(profileStats.plan).toUpperCase() : 'FREE',
-        health: profileStats.weight != null ? `${profileStats.weight} ${String(profileStats.weightUnit || 'kg').toUpperCase()}` : '—',
+        health: profileStats.weight != null ? `${profileStats.weight} ${String(profileStats.weightUnit || 'kg').toUpperCase()}` : 'â€”',
         mood: profileStats.isPremium ? 'Premium' : 'Free',
       };
     }
 
     if (baseProfile) {
-      let ageStr = baseProfile.birthday ? formatPetAge(baseProfile.birthday) : '—';
-      if (ageStr === '—') {
+      let ageStr = baseProfile.birthday ? formatPetAge(baseProfile.birthday) : 'â€”';
+      if (ageStr === 'â€”') {
         if (baseProfile.age != null) {
           const ageVal = String(baseProfile.age);
           ageStr = /^\d+$/.test(ageVal) ? `${ageVal} years` : ageVal;
         } else {
-          ageStr = '—';
+          ageStr = 'â€”';
         }
       }
       return {
@@ -384,7 +384,7 @@ export default function HomeScreen() {
         : (entry.userId?.fullName?.trim()?.charAt(0)?.toUpperCase() || 'F');
 
       const actorColor = isMe
-        ? '#2E7D32' 
+        ? '#1E4D35' 
         : (entry.userId?.avatarColor || '#5B9BD5');
       
       let actionText = entry.note ? entry.note.trim() : `logged ${category}`;
@@ -396,7 +396,7 @@ export default function HomeScreen() {
       actionText = actionText.replace(/walk walking/gi, 'walking');
       actionText = actionText.replace(/walk walk/gi, 'walk');
 
-      // Normalise leading verb — keep the raw note including any duration "(X min)"
+      // Normalise leading verb â€” keep the raw note including any duration "(X min)"
       if (actionText.toLowerCase().startsWith('completed')) {
         // Leave as-is so duration suffix is preserved
       } else if (actionText.toLowerCase().startsWith('skipped')) {
@@ -610,7 +610,7 @@ export default function HomeScreen() {
     <View style={styles.root}>
       <StatusBar style="light" />
 
-      {/* Sticky header — lives outside ScrollView, extends behind status bar */}
+      {/* Sticky header â€” lives outside ScrollView, extends behind status bar */}
       <HomeHeader
         userName={userName}
         dateLabel={formatDateLabel(new Date(), timezone)}
@@ -633,7 +633,7 @@ export default function HomeScreen() {
           <RefreshControl
             refreshing={isPullRefreshing}
             onRefresh={handlePullRefresh}
-            tintColor={isPremium ? '#184F2E' : '#2E7D32'}
+            tintColor={isPremium ? '#1E4D35' : '#1E4D35'}
           />
         }
       >

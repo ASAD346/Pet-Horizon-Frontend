@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import {
   ActivityIndicator,
   Modal,
@@ -220,7 +220,7 @@ export function ActivityDetailSheet({
                   {meta.label}
                 </AppText>
                 <AppText style={styles.metaDot} color="#94A3B8">
-                  •
+                  â€¢
                 </AppText>
                 <View
                   style={[
@@ -466,8 +466,8 @@ export function ActivityDetailSheet({
               style={[
                 styles.dismissBtn,
                 {
-                  backgroundColor: isPremium ? '#D4A017' : '#3A8F3B',
-                  borderColor: isPremium ? '#D4A017' : '#3A8F3B',
+                  backgroundColor: isPremium ? '#D8C8A8' : '#3A8F3B',
+                  borderColor: isPremium ? '#D8C8A8' : '#3A8F3B',
                 },
               ]}
               onPress={onClose}
@@ -717,7 +717,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     ...Platform.select({
       ios: {
-        shadowColor: '#2E7D32',
+        shadowColor: '#1E4D35',
         shadowOffset: { width: 0, height: 3 },
         shadowOpacity: 0.18,
         shadowRadius: 5,

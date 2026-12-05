@@ -1,4 +1,4 @@
-import { Tabs } from 'expo-router';
+﻿import { Tabs } from 'expo-router';
 import React from 'react';
 import { StyleSheet, View, Text, Platform, TouchableOpacity } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -239,7 +239,7 @@ const styles = StyleSheet.create({
     marginTop: -42,
     ...Platform.select({
       ios: {
-        shadowColor: '#1A2B4E',
+        shadowColor: '#2B2A28',
         shadowOffset: { width: 0, height: 6 },
         shadowOpacity: 0.16,
         shadowRadius: 8,

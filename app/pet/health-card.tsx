@@ -1,4 +1,4 @@
-import React, { useCallback, useMemo, useState } from 'react';
+﻿import React, { useCallback, useMemo, useState } from 'react';
 import {
   Platform,
   RefreshControl,
@@ -172,7 +172,7 @@ export default function PetHealthCardScreen() {
             <RefreshControl
               refreshing={isRefetching}
               onRefresh={refetch}
-              tintColor={isPremium ? '#184F2E' : '#2E7D32'}
+              tintColor={isPremium ? '#1E4D35' : '#1E4D35'}
             />
           }
         >

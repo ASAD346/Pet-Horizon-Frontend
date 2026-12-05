@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { View, StyleSheet, TouchableOpacity, Platform } from 'react-native';
 import { Image } from 'expo-image';
 import { Ionicons } from '@expo/vector-icons';
@@ -44,7 +44,7 @@ export function DelegationTaskCard({
   const isLockedByOther = Boolean(task.isLockedByOther);
 
   const windowLabel = task.timingMode === 'window'
-    ? `${task.window?.preset ? `${task.window.preset.charAt(0).toUpperCase() + task.window.preset.slice(1)} • ` : ''}${task.window?.startTime || '--:--'} – ${task.window?.endTime || '--:--'}`
+    ? `${task.window?.preset ? `${task.window.preset.charAt(0).toUpperCase() + task.window.preset.slice(1)} â€¢ ` : ''}${task.window?.startTime || '--:--'} â€“ ${task.window?.endTime || '--:--'}`
     : task.exactTime || 'Scheduled';
 
   const avatarMedia = resolveMediaUrl(task.assignment?.avatarUrl);
@@ -121,8 +121,8 @@ export function DelegationTaskCard({
               avatarMedia ? (
                 <Image source={{ uri: avatarMedia }} style={styles.avatarImg} contentFit="cover" />
               ) : (
-                <View style={[styles.avatarFallback, isAssignedToMe && { backgroundColor: '#184F2E' }]}>
-                  <AppText variant="caption" weight="800" color={isAssignedToMe ? '#FFFFFF' : '#184F2E'} style={{ fontSize: 10 }}>
+                <View style={[styles.avatarFallback, isAssignedToMe && { backgroundColor: '#1E4D35' }]}>
+                  <AppText variant="caption" weight="800" color={isAssignedToMe ? '#FFFFFF' : '#1E4D35'} style={{ fontSize: 10 }}>
                     {task.assignment.name.charAt(0).toUpperCase()}
                   </AppText>
                 </View>

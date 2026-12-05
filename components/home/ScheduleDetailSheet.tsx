@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+﻿import React, { useState, useRef, useEffect } from 'react';
 import {
   ActivityIndicator,
   Alert,
@@ -58,9 +58,9 @@ interface ScheduleDetailSheetProps {
   onCancelWalk?: (id: string) => void | Promise<void>;
   showActions?: boolean;
   isPremium?: boolean;
-  /** Current logged-in user's id — forwarded to WalkTimer for multi-user sessions */
+  /** Current logged-in user's id â€” forwarded to WalkTimer for multi-user sessions */
   currentUserId?: string;
-  /** Auth token — forwarded to WalkTimer so it can persist walk sessions */
+  /** Auth token â€” forwarded to WalkTimer so it can persist walk sessions */
   token?: string;
 }
 
@@ -145,7 +145,7 @@ function resolveScheduleDateLabel(item: any): string | null {
     const start = parseSafeDate(item.startDate);
     const end = parseSafeDate(item.endDate);
     if (start && end && !isNaN(start.getTime()) && !isNaN(end.getTime())) {
-      return `${formatDateLabel(start)} – ${formatDateLabel(end)}`;
+      return `${formatDateLabel(start)} â€“ ${formatDateLabel(end)}`;
     }
   }
   if (item.startDate) {
@@ -268,7 +268,7 @@ export function ScheduleDetailSheet({
   const [reopenConfirmVisible, setReopenConfirmVisible] = useState(false);
   const [cancelWalkConfirmVisible, setCancelWalkConfirmVisible] = useState(false);
 
-  // ── Walk-specific timer state ────────────────────────────────────────────────
+  // â”€â”€ Walk-specific timer state â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   const [walkElapsedSeconds, setWalkElapsedSeconds] = useState(0);
   const [walkBusy, setWalkBusy] = useState(false);
   const walkBusyRef = useRef(false);
@@ -317,7 +317,7 @@ export function ScheduleDetailSheet({
   const meta = KIND_METADATA[row.kind] || {
     label: 'Schedule Task',
     icon: 'calendar-check',
-    color: '#2E7D32',
+    color: '#1E4D35',
     bg: '#E8F5E9',
     border: '#C8E6C9',
   };
@@ -390,7 +390,7 @@ export function ScheduleDetailSheet({
     onClose();
   };
 
-  // ── Walk handlers ────────────────────────────────────────────────────────────
+  // â”€â”€ Walk handlers â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   const handleWalkStart = async () => {
     if (!walkItem) return;
     await startWalk(walkItem._id, activePetId || '', walkTargetDuration, 'Walk', token);
@@ -439,7 +439,7 @@ export function ScheduleDetailSheet({
     const fields: { label: string; value: string; icon: React.ComponentProps<typeof Ionicons>['name'] }[] = [];
     const itemMeta = item.metadata || {};
 
-    // ── Feeding specifics ───────────────────────────────────────────────────
+    // â”€â”€ Feeding specifics â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
     if (row.kind === 'feeding') {
       const mealType = itemMeta.mealType || item.mealType;
       if (mealType) {
@@ -509,7 +509,7 @@ export function ScheduleDetailSheet({
       }
     }
 
-    // ── Walk specifics ──────────────────────────────────────────────────────
+    // â”€â”€ Walk specifics â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
     if (row.kind === 'walk') {
       const walkTime = itemMeta.walkTime || item.walkTime;
       if (walkTime) {
@@ -555,7 +555,7 @@ export function ScheduleDetailSheet({
       }
     }
 
-    // ── Medicine specifics ──────────────────────────────────────────────────
+    // â”€â”€ Medicine specifics â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
     if (row.kind === 'medicine') {
       const name = itemMeta.medicineName || item.medicineName || (item.title ? item.title.split(' - ')[0] : '');
       if (name) {
@@ -644,7 +644,7 @@ export function ScheduleDetailSheet({
       }
     }
 
-    // ── Grooming specifics ──────────────────────────────────────────────────
+    // â”€â”€ Grooming specifics â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
     if (row.kind === 'grooming') {
       const gType = item.groomingType || item.type || itemMeta.groomingType;
       if (gType) {
@@ -702,7 +702,7 @@ export function ScheduleDetailSheet({
       }
     }
 
-    // ── Vaccination specifics ───────────────────────────────────────────────
+    // â”€â”€ Vaccination specifics â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
     if (row.kind === 'vaccination') {
       const vName = itemMeta.vaccineName || item.vaccineName || item.title;
       if (vName) {
@@ -853,7 +853,7 @@ export function ScheduleDetailSheet({
                 <AppText style={styles.headerCategory} weight="500" color="#8A8178">
                   {meta.label}
                 </AppText>
-                <AppText style={styles.metaDot} color="#9CA3AF">·</AppText>
+                <AppText style={styles.metaDot} color="#9CA3AF">Â·</AppText>
                 {/* Status Pill */}
                 <View style={styles.statusPill}>
                   <View
@@ -907,7 +907,7 @@ export function ScheduleDetailSheet({
             // Walk: sheet-styled Start / live-timer / Done
             <View style={styles.footer}>
               {walkStartedAt === null ? (
-                // Not started — show Skip + Start Walk
+                // Not started â€” show Skip + Start Walk
                 <>
                   {onSkip ? (
                     <Pressable
@@ -934,7 +934,7 @@ export function ScheduleDetailSheet({
                   </Pressable>
                 </>
               ) : (
-                // Running — show Cancel + live timer + Done
+                // Running â€” show Cancel + live timer + Done
                 <>
                   <Pressable
                     style={({ pressed }) => [styles.cancelWalkBtn, pressed && styles.btnPressed]}

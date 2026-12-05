@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useRef } from 'react';
+﻿import React, { useEffect, useState, useRef } from 'react';
 import { StyleSheet, View, Pressable, ActivityIndicator, Platform, Animated } from 'react-native';
 import Svg, { Circle } from 'react-native-svg';
 import { Ionicons } from '@expo/vector-icons';
@@ -196,7 +196,7 @@ export function ActiveWalkHeroCard({ onComplete, onSkip, onCancelWalk }: ActiveW
           completedAt: new Date().toISOString(),
           duration: minutes,
         });
-        showToast('Walk completed successfully! 🐾');
+        showToast('Walk completed successfully! ðŸ¾');
         queryClient.invalidateQueries({ queryKey: ['dashboard'] });
         queryClient.invalidateQueries({ queryKey: ['schedules'] });
         queryClient.invalidateQueries({ queryKey: ['activity-timeline'] });
@@ -245,28 +245,28 @@ export function ActiveWalkHeroCard({ onComplete, onSkip, onCancelWalk }: ActiveW
         cardBg: ['#FFFFFF', '#FFFDF7'] as const,
         borderColor: 'rgba(212, 160, 23, 0.4)',
         ringTrack: 'rgba(212, 160, 23, 0.15)',
-        ringFill: '#D4A017',
+        ringFill: '#D8C8A8',
         badgeBg: '#FFF9E6',
         iconColor: '#B8860B',
         accentBadgeBg: '#FEF3C7',
         accentBadgeText: '#92400E',
         timerColor: '#92400E',
         trackBg: '#FEF9EE',
-        btnBg: ['#D4A017', '#B8860B'] as const,
+        btnBg: ['#D8C8A8', '#B8860B'] as const,
         btnTextColor: '#FFFFFF',
       }
     : {
         cardBg: ['#FFFFFF', '#F6FBF7'] as const,
         borderColor: 'rgba(46, 125, 50, 0.25)',
         ringTrack: 'rgba(46, 125, 50, 0.12)',
-        ringFill: '#2E7D32',
+        ringFill: '#1E4D35',
         badgeBg: '#E8F5E9',
-        iconColor: '#2E7D32',
+        iconColor: '#1E4D35',
         accentBadgeBg: '#E8F5E9',
         accentBadgeText: '#1B5E20',
         timerColor: '#1B5E20',
         trackBg: '#F0FDF4',
-        btnBg: ['#2E7D32', '#1B5E20'] as const,
+        btnBg: ['#1E4D35', '#1B5E20'] as const,
         btnTextColor: '#FFFFFF',
       };
 
@@ -424,7 +424,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#FFFFFF',
     ...Platform.select({
       ios: {
-        shadowColor: '#1A2B4E',
+        shadowColor: '#2B2A28',
         shadowOffset: { width: 0, height: 4 },
         shadowOpacity: 0.08,
         shadowRadius: 10,
@@ -527,7 +527,7 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
     ...Platform.select({
       ios: {
-        shadowColor: '#1A2B4E',
+        shadowColor: '#2B2A28',
         shadowOffset: { width: 0, height: 3 },
         shadowOpacity: 0.14,
         shadowRadius: 5,

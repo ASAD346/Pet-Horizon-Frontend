@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react';
+﻿import React, { useCallback, useEffect, useState } from 'react';
 import { StyleSheet, TouchableOpacity, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { AppText } from '@/components/ui/AppText';
@@ -63,7 +63,7 @@ export function GroomingAlertsRow({ token, petId, isPremium = false, onAlertPres
     <View style={styles.row}>
       {alerts.map((alert) => {
         const overdue = alert.alertType === 'overdue';
-        const cardBorderColor = isPremium ? '#D4A017' : 'rgba(46, 125, 50, 0.1)';
+        const cardBorderColor = isPremium ? '#D8C8A8' : 'rgba(46, 125, 50, 0.1)';
 
         return (
           <TouchableOpacity
@@ -79,7 +79,7 @@ export function GroomingAlertsRow({ token, petId, isPremium = false, onAlertPres
                 borderColor: cardBorderColor,
                 borderWidth: isPremium ? 1.5 : 1,
                 // Subtle gold shadow/glow for Premium
-                shadowColor: isPremium ? '#D4A017' : 'transparent',
+                shadowColor: isPremium ? '#D8C8A8' : 'transparent',
                 shadowOpacity: isPremium ? 0.2 : 0,
                 shadowRadius: isPremium ? 4 : 0,
                 shadowOffset: { width: 0, height: 2 },
@@ -93,7 +93,7 @@ export function GroomingAlertsRow({ token, petId, isPremium = false, onAlertPres
 
               {/* Center Text Frame */}
               <View style={styles.centerFrame}>
-                <AppText variant="bodySmall" weight="600" color="#1A2B4E" numberOfLines={1}>
+                <AppText variant="bodySmall" weight="600" color="#2B2A28" numberOfLines={1}>
                   {groomingTypeLabel(alert.groomingType)}
                 </AppText>
                 {overdue ? (
@@ -109,13 +109,13 @@ export function GroomingAlertsRow({ token, petId, isPremium = false, onAlertPres
               <View style={styles.rightFrame}>
                 {isPremium ? (
                   <View style={styles.premiumBadge}>
-                    <AppText variant="caption" weight="800" color="#D4A017" style={styles.premiumText}>
+                    <AppText variant="caption" weight="800" color="#D8C8A8" style={styles.premiumText}>
                       PREMIUM
                     </AppText>
                   </View>
                 ) : null}
                 {onAlertPress ? (
-                  <Ionicons name="chevron-forward" size={16} color={isPremium ? '#D4A017' : '#114227'} />
+                  <Ionicons name="chevron-forward" size={16} color={isPremium ? '#D8C8A8' : '#114227'} />
                 ) : overdue ? (
                   <View style={styles.alertDot} />
                 ) : null}
