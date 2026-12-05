@@ -97,6 +97,7 @@ interface TodaysScheduleSectionProps {
   isPremium?: boolean;
   onViewAll?: () => void;
   onSetUpSchedule?: () => void;
+  onViewJournal?: () => void;
   /** Current user's id — used to detect walk sessions by other members */
   currentUserId?: string;
   /** Auth token — forwarded to WalkTimer so it can persist walk sessions */
@@ -575,6 +576,7 @@ export function TodaysScheduleSection({
   isPremium = false,
   onViewAll,
   onSetUpSchedule,
+  onViewJournal,
   currentUserId,
   token,
   scrollable = false,
@@ -622,9 +624,6 @@ export function TodaysScheduleSection({
   const hasActiveWalkToday = Boolean(
     activeWalk && (!activeWalk.petId || !activePetId || activeWalk.petId === activePetId)
   );
-
-  const [showAllPending, setShowAllPending] = useState(false);
-  const [showAllCompleted, setShowAllCompleted] = useState(false);
 
   const { pendingItems, completedItems } = useMemo(() => {
     const merged = mergeScheduleRows(
@@ -683,13 +682,11 @@ export function TodaysScheduleSection({
   ]);
 
   const MAX_HOME_ITEMS = 3;
-  const visibleItems = showAllPending ? pendingItems : pendingItems.slice(0, MAX_HOME_ITEMS);
+  const visibleItems = pendingItems.slice(0, MAX_HOME_ITEMS);
   const overflowCount = pendingItems.length - MAX_HOME_ITEMS;
 
   const COMPLETED_PREVIEW = 3;
-  const visibleCompletedItems = showAllCompleted
-    ? completedItems
-    : completedItems.slice(0, COMPLETED_PREVIEW);
+  const visibleCompletedItems = completedItems.slice(0, COMPLETED_PREVIEW);
 
   const todayBody = (
     <>
@@ -752,14 +749,14 @@ export function TodaysScheduleSection({
               />
             </AnimatedStackItem>
           ))}
-          {overflowCount > 0 ? (
+          {overflowCount > 0 && onViewAll ? (
             <TouchableOpacity
-              onPress={() => setShowAllPending((prev) => !prev)}
+              onPress={onViewAll}
               style={styles.moreBtn}
               activeOpacity={0.75}
             >
               <AppText variant="caption" weight="700" color={HomeTheme.cardGreen}>
-                {showAllPending ? 'Show Less' : `See More (+${overflowCount})`}
+                {`See More (+${overflowCount})`}
               </AppText>
             </TouchableOpacity>
           ) : null}
@@ -803,14 +800,14 @@ export function TodaysScheduleSection({
                 </AnimatedStackItem>
               ))}
 
-              {completedItems.length > COMPLETED_PREVIEW ? (
+              {completedItems.length > COMPLETED_PREVIEW && onViewJournal ? (
                 <TouchableOpacity
-                  onPress={() => setShowAllCompleted((prev) => !prev)}
+                  onPress={onViewJournal}
                   style={styles.showAllBtn}
                   activeOpacity={0.7}
                 >
                   <AppText style={styles.showAllText} weight="600" color="#5B7A65">
-                    {showAllCompleted ? 'Show less' : `Show all (${completedItems.length})`}
+                    {`View all in Journal (${completedItems.length})`}
                   </AppText>
                 </TouchableOpacity>
               ) : null}
@@ -881,7 +878,7 @@ const styles = StyleSheet.create({
   timelineRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingVertical: 12,
+    paddingVertical: 8,
     borderBottomWidth: StyleSheet.hairlineWidth,
     borderBottomColor: '#E6DCCD',
     backgroundColor: 'transparent',
@@ -913,7 +910,7 @@ const styles = StyleSheet.create({
     marginLeft: 10,
     marginRight: 6,
     justifyContent: 'center',
-    gap: 2,
+    gap: 1,
   },
   cardTitle: {
     fontSize: 15,
@@ -944,26 +941,27 @@ const styles = StyleSheet.create({
     marginLeft: -8,
   },
   doneBtn: {
-    paddingHorizontal: 10,
-    paddingVertical: 6,
+    paddingHorizontal: 8,
+    paddingVertical: 5,
     alignItems: 'center',
     justifyContent: 'center',
-    minWidth: 42,
+    minWidth: 48,
   },
   actionRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 8,
+    gap: 6,
   },
   skipBtn: {
-    paddingHorizontal: 8,
-    paddingVertical: 6,
+    paddingHorizontal: 6,
+    paddingVertical: 5,
     alignItems: 'center',
     justifyContent: 'center',
+    minWidth: 40,
   },
   settingsBtn: {
-    paddingHorizontal: 8,
-    paddingVertical: 6,
+    paddingHorizontal: 6,
+    paddingVertical: 5,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -972,19 +970,19 @@ const styles = StyleSheet.create({
   },
   moreBtn: {
     alignItems: 'center',
-    paddingVertical: 10,
-    marginTop: 2,
+    paddingVertical: 6,
+    marginTop: 0,
   },
   completedSection: {
-    marginTop: Spacing.lg,
+    marginTop: Spacing.md,
   },
   completedHeader: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingVertical: 8,
+    paddingVertical: 4,
     paddingHorizontal: 2,
-    marginBottom: 2,
+    marginBottom: 0,
   },
   completedTitle: {
     fontSize: 14,
@@ -993,7 +991,7 @@ const styles = StyleSheet.create({
     fontSize: 12,
   },
   showAllBtn: {
-    paddingVertical: 10,
+    paddingVertical: 6,
     alignItems: 'center',
   },
   showAllText: {

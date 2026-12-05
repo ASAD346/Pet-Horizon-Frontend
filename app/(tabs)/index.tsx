@@ -729,6 +729,7 @@ export default function HomeScreen() {
               isPremium={isPremium}
               onViewAll={() => router.push('/explore' as Href)}
               onSetUpSchedule={() => router.push('/explore' as Href)}
+              onViewJournal={canViewJournal ? () => setJournalVisible(true) : undefined}
               currentUserId={user?._id ?? undefined}
               token={token ?? undefined}
               scrollable
