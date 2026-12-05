@@ -58,9 +58,16 @@ interface JournalContentProps {
   active?: boolean;
   onClose?: () => void;
   createTrigger?: number;
+  hideInlineAddButton?: boolean;
+  onCanAddDailyUpdateChange?: (allowed: boolean) => void;
 }
 
-export function JournalContent({ active = true, createTrigger = 0 }: JournalContentProps) {
+export function JournalContent({
+  active = true,
+  createTrigger = 0,
+  hideInlineAddButton = false,
+  onCanAddDailyUpdateChange,
+}: JournalContentProps) {
   const { token, user } = useAuth();
   const { pet, loading: petLoading } = useActivePet(token);
   const { canViewJournal, canEditJournal, accessBannerMessage } = usePetPermissions(
@@ -95,12 +102,6 @@ export function JournalContent({ active = true, createTrigger = 0 }: JournalCont
   const [uploadingPhoto, setUploadingPhoto] = useState(false);
   const [editEntryId, setEditEntryId] = useState<string | null>(null);
   const [createVisible, setCreateVisible] = useState(false);
-
-  useEffect(() => {
-    if (createTrigger > 0 && canEditJournal) {
-      setCreateVisible(true);
-    }
-  }, [createTrigger, canEditJournal]);
   const [activePhoto, setActivePhoto] = useState<JournalPhoto | null>(null);
   const [deleteConfirmPhoto, setDeleteConfirmPhoto] = useState<JournalPhoto | null>(null);
 
@@ -158,7 +159,28 @@ export function JournalContent({ active = true, createTrigger = 0 }: JournalCont
   }, []);
 
   const isSelectedToday = isSameCalendarDay(selectedDate, new Date());
+  const todayStart = useMemo(() => {
+    const d = new Date();
+    d.setHours(0, 0, 0, 0);
+    return d.getTime();
+  }, []);
+  const selectedStart = useMemo(() => {
+    const d = new Date(selectedDate);
+    d.setHours(0, 0, 0, 0);
+    return d.getTime();
+  }, [selectedDate]);
+  const canAddDailyUpdate = canEditJournal && selectedStart >= todayStart;
   const canAddPhoto = isSelectedToday && canEditJournal;
+
+  useEffect(() => {
+    onCanAddDailyUpdateChange?.(canAddDailyUpdate);
+  }, [canAddDailyUpdate, onCanAddDailyUpdateChange]);
+
+  useEffect(() => {
+    if (createTrigger > 0 && canAddDailyUpdate) {
+      setCreateVisible(true);
+    }
+  }, [createTrigger, canAddDailyUpdate]);
 
   useEffect(() => {
     if (!dateStrip.some((item) => item.id === selectedDateId)) {
@@ -266,25 +288,14 @@ export function JournalContent({ active = true, createTrigger = 0 }: JournalCont
 
   return (
     <>
-    <ScrollView
-      showsVerticalScrollIndicator={false}
-      nestedScrollEnabled={true}
-      scrollEventThrottle={16}
-      keyboardShouldPersistTaps="handled"
-      bounces={true}
-      overScrollMode="always"
-      contentContainerStyle={styles.content}
-      refreshControl={
-        <RefreshControl refreshing={refreshing} onRefresh={handleRefresh} tintColor={themeColor} />
-      }
-    >
+    <View style={[styles.content, styles.containerFlex]}>
       {accessBannerMessage ? (
         <View style={styles.messageWrap}>
           <AuthInfoBanner message={accessBannerMessage} />
         </View>
       ) : null}
 
-      {canEditJournal && createTrigger === 0 ? (
+      {canAddDailyUpdate && !hideInlineAddButton ? (
         <TouchableOpacity
           style={styles.addUpdateBtn}
           activeOpacity={0.85}
@@ -319,6 +330,10 @@ export function JournalContent({ active = true, createTrigger = 0 }: JournalCont
         events={timelineEvents}
         categoryFilter={category}
         onEventPress={canEditJournal ? setEditEntryId : undefined}
+        scrollable
+        refreshControl={
+          <RefreshControl refreshing={refreshing} onRefresh={handleRefresh} tintColor={themeColor} />
+        }
       />
       <TodaysPhotosSection
         title={isSelectedToday ? "Today's Photos" : 'Photos'}
@@ -330,7 +345,7 @@ export function JournalContent({ active = true, createTrigger = 0 }: JournalCont
         themeColor={themeColor}
         isPremium={isPremium}
       />
-    </ScrollView>
+    </View>
     <JournalEntryEditSheet
       visible={Boolean(editEntry)}
       entry={editEntry}
@@ -422,8 +437,11 @@ const styles = StyleSheet.create({
     borderRadius: 14,
     marginBottom: 12,
   },
+  containerFlex: {
+    flex: 1,
+  },
   content: {
-    paddingBottom: Spacing.md,
+    paddingBottom: Spacing.xs,
   },
   messageWrap: {
     marginBottom: Spacing.md,

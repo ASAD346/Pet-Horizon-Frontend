@@ -54,8 +54,10 @@ export function JournalCategoryChips({ chips, selected, onSelect, themeColor }: 
 
 const styles = StyleSheet.create({
   scroll: {
+    flexGrow: 0,
+    flexShrink: 0,
     marginHorizontal: -Spacing.lg,
-    marginBottom: Spacing.lg,
+    marginBottom: Spacing.md,
   },
   scrollContent: {
     paddingHorizontal: Spacing.lg,

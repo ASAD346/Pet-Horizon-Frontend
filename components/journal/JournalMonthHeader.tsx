@@ -13,9 +13,12 @@ interface JournalMonthHeaderProps {
 export function JournalMonthHeader({ monthLabel, onPrevious, onNext }: JournalMonthHeaderProps) {
   return (
     <View style={styles.row}>
-      <AppText variant="h3" weight="700" color="#2B2A28">
-        {monthLabel}
-      </AppText>
+      <View style={styles.monthPill}>
+        <Ionicons name="calendar-outline" size={14} color="#1E4D35" />
+        <AppText variant="bodySmall" weight="600" color="#1E4D35">
+          {monthLabel}
+        </AppText>
+      </View>
       <View style={styles.nav}>
         <TouchableOpacity
           style={styles.navBtn}
@@ -23,7 +26,7 @@ export function JournalMonthHeader({ monthLabel, onPrevious, onNext }: JournalMo
           accessibilityLabel="Previous week"
           onPress={onPrevious}
         >
-          <Ionicons name="chevron-back" size={18} color={JournalTheme.text} />
+          <Ionicons name="chevron-back" size={16} color={JournalTheme.text} />
         </TouchableOpacity>
         <TouchableOpacity
           style={styles.navBtn}
@@ -31,7 +34,7 @@ export function JournalMonthHeader({ monthLabel, onPrevious, onNext }: JournalMo
           accessibilityLabel="Next week"
           onPress={onNext}
         >
-          <Ionicons name="chevron-forward" size={18} color={JournalTheme.text} />
+          <Ionicons name="chevron-forward" size={16} color={JournalTheme.text} />
         </TouchableOpacity>
       </View>
     </View>
@@ -43,19 +46,28 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    marginBottom: Spacing.sm + 2,
-    marginTop: 2,
+    marginBottom: Spacing.xs + 2,
+  },
+  monthPill: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    backgroundColor: '#E3ECE5',
+    paddingHorizontal: 10,
+    paddingVertical: 5,
+    borderRadius: 999,
   },
   nav: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: Spacing.xs + 2,
+    gap: Spacing.xs,
   },
   navBtn: {
-    width: 32,
-    height: 32,
+    width: 28,
+    height: 28,
+    borderRadius: 14,
+    backgroundColor: '#F3F5F2',
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: 'transparent',
   },
 });

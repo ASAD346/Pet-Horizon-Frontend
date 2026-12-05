@@ -1,4 +1,4 @@
-﻿import React from 'react';
+import React from 'react';
 import { ScrollView, StyleSheet, TouchableOpacity, View } from 'react-native';
 import { AppText } from '../ui/AppText';
 import { JournalTheme, Radius, Spacing } from '../../constants/theme';
@@ -92,8 +92,10 @@ export function JournalDateStrip({
 
 const styles = StyleSheet.create({
   scroll: {
+    flexGrow: 0,
+    flexShrink: 0,
     marginHorizontal: -Spacing.lg,
-    marginBottom: Spacing.md,
+    marginBottom: Spacing.sm,
   },
   scrollContent: {
     paddingHorizontal: Spacing.lg,

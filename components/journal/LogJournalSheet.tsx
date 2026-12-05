@@ -20,6 +20,7 @@ interface LogJournalSheetProps {
 export function LogJournalSheet({ visible, onClose }: LogJournalSheetProps) {
   const insets = useSafeAreaInsets();
   const [createTrigger, setCreateTrigger] = React.useState(0);
+  const [canAddDailyUpdate, setCanAddDailyUpdate] = React.useState(true);
 
   return (
     <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}>
@@ -35,23 +36,31 @@ export function LogJournalSheet({ visible, onClose }: LogJournalSheetProps) {
               <AppText variant="h3" weight="700" color="#2B2A28" style={styles.headerTitle}>
                 Pet Journal
               </AppText>
-              <TouchableOpacity
-                style={styles.addUpdatePill}
-                activeOpacity={0.85}
-                onPress={() => setCreateTrigger((t) => t + 1)}
-              >
-                <Ionicons name="add" size={15} color="#FFFDF9" />
-                <AppText variant="caption" weight="700" color="#FFFDF9">
-                  Daily Update
-                </AppText>
-              </TouchableOpacity>
+              {canAddDailyUpdate ? (
+                <TouchableOpacity
+                  style={styles.addUpdatePill}
+                  activeOpacity={0.85}
+                  onPress={() => setCreateTrigger((t) => t + 1)}
+                >
+                  <Ionicons name="add" size={15} color="#FFFDF9" />
+                  <AppText variant="caption" weight="700" color="#FFFDF9">
+                    Daily Update
+                  </AppText>
+                </TouchableOpacity>
+              ) : null}
               <TouchableOpacity onPress={onClose} hitSlop={12} style={styles.closeBtn}>
                 <Ionicons name="close" size={22} color="#8A8178" />
               </TouchableOpacity>
             </View>
 
             <View style={styles.body}>
-              <JournalContent active={visible} onClose={onClose} createTrigger={createTrigger} />
+              <JournalContent
+                active={visible}
+                onClose={onClose}
+                createTrigger={createTrigger}
+                hideInlineAddButton
+                onCanAddDailyUpdateChange={setCanAddDailyUpdate}
+              />
             </View>
           </View>
         </View>
