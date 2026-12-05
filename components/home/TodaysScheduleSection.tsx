@@ -699,9 +699,10 @@ export function TodaysScheduleSection({
 
       {pendingItems.length === 0 && completedItems.length === 0 ? (
         hasActiveWalkToday ? null : (
-          <View style={{ marginVertical: Spacing.xs }}>
+          <View style={styles.emptyTodayWrap}>
             <EmptyState
               mascot="schedule_empty"
+              mascotSize="compact"
               icon="calendar-check-outline"
               title="A quiet day"
               description="No care tasks scheduled for today. Add one whenever you're ready."
@@ -821,11 +822,14 @@ export function TodaysScheduleSection({
     </>
   );
 
+  const hasTodayItems = pendingItems.length > 0 || completedItems.length > 0 || hasActiveWalkToday;
+  const useInnerScroll = scrollable && hasTodayItems;
+
   return (
     <View style={scrollable ? styles.sectionScrollable : styles.section}>
       <SectionHeader title="Today" actionLabel="View all" onActionPress={onViewAll} />
 
-      {scrollable ? (
+      {useInnerScroll ? (
         <ScrollView
           style={styles.innerScroll}
           contentContainerStyle={{ paddingBottom: contentBottomPadding }}
@@ -835,7 +839,9 @@ export function TodaysScheduleSection({
           {todayBody}
         </ScrollView>
       ) : (
-        todayBody
+        <View style={scrollable ? [styles.emptyNonScrollBody, { paddingBottom: contentBottomPadding }] : undefined}>
+          {todayBody}
+        </View>
       )}
 
       <ScheduleDetailSheet
@@ -864,6 +870,13 @@ const styles = StyleSheet.create({
   },
   innerScroll: {
     flex: 1,
+  },
+  emptyNonScrollBody: {
+    flex: 1,
+    justifyContent: 'center',
+  },
+  emptyTodayWrap: {
+    paddingVertical: 0,
   },
   timelineRow: {
     flexDirection: 'row',

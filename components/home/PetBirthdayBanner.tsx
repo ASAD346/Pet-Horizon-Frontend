@@ -91,17 +91,17 @@ export function PetBirthdayBanner({ petName, birthday, species, isPremium = fals
   const bannerContent = (
     <View style={styles.banner}>
       <View style={styles.iconWrap}>
-        <Ionicons name="gift" size={18} color="#2D9D6E" />
+        <Ionicons name="gift" size={18} color="#FFFFFF" />
       </View>
       <View style={styles.textWrap}>
-        <AppText variant="bodySmall" weight="700" color="#2B2A28">
+        <AppText variant="bodySmall" weight="700" color="#1E293B">
           Happy Birthday, {petName}! 🎉
         </AppText>
-        <AppText variant="caption" weight="500" color="#8A8178">
+        <AppText variant="caption" weight="500" color="#475569">
           {ageLabel[0].toUpperCase() + ageLabel.slice(1)}. Give them extra love today.
         </AppText>
       </View>
-      {isPremium ? <Ionicons name="chevron-forward" size={16} color="#B9AFA2" /> : null}
+      {isPremium ? <Ionicons name="chevron-forward" size={16} color="#2D9D6E" /> : null}
     </View>
   );
 
@@ -162,16 +162,18 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: Spacing.sm + 2,
     borderRadius: 16,
-    backgroundColor: '#FBF3E5',
+    backgroundColor: '#DFF4EA',
+    borderWidth: 1,
+    borderColor: '#BCE6D2',
     paddingHorizontal: Spacing.md,
-    paddingVertical: 12,
-    marginBottom: Spacing.md,
+    paddingVertical: 11,
+    marginBottom: Spacing.sm,
   },
   iconWrap: {
     width: 34,
     height: 34,
     borderRadius: 17,
-    backgroundColor: '#D9F2E6',
+    backgroundColor: '#2D9D6E',
     alignItems: 'center',
     justifyContent: 'center',
   },
