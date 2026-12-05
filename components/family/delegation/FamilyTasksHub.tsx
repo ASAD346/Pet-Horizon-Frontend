@@ -50,6 +50,8 @@ interface FamilyTasksHubProps {
 
 type FilterTab = 'all' | 'mine' | 'unassigned';
 
+const CHORES_PAGE_SIZE = 5;
+
 export function FamilyTasksHub({
   token,
   petId,
@@ -66,6 +68,12 @@ export function FamilyTasksHub({
   const delegationKey = useMemo(() => ['familyDelegation', petId] as const, [petId]);
 
   const [filter, setFilter] = useState<FilterTab>('all');
+  const [visibleCount, setVisibleCount] = useState(CHORES_PAGE_SIZE);
+
+  const handleFilterChange = useCallback((nextFilter: FilterTab) => {
+    setFilter(nextFilter);
+    setVisibleCount(CHORES_PAGE_SIZE);
+  }, []);
 
   const { data: delegationData } = useQuery({
     queryKey: delegationKey,
@@ -299,7 +307,7 @@ export function FamilyTasksHub({
         >
           <TouchableOpacity
             style={[styles.filterChip, filter === 'all' && styles.filterChipActive]}
-            onPress={() => setFilter('all')}
+            onPress={() => handleFilterChange('all')}
             activeOpacity={0.75}
           >
             <AppText
@@ -323,7 +331,7 @@ export function FamilyTasksHub({
 
           <TouchableOpacity
             style={[styles.filterChip, filter === 'mine' && styles.filterChipActive]}
-            onPress={() => setFilter('mine')}
+            onPress={() => handleFilterChange('mine')}
             activeOpacity={0.75}
           >
             <AppText
@@ -347,7 +355,7 @@ export function FamilyTasksHub({
 
           <TouchableOpacity
             style={[styles.filterChip, filter === 'unassigned' && styles.filterChipActive]}
-            onPress={() => setFilter('unassigned')}
+            onPress={() => handleFilterChange('unassigned')}
             activeOpacity={0.75}
           >
             <AppText
@@ -356,7 +364,7 @@ export function FamilyTasksHub({
               color={filter === 'unassigned' ? '#2D9D6E' : '#8A8178'}
               numberOfLines={1}
             >
-              Open to Family
+              Unassigned
             </AppText>
             <AppText
               variant="caption"
@@ -374,27 +382,46 @@ export function FamilyTasksHub({
 
       {/* Task Cards List */}
       {filteredTasks.length > 0 ? (
-        filteredTasks.map((task) => (
-          <DelegationTaskCard
-            key={task._id}
-            task={task}
-            currentUserId={currentUserId}
-            onAssignPress={(t) => {
-              setSelectedTask(t);
-              setAssignModalVisible(true);
-            }}
-            onWindowPress={(t) => {
-              setSelectedTask(t);
-              setWindowModalVisible(true);
-            }}
-            onSwapPress={(t) => {
-              setSelectedTask(t);
-              setSwapModalVisible(true);
-            }}
-            onTakeChorePress={handleTakeChore}
-            onCompletePress={handleStartComplete}
-          />
-        ))
+        <>
+          {filteredTasks.slice(0, visibleCount).map((task) => (
+            <DelegationTaskCard
+              key={task._id}
+              task={task}
+              currentUserId={currentUserId}
+              onAssignPress={(t) => {
+                setSelectedTask(t);
+                setAssignModalVisible(true);
+              }}
+              onWindowPress={(t) => {
+                setSelectedTask(t);
+                setWindowModalVisible(true);
+              }}
+              onSwapPress={(t) => {
+                setSelectedTask(t);
+                setSwapModalVisible(true);
+              }}
+              onTakeChorePress={handleTakeChore}
+              onCompletePress={handleStartComplete}
+            />
+          ))}
+          {filteredTasks.length > CHORES_PAGE_SIZE ? (
+            <TouchableOpacity
+              style={styles.paginationBtn}
+              onPress={() =>
+                setVisibleCount((prev) =>
+                  prev >= filteredTasks.length ? CHORES_PAGE_SIZE : prev + CHORES_PAGE_SIZE
+                )
+              }
+              activeOpacity={0.7}
+            >
+              <AppText variant="caption" weight="600" color="#2F6B4F">
+                {visibleCount >= filteredTasks.length
+                  ? 'Show Less'
+                  : `Show More (+${Math.min(CHORES_PAGE_SIZE, filteredTasks.length - visibleCount)} · ${filteredTasks.length - visibleCount} left)`}
+              </AppText>
+            </TouchableOpacity>
+          ) : null}
+        </>
       ) : (
         <View style={styles.emptyState}>
           <MascotView mascot="family_chores" size={120} />
@@ -550,6 +577,12 @@ const styles = StyleSheet.create({
   badgeText: {
     fontSize: 11,
     lineHeight: 14,
+  },
+  paginationBtn: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingVertical: 10,
+    marginHorizontal: Spacing.lg,
   },
   loadingWrap: {
     paddingVertical: Spacing.xl,

@@ -128,11 +128,15 @@ export function DelegationTaskCard({
               style={styles.metaText}
               numberOfLines={1}
             >
-              {isAssignedToMe ? 'Assigned to You' : task.assignment?.name || 'Open to Family'}
+              {isAssignedToMe
+                ? 'Assigned: You'
+                : task.assignment?.name
+                  ? `Assigned: ${task.assignment.name}`
+                  : 'Unassigned · Tap to assign'}
             </AppText>
 
             {!isCompleted ? (
-              <Ionicons name="swap-vertical" size={10} color="#B9AFA2" />
+              <Ionicons name="chevron-down" size={11} color="#B9AFA2" />
             ) : null}
           </TouchableOpacity>
 
@@ -181,7 +185,7 @@ export function DelegationTaskCard({
               >
                 <Ionicons name="swap-horizontal" size={13} color="#8A8178" />
                 <AppText variant="caption" weight="500" color="#8A8178">
-                  Request Swap
+                  Swap
                 </AppText>
               </TouchableOpacity>
             ) : !isAssigned ? (
@@ -192,7 +196,7 @@ export function DelegationTaskCard({
               >
                 <Ionicons name="hand-right-outline" size={13} color="#2F6B4F" />
                 <AppText variant="caption" weight="600" color="#2F6B4F">
-                  I'll Take This
+                  Claim
                 </AppText>
               </TouchableOpacity>
             ) : (
@@ -218,7 +222,7 @@ export function DelegationTaskCard({
                 weight="700"
                 color={isLockedByOther ? '#B9AFA2' : '#2F6B4F'}
               >
-                Mark Done
+                Done
               </AppText>
             </TouchableOpacity>
           </View>

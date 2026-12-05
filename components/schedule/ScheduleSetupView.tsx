@@ -377,6 +377,8 @@ export function ScheduleSetupView({
     entry: EditorEntry;
   } | null>(null);
   const [selectedCategory, setSelectedCategory] = useState<'all' | ScheduleSectionKey>('all');
+  const SCHEDULES_PAGE_SIZE = 5;
+  const [visibleCount, setVisibleCount] = useState(SCHEDULES_PAGE_SIZE);
   const [fabMenuVisible, setFabMenuVisible] = useState(false);
   const [selectedDetailRow, setSelectedDetailRow] = useState<ScheduleDetailRow | null>(null);
 
@@ -916,7 +918,10 @@ export function ScheduleSetupView({
                     isSelected={isSelected}
                     brandColor={brandColor}
                     brandBg={brandBg}
-                    onPress={() => setSelectedCategory(chip.key)}
+                    onPress={() => {
+                      setSelectedCategory(chip.key);
+                      setVisibleCount(SCHEDULES_PAGE_SIZE);
+                    }}
                   />
                 );
               })}
@@ -981,26 +986,45 @@ export function ScheduleSetupView({
                   buttonVariant="success"
                 />
               ) : (
-                timelineItems.map(({ key, entry, title, subtitle, sectionMeta }) => {
-                  const remoteId = scheduleEntryRemoteId(key, entry);
-                  const canEdit = canEditSchedule(key);
-                  return (
-                    <ScheduleEntrySummaryCard
-                      key={entry.id}
-                      title={title}
-                      subtitle={subtitle}
-                      accentColor={sectionMeta.color}
-                      accentBg={sectionMeta.bg}
-                      iconName={sectionMeta.icon}
-                      onPress={() => setSelectedDetailRow(entryToScheduleDetailRow(key, entry))}
-                      onEdit={() => openEditEditor(sectionMeta, entry)}
-                      onDelete={() => confirmDeleteEntry(sectionMeta, entry)}
-                      deleting={!!remoteId && deletingId === remoteId}
-                      readOnly={!canEdit}
-                      isPremium={isPremium}
-                    />
-                  );
-                })
+                <>
+                  {timelineItems.slice(0, visibleCount).map(({ key, entry, title, subtitle, sectionMeta }) => {
+                    const remoteId = scheduleEntryRemoteId(key, entry);
+                    const canEdit = canEditSchedule(key);
+                    return (
+                      <ScheduleEntrySummaryCard
+                        key={entry.id}
+                        title={title}
+                        subtitle={subtitle}
+                        accentColor={sectionMeta.color}
+                        accentBg={sectionMeta.bg}
+                        iconName={sectionMeta.icon}
+                        onPress={() => setSelectedDetailRow(entryToScheduleDetailRow(key, entry))}
+                        onEdit={() => openEditEditor(sectionMeta, entry)}
+                        onDelete={() => confirmDeleteEntry(sectionMeta, entry)}
+                        deleting={!!remoteId && deletingId === remoteId}
+                        readOnly={!canEdit}
+                        isPremium={isPremium}
+                      />
+                    );
+                  })}
+                  {timelineItems.length > SCHEDULES_PAGE_SIZE ? (
+                    <TouchableOpacity
+                      style={styles.paginationBtn}
+                      onPress={() =>
+                        setVisibleCount((prev) =>
+                          prev >= timelineItems.length ? SCHEDULES_PAGE_SIZE : prev + SCHEDULES_PAGE_SIZE
+                        )
+                      }
+                      activeOpacity={0.7}
+                    >
+                      <AppText variant="caption" weight="600" color="#2F6B4F">
+                        {visibleCount >= timelineItems.length
+                          ? 'Show Less'
+                          : `Show More (+${Math.min(SCHEDULES_PAGE_SIZE, timelineItems.length - visibleCount)} · ${timelineItems.length - visibleCount} left)`}
+                      </AppText>
+                    </TouchableOpacity>
+                  ) : null}
+                </>
               )}
             </View>
           )}
@@ -1283,6 +1307,11 @@ const styles = StyleSheet.create({
   timelineList: {
     gap: 0,
     paddingBottom: 72,
+  },
+  paginationBtn: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingVertical: 10,
   },
   fab: {
     position: 'absolute',
