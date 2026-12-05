@@ -704,7 +704,7 @@ export function TodaysScheduleSection({
           <View style={styles.emptyTodayWrap}>
             <EmptyState
               mascot="home_today"
-              mascotSize={88}
+              mascotSize={110}
               compact
               icon="calendar-check-outline"
               title="A quiet day"

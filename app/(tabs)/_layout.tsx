@@ -169,7 +169,7 @@ const styles = StyleSheet.create({
     left: 0,
     right: 0,
     bottom: 0,
-    height: 150,
+    height: 84,
   },
   tabBarContainer: {
     position: 'absolute',
@@ -177,16 +177,16 @@ const styles = StyleSheet.create({
     right: 14,
     bottom: 10,
     borderRadius: 22,
-    borderWidth: 0,
+    borderWidth: StyleSheet.hairlineWidth,
     overflow: 'visible',
     ...Platform.select({
       ios: {
         shadowColor: '#2B241C',
-        shadowOffset: { width: 0, height: 8 },
-        shadowOpacity: 0.14,
-        shadowRadius: 16,
+        shadowOffset: { width: 0, height: 3 },
+        shadowOpacity: 0.06,
+        shadowRadius: 8,
       },
-      android: { elevation: 8 },
+      android: { elevation: 2 },
     }),
   },
   tabBarInner: {
