@@ -66,16 +66,30 @@ export function ExpenseTrackerView({
   const [monthPickerVisible, setMonthPickerVisible] = useState(false);
 
   const monthOptions = useMemo(() => {
-    const list = [];
+    const list: { label: string; value: string }[] = [];
     const now = new Date();
-    for (let i = 0; i < 12; i++) {
-      const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
+    const currentMonthStart = new Date(now.getFullYear(), now.getMonth(), 1);
+
+    let joinedMonthStart = currentMonthStart;
+    if (user?.createdAt) {
+      const parsedJoined = new Date(user.createdAt);
+      if (!Number.isNaN(parsedJoined.getTime())) {
+        const candidate = new Date(parsedJoined.getFullYear(), parsedJoined.getMonth(), 1);
+        if (candidate <= currentMonthStart) {
+          joinedMonthStart = candidate;
+        }
+      }
+    }
+
+    for (let i = 0; i < 60; i++) {
+      const d = new Date(currentMonthStart.getFullYear(), currentMonthStart.getMonth() - i, 1);
+      if (d < joinedMonthStart) break;
       const label = d.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
       const value = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
       list.push({ label, value });
     }
     return list;
-  }, []);
+  }, [user?.createdAt]);
 
   const selectedMonthLabel = useMemo(() => {
     const match = monthOptions.find((o) => o.value === selectedMonth);
