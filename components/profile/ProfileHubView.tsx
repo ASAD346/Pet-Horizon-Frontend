@@ -73,7 +73,6 @@ export function ProfileHubView() {
 
   const [avatarFailed, setAvatarFailed] = useState(false);
   const resolvedProfileAvatar = user?.profileImage ? resolveMediaUrl(user.profileImage) : null;
-  const userInitial = (displayName || 'P').trim().charAt(0).toUpperCase() || 'P';
 
   React.useEffect(() => {
     setAvatarFailed(false);
@@ -157,6 +156,7 @@ export function ProfileHubView() {
   }, [token, user?._id, logout, router, showToast]);
 
   const displayName = user?.fullName?.trim() || user?.email?.split('@')[0] || 'User';
+  const userInitial = (displayName || 'P').trim().charAt(0).toUpperCase() || 'P';
 
   // Flat sage-to-background header gradient (melts into #EDF2EA).
   const gradientColors = ['#D9EDE2', '#EDF2EA'] as const;

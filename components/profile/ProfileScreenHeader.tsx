@@ -49,11 +49,11 @@ export function ProfileScreenHeader({
       end={{ x: 0, y: 1 }}
       style={[
         styles.container,
-        { paddingTop: Math.max(insets.top, Spacing.sm) + 6 },
+        { paddingTop: insets.top + 10 },
       ]}
     >
       <Pressable onPress={debouncedBack} hitSlop={12} style={styles.backBtn}>
-        <Ionicons name="chevron-back" size={16} color={Colors.headerAccent} />
+        <Ionicons name="chevron-back" size={18} color="#5C554E" />
       </Pressable>
 
       <AppText variant="h3" weight="700" color={Colors.headerTitle} style={styles.title} numberOfLines={1}>
@@ -86,20 +86,24 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     paddingHorizontal: Spacing.lg,
-    paddingBottom: Spacing.md,
+    paddingBottom: 12,
   },
   backBtn: {
-    width: 32,
-    height: 32,
-    borderRadius: 16,
-    backgroundColor: Colors.headerPillBg,
+    width: 34,
+    height: 34,
+    borderRadius: 17,
+    backgroundColor: 'rgba(255, 255, 255, 0.90)',
+    borderWidth: StyleSheet.hairlineWidth,
+    borderColor: 'rgba(43, 42, 40, 0.08)',
     alignItems: 'center',
     justifyContent: 'center',
   },
   title: {
     flex: 1,
     textAlign: 'center',
-    fontSize: 18,
+    fontSize: 20,
+    lineHeight: 24,
+    letterSpacing: -0.3,
     marginHorizontal: Spacing.sm,
   },
   placeholder: {

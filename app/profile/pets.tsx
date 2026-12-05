@@ -498,7 +498,7 @@ export default function ManagePetsScreen() {
   }, [token, deleteTargetPet, pets, scopeKey, activePetId, user, setSession, queryClient, showSuccessToast, showErrorToast]);
 
   return (
-    <SafeAreaView style={styles.safe} edges={['top', 'bottom']}>
+    <SafeAreaView style={styles.safe} edges={['bottom']}>
       {/* Header */}
       <ProfileScreenHeader
         title="Manage Pets"

@@ -5,6 +5,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { AppText } from '@/components/ui/AppText';
 import { Radius, Spacing } from '@/constants/theme';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { FormSheetColors } from '@/components/sheets/formSheetStyles';
 
 interface ProfileModalShellProps {
   visible: boolean;
@@ -82,10 +83,10 @@ const styles = StyleSheet.create({
   },
   backdrop: {
     ...StyleSheet.absoluteFillObject,
-    backgroundColor: 'rgba(20, 35, 28, 0.40)',
+    backgroundColor: FormSheetColors.overlay,
   },
   sheet: {
-    backgroundColor: '#FFFDF9',
+    backgroundColor: FormSheetColors.sheetBg,
     borderTopLeftRadius: 22,
     borderTopRightRadius: 22,
     maxHeight: '92%',
@@ -95,7 +96,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingTop: 12,
     paddingBottom: 4,
-    backgroundColor: '#FFFDF9',
+    backgroundColor: FormSheetColors.sheetBg,
     borderTopLeftRadius: 22,
     borderTopRightRadius: 22,
   },
@@ -103,11 +104,11 @@ const styles = StyleSheet.create({
     width: 40,
     height: 4,
     borderRadius: 2,
-    backgroundColor: '#E6DCCD',
+    backgroundColor: FormSheetColors.handle,
   },
   headerBlock: {
     paddingBottom: 0,
-    backgroundColor: '#FFFDF9',
+    backgroundColor: FormSheetColors.sheetBg,
   },
   header: {
     flexDirection: 'row',
@@ -137,7 +138,7 @@ const styles = StyleSheet.create({
   },
   headerDivider: {
     height: StyleSheet.hairlineWidth,
-    backgroundColor: '#EFE6D8',
+    backgroundColor: FormSheetColors.divider,
     marginHorizontal: Spacing.lg,
     marginBottom: 4,
   },

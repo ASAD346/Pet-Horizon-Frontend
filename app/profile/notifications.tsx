@@ -95,7 +95,7 @@ export default function NotificationSettingsScreen() {
   };
 
   return (
-    <SafeAreaView style={styles.container} edges={['top', 'bottom']}>
+    <SafeAreaView style={styles.container} edges={['bottom']}>
       {/* Standard Profile Header */}
       <ProfileScreenHeader
         title="Notifications & Reminders"
@@ -386,7 +386,7 @@ const styles = StyleSheet.create({
   content: {
     paddingHorizontal: Spacing.lg,
     paddingTop: Spacing.sm,
-    paddingBottom: Spacing.xxl + 24,
+    paddingBottom: Spacing.xl,
   },
   statusCard: {
     backgroundColor: 'transparent',
@@ -401,9 +401,9 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   statusIconWrap: {
-    width: 40,
-    height: 40,
-    borderRadius: 12,
+    width: 38,
+    height: 38,
+    borderRadius: 11,
     alignItems: 'center',
     justifyContent: 'center',
     marginRight: Spacing.sm + 2,
@@ -425,14 +425,14 @@ const styles = StyleSheet.create({
     backgroundColor: '#2D9D6E',
     paddingHorizontal: 14,
     paddingVertical: 7,
-    borderRadius: 12,
+    borderRadius: 999,
     minWidth: 64,
     alignItems: 'center',
     justifyContent: 'center',
   },
   sectionTitle: {
-    marginBottom: Spacing.xs + 2,
-    marginLeft: 4,
+    marginBottom: Spacing.xs,
+    marginLeft: 0,
   },
   card: {
     backgroundColor: 'transparent',
@@ -441,7 +441,7 @@ const styles = StyleSheet.create({
   row: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingVertical: 14,
+    paddingVertical: 13,
     paddingHorizontal: 0,
   },
   iconWrap: {
@@ -462,8 +462,8 @@ const styles = StyleSheet.create({
   },
   divider: {
     height: StyleSheet.hairlineWidth,
-    backgroundColor: '#EFE6D8',
-    marginLeft: 44,
+    backgroundColor: '#E1D7C7',
+    marginLeft: 46,
   },
   noteBox: {
     flexDirection: 'row',

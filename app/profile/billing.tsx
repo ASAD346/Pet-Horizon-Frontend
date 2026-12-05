@@ -559,7 +559,7 @@ export default function BillingScreen() {
     : undefined;
 
   return (
-    <SafeAreaView style={styles.container} edges={['top', 'bottom']}>
+    <SafeAreaView style={styles.container} edges={['bottom']}>
       <ProfileScreenHeader title="Billing & Subscription" onBack={() => router.back()} />
 
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
@@ -627,12 +627,6 @@ export default function BillingScreen() {
         )}
 
         <AppText variant="bodySmall" weight="600" color="#8A8178" style={styles.sectionTitle}>
-          Premium benefits
-        </AppText>
-
-        <PremiumPerksCard />
-
-        <AppText variant="bodySmall" weight="600" color="#8A8178" style={[styles.sectionTitle, { marginTop: Spacing.lg }]}>
           Select billing cycle
         </AppText>
 
@@ -641,7 +635,7 @@ export default function BillingScreen() {
             title="Yearly Subscription"
             price="$49.99"
             period="/ year"
-            subPrice="$4.16 / mo Â· Billed annually"
+            subPrice="$4.16 / mo · Billed annually"
             badge="SAVE 17%"
             selected={selectedPlanTier === 'yearly'}
             isCurrentActive={isYearlyActive}
@@ -652,7 +646,7 @@ export default function BillingScreen() {
             title="Monthly Subscription"
             price="$4.99"
             period="/ month"
-            subPrice="Flexible Â· Billed monthly"
+            subPrice="Flexible · Billed monthly"
             selected={selectedPlanTier === 'monthly'}
             isCurrentActive={isMonthlyActive}
             onSelect={() => setSelectedPlanTier('monthly')}
@@ -681,8 +675,8 @@ export default function BillingScreen() {
                 <MaterialCommunityIcons name="crown" size={18} color="#FDE047" />
                 <AppText variant="body" weight="800" color="#FFFDF9">
                   {selectedPlanTier === 'yearly'
-                    ? 'Subscribe Yearly â€¢ $49.99 / yr'
-                    : 'Subscribe Monthly â€¢ $4.99 / mo'}
+                    ? 'Subscribe Yearly • $49.99 / yr'
+                    : 'Subscribe Monthly • $4.99 / mo'}
                 </AppText>
               </>
             )}
@@ -692,16 +686,15 @@ export default function BillingScreen() {
         <View style={styles.guaranteeRow}>
           <Ionicons name="shield-checkmark-outline" size={13} color="#64748B" />
           <AppText variant="caption" color="#64748B" style={styles.guaranteeText}>
-            Secured via Google Play â€¢ Cancel anytime in store settings
+            Secured via Google Play • Cancel anytime in store settings
           </AppText>
         </View>
 
-        <View style={styles.freeNoticeContainer}>
-          <MaterialCommunityIcons name="paw" size={16} color="#64748B" />
-          <AppText variant="caption" color="#64748B" style={{ flex: 1, lineHeight: 16 }}>
-            Free Plan includes 1 pet profile and essential daily logging forever.
-          </AppText>
-        </View>
+        <AppText variant="bodySmall" weight="600" color="#8A8178" style={[styles.sectionTitle, { marginTop: Spacing.lg }]}>
+          Premium benefits
+        </AppText>
+
+        <PremiumPerksCard />
 
         {isPremium && status?.autoRenew && (
           <TouchableOpacity style={styles.cancelCard} onPress={handleCancel} activeOpacity={0.8} disabled={cancelling}>
@@ -732,7 +725,7 @@ export default function BillingScreen() {
             <Ionicons name="refresh" size={13} color="#64748B" />
           )}
           <AppText variant="caption" color="#64748B" style={styles.restoreText}>
-            {checkoutLoading ? 'Checking purchasesâ€¦' : 'Restore Purchases'}
+            {checkoutLoading ? 'Checking purchases…' : 'Restore Purchases'}
           </AppText>
         </TouchableOpacity>
 

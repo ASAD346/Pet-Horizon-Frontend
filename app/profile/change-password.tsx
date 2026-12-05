@@ -120,7 +120,7 @@ export default function ChangePasswordScreen() {
   const strength = getStrength(newPassword);
 
   return (
-    <SafeAreaView style={styles.container} edges={['top', 'bottom']}>
+    <SafeAreaView style={styles.container} edges={['bottom']}>
       <ProfileScreenHeader title="Password & Security" onBack={() => router.back()} />
 
       <KeyboardAvoidingView style={styles.flex} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>

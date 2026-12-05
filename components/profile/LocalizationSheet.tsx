@@ -93,7 +93,7 @@ export function LocalizationSheet({ visible, onClose }: LocalizationSheetProps) 
           </View>
         </View>
 
-        <AppText variant="bodySmall" weight="600" color="#8A8178" style={[styles.sectionTitle, { marginTop: Spacing.lg }]}>
+        <AppText variant="bodySmall" weight="600" color="#8A8178" style={[styles.sectionTitle, { marginTop: Spacing.md }]}>
           Select currency
         </AppText>
 
@@ -144,11 +144,11 @@ export function LocalizationSheet({ visible, onClose }: LocalizationSheetProps) 
 
 const styles = StyleSheet.create({
   content: {
-    paddingBottom: Spacing.xl,
-    paddingTop: Spacing.sm,
+    paddingBottom: Spacing.sm,
+    paddingTop: Spacing.xs,
   },
   sectionTitle: {
-    marginBottom: Spacing.sm,
+    marginBottom: Spacing.xs,
   },
   timezoneCard: {
     flexDirection: 'row',
@@ -157,14 +157,14 @@ const styles = StyleSheet.create({
     borderBottomWidth: StyleSheet.hairlineWidth,
     borderBottomColor: '#E1D7C7',
   },
-  timezoneText: { flex: 1, gap: 4 },
+  timezoneText: { flex: 1, gap: 2 },
   currencyGroup: {
     backgroundColor: 'transparent',
   },
   currencyRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingVertical: 12,
+    paddingVertical: 10,
     paddingHorizontal: 2,
     justifyContent: 'space-between',
   },

@@ -222,7 +222,7 @@ export default function EditProfileScreen() {
   const strength = getStrength(newPassword);
 
   return (
-    <SafeAreaView style={styles.container} edges={['top', 'bottom']}>
+    <SafeAreaView style={styles.container} edges={['bottom']}>
       <ProfileScreenHeader
         title="Edit Profile"
         onBack={() => router.back()}
@@ -260,15 +260,16 @@ export default function EditProfileScreen() {
               placeholder="Your full name"
             />
 
-            <FormTextInput
-              label="Email Address"
-              required
-              value={email}
-              onChangeText={() => {}}
-              placeholder="you@example.com"
-              keyboardType="email-address"
-              editable={false}
-            />
+            <View pointerEvents="none" style={{ opacity: 0.72 }}>
+              <FormTextInput
+                label="Email Address"
+                required
+                value={email}
+                onChangeText={() => {}}
+                placeholder="you@example.com"
+                keyboardType="email-address"
+              />
+            </View>
           </View>
 
           {/* Collapsible Security & Password Section Card */}
