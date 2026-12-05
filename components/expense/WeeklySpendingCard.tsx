@@ -89,35 +89,7 @@ export function WeeklySpendingCard({
           </View>
         </View>
 
-        {loading ? (
-          <View style={styles.skeletonContainer}>
-            <View style={styles.balanceContainer}>
-              <Skeleton width={110} height={10} tone="dark" style={{ marginBottom: 6 }} />
-              <Skeleton width="55%" height={30} tone="dark" borderRadius={Radius.sm} style={{ marginBottom: 4 }} />
-            </View>
-
-            <View style={styles.progressContainer}>
-              <Skeleton width="100%" height={4} tone="dark" borderRadius={2} />
-            </View>
-
-            <View style={styles.bottomRow}>
-              <View style={styles.metaCol}>
-                <Skeleton width={55} height={8} tone="dark" style={{ marginBottom: 4 }} />
-                <Skeleton width={45} height={12} tone="dark" />
-              </View>
-
-              <View style={styles.metaCol}>
-                <Skeleton width={70} height={8} tone="dark" style={{ marginBottom: 4 }} />
-                <Skeleton width={55} height={12} tone="dark" />
-              </View>
-
-              <View style={[styles.metaCol, { alignItems: 'flex-end' }]}>
-                <Skeleton width={40} height={8} tone="dark" style={{ marginBottom: 4 }} />
-                <Skeleton width={35} height={12} tone="dark" />
-              </View>
-            </View>
-          </View>
-        ) : hasBudget ? (
+        {hasBudget ? (
           <>
             {/* Main Balance Display */}
             <View style={styles.balanceContainer}>

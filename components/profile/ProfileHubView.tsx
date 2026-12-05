@@ -180,14 +180,6 @@ export function ProfileHubView() {
     extrapolate: 'clamp',
   });
 
-  if (loading && !user?._id) {
-    return (
-      <View style={styles.container}>
-        <SkeletonProfileHub />
-      </View>
-    );
-  }
-
   return (
     <View style={styles.container}>
       {/* Sticky Collapsible Animated Header Container */}

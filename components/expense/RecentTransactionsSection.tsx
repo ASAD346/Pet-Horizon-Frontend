@@ -200,9 +200,7 @@ export function RecentTransactionsSection({
         showsVerticalScrollIndicator={false}
         refreshControl={refreshControl}
       >
-        {loading ? (
-          <SkeletonList count={3} cardStyle={homePillCard.card} />
-        ) : filtered.length === 0 ? (
+        {filtered.length === 0 ? (
           <EmptyState
             mascot="expense"
             mascotSize="compact"
