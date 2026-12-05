@@ -93,14 +93,8 @@ export function DelegationTaskCard({
           </TouchableOpacity>
         </View>
 
-        {/* Middle Meta Line: Category · Assignee · Swap Tag */}
+        {/* Middle Meta Line: Assignee · Swap Tag */}
         <View style={styles.assigneeLine}>
-          <AppText variant="caption" weight="500" color="#8A8178" style={styles.metaText}>
-            {categoryConfig.label}
-          </AppText>
-          <AppText variant="caption" color="#C5BBAE" style={styles.metaText}>
-            ·
-          </AppText>
           <TouchableOpacity
             style={styles.assigneeChip}
             onPress={() => onAssignPress(task)}

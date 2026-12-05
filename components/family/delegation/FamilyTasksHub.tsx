@@ -65,7 +65,9 @@ export function FamilyTasksHub({
 }: FamilyTasksHubProps) {
   const { showToast, showErrorToast } = useToast();
   const queryClient = useQueryClient();
-  const delegationKey = useMemo(() => ['familyDelegation', petId] as const, [petId]);
+  const now = new Date();
+  const localDateStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+  const delegationKey = useMemo(() => ['familyDelegation', petId, localDateStr] as const, [petId, localDateStr]);
 
   const [filter, setFilter] = useState<FilterTab>('all');
   const [currentPage, setCurrentPage] = useState(1);
@@ -82,7 +84,7 @@ export function FamilyTasksHub({
     refetchInterval: 30000,
     queryFn: async () => {
       const [fetchedTasks, fetchedCaretakers, fetchedStats] = await Promise.all([
-        fetchDelegationTasks(token!, petId!),
+        fetchDelegationTasks(token!, petId!, localDateStr),
         fetchCaretakers(token!, petId!),
         fetchFamilyGoalsAndStats(token!, petId!).catch(() => null),
       ]);
