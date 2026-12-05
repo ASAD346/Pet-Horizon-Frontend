@@ -138,13 +138,8 @@ export function HealthPassportCard({
         </View>
       </View>
 
-      {/* Structured Clinical Identification Strip */}
-      <TouchableOpacity
-        style={styles.clinicalSection}
-        onPress={onEditVitals}
-        activeOpacity={0.8}
-        accessibilityLabel="Edit clinical records and emergency contact"
-      >
+      {/* Structured Clinical Identification Strip (read-only display; Edit button opens editor) */}
+      <View style={styles.clinicalSection}>
         {/* Known Allergies Row */}
         <View style={styles.clinicalRow}>
           <View style={[styles.rowIconCircle, pet.allergies ? styles.iconCircleAlert : styles.iconCircleNeutral]}>
@@ -212,7 +207,7 @@ export function HealthPassportCard({
             </AppText>
           </View>
         </View>
-      </TouchableOpacity>
+      </View>
     </View>
   );
 }

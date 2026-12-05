@@ -8,7 +8,6 @@ import {
   Platform,
   Pressable,
   Linking,
-  Share,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
@@ -56,40 +55,6 @@ export function ShowVetModal({ visible, onClose, pet, timeline }: ShowVetModalPr
     (e) => e.category === 'medicine' && (e.status === 'active' || e.status === 'scheduled')
   );
 
-  const handleExportSummary = async () => {
-    const lines: string[] = [
-      `VETERINARY CLINICAL SUMMARY — ${pet.name.toUpperCase()}`,
-      `Species: ${displaySpecies}${pet.breed ? ` • Breed: ${pet.breed}` : ''}`,
-      `Age: ${displayAge} • Weight: ${displayWeight} • Sex: ${pet.gender || '—'}`,
-      '',
-      `Allergies: ${pet.allergies || 'None reported'}`,
-      ...(pet.bloodGroup ? [`Blood Group: ${pet.bloodGroup}`] : []),
-      ...(pet.medicalNotes ? [`Clinical Notes: ${pet.medicalNotes}`] : []),
-      '',
-      `Primary Clinic: ${pet.vetClinic || 'Not specified'}`,
-      `Emergency Contact: ${pet.emergencyContact || 'Not specified'}`,
-      '',
-      `Active Medications (${activeMeds.length}):`,
-      ...(activeMeds.length > 0
-        ? activeMeds.map((m) => `- ${m.title}${m.dose ? ` (${m.dose})` : ''}`)
-        : ['- None recorded']),
-      '',
-      `Vaccination Records (${vaccines.length}):`,
-      ...(vaccines.length > 0
-        ? vaccines.map((v) => `- ${v.title} (${v.status})`)
-        : ['- None recorded']),
-    ];
-
-    try {
-      await Share.share({
-        title: `${pet.name} - Veterinary Summary`,
-        message: lines.join('\n'),
-      });
-    } catch {
-      // user cancelled or unavailable
-    }
-  };
-
   return (
     <Modal
       visible={visible}
@@ -124,28 +89,14 @@ export function ShowVetModal({ visible, onClose, pet, timeline }: ShowVetModalPr
               </View>
             </View>
 
-            <View style={styles.headerActions}>
-              <TouchableOpacity
-                style={styles.exportBtn}
-                onPress={handleExportSummary}
-                hitSlop={10}
-                activeOpacity={0.8}
-                accessibilityLabel="Export or share summary"
-              >
-                <Ionicons name="download-outline" size={16} color="#2D9D6E" />
-                <AppText variant="caption" weight="700" color="#2D9D6E">
-                  Export
-                </AppText>
-              </TouchableOpacity>
-              <TouchableOpacity
-                style={styles.closeBtn}
-                onPress={onClose}
-                hitSlop={12}
-                accessibilityLabel="Close summary"
-              >
-                <Ionicons name="close" size={18} color="#2B2A28" />
-              </TouchableOpacity>
-            </View>
+            <TouchableOpacity
+              style={styles.closeBtn}
+              onPress={onClose}
+              hitSlop={12}
+              accessibilityLabel="Close summary"
+            >
+              <Ionicons name="close" size={18} color="#2B2A28" />
+            </TouchableOpacity>
           </View>
 
           <View style={styles.divider} />
@@ -401,7 +352,7 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(20, 35, 28, 0.40)',
   },
   sheet: {
-    backgroundColor: '#FFFDF9',
+    backgroundColor: '#F6F8F5',
     borderTopLeftRadius: 22,
     borderTopRightRadius: 22,
     maxHeight: '90%',
@@ -409,23 +360,23 @@ const styles = StyleSheet.create({
   },
   handleRow: {
     alignItems: 'center',
-    paddingTop: 12,
+    paddingTop: 10,
     paddingBottom: 4,
   },
   handle: {
-    width: 40,
+    width: 38,
     height: 4,
     borderRadius: 2,
-    backgroundColor: '#E6DCCD',
+    backgroundColor: '#D6DDD4',
   },
   header: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
     paddingHorizontal: Spacing.lg,
-    paddingTop: 8,
+    paddingTop: 6,
     paddingBottom: 12,
-    backgroundColor: '#FFFDF9',
+    backgroundColor: '#F6F8F5',
   },
   headerTitleGroup: {
     flexDirection: 'row',
@@ -442,44 +393,34 @@ const styles = StyleSheet.create({
   headerTitle: {
     fontSize: 17,
   },
-  headerActions: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-  },
-  exportBtn: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 4,
-    paddingHorizontal: 10,
-    paddingVertical: 6,
-    borderRadius: 999,
-    backgroundColor: '#D9F2E6',
-  },
   closeBtn: {
-    width: 34,
-    height: 34,
-    borderRadius: 17,
-    backgroundColor: '#F1F5F9',
+    width: 32,
+    height: 32,
+    borderRadius: 16,
+    backgroundColor: '#FFFFFF',
+    borderWidth: 1,
+    borderColor: '#E2E8E1',
     alignItems: 'center',
     justifyContent: 'center',
   },
   divider: {
-    height: 1,
-    backgroundColor: '#E2E8F0',
+    height: StyleSheet.hairlineWidth,
+    backgroundColor: '#DCE3DA',
   },
   scrollContent: {
-    padding: Spacing.lg,
-    paddingBottom: Spacing.xxl * 2,
-    gap: Spacing.md,
+    padding: Spacing.md,
+    paddingBottom: Spacing.xxl,
+    gap: 10,
   },
   patientCard: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: 'transparent',
-    paddingVertical: Spacing.sm,
-    borderBottomWidth: StyleSheet.hairlineWidth,
-    borderBottomColor: '#E1D7C7',
+    backgroundColor: '#FFFFFF',
+    borderRadius: 14,
+    padding: 12,
+    borderWidth: 1,
+    borderColor: '#E2E8E1',
+    gap: 12,
   },
   patientAvatarWrapper: {
     marginRight: Spacing.md,
@@ -532,39 +473,43 @@ const styles = StyleSheet.create({
     backgroundColor: '#CBD5E1',
   },
   advisoryCard: {
-    backgroundColor: 'transparent',
-    paddingVertical: Spacing.sm,
-    borderBottomWidth: StyleSheet.hairlineWidth,
-    borderBottomColor: '#E1D7C7',
+    backgroundColor: '#FFFFFF',
+    borderRadius: 14,
+    padding: 12,
+    borderWidth: 1,
+    borderColor: '#E2E8E1',
   },
   sectionHeaderRow: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 6,
-    marginBottom: Spacing.xs,
+    marginBottom: 6,
   },
   sectionTitle: {
-    letterSpacing: 0.6,
+    letterSpacing: 0.5,
+    fontSize: 11,
   },
   advisoryBody: {
     gap: 6,
-    marginTop: 4,
+    marginTop: 2,
   },
   advisoryRow: {
     flexDirection: 'row',
     alignItems: 'center',
   },
   sectionCard: {
-    backgroundColor: 'transparent',
-    paddingVertical: Spacing.sm,
-    borderBottomWidth: StyleSheet.hairlineWidth,
-    borderBottomColor: '#E1D7C7',
+    backgroundColor: '#FFFFFF',
+    borderRadius: 14,
+    padding: 12,
+    borderWidth: 1,
+    borderColor: '#E2E8E1',
   },
   emergencyCard: {
-    backgroundColor: 'transparent',
-    paddingVertical: Spacing.sm,
-    borderBottomWidth: StyleSheet.hairlineWidth,
-    borderBottomColor: '#E1D7C7',
+    backgroundColor: '#FFFFFF',
+    borderRadius: 14,
+    padding: 12,
+    borderWidth: 1,
+    borderColor: '#FECACA',
   },
   emergencyRow: {
     flexDirection: 'row',
