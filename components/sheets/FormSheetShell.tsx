@@ -45,6 +45,7 @@ interface FormSheetShellProps {
   isReadOnly?: boolean;
   blockIfReadOnly?: boolean;
   isLoading?: boolean;
+  onDelete?: () => void;
   children: React.ReactNode;
 }
 
@@ -66,6 +67,7 @@ export function FormSheetShell({
   isReadOnly = false,
   blockIfReadOnly = true,
   isLoading = false,
+  onDelete,
   children,
 }: FormSheetShellProps) {
   const insets = useSafeAreaInsets();
@@ -123,9 +125,21 @@ export function FormSheetShell({
                       </AppText>
                     ) : null}
                   </View>
-                  <Pressable style={formSheetStyles.closeButton} onPress={onClose} hitSlop={12}>
-                    <Ionicons name="close" size={22} color="#8A8178" />
-                  </Pressable>
+                  <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+                    {onDelete && !isReadOnly ? (
+                      <Pressable
+                        style={[formSheetStyles.closeButton, { backgroundColor: 'rgba(180, 83, 75, 0.10)' }]}
+                        onPress={onDelete}
+                        hitSlop={10}
+                        accessibilityLabel="Delete item"
+                      >
+                        <Ionicons name="trash-outline" size={18} color="#B4534B" />
+                      </Pressable>
+                    ) : null}
+                    <Pressable style={formSheetStyles.closeButton} onPress={onClose} hitSlop={12}>
+                      <Ionicons name="close" size={22} color="#8A8178" />
+                    </Pressable>
+                  </View>
                 </View>
               </View>
 

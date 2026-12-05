@@ -173,6 +173,7 @@ export function AddExpenseView({
       saveDisabled={saving || !amount || resolvedReadOnly}
       error={error}
       isReadOnly={resolvedReadOnly}
+      onDelete={isEdit && !resolvedReadOnly ? onDelete : undefined}
       compact
     >
       <View style={styles.formContainer}>
@@ -269,19 +270,6 @@ export function AddExpenseView({
             multiline
           />
         </View>
-
-        {isEdit && onDelete && !resolvedReadOnly ? (
-          <TouchableOpacity
-            style={styles.deleteExpenseRow}
-            onPress={onDelete}
-            activeOpacity={0.75}
-          >
-            <Ionicons name="trash-outline" size={16} color="#B4534B" />
-            <AppText variant="bodySmall" weight="700" color="#B4534B">
-              Delete Expense
-            </AppText>
-          </TouchableOpacity>
-        ) : null}
       </View>
     </FormSheetShell>
   );
@@ -320,16 +308,6 @@ const styles = StyleSheet.create({
   },
   chipText: {
     fontSize: 12,
-  },
-  deleteExpenseRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: 6,
-    paddingVertical: 12,
-    marginTop: 4,
-    borderTopWidth: StyleSheet.hairlineWidth,
-    borderTopColor: 'rgba(43, 42, 40, 0.10)',
   },
   amountField: {
     flexDirection: 'row',

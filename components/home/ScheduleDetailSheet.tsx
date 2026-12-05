@@ -56,6 +56,7 @@ interface ScheduleDetailSheetProps {
   onSkip?: (id: string) => void | Promise<void>;
   onReopen?: (id: string, kind: ScheduleDetailRow['kind']) => void | Promise<void>;
   onCancelWalk?: (id: string) => void | Promise<void>;
+  onDelete?: (id: string, kind: ScheduleDetailRow['kind']) => void | Promise<void>;
   showActions?: boolean;
   isPremium?: boolean;
   /** Current logged-in user's id â€” forwarded to WalkTimer for multi-user sessions */
@@ -254,6 +255,7 @@ export function ScheduleDetailSheet({
   onSkip,
   onReopen,
   onCancelWalk,
+  onDelete,
   showActions = true,
   isPremium = false,
   currentUserId,
@@ -885,9 +887,25 @@ export function ScheduleDetailSheet({
               </View>
             </View>
 
-            <TouchableOpacity style={styles.closeBtn} onPress={onClose} activeOpacity={0.7} hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}>
-              <Ionicons name="close" size={18} color="#6B7280" />
-            </TouchableOpacity>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+              {onDelete && id ? (
+                <TouchableOpacity
+                  style={[styles.closeBtn, { backgroundColor: 'rgba(180, 83, 75, 0.10)' }]}
+                  onPress={() => {
+                    onClose();
+                    void onDelete(id, row.kind);
+                  }}
+                  activeOpacity={0.7}
+                  hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+                  accessibilityLabel="Delete schedule"
+                >
+                  <Ionicons name="trash-outline" size={16} color="#B4534B" />
+                </TouchableOpacity>
+              ) : null}
+              <TouchableOpacity style={styles.closeBtn} onPress={onClose} activeOpacity={0.7} hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}>
+                <Ionicons name="close" size={18} color="#6B7280" />
+              </TouchableOpacity>
+            </View>
           </View>
 
           {/* Divider */}

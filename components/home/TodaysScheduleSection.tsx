@@ -92,6 +92,7 @@ interface TodaysScheduleSectionProps {
   onCompleteVaccination?: (scheduleId: string) => void | Promise<void>;
   onReopenTask?: (id: string, kind: 'feeding' | 'walk' | 'medicine' | 'grooming' | 'vaccination') => void | Promise<void>;
   onCancelWalk?: (id: string) => void | Promise<void>;
+  onDeleteSchedule?: (id: string, kind: 'feeding' | 'walk' | 'medicine' | 'grooming' | 'vaccination') => void | Promise<void>;
   isPremium?: boolean;
   onViewAll?: () => void;
   onSetUpSchedule?: () => void;
@@ -576,6 +577,7 @@ export function TodaysScheduleSection({
   onCompleteVaccination,
   onReopenTask,
   onCancelWalk,
+  onDeleteSchedule,
   isPremium = false,
   onViewAll,
   onSetUpSchedule,
@@ -852,6 +854,7 @@ export function TodaysScheduleSection({
         onSkip={handleDetailSkip}
         onReopen={onReopenTask}
         onCancelWalk={onCancelWalk}
+        onDelete={onDeleteSchedule}
         isPremium={isPremium}
         currentUserId={currentUserId}
         token={token}
