@@ -146,8 +146,8 @@ export function ProfileHubView() {
 
   const displayName = user?.fullName?.trim() || user?.email?.split('@')[0] || 'User';
 
-  // Flat sage-to-background header gradient.
-  const gradientColors = ['#E3ECE5', '#F5F6F8'] as const;
+  // Flat sage-to-background header gradient (melts into #EDF2EA).
+  const gradientColors = ['#DCE8DF', '#EDF2EA'] as const;
 
   // Animation Mappings
   const headerTranslateY = scrollY.interpolate({

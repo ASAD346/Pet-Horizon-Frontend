@@ -624,19 +624,8 @@ export default function HomeScreen() {
         isPremium={isPremium}
       />
 
-      {/* Scrollable content area below the sticky header */}
-      <ScrollView
-        style={styles.scroll}
-        contentContainerStyle={[styles.content, { paddingBottom: tabBarClearance }]}
-        showsVerticalScrollIndicator={false}
-        refreshControl={
-          <RefreshControl
-            refreshing={isPullRefreshing}
-            onRefresh={handlePullRefresh}
-            tintColor={isPremium ? '#1E4D35' : '#1E4D35'}
-          />
-        }
-      >
+      {/* Fixed top dashboard cards; only Today's schedule items scroll */}
+      <View style={[styles.scroll, styles.content]}>
         {!petCardLoading && accessBannerMessage ? <AuthInfoBanner message={accessBannerMessage} /> : null}
 
         {!effectivePet && !petCardLoading ? (
@@ -710,11 +699,20 @@ export default function HomeScreen() {
               onSetUpSchedule={() => router.push('/explore' as Href)}
               currentUserId={user?._id ?? undefined}
               token={token ?? undefined}
+              scrollable
+              contentBottomPadding={tabBarClearance}
+              refreshControl={
+                <RefreshControl
+                  refreshing={isPullRefreshing}
+                  onRefresh={handlePullRefresh}
+                  tintColor="#1E4D35"
+                />
+              }
             />
 
           </>
         )}
-      </ScrollView>
+      </View>
 
         <LogFoodSheet
           visible={logFoodVisible}
@@ -835,6 +833,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#EDF2EA',
   },
   content: {
+    flex: 1,
     paddingHorizontal: Spacing.lg,
     paddingTop: Spacing.md,
   },

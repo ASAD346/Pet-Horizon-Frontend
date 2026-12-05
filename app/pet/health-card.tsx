@@ -94,8 +94,8 @@ export default function PetHealthCardScreen() {
     }
   }, [router]);
 
-  // Flat sage-to-background header gradient
-  const gradientColors = ['#E3ECE5', '#F5F6F8'] as const;
+  // Flat sage-to-background header gradient (melts into #EDF2EA)
+  const gradientColors = ['#DCE8DF', '#EDF2EA'] as const;
 
   return (
     <View style={styles.root}>

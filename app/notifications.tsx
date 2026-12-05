@@ -287,9 +287,9 @@ export default function NotificationsScreen() {
   const { user } = useAuth();
   const isPremium = user?.premiumStatus === 'premium';
 
-  const gradientColors = ['#E3ECE5', '#F5F6F8'] as const;
+  const gradientColors = ['#DCE8DF', '#EDF2EA'] as const;
 
-  const screenBg = HomeTheme.background;
+  const screenBg = '#EDF2EA';
   const emptyCircleBg = isPremium ? 'rgba(212, 160, 23, 0.1)' : '#F3F4F6';
   const iconColor = isPremium ? '#D8C8A8' : '#9CA3AF';
 
@@ -318,8 +318,10 @@ export default function NotificationsScreen() {
                   }
                 }}
                 style={styles.backButton}
+                hitSlop={12}
+                accessibilityLabel="Go back"
               >
-                <Ionicons name="chevron-back" size={16} color="#1E4D35" />
+                <Ionicons name="chevron-back" size={18} color="#1E4D35" />
               </TouchableOpacity>
               
               <View style={styles.titleContainer}>
@@ -561,12 +563,15 @@ const styles = StyleSheet.create({
     position: 'relative',
   },
   backButton: {
-    width: 32,
-    height: 32,
-    borderRadius: 16,
-    backgroundColor: 'rgba(30, 77, 53, 0.08)',
+    width: 34,
+    height: 34,
+    borderRadius: 17,
+    backgroundColor: 'rgba(255, 255, 255, 0.78)',
+    borderWidth: 1,
+    borderColor: 'rgba(30, 77, 53, 0.14)',
     alignItems: 'center',
     justifyContent: 'center',
+    zIndex: 2,
   },
   titleContainer: {
     flex: 1,

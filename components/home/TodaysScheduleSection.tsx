@@ -1,4 +1,4 @@
-﻿import { SkeletonScheduleSections } from '@/components/ui/skeletons';
+import { SkeletonScheduleSections } from '@/components/ui/skeletons';
 import {
   feedingScheduleColors,
   feedingScheduleSubtitle,
@@ -45,7 +45,7 @@ import type { VaccinationScheduleItem } from '@/types/vaccination';
 import type { WalkScheduleItem } from '@/types/walk';
 import { Ionicons } from '@expo/vector-icons';
 import React, { useMemo, useRef, useState } from 'react';
-import { ActivityIndicator, Alert, Platform, StyleSheet, Pressable, TouchableOpacity, View } from 'react-native';
+import { ActivityIndicator, Alert, Platform, RefreshControlProps, ScrollView, StyleSheet, Pressable, TouchableOpacity, View } from 'react-native';
 import { HomeTheme, Radius, Spacing } from '../../constants/theme';
 import { AppText } from '../ui/AppText';
 import { EmptyState } from '../ui/EmptyState';
@@ -95,10 +95,16 @@ interface TodaysScheduleSectionProps {
   isPremium?: boolean;
   onViewAll?: () => void;
   onSetUpSchedule?: () => void;
-  /** Current user's id â€” used to detect walk sessions by other members */
+  /** Current user's id — used to detect walk sessions by other members */
   currentUserId?: string;
-  /** Auth token â€” forwarded to WalkTimer so it can persist walk sessions */
+  /** Auth token — forwarded to WalkTimer so it can persist walk sessions */
   token?: string;
+  /** When true, only the Today items list scrolls while the section header stays pinned */
+  scrollable?: boolean;
+  /** Bottom padding for the inner scroll container (e.g. tab bar clearance) */
+  contentBottomPadding?: number;
+  /** Optional pull-to-refresh control for the inner scroll container */
+  refreshControl?: React.ReactElement<RefreshControlProps>;
 }
 
 function rowSortKey(row: ScheduleRow): number {
@@ -575,6 +581,9 @@ export function TodaysScheduleSection({
   onSetUpSchedule,
   currentUserId,
   token,
+  scrollable = false,
+  contentBottomPadding = Spacing.lg,
+  refreshControl,
 }: TodaysScheduleSectionProps) {
   const todaySchedules = {
     feeding: feedingSchedules,
@@ -684,10 +693,8 @@ export function TodaysScheduleSection({
     ? completedItems
     : completedItems.slice(0, COMPLETED_PREVIEW);
 
-  return (
-    <View style={styles.section}>
-      <SectionHeader title="Today" actionLabel="View all" onActionPress={onViewAll} />
-
+  const todayBody = (
+    <>
       <ActiveWalkHeroCard onComplete={onCompleteWalk} onSkip={onSkipWalk} onCancelWalk={onCancelWalk} />
 
       {loading ? (
@@ -813,6 +820,25 @@ export function TodaysScheduleSection({
           ) : null}
         </>
       )}
+    </>
+  );
+
+  return (
+    <View style={scrollable ? styles.sectionScrollable : styles.section}>
+      <SectionHeader title="Today" actionLabel="View all" onActionPress={onViewAll} />
+
+      {scrollable ? (
+        <ScrollView
+          style={styles.innerScroll}
+          contentContainerStyle={{ paddingBottom: contentBottomPadding }}
+          showsVerticalScrollIndicator={false}
+          refreshControl={refreshControl}
+        >
+          {todayBody}
+        </ScrollView>
+      ) : (
+        todayBody
+      )}
 
       <ScheduleDetailSheet
         visible={!!selectedDetailRow}
@@ -833,6 +859,13 @@ export function TodaysScheduleSection({
 const styles = StyleSheet.create({
   section: {
     marginBottom: Spacing.lg,
+  },
+  sectionScrollable: {
+    flex: 1,
+    minHeight: 0,
+  },
+  innerScroll: {
+    flex: 1,
   },
   timelineRow: {
     flexDirection: 'row',
