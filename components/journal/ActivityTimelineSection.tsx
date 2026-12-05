@@ -37,12 +37,10 @@ function TimelineRow({
   const { user } = useAuth();
   const isPremium = user?.premiumStatus === 'premium';
   
-  const brandColor = isPremium ? '#2D9D6E' : '#2D9D6E';
-  const brandBg = isPremium ? 'rgba(212, 160, 23, 0.08)' : 'rgba(46, 125, 50, 0.06)';
+  const brandColor = '#2D9D6E';
+  const brandBg = 'rgba(45, 157, 110, 0.08)';
 
-  const cardBorderColor = isPremium
-    ? 'rgba(212, 160, 23, 0.35)'  // Gold border for premium
-    : 'rgba(46, 125, 50, 0.12)';  // Soft green border for free
+  const cardBorderColor = 'rgba(45, 157, 110, 0.14)';
 
   const catStyle = getCategoryStyle(event.category);
   let dotColor = catStyle.color;

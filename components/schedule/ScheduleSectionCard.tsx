@@ -22,8 +22,8 @@ export function ScheduleSectionCard({
 }: ScheduleSectionCardProps) {
   const { user } = useAuth();
   const isPremium = user?.premiumStatus === 'premium';
-  const brandColor = isPremium ? Palette.premium.emerald : Palette.success;
-  const brandBg = isPremium ? Palette.premium.emeraldLight : Palette.successLight;
+  const brandColor = '#2D9D6E';
+  const brandBg = '#D9F2E6';
 
   return (
     <View style={styles.sectionCard}>

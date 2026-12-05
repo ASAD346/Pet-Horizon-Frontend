@@ -63,7 +63,7 @@ export function GroomingAlertsRow({ token, petId, isPremium = false, onAlertPres
     <View style={styles.row}>
       {alerts.map((alert) => {
         const overdue = alert.alertType === 'overdue';
-        const cardBorderColor = isPremium ? '#D8C8A8' : 'rgba(46, 125, 50, 0.1)';
+        const cardBorderColor = 'rgba(45, 157, 110, 0.14)';
 
         return (
           <TouchableOpacity
@@ -77,18 +77,12 @@ export function GroomingAlertsRow({ token, petId, isPremium = false, onAlertPres
               styles.card,
               {
                 borderColor: cardBorderColor,
-                borderWidth: isPremium ? 1.5 : 1,
-                // Subtle gold shadow/glow for Premium
-                shadowColor: isPremium ? '#D8C8A8' : 'transparent',
-                shadowOpacity: isPremium ? 0.2 : 0,
-                shadowRadius: isPremium ? 4 : 0,
-                shadowOffset: { width: 0, height: 2 },
-                elevation: isPremium ? 2 : 0,
+                borderWidth: 1,
               }
             ]}>
               {/* Left Container */}
               <View style={styles.iconWrap}>
-                <Ionicons name={getGroomingIcon(alert.groomingType)} size={20} color="#114227" />
+                <Ionicons name={getGroomingIcon(alert.groomingType)} size={20} color="#2D9D6E" />
               </View>
 
               {/* Center Text Frame */}
@@ -107,15 +101,8 @@ export function GroomingAlertsRow({ token, petId, isPremium = false, onAlertPres
 
               {/* Right Action Frame */}
               <View style={styles.rightFrame}>
-                {isPremium ? (
-                  <View style={styles.premiumBadge}>
-                    <AppText variant="caption" weight="800" color="#D8C8A8" style={styles.premiumText}>
-                      PREMIUM
-                    </AppText>
-                  </View>
-                ) : null}
                 {onAlertPress ? (
-                  <Ionicons name="chevron-forward" size={16} color={isPremium ? '#D8C8A8' : '#114227'} />
+                  <Ionicons name="chevron-forward" size={16} color="#2D9D6E" />
                 ) : overdue ? (
                   <View style={styles.alertDot} />
                 ) : null}

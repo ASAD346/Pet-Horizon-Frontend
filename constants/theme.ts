@@ -37,8 +37,8 @@ export const Palette = {
   premium: {
     gold: '#D4A017',
     goldLight: '#FFFDF0',
-    emerald: '#184F2E',
-    emeraldLight: '#E8F6EE',
+    emerald: '#2D9D6E',
+    emeraldLight: '#D9F2E6',
   }
 };
 

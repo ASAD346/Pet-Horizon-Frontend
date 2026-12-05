@@ -310,7 +310,7 @@ export function ProfileHubView() {
           <RefreshControl
             refreshing={refreshing}
             onRefresh={reload}
-            tintColor={isPremium ? '#FFF176' : ProfileTheme.green}
+            tintColor="#2D9D6E"
             progressViewOffset={MAX_HEADER_HEIGHT}
           />
         }

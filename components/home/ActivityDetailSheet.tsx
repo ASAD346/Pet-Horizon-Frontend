@@ -466,8 +466,8 @@ export function ActivityDetailSheet({
               style={[
                 styles.dismissBtn,
                 {
-                  backgroundColor: isPremium ? '#D8C8A8' : '#3A8F3B',
-                  borderColor: isPremium ? '#D8C8A8' : '#3A8F3B',
+                  backgroundColor: '#2D9D6E',
+                  borderColor: '#2D9D6E',
                 },
               ]}
               onPress={onClose}

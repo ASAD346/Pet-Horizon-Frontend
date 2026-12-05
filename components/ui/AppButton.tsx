@@ -265,8 +265,8 @@ export function CustomButton({
     transform: [{ scale: scale.value }],
   }));
 
-  // For outline/text: accent shifts to deep emerald when premium
-  const accentColor = isPremium ? ACCENT_GREEN : FREE_GREEN;
+  // Unified Fresh Emerald Mint accent for both Free and Premium
+  const accentColor = ACCENT_GREEN;
 
   if (variant === 'outline') {
     return (

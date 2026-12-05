@@ -290,8 +290,8 @@ export default function NotificationsScreen() {
   const gradientColors = ['#D9EDE2', '#EDF2EA'] as const;
 
   const screenBg = '#EDF2EA';
-  const emptyCircleBg = isPremium ? 'rgba(212, 160, 23, 0.1)' : '#F3F4F6';
-  const iconColor = isPremium ? '#D8C8A8' : '#9CA3AF';
+  const emptyCircleBg = '#F3F4F6';
+  const iconColor = '#9CA3AF';
 
   const unreadCount = items.filter(item => !item.isRead).length;
   const groupedData = React.useMemo(() => groupNotifications(items), [items]);

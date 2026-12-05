@@ -17,8 +17,8 @@ export function FormSheetHero({ icon, title, subtitle }: FormSheetHeroProps) {
   const { user } = useAuth();
   const isPremium = user?.premiumStatus === 'premium';
 
-  const brandColor = isPremium ? '#2D9D6E' : '#3A8F3B';
-  const brandBg = isPremium ? '#D9F2E6' : '#EEF8EE';
+  const brandColor = '#2D9D6E';
+  const brandBg = '#D9F2E6';
 
   return (
     <View style={[formSheetStyles.hero, { backgroundColor: brandBg, borderColor: `${brandColor}22` }]}>
