@@ -1,4 +1,4 @@
-﻿import React, { useState } from 'react';
+import React, { useState } from 'react';
 import { View, StyleSheet, TouchableOpacity } from 'react-native';
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { AppText } from '@/components/ui/AppText';
@@ -343,34 +343,34 @@ export function MedicineEntryCard({
 
 const styles = StyleSheet.create({
   formContainer: {
-    gap: 14,
+    gap: 8,
   },
   sectionCard: {
     backgroundColor: '#FFFDF9',
-    borderRadius: 16,
-    
+    borderRadius: 14,
     borderColor: '#ECEEF2',
-    padding: 16,
-    gap: 12,
+    paddingHorizontal: 12,
+    paddingVertical: 10,
+    gap: 8,
   },
   sectionHeaderRow: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 8,
-    marginBottom: 4,
+    marginBottom: 2,
   },
   sectionIconBadge: {
-    width: 28,
-    height: 28,
-    borderRadius: 8,
+    width: 26,
+    height: 26,
+    borderRadius: 7,
     alignItems: 'center',
     justifyContent: 'center',
   },
   sectionHeader: {
-    letterSpacing: 0.8,
+    letterSpacing: 0.7,
   },
   fieldGroup: {
-    gap: 6,
+    gap: 5,
   },
   fieldLabel: {
     letterSpacing: 0.4,
@@ -379,7 +379,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     flexWrap: 'wrap',
     justifyContent: 'space-between',
-    rowGap: 8,
+    rowGap: 6,
   },
   chipCard: {
     width: '31.5%',
@@ -387,12 +387,12 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     gap: 4,
-    paddingVertical: 10,
+    paddingVertical: 7,
     paddingHorizontal: 4,
-    borderRadius: 12,
-    
-    borderColor: '#E2E8F0',
-    backgroundColor: '#F6F1E7',
+    borderRadius: 10,
+    borderWidth: 1,
+    borderColor: '#E2E6E1',
+    backgroundColor: '#F5F7F4',
   },
   readOnlyChip: {
     opacity: 0.65,
