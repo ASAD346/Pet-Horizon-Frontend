@@ -804,26 +804,7 @@ export function ScheduleSetupView({
     });
   }, [sections, visibleSections, selectedCategory]);
 
-  const awaitingPet = petLoading && !pet;
-
   const insets = useSafeAreaInsets();
-
-  if (awaitingPet) {
-    return (
-      <View style={styles.container}>
-        <StatusBar style="dark" />
-        <ScheduleScreenHeader
-          notificationCount={unreadCount}
-          onNotificationsPress={onNotificationsPress}
-          onJournalPress={canViewJournal ? onJournalPress : undefined}
-          showJournal={canViewJournal}
-          isPremium={isPremium}
-          topInset={insets.top}
-        />
-        <SkeletonScheduleSetup />
-      </View>
-    );
-  }
 
   return (
     <View style={styles.container}>
@@ -901,9 +882,7 @@ export function ScheduleSetupView({
               styles.timelineList,
               timelineItems.length === 0 && { flex: 1, justifyContent: 'center', paddingBottom: 0 }
             ]}>
-              {(schedulesQueryLoading || (petLoading && !pet)) && timelineItems.length === 0 ? (
-                <ScheduleEntriesSkeleton />
-              ) : timelineItems.length === 0 ? (
+              {timelineItems.length === 0 ? (
                 <EmptyState
                   mascot={
                     selectedCategory === 'walk'

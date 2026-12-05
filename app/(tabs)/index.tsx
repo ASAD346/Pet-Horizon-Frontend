@@ -585,27 +585,6 @@ export default function HomeScreen() {
     }
   }, [refetchDashboard]);
 
-  if (petCardLoading && !effectivePet) {
-    return (
-      <View style={styles.root}>
-        <StatusBar style="dark" />
-        <HomeHeader
-          userName={userName}
-          dateLabel={formatDateLabel(new Date(), timezone)}
-          notificationCount={unreadCount}
-          onJournalPress={canViewJournal ? () => setJournalVisible(true) : undefined}
-          onNotificationsPress={() => router.navigate('/notifications' as Href)}
-          showJournal={canViewJournal}
-          topInset={insets.top}
-          isPremium={isPremium}
-        />
-        <View style={styles.skeletonArea}>
-          <SkeletonDashboard />
-        </View>
-      </View>
-    );
-  }
-
   return (
     <View style={styles.root}>
       <StatusBar style="dark" />
@@ -639,7 +618,7 @@ export default function HomeScreen() {
             <PetProfileCard
               {...(profile ?? {})}
               imageUrl={petImageUrl}
-              loading={petCardLoading}
+              loading={false}
               isBirthdayToday={showBirthdayBanner}
               isPremium={isPremium}
               onPress={effectivePet ? () => setPetSwitcherVisible(true) : undefined}
@@ -677,7 +656,7 @@ export default function HomeScreen() {
               medicineSchedules={visibleMedicineSchedules}
               groomingRecords={visibleGroomingRecords}
               vaccinationSchedules={visibleVaccinationSchedules}
-              loading={scheduleLoading}
+              loading={false}
               feedingActionId={undefined}
               walkActionId={undefined}
               medicineActionId={undefined}

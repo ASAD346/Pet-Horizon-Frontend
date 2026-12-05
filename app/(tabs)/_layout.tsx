@@ -147,7 +147,7 @@ export default function TabLayout() {
         tabBar={(props) => <MyCustomTabBar {...props} />}
         screenOptions={{
           headerShown: false,
-          lazy: true,
+          lazy: false,
           sceneStyle: {
             backgroundColor: barBgColor,
           },

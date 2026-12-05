@@ -21,7 +21,7 @@ import { useAdaptiveScreenOrientation } from '@/hooks/useAdaptiveScreenOrientati
 import { ActiveWalkProvider } from '@/context/ActiveWalkContext';
 import { ActiveWalkOverlay } from '@/components/home/ActiveWalkOverlay';
 
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { QueryClient, QueryClientProvider, keepPreviousData } from '@tanstack/react-query';
 import { runSecurityGuards } from '@/lib/security/guards';
 
 runSecurityGuards();
@@ -39,6 +39,8 @@ export const queryClient = new QueryClient({
       retry: 1,
       refetchOnWindowFocus: false, // In React Native, window focus behaviors differ, managed manually via focus hooks
       staleTime: 1000 * 60 * 5, // 5 minutes stale time
+      gcTime: 1000 * 60 * 60 * 24, // Keep cached data in memory for 24h for instant navigation
+      placeholderData: keepPreviousData,
     },
   },
 });
