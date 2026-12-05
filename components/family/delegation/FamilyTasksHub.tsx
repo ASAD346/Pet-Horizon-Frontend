@@ -147,13 +147,26 @@ export function FamilyTasksHub({
   );
 
   const filteredTasks = useMemo(() => {
-    if (filter === 'mine') {
-      return tasks.filter((t) => t.assignment?.userId === currentUserId);
-    }
-    if (filter === 'unassigned') {
-      return tasks.filter((t) => !t.assignment?.userId);
-    }
-    return tasks;
+    const base =
+      filter === 'mine'
+        ? tasks.filter((t) => t.assignment?.userId === currentUserId)
+        : filter === 'unassigned'
+          ? tasks.filter((t) => !t.assignment?.userId)
+          : tasks;
+
+    const getTs = (t: DelegationTask) => {
+      const anyT = t as any;
+      const raw = t.completion?.completedAt || anyT.updatedAt || anyT.createdAt;
+      const parsed = raw ? new Date(raw).getTime() : NaN;
+      return Number.isFinite(parsed) ? parsed : 0;
+    };
+
+    return [...base].sort((a, b) => {
+      const aDone = a.completion?.isCompleted ? 1 : 0;
+      const bDone = b.completion?.isCompleted ? 1 : 0;
+      if (aDone !== bDone) return aDone - bDone;
+      return getTs(b) - getTs(a);
+    });
   }, [tasks, filter, currentUserId]);
 
   // Actions
@@ -253,7 +266,10 @@ export function FamilyTasksHub({
     setActionLoading(true);
     try {
       const updated = await completeTaskApi(token, petId, selectedTask._id, { walkMetrics, notes, status: 'done' });
-      setTasks((prev) => prev.map((t) => (t._id === updated._id ? { ...t, ...updated } : t)));
+      const nowIso = new Date().toISOString();
+      setTasks((prev) =>
+        prev.map((t) => (t._id === updated._id ? { ...t, ...updated, updatedAt: (updated as any).updatedAt || nowIso } : t))
+      );
       setCompleteModalVisible(false);
       setSelectedTask(null);
       showToast('Chore completed & logged for the family! 🎉');

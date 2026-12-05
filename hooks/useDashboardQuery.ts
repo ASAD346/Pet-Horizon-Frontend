@@ -170,13 +170,16 @@ export function useDashboardQuery(token: string | null, petId: string | null | u
     if (!prev || !prev.todaySchedules) return prev;
     const todaySchedules = { ...prev.todaySchedules };
     if (todaySchedules[category]) {
+      const nowIso = new Date().toISOString();
       todaySchedules[category] = (todaySchedules[category] as any[]).map((item) =>
         item._id === itemId || item.id === itemId
           ? {
               ...item,
               status,
               isComplete: status === 'done',
-              completedAt: status === 'done' ? new Date().toISOString() : undefined,
+              completedAt: status === 'done' ? nowIso : undefined,
+              updatedAt: nowIso,
+              ...(category === 'grooming' && status === 'done' ? { performedAt: nowIso } : {}),
               metadata: {
                 ...(item.metadata || {}),
                 ...(status === 'pending' ? { activeSession: null } : {}),
@@ -253,7 +256,7 @@ export function useDashboardQuery(token: string | null, petId: string | null | u
       let itemTitle = 'Feeding';
       queryClient.setQueryData(['dashboard', petId, localDateStr], (prev: any) => {
         itemTitle = findItemTitle(prev, 'feeding', scheduleId, 'Feeding');
-        let updated = removeCacheScheduleItem(prev, 'feeding', scheduleId);
+        let updated = updateCacheScheduleItemStatus(prev, 'feeding', scheduleId, 'done');
         updated = removeCacheUpcomingTask(updated, scheduleId);
         return addCacheRecentActivity(updated, 'Feeding', `completed ${itemTitle}`);
       });
@@ -292,7 +295,7 @@ export function useDashboardQuery(token: string | null, petId: string | null | u
       let itemTitle = 'Feeding';
       queryClient.setQueryData(['dashboard', petId, localDateStr], (prev: any) => {
         itemTitle = findItemTitle(prev, 'feeding', scheduleId, 'Feeding');
-        let updated = removeCacheScheduleItem(prev, 'feeding', scheduleId);
+        let updated = updateCacheScheduleItemStatus(prev, 'feeding', scheduleId, 'done');
         updated = removeCacheUpcomingTask(updated, scheduleId);
         return addCacheRecentActivity(updated, 'Feeding', `skipped ${itemTitle}`);
       });
@@ -332,7 +335,7 @@ export function useDashboardQuery(token: string | null, petId: string | null | u
       let itemTitle = 'Walk';
       queryClient.setQueryData(['dashboard', petId, localDateStr], (prev: any) => {
         itemTitle = findItemTitle(prev, 'walk', scheduleId, 'Walk');
-        let updated = removeCacheScheduleItem(prev, 'walk', scheduleId);
+        let updated = updateCacheScheduleItemStatus(prev, 'walk', scheduleId, 'done');
         updated = removeCacheUpcomingTask(updated, scheduleId);
         return addCacheRecentActivity(updated, 'Walk', `completed ${itemTitle}`);
       });
@@ -371,7 +374,7 @@ export function useDashboardQuery(token: string | null, petId: string | null | u
       let itemTitle = 'Medicine';
       queryClient.setQueryData(['dashboard', petId, localDateStr], (prev: any) => {
         itemTitle = findItemTitle(prev, 'medicine', scheduleId, 'Medicine');
-        let updated = removeCacheScheduleItem(prev, 'medicine', scheduleId);
+        let updated = updateCacheScheduleItemStatus(prev, 'medicine', scheduleId, 'done');
         updated = removeCacheUpcomingTask(updated, scheduleId);
         return addCacheRecentActivity(updated, 'Medicine', `completed ${itemTitle}`);
       });
@@ -406,7 +409,7 @@ export function useDashboardQuery(token: string | null, petId: string | null | u
       let itemTitle = 'Grooming';
       queryClient.setQueryData(['dashboard', petId, localDateStr], (prev: any) => {
         itemTitle = findItemTitle(prev, 'grooming', recordId, 'Grooming');
-        let updated = removeCacheScheduleItem(prev, 'grooming', recordId);
+        let updated = updateCacheScheduleItemStatus(prev, 'grooming', recordId, 'done');
         updated = removeCacheUpcomingTask(updated, recordId);
         return addCacheRecentActivity(updated, 'Grooming', `completed ${itemTitle}`);
       });
@@ -456,7 +459,7 @@ export function useDashboardQuery(token: string | null, petId: string | null | u
       let itemTitle = 'Vaccination';
       queryClient.setQueryData(['dashboard', petId, localDateStr], (prev: any) => {
         itemTitle = findItemTitle(prev, 'vaccination', scheduleId, 'Vaccination');
-        let updated = removeCacheScheduleItem(prev, 'vaccination', scheduleId);
+        let updated = updateCacheScheduleItemStatus(prev, 'vaccination', scheduleId, 'done');
         updated = removeCacheUpcomingTask(updated, scheduleId);
         return addCacheRecentActivity(updated, 'Vaccination', `completed ${itemTitle}`);
       });
@@ -495,7 +498,7 @@ export function useDashboardQuery(token: string | null, petId: string | null | u
       let itemTitle = 'Walk';
       queryClient.setQueryData(['dashboard', petId, localDateStr], (prev: any) => {
         itemTitle = findItemTitle(prev, 'walk', scheduleId, 'Walk');
-        let updated = removeCacheScheduleItem(prev, 'walk', scheduleId);
+        let updated = updateCacheScheduleItemStatus(prev, 'walk', scheduleId, 'done');
         updated = removeCacheUpcomingTask(updated, scheduleId);
         return addCacheRecentActivity(updated, 'Walk', `skipped ${itemTitle}`);
       });
@@ -534,7 +537,7 @@ export function useDashboardQuery(token: string | null, petId: string | null | u
       let itemTitle = 'Medicine';
       queryClient.setQueryData(['dashboard', petId, localDateStr], (prev: any) => {
         itemTitle = findItemTitle(prev, 'medicine', scheduleId, 'Medicine');
-        let updated = removeCacheScheduleItem(prev, 'medicine', scheduleId);
+        let updated = updateCacheScheduleItemStatus(prev, 'medicine', scheduleId, 'done');
         updated = removeCacheUpcomingTask(updated, scheduleId);
         return addCacheRecentActivity(updated, 'Medicine', `skipped ${itemTitle}`);
       });

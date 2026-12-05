@@ -658,7 +658,16 @@ export function TodaysScheduleSection({
       }
     }
 
-    pending.sort((a, b) => rowSortKey(a) - rowSortKey(b));
+    const pendingTime = (row: ScheduleRow) => {
+      const item = row.item as any;
+      const timestamp = item.updatedAt || item.createdAt;
+      const parsed = timestamp ? new Date(timestamp).getTime() : NaN;
+      return Number.isFinite(parsed) ? parsed : 0;
+    };
+    pending.sort((a, b) => {
+      const diff = pendingTime(b) - pendingTime(a);
+      return diff !== 0 ? diff : rowSortKey(a) - rowSortKey(b);
+    });
 
     // Newest completions first (by actual completion timestamp, not just the
     // scheduled time) so a task you just completed is always visible in the

@@ -608,12 +608,20 @@ export function ScheduleSetupView({
 
       const savedId = saved?._id || saved?.id || (editor.entry as any).scheduleId || (editor.entry as any).recordId;
       const sectionKey = editor.section.key;
+      const nowIso = new Date().toISOString();
+      const existingRaw = (editor.entry as any).rawItem || {};
       const optimisticEntry: EditorEntry = {
         ...(editor.entry as any),
         ...(sectionKey === 'grooming'
           ? { recordId: savedId }
           : { scheduleId: savedId }),
         isActive: true,
+        rawItem: {
+          ...existingRaw,
+          ...(saved || {}),
+          createdAt: (saved as any)?.createdAt || existingRaw.createdAt || nowIso,
+          updatedAt: (saved as any)?.updatedAt || nowIso,
+        },
       };
 
       // Optimistically update local sections & React Query schedules cache immediately (0ms UI update)
@@ -853,6 +861,13 @@ export function ScheduleSetupView({
     });
 
     return list.sort((a, b) => {
+      const rawA = (a.entry as any).rawItem || (a.entry as any);
+      const rawB = (b.entry as any).rawItem || (b.entry as any);
+      const tsA = rawA?.updatedAt || rawA?.createdAt ? new Date(rawA.updatedAt || rawA.createdAt).getTime() : 0;
+      const tsB = rawB?.updatedAt || rawB?.createdAt ? new Date(rawB.updatedAt || rawB.createdAt).getTime() : 0;
+      if (Number.isFinite(tsA) && Number.isFinite(tsB) && tsB !== tsA) {
+        return tsB - tsA;
+      }
       const timeA = a.time.getHours() * 60 + a.time.getMinutes();
       const timeB = b.time.getHours() * 60 + b.time.getMinutes();
       return timeA - timeB;
