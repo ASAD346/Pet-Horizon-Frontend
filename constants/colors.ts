@@ -24,8 +24,8 @@ export const Colors = {
   premiumGold: Palette.premium.gold,
   premiumBg: Palette.premium.emerald,
 
-  // Flat Sage-to-Background Header Tokens (melts seamlessly into #EDF2EA)
-  headerGradient: ['#D9EDE2', '#EDF2EA'] as const,
+  // Clean Warm Alabaster-to-Background Header Tokens (melts seamlessly into #EDF2EA)
+  headerGradient: ['#FAF9F6', '#EDF2EA'] as const,
   headerTitle: '#212121',
   headerSubtitle: '#616161',
   headerAccent: '#2D9D6E',

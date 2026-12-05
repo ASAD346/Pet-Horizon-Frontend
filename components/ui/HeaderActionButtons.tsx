@@ -35,7 +35,7 @@ export function HeaderActionButtons({
   const iconColor = plain
     ? dark
       ? '#FFFDF9'
-      : '#2D9D6E'
+      : '#5C554E'
     : dark
       ? '#FFFDF9'
       : HomeTheme.text;
@@ -154,7 +154,9 @@ const styles = StyleSheet.create({
     backgroundColor: 'transparent',
   },
   iconBtnPlainLight: {
-    backgroundColor: 'rgba(255, 255, 255, 0.84)',
+    backgroundColor: 'rgba(255, 255, 255, 0.90)',
+    borderWidth: StyleSheet.hairlineWidth,
+    borderColor: 'rgba(43, 42, 40, 0.08)',
   },
   // Light mode: flat soft frosted pill on sage gradient
   iconBtnLight: {
