@@ -203,9 +203,9 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   iconCircle: {
-    width: 30,
-    height: 30,
-    borderRadius: 15,
+    width: 44,
+    height: 28,
+    borderRadius: 10,
     overflow: 'hidden',
     alignItems: 'center',
     justifyContent: 'center',
@@ -213,7 +213,7 @@ const styles = StyleSheet.create({
   iconCircleActiveBg: {
     ...StyleSheet.absoluteFillObject,
     backgroundColor: '#2D9D6E',
-    borderRadius: 15,
+    borderRadius: 10,
   },
   activeDot: {
     position: 'absolute',
