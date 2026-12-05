@@ -97,7 +97,7 @@ export function SpeciesSelector({
             </View>
           ) : (
             <AppText variant="bodySmall" color={Palette.gray[500]}>
-              â€”
+              —
             </AppText>
           )}
         </View>

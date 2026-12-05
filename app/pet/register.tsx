@@ -287,7 +287,7 @@ export default function RegisterPetScreen() {
     clearErrors();
 
     if (!token) {
-      log.fail('AddPet', 'Submit blocked â€” no token');
+      log.fail('AddPet', 'Submit blocked — no token');
       showErrorToast('Please log in to register a pet.');
       isSubmitting.current = false;
       return;
@@ -366,7 +366,7 @@ export default function RegisterPetScreen() {
       queryClient.invalidateQueries({ queryKey: ['pets'] });
       queryClient.invalidateQueries({ queryKey: ['dashboard'] });
 
-      log.ok('AddPet', 'Done â€” navigating', { petId: pet._id, isAddMode, isEditMode });
+      log.ok('AddPet', 'Done — navigating', { petId: pet._id, isAddMode, isEditMode });
 
       showToast(isEditMode ? 'Pet profile updated' : 'Pet added successfully');
 
@@ -448,7 +448,7 @@ export default function RegisterPetScreen() {
     <View style={styles.root}>
       <StatusBar style="dark" />
 
-      {/* QR Scanner modal â€” shown from either entry track */}
+      {/* QR Scanner modal — shown from either entry track */}
       <QrScannerModal
         visible={scannerVisible}
         onClose={() => setScannerVisible(false)}
@@ -597,7 +597,7 @@ export default function RegisterPetScreen() {
             >
               <View style={styles.formContainer}>
 
-                {/* Photo avatar â€” readOnly hides the + badge */}
+                {/* Photo avatar — readOnly hides the + badge */}
                 <PetPhotoPicker
                   imageUri={photoUri}
                   onImageChange={setPhotoUri}
@@ -616,7 +616,7 @@ export default function RegisterPetScreen() {
                           <Ionicons name="paw-outline" size={18} color="#16A34A" />
                         </View>
                         <AppText style={styles.fieldValue} weight="600" color="#2B2A28">
-                          {petName || 'â€”'}
+                          {petName || '—'}
                         </AppText>
                         <Ionicons name="lock-closed-outline" size={14} color="#94A3B8" style={{ marginLeft: 'auto' }} />
                       </View>
@@ -632,7 +632,7 @@ export default function RegisterPetScreen() {
                           <Ionicons name="transgender-outline" size={18} color="#2563EB" />
                         </View>
                         <AppText style={styles.fieldValue} weight="600" color="#2B2A28">
-                          {gender || 'â€”'}
+                          {gender || '—'}
                         </AppText>
                         <Ionicons name="lock-closed-outline" size={14} color="#94A3B8" style={{ marginLeft: 'auto' }} />
                       </View>
@@ -648,7 +648,7 @@ export default function RegisterPetScreen() {
                           <SpeciesIcon species={species || 'other'} size={20} />
                         </View>
                         <AppText style={[styles.fieldValue, { textTransform: 'capitalize' }]} weight="600" color="#2B2A28">
-                          {species || 'â€”'}
+                          {species || '—'}
                         </AppText>
                         <Ionicons name="lock-closed-outline" size={14} color="#94A3B8" style={{ marginLeft: 'auto' }} />
                       </View>
@@ -664,7 +664,7 @@ export default function RegisterPetScreen() {
                           <Ionicons name="git-branch-outline" size={18} color="#D97706" />
                         </View>
                         <AppText style={styles.fieldValue} weight="600" color="#2B2A28">
-                          {breed || 'â€”'}
+                          {breed || '—'}
                         </AppText>
                         <Ionicons name="lock-closed-outline" size={14} color="#94A3B8" style={{ marginLeft: 'auto' }} />
                       </View>
@@ -680,7 +680,7 @@ export default function RegisterPetScreen() {
                           <Ionicons name="calendar-outline" size={18} color="#E11D48" />
                         </View>
                         <AppText style={styles.fieldValue} weight="600" color="#2B2A28">
-                          {birthday ? birthday.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) : 'â€”'}
+                          {birthday ? birthday.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) : '—'}
                         </AppText>
                         <Ionicons name="lock-closed-outline" size={14} color="#94A3B8" style={{ marginLeft: 'auto' }} />
                       </View>
@@ -696,7 +696,7 @@ export default function RegisterPetScreen() {
                           <Ionicons name="scale-outline" size={18} color="#0D9488" />
                         </View>
                         <AppText style={styles.fieldValue} weight="600" color="#2B2A28">
-                          {weight ? `${weight} ${weightUnit.toUpperCase()}` : 'â€”'}
+                          {weight ? `${weight} ${weightUnit.toUpperCase()}` : '—'}
                         </AppText>
                         <Ionicons name="lock-closed-outline" size={14} color="#94A3B8" style={{ marginLeft: 'auto' }} />
                       </View>

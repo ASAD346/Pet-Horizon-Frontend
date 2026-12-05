@@ -106,8 +106,8 @@ export function DateFilterBar({
   const handleApply = () => {
     const s = parseSimpleDate(startInput);
     const e = parseSimpleDate(endInput);
-    if (!s) { setError('Invalid start date â€” use YYYY-MM-DD'); return; }
-    if (!e) { setError('Invalid end date â€” use YYYY-MM-DD'); return; }
+    if (!s) { setError('Invalid start date — use YYYY-MM-DD'); return; }
+    if (!e) { setError('Invalid end date — use YYYY-MM-DD'); return; }
     if (s > e) { setError('Start date must be before end date'); return; }
     s.setHours(0, 0, 0, 0);
     e.setHours(23, 59, 59, 999);
@@ -118,7 +118,7 @@ export function DateFilterBar({
   const customLabel = () => {
     if (!customRange) return 'Custom';
     const fmt = (d: Date) => d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
-    return `${fmt(customRange.startDate)}â€“${fmt(customRange.endDate)}`;
+    return `${fmt(customRange.startDate)}–${fmt(customRange.endDate)}`;
   };
 
   return (

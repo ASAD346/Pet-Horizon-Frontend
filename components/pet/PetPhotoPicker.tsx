@@ -20,7 +20,7 @@ export function PetPhotoPicker({ imageUri, onImageChange, readOnly }: PetPhotoPi
   const applyPickedUri = useCallback(
     (uri: string) => {
       onImageChange?.(uri);
-      log.ok('AddPet', 'Photo selected', { uri: uri.slice(0, 48) + 'â€¦' });
+      log.ok('AddPet', 'Photo selected', { uri: uri.slice(0, 48) + '…' });
     },
     [onImageChange],
   );

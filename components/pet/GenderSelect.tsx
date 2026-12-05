@@ -33,7 +33,7 @@ export function GenderSelect({ value, onChange, readOnly, required }: GenderSele
         </AppText>
         <View style={styles.readOnlyCard}>
           <AppText variant="body" color="#2B2A28" weight="600" style={styles.readOnlyText}>
-            {value || 'â€”'}
+            {value || '—'}
           </AppText>
         </View>
       </View>

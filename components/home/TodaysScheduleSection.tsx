@@ -762,7 +762,7 @@ export function TodaysScheduleSection({
               activeOpacity={0.75}
             >
               <AppText variant="caption" weight="700" color={HomeTheme.cardGreen}>
-                +{overflowCount} more task{overflowCount !== 1 ? 's' : ''} Â· View All
+                +{overflowCount} more task{overflowCount !== 1 ? 's' : ''} · View All
               </AppText>
             </TouchableOpacity>
           ) : null}

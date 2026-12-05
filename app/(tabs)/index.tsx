@@ -298,17 +298,17 @@ export default function HomeScreen() {
     if (profileStats && profileStats.petId === effectivePet?._id) {
       baseProfile = {
         ...profileStats,
-        species: profileStats.species || effectivePet?.species || 'â€”',
+        species: profileStats.species || effectivePet?.species || '—',
         birthday: profileStats.birthday || effectivePet?.birthday,
         activity: profileStats.plan ? String(profileStats.plan).toUpperCase() : 'FREE',
-        health: profileStats.weight != null ? `${profileStats.weight} ${String(profileStats.weightUnit || 'kg').toUpperCase()}` : 'â€”',
+        health: profileStats.weight != null ? `${profileStats.weight} ${String(profileStats.weightUnit || 'kg').toUpperCase()}` : '—',
         mood: profileStats.isPremium ? 'Premium' : 'Free',
       };
     } else if (effectivePet) {
       const mapped = petToProfileProps(effectivePet);
       baseProfile = {
         ...mapped,
-        species: effectivePet.species || 'â€”',
+        species: effectivePet.species || '—',
         activity: isPremium ? 'PREMIUM' : 'FREE',
         health: mapped.weight,
         mood: isPremium ? 'Premium' : 'Free',
@@ -316,21 +316,21 @@ export default function HomeScreen() {
     } else if (profileStats) {
       baseProfile = {
         ...profileStats,
-        species: profileStats.species || 'â€”',
+        species: profileStats.species || '—',
         activity: profileStats.plan ? String(profileStats.plan).toUpperCase() : 'FREE',
-        health: profileStats.weight != null ? `${profileStats.weight} ${String(profileStats.weightUnit || 'kg').toUpperCase()}` : 'â€”',
+        health: profileStats.weight != null ? `${profileStats.weight} ${String(profileStats.weightUnit || 'kg').toUpperCase()}` : '—',
         mood: profileStats.isPremium ? 'Premium' : 'Free',
       };
     }
 
     if (baseProfile) {
-      let ageStr = baseProfile.birthday ? formatPetAge(baseProfile.birthday) : 'â€”';
-      if (ageStr === 'â€”') {
+      let ageStr = baseProfile.birthday ? formatPetAge(baseProfile.birthday) : '—';
+      if (ageStr === '—') {
         if (baseProfile.age != null) {
           const ageVal = String(baseProfile.age);
           ageStr = /^\d+$/.test(ageVal) ? `${ageVal} years` : ageVal;
         } else {
-          ageStr = 'â€”';
+          ageStr = '—';
         }
       }
       return {
@@ -405,7 +405,7 @@ export default function HomeScreen() {
       actionText = actionText.replace(/walk walking/gi, 'walking');
       actionText = actionText.replace(/walk walk/gi, 'walk');
 
-      // Normalise leading verb â€” keep the raw note including any duration "(X min)"
+      // Normalise leading verb — keep the raw note including any duration "(X min)"
       if (actionText.toLowerCase().startsWith('completed')) {
         // Leave as-is so duration suffix is preserved
       } else if (actionText.toLowerCase().startsWith('skipped')) {
@@ -631,7 +631,7 @@ export default function HomeScreen() {
     <View style={styles.root}>
       <StatusBar style="dark" />
 
-      {/* Sticky header â€” lives outside ScrollView, extends behind status bar */}
+      {/* Sticky header — lives outside ScrollView, extends behind status bar */}
       <HomeHeader
         userName={userName}
         dateLabel={formatDateLabel(new Date(), timezone)}

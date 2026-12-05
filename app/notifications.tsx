@@ -50,7 +50,7 @@ function stripEmojis(str: string): string {
 function cleanTaskLabel(label: string): string {
   if (!label) return '';
   let cleaned = label.replace(/\s+Time$/i, '');
-  cleaned = cleaned.split(/[-â€”]/)[0].trim();
+  cleaned = cleaned.split(/[-—]/)[0].trim();
   return cleaned;
 }
 

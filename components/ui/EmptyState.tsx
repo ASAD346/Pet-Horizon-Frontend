@@ -20,7 +20,7 @@ interface EmptyStateProps {
   mascotSize?: MascotSize;
   title: string;
   description: string;
-  /** Legacy prop support â€” use buttonLabel instead */
+  /** Legacy prop support — use buttonLabel instead */
   actionLabel?: string;
   onActionPress?: () => void;
   buttonLabel?: string;

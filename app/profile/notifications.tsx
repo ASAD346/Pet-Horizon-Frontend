@@ -131,8 +131,8 @@ export default function NotificationSettingsScreen() {
                 {checkingPerm
                   ? 'Checking system status...'
                   : hasPermission
-                  ? 'Active Â· Device registered for care alerts'
-                  : 'Disabled Â· Reminders wonâ€™t appear on lockscreen'}
+                  ? 'Active · Device registered for care alerts'
+                  : 'Disabled · Reminders won’t appear on lockscreen'}
               </AppText>
             </View>
 
@@ -249,7 +249,7 @@ export default function NotificationSettingsScreen() {
                 Daily Summary
               </AppText>
               <AppText variant="caption" color="#64748B" style={styles.desc}>
-                Morning overview of todayâ€™s scheduled routine for all pets
+                Morning overview of today’s scheduled routine for all pets
               </AppText>
             </View>
             <Switch

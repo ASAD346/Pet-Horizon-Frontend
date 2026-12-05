@@ -105,7 +105,7 @@ export function ResetPasswordFormSection({
         disabled={busy || !email.trim()}
       >
         <AppText variant="bodySmall" color="#2D9D6E" weight="700">
-          {resendLoading ? 'Sending codeâ€¦' : 'Resend code'}
+          {resendLoading ? 'Sending code…' : 'Resend code'}
         </AppText>
       </TouchableOpacity>
 

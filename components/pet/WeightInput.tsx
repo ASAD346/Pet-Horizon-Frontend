@@ -19,7 +19,7 @@ export function WeightInput({ value, unit, onValueChange, onUnitChange, readOnly
 
   // â”€â”€ Read-only info card: show "10 kg" as a single line â”€â”€â”€â”€â”€â”€
   if (readOnly) {
-    const displayWeight = value ? `${value} ${unit.toUpperCase()}` : 'â€”';
+    const displayWeight = value ? `${value} ${unit.toUpperCase()}` : '—';
     return (
       <View style={styles.wrapper}>
         <AppText variant="bodySmall" weight="700" color="#2B2A28" style={styles.label}>

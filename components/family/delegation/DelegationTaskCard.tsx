@@ -44,7 +44,7 @@ export function DelegationTaskCard({
   const isLockedByOther = Boolean(task.isLockedByOther);
 
   const windowLabel = task.timingMode === 'window'
-    ? `${task.window?.preset ? `${task.window.preset.charAt(0).toUpperCase() + task.window.preset.slice(1)} â€¢ ` : ''}${task.window?.startTime || '--:--'} â€“ ${task.window?.endTime || '--:--'}`
+    ? `${task.window?.preset ? `${task.window.preset.charAt(0).toUpperCase() + task.window.preset.slice(1)} • ` : ''}${task.window?.startTime || '--:--'} – ${task.window?.endTime || '--:--'}`
     : task.exactTime || 'Scheduled';
 
   const avatarMedia = resolveMediaUrl(task.assignment?.avatarUrl);

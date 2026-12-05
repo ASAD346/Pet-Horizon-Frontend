@@ -41,7 +41,7 @@ export function BreedSelector({
     return hasOther ? [...withoutOther, 'Other'] : withoutOther;
   }, [breeds]);
 
-  const placeholder = loading ? 'Loading breedsâ€¦' : normalizedBreeds.length ? 'Select breed' : 'No breeds available';
+  const placeholder = loading ? 'Loading breeds…' : normalizedBreeds.length ? 'Select breed' : 'No breeds available';
   const displayValue = value || placeholder;
 
   // â”€â”€ Read-only info card â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
@@ -54,7 +54,7 @@ export function BreedSelector({
         </AppText>
         <View style={styles.readOnlyCard}>
           <AppText variant="body" color="#2B2A28" weight="600" style={styles.readOnlyText} numberOfLines={1}>
-            {value || 'â€”'}
+            {value || '—'}
           </AppText>
         </View>
       </View>

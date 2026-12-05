@@ -33,7 +33,7 @@ export function ShowVetModal({ visible, onClose, pet, timeline }: ShowVetModalPr
   const displayAge = useMemo(() => {
     if (pet.birthday) {
       const formatted = formatPetAge(pet.birthday);
-      if (formatted && formatted !== 'â€”' && formatted !== 'Not set') {
+      if (formatted && formatted !== '—' && formatted !== 'Not set') {
         return formatted;
       }
     }

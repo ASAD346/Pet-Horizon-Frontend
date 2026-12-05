@@ -147,7 +147,7 @@ export default function ForgotPasswordScreen() {
 
     try {
       const result = await resetPassword({ email, otp, newPassword });
-      log.ok('ForgotPassword', 'Password reset â€” go to login');
+      log.ok('ForgotPassword', 'Password reset — go to login');
       router.replace({
         pathname: '/auth/login',
         params: { verified: '1', message: result.message },

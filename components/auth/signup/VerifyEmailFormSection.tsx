@@ -110,7 +110,7 @@ export function VerifyEmailFormSection({
         ) : (
           <TouchableOpacity onPress={handleResend} disabled={resendLoading}>
             <AppText variant="bodySmall" color="#2D9D6E" weight="800">
-              {resendLoading ? 'Resending codeâ€¦' : 'Resend code'}
+              {resendLoading ? 'Resending code…' : 'Resend code'}
             </AppText>
           </TouchableOpacity>
         )}

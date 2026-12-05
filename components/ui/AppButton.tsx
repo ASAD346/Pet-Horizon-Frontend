@@ -206,7 +206,7 @@ const styles = StyleSheet.create({
 });
 
 // ---------------------------------------------------------------------------
-// CustomButton â€” Tier-aware, unified design-system button
+// CustomButton — Tier-aware, unified design-system button
 // Automatically switches between Free (solid #2D9D6E) and Premium (deep
 // emerald gradient #0A2419 â†’ #1A5C35) based on the user's premiumStatus.
 // Zero gold, zero mustard. Only GREEN. Always.

@@ -103,7 +103,7 @@ export default function SignupScreen() {
 
     try {
       const result = await registerAccount({ fullName, email, password });
-      log.ok('Signup', 'Account created â€” verify next', { userId: result.userId });
+      log.ok('Signup', 'Account created — verify next', { userId: result.userId });
       goToVerifyStep(result.message, result.devOtp);
     } catch (error) {
       log.fail('Signup', 'Sign up failed', getAuthSignupErrorMessage(error));
@@ -124,7 +124,7 @@ export default function SignupScreen() {
 
     try {
       const result = await verifyEmail({ email, otp });
-      log.ok('Signup', 'Email verified â€” go to login');
+      log.ok('Signup', 'Email verified — go to login');
       router.replace({
         pathname: '/auth/login',
         params: { verified: '1', message: result.message },

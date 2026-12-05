@@ -532,7 +532,7 @@ export function ScheduleSetupView({
       }
     }
 
-    // Optimistic UI update â€” apply toggle immediately
+    // Optimistic UI update — apply toggle immediately
     setSections((prev) => ({
       ...prev,
       [key]: { ...prev[key], enabled },
@@ -647,7 +647,7 @@ export function ScheduleSetupView({
 
     setDeletingId(remoteId);
 
-    // Optimistic UI removal â€” immediately hide the entry before the API call
+    // Optimistic UI removal — immediately hide the entry before the API call
     const removedEntryId = entry.id;
     console.log('[handleDeleteEntry] Optimistically removing entry ID:', removedEntryId);
     setSections((prev) => {

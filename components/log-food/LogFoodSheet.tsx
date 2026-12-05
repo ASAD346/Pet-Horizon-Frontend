@@ -129,7 +129,7 @@ export function LogFoodSheet({
     if (!petId || !token) {
       setMealTypeOptions([]);
       setUnitOptions([]);
-      log.warn('LogFood', 'Cannot load species features â€” missing pet or token', {
+      log.warn('LogFood', 'Cannot load species features — missing pet or token', {
         petId,
         hasToken: Boolean(token),
       });

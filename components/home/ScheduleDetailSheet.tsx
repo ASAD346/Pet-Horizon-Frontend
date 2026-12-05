@@ -59,9 +59,9 @@ interface ScheduleDetailSheetProps {
   onDelete?: (id: string, kind: ScheduleDetailRow['kind']) => void | Promise<void>;
   showActions?: boolean;
   isPremium?: boolean;
-  /** Current logged-in user's id â€” forwarded to WalkTimer for multi-user sessions */
+  /** Current logged-in user's id — forwarded to WalkTimer for multi-user sessions */
   currentUserId?: string;
-  /** Auth token â€” forwarded to WalkTimer so it can persist walk sessions */
+  /** Auth token — forwarded to WalkTimer so it can persist walk sessions */
   token?: string;
 }
 
@@ -146,7 +146,7 @@ function resolveScheduleDateLabel(item: any): string | null {
     const start = parseSafeDate(item.startDate);
     const end = parseSafeDate(item.endDate);
     if (start && end && !isNaN(start.getTime()) && !isNaN(end.getTime())) {
-      return `${formatDateLabel(start)} â€“ ${formatDateLabel(end)}`;
+      return `${formatDateLabel(start)} – ${formatDateLabel(end)}`;
     }
   }
   if (item.startDate) {
@@ -855,7 +855,7 @@ export function ScheduleDetailSheet({
                 <AppText style={styles.headerCategory} weight="500" color="#8A8178">
                   {meta.label}
                 </AppText>
-                <AppText style={styles.metaDot} color="#9CA3AF">Â·</AppText>
+                <AppText style={styles.metaDot} color="#9CA3AF">·</AppText>
                 {/* Status Pill */}
                 <View style={styles.statusPill}>
                   <View
@@ -932,7 +932,7 @@ export function ScheduleDetailSheet({
             // Walk: sheet-styled Start / live-timer / Done
             <View style={styles.footer}>
               {walkStartedAt === null ? (
-                // Not started â€” show Skip + Start Walk
+                // Not started — show Skip + Start Walk
                 <>
                   {onSkip ? (
                     <Pressable
@@ -959,7 +959,7 @@ export function ScheduleDetailSheet({
                   </Pressable>
                 </>
               ) : (
-                // Running â€” show Cancel + live timer + Done
+                // Running — show Cancel + live timer + Done
                 <>
                   <Pressable
                     style={({ pressed }) => [styles.cancelWalkBtn, pressed && styles.btnPressed]}

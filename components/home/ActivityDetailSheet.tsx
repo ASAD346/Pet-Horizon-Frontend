@@ -220,7 +220,7 @@ export function ActivityDetailSheet({
                   {meta.label}
                 </AppText>
                 <AppText style={styles.metaDot} color="#94A3B8">
-                  â€¢
+                  •
                 </AppText>
                 <View
                   style={[

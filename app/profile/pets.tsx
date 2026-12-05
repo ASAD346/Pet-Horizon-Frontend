@@ -234,7 +234,7 @@ function PetCardItem({
 
             <AppText variant="bodySmall" color="#8A8178" numberOfLines={1} style={styles.speciesBreedText}>
               {pet.species ? pet.species.charAt(0).toUpperCase() + pet.species.slice(1).toLowerCase() : 'Pet'}
-              {pet.breed ? ` â€¢ ${pet.breed}` : ''}
+              {pet.breed ? ` • ${pet.breed}` : ''}
             </AppText>
 
             {/* Info Text Meta Row */}
@@ -250,7 +250,7 @@ function PetCardItem({
 
               {pet.gender && age !== 'Not set' && (
                 <AppText variant="caption" color="#CBD5E1">
-                  â€¢
+                  •
                 </AppText>
               )}
 
@@ -265,7 +265,7 @@ function PetCardItem({
 
               {((pet.gender && age === 'Not set') || age !== 'Not set') && pet.weight != null && (
                 <AppText variant="caption" color="#CBD5E1">
-                  â€¢
+                  •
                 </AppText>
               )}
 
@@ -503,6 +503,8 @@ export default function ManagePetsScreen() {
       <ProfileScreenHeader
         title="Manage Pets"
         onBack={() => router.back()}
+        rightLabel="+ Add"
+        onRightPress={handleAddPet}
       />
 
       <ScrollView
@@ -516,27 +518,14 @@ export default function ManagePetsScreen() {
           />
         }
       >
-        {/* Section Header with compact + Add Pet pill */}
+        {/* Section Header */}
         <View style={styles.sectionHeaderRow}>
-          <View>
-            <AppText variant="body" weight="700" color="#2B2A28" style={styles.sectionTitle}>
-              Your Pets ({pets.length})
-            </AppText>
-            <AppText variant="caption" color="#8A8178">
-              Tap a pet to switch active profile
-            </AppText>
-          </View>
-
-          <TouchableOpacity
-            style={styles.compactAddPetPill}
-            onPress={handleAddPet}
-            activeOpacity={0.8}
-          >
-            <Ionicons name="add" size={16} color="#FFFFFF" />
-            <AppText variant="caption" weight="700" color="#FFFFFF">
-              Add Pet
-            </AppText>
-          </TouchableOpacity>
+          <AppText variant="body" weight="700" color="#2B2A28" style={styles.sectionTitle}>
+            Your Pets ({pets.length})
+          </AppText>
+          <AppText variant="caption" color="#8A8178">
+            Tap a pet to switch profile
+          </AppText>
         </View>
 
         {/* Pet List */}
