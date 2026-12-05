@@ -114,7 +114,7 @@ export function FormTextInput({
         style={[
           styles.input,
           multiline ? styles.multilineInput : styles.standardHeight,
-          focused && { borderColor: accentColor, borderWidth: 1.5 },
+          focused && { borderBottomColor: accentColor, borderBottomWidth: 1.5 },
           error ? { borderColor: '#E53935' } : null,
           isReadOnly ? { backgroundColor: '#F3F4F6', color: '#9CA3AF' } : null,
         ]}
@@ -159,7 +159,7 @@ export function FormNumberInput({
         style={[
           styles.inputContainerRow,
           styles.standardHeight,
-          focused && { borderColor: accentColor, borderWidth: 1.5 },
+          focused && { borderBottomColor: accentColor, borderBottomWidth: 1.5 },
           error ? { borderColor: '#E53935' } : null,
           isReadOnly ? { backgroundColor: '#F3F4F6' } : null,
         ]}
