@@ -891,7 +891,7 @@ export function ScheduleSetupView({
                         ? 'grooming'
                         : 'schedule_empty'
                   }
-                  mascotSize="large"
+                  mascotSize={120}
                   icon={
                     selectedCategory === 'all'
                       ? 'calendar-clock-outline'

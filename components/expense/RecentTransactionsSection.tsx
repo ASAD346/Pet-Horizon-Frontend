@@ -139,7 +139,7 @@ export function RecentTransactionsSection({
         {filtered.length === 0 ? (
           <EmptyState
             mascot="expense"
-            mascotSize="compact"
+            mascotSize={120}
             icon="receipt-outline"
             title={emptyTitle}
             description={emptyDescription}

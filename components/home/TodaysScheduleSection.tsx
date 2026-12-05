@@ -704,7 +704,8 @@ export function TodaysScheduleSection({
           <View style={styles.emptyTodayWrap}>
             <EmptyState
               mascot="home_today"
-              mascotSize="standard"
+              mascotSize={120}
+              compact
               icon="calendar-check-outline"
               title="A quiet day"
               description="No care tasks scheduled for today. Add one whenever you're ready."
@@ -825,7 +826,7 @@ export function TodaysScheduleSection({
   );
 
   const hasTodayItems = pendingItems.length > 0 || completedItems.length > 0 || hasActiveWalkToday;
-  const useInnerScroll = scrollable && hasTodayItems;
+  const useInnerScroll = scrollable;
 
   return (
     <View style={scrollable ? styles.sectionScrollable : styles.section}>
@@ -834,7 +835,10 @@ export function TodaysScheduleSection({
       {useInnerScroll ? (
         <ScrollView
           style={styles.innerScroll}
-          contentContainerStyle={{ paddingBottom: contentBottomPadding }}
+          contentContainerStyle={[
+            !hasTodayItems && { flexGrow: 1, justifyContent: 'center' },
+            { paddingBottom: contentBottomPadding },
+          ]}
           showsVerticalScrollIndicator={false}
           refreshControl={refreshControl}
         >

@@ -397,7 +397,7 @@ export function FamilyTasksHub({
         ))
       ) : (
         <View style={styles.emptyState}>
-          <MascotView mascot="family_chores" size={112} />
+          <MascotView mascot="family_chores" size={120} />
           <AppText variant="body" weight="700" color="#2B2A28" style={styles.emptyTitle}>
             No Shared Chores Yet
           </AppText>

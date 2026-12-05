@@ -28,8 +28,8 @@ interface MascotViewProps {
 
 const SIZE_PRESETS: Record<'compact' | 'standard' | 'large', number> = {
   compact: 88,
-  standard: 132,
-  large: 184,
+  standard: 120,
+  large: 156,
 };
 
 export function MascotView({
