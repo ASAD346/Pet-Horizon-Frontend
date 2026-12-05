@@ -704,7 +704,7 @@ export function TodaysScheduleSection({
           <View style={styles.emptyTodayWrap}>
             <EmptyState
               mascot="home_today"
-              mascotSize={120}
+              mascotSize={88}
               compact
               icon="calendar-check-outline"
               title="A quiet day"
@@ -826,7 +826,7 @@ export function TodaysScheduleSection({
   );
 
   const hasTodayItems = pendingItems.length > 0 || completedItems.length > 0 || hasActiveWalkToday;
-  const useInnerScroll = scrollable;
+  const useInnerScroll = scrollable && hasTodayItems;
 
   return (
     <View style={scrollable ? styles.sectionScrollable : styles.section}>
@@ -835,10 +835,7 @@ export function TodaysScheduleSection({
       {useInnerScroll ? (
         <ScrollView
           style={styles.innerScroll}
-          contentContainerStyle={[
-            !hasTodayItems && { flexGrow: 1, justifyContent: 'center' },
-            { paddingBottom: contentBottomPadding },
-          ]}
+          contentContainerStyle={{ paddingBottom: contentBottomPadding }}
           showsVerticalScrollIndicator={false}
           refreshControl={refreshControl}
         >
