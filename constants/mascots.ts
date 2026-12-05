@@ -22,6 +22,8 @@ export const MascotImages = {
   species_rabbit: require('@/assets/images/mascots/species_rabbit.png'),
   species_bird: require('@/assets/images/mascots/species_bird.png'),
   species_fish: require('@/assets/images/mascots/species_fish.png'),
+  species_reptile: require('@/assets/images/mascots/species_reptile.png'),
+  species_other: require('@/assets/images/mascots/species_other.png'),
 } as const;
 
 export type MascotKey =
@@ -48,7 +50,9 @@ export type MascotKey =
   | 'species_cat'
   | 'species_rabbit'
   | 'species_bird'
-  | 'species_fish';
+  | 'species_fish'
+  | 'species_reptile'
+  | 'species_other';
 
 /**
  * Resolves semantic mascot keys to their bundled 3D image assets
@@ -98,6 +102,10 @@ export function getMascotSource(key: MascotKey): ImageSourcePropType {
       return MascotImages.species_bird;
     case 'species_fish':
       return MascotImages.species_fish;
+    case 'species_reptile':
+      return MascotImages.species_reptile;
+    case 'species_other':
+      return MascotImages.species_other;
     default:
       return MascotImages.family_duo;
   }
@@ -125,7 +133,19 @@ export function getSpeciesMascot(species?: string | null): ImageSourcePropType {
   if (s.includes('dog') || s.includes('puppy') || s.includes('canine')) {
     return MascotImages.species_dog;
   }
+  if (
+    s.includes('reptile') ||
+    s.includes('lizard') ||
+    s.includes('gecko') ||
+    s.includes('chameleon') ||
+    s.includes('iguana') ||
+    s.includes('turtle') ||
+    s.includes('tortoise') ||
+    s.includes('snake')
+  ) {
+    return MascotImages.species_reptile;
+  }
 
-  // Fallback to signature mascot duo
-  return MascotImages.pets_duo;
+  // Fallback to "Other" species mascot (cozy pet carrier)
+  return MascotImages.species_other;
 }
