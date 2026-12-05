@@ -102,7 +102,6 @@ export function GroomingEntryCard({
                   style={[
                     styles.chipCard,
                     isSelected && {
-                      borderColor: accentColor,
                       backgroundColor: accentBg,
                     },
                     isReadOnly && styles.readOnlyChip,
@@ -250,8 +249,6 @@ const styles = StyleSheet.create({
     paddingVertical: 7,
     paddingHorizontal: 8,
     borderRadius: 10,
-    borderWidth: 1,
-    borderColor: '#E2E6E1',
     backgroundColor: '#F5F7F4',
   },
   readOnlyChip: {
