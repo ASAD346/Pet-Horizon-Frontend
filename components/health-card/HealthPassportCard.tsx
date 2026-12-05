@@ -18,7 +18,6 @@ interface HealthPassportCardProps {
 
 export function HealthPassportCard({
   pet,
-  stats,
   onEditVitals,
 }: HealthPassportCardProps) {
   const imageUrl = pet.image ? resolveMediaUrl(pet.image) : null;
@@ -37,16 +36,6 @@ export function HealthPassportCard({
     }
     return 'Not set';
   }, [pet.birthday, pet.age]);
-
-  const vaccineLabel = stats?.vaccineStatus?.label || 'No Vaccine Record';
-  const vaccineOk = stats?.vaccineStatus?.status === 'up_to_date';
-  const activeMedsCount = stats?.activeMedsCount ?? 0;
-  const lastGroomedLabel = useMemo(() => {
-    if (!stats?.lastGroomedDate) return 'No Grooming';
-    const d = new Date(stats.lastGroomedDate);
-    if (Number.isNaN(d.getTime())) return 'Groomed';
-    return `Groomed ${d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}`;
-  }, [stats?.lastGroomedDate]);
 
   // Formatted weight
   const displayWeight = formatPetWeight(pet.weight, pet.weightUnit);
@@ -102,56 +91,6 @@ export function HealthPassportCard({
             </AppText>
           </TouchableOpacity>
         )}
-      </View>
-
-      {/* 3 Quick Clinical Status Pills */}
-      <View style={styles.statusPillsRow}>
-        <View style={[styles.statusPill, vaccineOk ? styles.statusPillMint : styles.statusPillNeutral]}>
-          <MaterialCommunityIcons
-            name="needle"
-            size={12}
-            color={vaccineOk ? '#2D9D6E' : '#64748B'}
-          />
-          <AppText
-            variant="caption"
-            weight="700"
-            color={vaccineOk ? '#2D9D6E' : '#475569'}
-            style={styles.statusPillText}
-            numberOfLines={1}
-          >
-            {vaccineLabel}
-          </AppText>
-        </View>
-
-        <View style={[styles.statusPill, activeMedsCount > 0 ? styles.statusPillMint : styles.statusPillNeutral]}>
-          <MaterialCommunityIcons
-            name="pill"
-            size={12}
-            color={activeMedsCount > 0 ? '#2D9D6E' : '#64748B'}
-          />
-          <AppText
-            variant="caption"
-            weight="700"
-            color={activeMedsCount > 0 ? '#2D9D6E' : '#475569'}
-            style={styles.statusPillText}
-            numberOfLines={1}
-          >
-            {activeMedsCount} {activeMedsCount === 1 ? 'Active Med' : 'Active Meds'}
-          </AppText>
-        </View>
-
-        <View style={[styles.statusPill, styles.statusPillNeutral]}>
-          <MaterialCommunityIcons name="content-cut" size={12} color="#64748B" />
-          <AppText
-            variant="caption"
-            weight="700"
-            color="#475569"
-            style={styles.statusPillText}
-            numberOfLines={1}
-          >
-            {lastGroomedLabel}
-          </AppText>
-        </View>
       </View>
 
       {/* 4-Metric Vitals Grid */}
@@ -286,6 +225,15 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: '#DCE5DE',
     marginBottom: Spacing.md,
+    ...Platform.select({
+      ios: {
+        shadowColor: '#2D9D6E',
+        shadowOffset: { width: 0, height: 4 },
+        shadowOpacity: 0.08,
+        shadowRadius: 12,
+      },
+      android: { elevation: 3 },
+    }),
   },
   patientHeader: {
     flexDirection: 'row',

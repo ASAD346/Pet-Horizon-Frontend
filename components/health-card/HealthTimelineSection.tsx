@@ -13,6 +13,9 @@ interface HealthTimelineSectionProps {
   selectedCategory: HealthCategory;
   onSelectCategory: (category: HealthCategory) => void;
   categoryCounts?: Record<string, number>;
+  selectedMonth?: Date;
+  onPrevMonth?: () => void;
+  onNextMonth?: () => void;
   petName?: string;
   scrollable?: boolean;
   contentBottomPadding?: number;
@@ -77,12 +80,20 @@ export function HealthTimelineSection({
   selectedCategory,
   onSelectCategory,
   categoryCounts,
+  selectedMonth,
+  onPrevMonth,
+  onNextMonth,
   petName = 'your pet',
   scrollable = false,
   contentBottomPadding = Spacing.lg,
   refreshControl,
 }: HealthTimelineSectionProps) {
   const [expandedIds, setExpandedIds] = React.useState<Record<string, boolean>>({});
+
+  const monthLabel = React.useMemo(() => {
+    const d = selectedMonth ?? new Date();
+    return d.toLocaleDateString(undefined, { month: 'long', year: 'numeric' });
+  }, [selectedMonth]);
 
   const filteredEvents = React.useMemo(() => {
     if (selectedCategory === 'all') return timeline;
@@ -104,8 +115,8 @@ export function HealthTimelineSection({
         </AppText>
         <AppText variant="caption" color="#8A8178" style={styles.emptySubtitle}>
           {selectedCategory === 'all'
-            ? `Vaccination logs, active prescriptions, and grooming records for ${petName} will appear here.`
-            : `No ${selectedCategory} records found for ${petName} yet.`}
+            ? `No vaccination, medicine, or grooming records for ${petName} in ${monthLabel}.`
+            : `No ${selectedCategory} records for ${petName} in ${monthLabel}.`}
         </AppText>
       </View>
     ) : (
@@ -224,6 +235,36 @@ export function HealthTimelineSection({
         </AppText>
       </View>
 
+      {/* Month Switcher */}
+      {selectedMonth ? (
+        <View style={styles.monthRow}>
+          <View style={styles.monthPill}>
+            <Ionicons name="calendar-outline" size={14} color="#2D9D6E" />
+            <AppText variant="bodySmall" weight="600" color="#2D9D6E">
+              {monthLabel}
+            </AppText>
+          </View>
+          <View style={styles.monthNav}>
+            <TouchableOpacity
+              style={styles.monthNavBtn}
+              activeOpacity={0.7}
+              onPress={onPrevMonth}
+              accessibilityLabel="Previous month"
+            >
+              <Ionicons name="chevron-back" size={16} color="#2B2A28" />
+            </TouchableOpacity>
+            <TouchableOpacity
+              style={styles.monthNavBtn}
+              activeOpacity={0.7}
+              onPress={onNextMonth}
+              accessibilityLabel="Next month"
+            >
+              <Ionicons name="chevron-forward" size={16} color="#2B2A28" />
+            </TouchableOpacity>
+          </View>
+        </View>
+      ) : null}
+
       {/* Filter Chips Bar */}
       <ScrollView
         horizontal
@@ -295,6 +336,34 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
     marginBottom: Spacing.xs + 2,
+  },
+  monthRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginBottom: Spacing.sm,
+  },
+  monthPill: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    backgroundColor: '#D9F2E6',
+    paddingHorizontal: 10,
+    paddingVertical: 5,
+    borderRadius: 999,
+  },
+  monthNav: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+  },
+  monthNavBtn: {
+    width: 28,
+    height: 28,
+    borderRadius: 14,
+    backgroundColor: '#FFFFFF',
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   countBadge: {
     backgroundColor: 'transparent',

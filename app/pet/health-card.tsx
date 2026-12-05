@@ -38,6 +38,10 @@ export default function PetHealthCardScreen() {
   const [showVetModalVisible, setShowVetModalVisible] = useState(false);
   const [editVitalsVisible, setEditVitalsVisible] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState<HealthCategory>('all');
+  const [selectedMonth, setSelectedMonth] = useState<Date>(() => {
+    const now = new Date();
+    return new Date(now.getFullYear(), now.getMonth(), 1);
+  });
 
   const effectivePetId = activePet?._id ?? user?.activePetId;
 
@@ -50,20 +54,38 @@ export default function PetHealthCardScreen() {
 
   const fullTimeline = useMemo(() => healthData?.timeline ?? [], [healthData?.timeline]);
 
+  const monthlyTimeline = useMemo(() => {
+    const targetYear = selectedMonth.getFullYear();
+    const targetMonth = selectedMonth.getMonth();
+    return fullTimeline.filter((item) => {
+      const d = new Date(item.date);
+      if (Number.isNaN(d.getTime())) return false;
+      return d.getFullYear() === targetYear && d.getMonth() === targetMonth;
+    });
+  }, [fullTimeline, selectedMonth]);
+
   const stableCategoryCounts = useMemo(() => {
     const counts: Record<string, number> = {
-      all: fullTimeline.length,
+      all: monthlyTimeline.length,
       vaccination: 0,
       medicine: 0,
       grooming: 0,
     };
-    for (const item of fullTimeline) {
+    for (const item of monthlyTimeline) {
       if (item.category === 'vaccination') counts.vaccination += 1;
       else if (item.category === 'medicine') counts.medicine += 1;
       else if (item.category === 'grooming') counts.grooming += 1;
     }
     return counts;
-  }, [fullTimeline]);
+  }, [monthlyTimeline]);
+
+  const handlePrevMonth = useCallback(() => {
+    setSelectedMonth((prev) => new Date(prev.getFullYear(), prev.getMonth() - 1, 1));
+  }, []);
+
+  const handleNextMonth = useCallback(() => {
+    setSelectedMonth((prev) => new Date(prev.getFullYear(), prev.getMonth() + 1, 1));
+  }, []);
 
   // Robust fallback: if server query hasn't finished or is loading, use activePet immediately so screen is NEVER blank
   const effectivePet: HealthCardPet | null = useMemo(() => {
@@ -193,10 +215,13 @@ export default function PetHealthCardScreen() {
 
           {/* 2. Chronological Medical History Timeline */}
           <HealthTimelineSection
-            timeline={fullTimeline}
+            timeline={monthlyTimeline}
             selectedCategory={selectedCategory}
             onSelectCategory={setSelectedCategory}
             categoryCounts={stableCategoryCounts}
+            selectedMonth={selectedMonth}
+            onPrevMonth={handlePrevMonth}
+            onNextMonth={handleNextMonth}
             petName={effectivePet.name}
             scrollable
             contentBottomPadding={Math.max(insets.bottom, Spacing.lg) + 12}
