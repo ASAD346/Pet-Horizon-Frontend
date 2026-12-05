@@ -703,8 +703,8 @@ export function TodaysScheduleSection({
         hasActiveWalkToday ? null : (
           <View style={styles.emptyTodayWrap}>
             <EmptyState
-              mascot="schedule_empty"
-              mascotSize="compact"
+              mascot="home_today"
+              mascotSize="standard"
               icon="calendar-check-outline"
               title="A quiet day"
               description="No care tasks scheduled for today. Add one whenever you're ready."

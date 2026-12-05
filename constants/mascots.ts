@@ -3,6 +3,8 @@ import { ImageSourcePropType } from 'react-native';
 // All mascot art is transparent PNG — no background, frame, shadow or border.
 export const MascotImages = {
   schedule_empty: require('@/assets/images/mascots/calendar_empty.png'),
+  home_today: require('@/assets/images/mascots/home_today.png'),
+  family_chores: require('@/assets/images/mascots/family_chores.png'),
   grooming: require('@/assets/images/mascots/grooming.png'),
   walk: require('@/assets/images/mascots/walk.png'),
   welcome: require('@/assets/images/mascots/welcome.png'),
@@ -29,6 +31,8 @@ export const MascotImages = {
 
 export type MascotKey =
   | 'schedule_empty'
+  | 'home_today'
+  | 'family_chores'
   | 'grooming'
   | 'walk'
   | 'welcome'
@@ -64,6 +68,10 @@ export function getMascotSource(key: MascotKey): ImageSourcePropType {
     case 'schedule_empty':
     case 'care_schedule':
       return MascotImages.schedule_empty;
+    case 'home_today':
+      return MascotImages.home_today;
+    case 'family_chores':
+      return MascotImages.family_chores;
     case 'grooming':
       return MascotImages.grooming;
     case 'walk':
