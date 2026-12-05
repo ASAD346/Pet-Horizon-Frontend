@@ -180,6 +180,26 @@ export function EditBudgetSheet({
               editable={!resolvedReadOnly}
             />
           </Pressable>
+
+          {!resolvedReadOnly ? (
+            <View style={styles.quickAddRow}>
+              {[50, 100, 250].map((delta) => (
+                <TouchableOpacity
+                  key={delta}
+                  style={styles.quickAddPill}
+                  activeOpacity={0.75}
+                  onPress={() => {
+                    const currentVal = Number(amount) || 0;
+                    setAmount(String(currentVal + delta));
+                  }}
+                >
+                  <AppText variant="caption" weight="700" color="#2D9D6E">
+                    +{currencySymbol}{delta}
+                  </AppText>
+                </TouchableOpacity>
+              ))}
+            </View>
+          ) : null}
         </View>
 
         {/* Auto-renew card */}
@@ -258,6 +278,18 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     color: '#2B2A28',
     padding: 0,
+  },
+  quickAddRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    marginTop: 10,
+  },
+  quickAddPill: {
+    backgroundColor: 'rgba(45, 157, 110, 0.12)',
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    borderRadius: 999,
   },
   activePeriodBox: {
     flexDirection: 'row',

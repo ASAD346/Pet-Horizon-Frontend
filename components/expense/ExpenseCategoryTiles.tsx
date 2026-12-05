@@ -42,15 +42,17 @@ export function ExpenseCategoryTiles({ selected, onSelect }: ExpenseCategoryTile
                 onPress={() => onSelect(item.id)}
                 style={[styles.tile, active && styles.tileActive]}
               >
-                <MaterialCommunityIcons
-                  name={item.materialIcon}
-                  size={16}
-                  color={active ? '#2D9D6E' : '#8A8178'}
-                />
+                <View style={[styles.iconBadge, active && styles.iconBadgeActive]}>
+                  <MaterialCommunityIcons
+                    name={item.materialIcon}
+                    size={14}
+                    color={active ? '#FFFFFF' : '#5C554E'}
+                  />
+                </View>
                 <AppText
                   variant="caption"
-                  weight={active ? '700' : '500'}
-                  color={active ? '#2D9D6E' : '#8A8178'}
+                  weight={active ? '700' : '600'}
+                  color={active ? '#2D9D6E' : '#6B6257'}
                   style={styles.label}
                   numberOfLines={1}
                   ellipsizeMode="tail"
@@ -94,13 +96,26 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    gap: 5,
-    paddingHorizontal: 12,
-    paddingVertical: 8,
-    borderRadius: 14,
+    gap: 6,
+    paddingLeft: 6,
+    paddingRight: 12,
+    paddingVertical: 6,
+    borderRadius: 999,
+    backgroundColor: 'rgba(43, 42, 40, 0.04)',
   },
   tileActive: {
-    backgroundColor: 'rgba(45, 157, 110, 0.10)',
+    backgroundColor: 'rgba(45, 157, 110, 0.14)',
+  },
+  iconBadge: {
+    width: 24,
+    height: 24,
+    borderRadius: 12,
+    backgroundColor: 'rgba(43, 42, 40, 0.06)',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  iconBadgeActive: {
+    backgroundColor: '#2D9D6E',
   },
   label: {
     fontSize: 12,

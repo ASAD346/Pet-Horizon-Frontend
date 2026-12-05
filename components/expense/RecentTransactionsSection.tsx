@@ -38,6 +38,8 @@ interface RecentTransactionsSectionProps {
   onDeleteExpense?: (item: ExpenseTransaction) => void;
   refreshControl?: React.ReactElement<any>;
   contentPaddingBottom?: number;
+  selectedMonthLabel?: string;
+  onMonthPress?: () => void;
 }
 
 function filterTransactions(
@@ -98,6 +100,8 @@ export function RecentTransactionsSection({
   onDeleteExpense,
   refreshControl,
   contentPaddingBottom = 100,
+  selectedMonthLabel,
+  onMonthPress,
 }: RecentTransactionsSectionProps) {
   const router = useDebouncedRouter();
   const { formatCurrency } = useLocalization();
@@ -162,6 +166,20 @@ export function RecentTransactionsSection({
               </View>
             )}
           </View>
+
+          {selectedMonthLabel && onMonthPress ? (
+            <TouchableOpacity
+              style={styles.monthDropdownPill}
+              onPress={onMonthPress}
+              activeOpacity={0.75}
+            >
+              <Ionicons name="calendar-outline" size={12} color="#2D9D6E" />
+              <AppText variant="caption" weight="600" color="#2D9D6E" numberOfLines={1}>
+                {selectedMonthLabel}
+              </AppText>
+              <Ionicons name="chevron-down" size={12} color="#2D9D6E" />
+            </TouchableOpacity>
+          ) : null}
         </View>
 
         {/* Time Slab Pills (Today / This Week / This Month) */}
@@ -282,7 +300,7 @@ export function RecentTransactionsSection({
                   >
                     {expanded
                       ? 'Show Less'
-                      : `+${overflowCount} more transaction${overflowCount !== 1 ? 's' : ''} Â· See More`}
+                      : `+${overflowCount} more transaction${overflowCount !== 1 ? 's' : ''} · See More`}
                   </AppText>
                   <Ionicons
                     name={expanded ? 'chevron-up' : 'chevron-down'}
@@ -327,6 +345,15 @@ const styles = StyleSheet.create({
   },
   countText: {
     fontSize: 11,
+  },
+  monthDropdownPill: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 5,
+    backgroundColor: 'rgba(45, 157, 110, 0.10)',
+    paddingHorizontal: 10,
+    paddingVertical: 5,
+    borderRadius: Radius.full,
   },
   timePillsRow: {
     flexDirection: 'row',

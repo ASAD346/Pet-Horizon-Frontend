@@ -1,13 +1,14 @@
 import React from 'react';
-import { View, StyleSheet, TouchableOpacity } from 'react-native';
+import { View, StyleSheet, TouchableOpacity, Platform } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
+import { Image } from 'expo-image';
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { AppText } from '../ui/AppText';
-import { Skeleton } from '@/components/ui/skeletons';
 import { Radius, Spacing } from '../../constants/theme';
 import { parseSafeDate } from '@/lib/timezone';
+import { resolveMediaUrl } from '@/lib/mediaUrl';
 
-const CARD_GRAD: readonly [string, string] = ['#2D9D6E', '#2D9D6E'];
+const CARD_GRAD: readonly [string, string, string] = ['#1B5E4A', '#2D9D6E', '#3BB281'];
 
 interface WeeklySpendingCardProps {
   periodLabel: string;
@@ -21,6 +22,8 @@ interface WeeklySpendingCardProps {
   onEditPress?: (isNew?: boolean) => void;
   periodStart?: string;
   periodEnd?: string;
+  petName?: string;
+  petAvatar?: string | null;
 }
 
 export function WeeklySpendingCard({
@@ -30,16 +33,17 @@ export function WeeklySpendingCard({
   remainingLabel,
   status,
   hasBudget = false,
-  loading,
   onEditPress,
-  periodStart,
   periodEnd,
+  petName,
+  petAvatar,
 }: WeeklySpendingCardProps) {
   const isOver = status === 'Over budget';
   const clampedPercent = Math.min(Number(spentPercent) || 0, 100);
+  const resolvedPetAvatar = petAvatar ? resolveMediaUrl(petAvatar) : null;
 
   const gradientColors = CARD_GRAD;
-  const accentColor = '#D8E8DA';
+  const accentColor = '#D8F3E5';
 
   const formattedEnd = periodEnd
     ? parseSafeDate(periodEnd).toLocaleDateString(undefined, { month: '2-digit', day: '2-digit' })
@@ -60,30 +64,43 @@ export function WeeklySpendingCard({
         end={{ x: 1, y: 1 }}
         style={styles.card}
       >
-        {/* Card Header */}
+        {/* Subtle 3D layered card rings */}
+        <View style={styles.cardRingTopRight} pointerEvents="none" />
+        <View style={styles.cardRingBottomLeft} pointerEvents="none" />
+
+        {/* Card Header: Pet Badge + Wallet Name + Quick Budget Pill */}
         <View style={styles.topRow}>
           <View style={styles.logoContainer}>
-            <MaterialCommunityIcons name="paw" size={16} color={accentColor} />
-            <AppText variant="caption" weight="600" color="rgba(255,255,255,0.72)" style={styles.logoText}>
-              Spending
+            {resolvedPetAvatar ? (
+              <Image source={{ uri: resolvedPetAvatar }} style={styles.petAvatarImg} contentFit="cover" />
+            ) : (
+              <View style={styles.petAvatarFallback}>
+                <MaterialCommunityIcons name="paw" size={14} color="#FFFFFF" />
+              </View>
+            )}
+            <AppText variant="caption" weight="700" color="#FFFFFF" style={styles.logoText} numberOfLines={1}>
+              {petName ? `${petName}'s Wallet` : 'Pet Wallet'}
             </AppText>
           </View>
           <View style={styles.topRight}>
             {hasBudget && (
               <View style={styles.statusTag}>
-                <View style={[styles.statusDot, { backgroundColor: isOver ? '#F87171' : accentColor }]} />
-                <AppText variant="caption" weight="600" color={isOver ? '#FCA5A5' : 'rgba(255,255,255,0.72)'} style={styles.statusText}>
-                  {isOver ? 'over budget' : `${spentPercent}% spent`}
+                <View style={[styles.statusDot, { backgroundColor: isOver ? '#FCA5A5' : accentColor }]} />
+                <AppText variant="caption" weight="600" color={isOver ? '#FECACA' : 'rgba(255,255,255,0.88)'} style={styles.statusText}>
+                  {isOver ? 'Over budget' : `${spentPercent}% spent`}
                 </AppText>
               </View>
             )}
             {onEditPress && (
               <TouchableOpacity
-                style={styles.actionBtn}
+                style={styles.budgetPillBtn}
                 activeOpacity={0.8}
                 onPress={() => onEditPress(!hasBudget)}
               >
-                <Ionicons name="ellipsis-horizontal" size={14} color="rgba(255,255,255,0.7)" />
+                <Ionicons name={hasBudget ? 'add' : 'wallet-outline'} size={13} color="#FFFFFF" />
+                <AppText variant="caption" weight="700" color="#FFFFFF" style={styles.budgetPillText}>
+                  {hasBudget ? 'Budget' : 'Set'}
+                </AppText>
               </TouchableOpacity>
             )}
           </View>
@@ -173,42 +190,99 @@ export function WeeklySpendingCard({
 
 const styles = StyleSheet.create({
   wrapper: {
-    borderRadius: 18,
+    borderRadius: 22,
     marginBottom: Spacing.md,
     overflow: 'hidden',
-    backgroundColor: '#2D9D6E',
+    backgroundColor: '#1B5E4A',
+    ...Platform.select({
+      ios: {
+        shadowColor: '#164E3D',
+        shadowOffset: { width: 0, height: 10 },
+        shadowOpacity: 0.24,
+        shadowRadius: 16,
+      },
+      android: {
+        elevation: 8,
+      },
+    }),
   },
   card: {
-    padding: 18,
-    borderRadius: 18,
-    minHeight: 168,
+    padding: 20,
+    borderRadius: 22,
+    minHeight: 178,
     justifyContent: 'space-between',
+    overflow: 'hidden',
+  },
+  cardRingTopRight: {
+    position: 'absolute',
+    width: 160,
+    height: 160,
+    borderRadius: 80,
+    backgroundColor: 'rgba(255, 255, 255, 0.08)',
+    top: -55,
+    right: -40,
+  },
+  cardRingBottomLeft: {
+    position: 'absolute',
+    width: 120,
+    height: 120,
+    borderRadius: 60,
+    backgroundColor: 'rgba(255, 255, 255, 0.06)',
+    bottom: -45,
+    left: -25,
   },
   topRow: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    marginBottom: 12,
+    marginBottom: 14,
   },
   logoContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 6,
+    gap: 8,
+    flex: 1,
+    paddingRight: 8,
+  },
+  petAvatarImg: {
+    width: 28,
+    height: 28,
+    borderRadius: 14,
+    borderWidth: 1.5,
+    borderColor: 'rgba(255,255,255,0.55)',
+  },
+  petAvatarFallback: {
+    width: 28,
+    height: 28,
+    borderRadius: 14,
+    backgroundColor: 'rgba(255,255,255,0.18)',
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderWidth: 1,
+    borderColor: 'rgba(255,255,255,0.3)',
   },
   logoText: {
-    letterSpacing: 0.2,
-    fontSize: 11,
+    letterSpacing: 0.1,
+    fontSize: 13,
   },
   topRight: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 8,
   },
-  actionBtn: {
-    width: 24,
-    height: 24,
+  budgetPillBtn: {
+    flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'center',
+    gap: 3,
+    backgroundColor: 'rgba(255, 255, 255, 0.20)',
+    paddingHorizontal: 10,
+    paddingVertical: 5,
+    borderRadius: Radius.full,
+    borderWidth: 1,
+    borderColor: 'rgba(255, 255, 255, 0.22)',
+  },
+  budgetPillText: {
+    fontSize: 11,
   },
   statusTag: {
     flexDirection: 'row',
@@ -239,14 +313,14 @@ const styles = StyleSheet.create({
     marginBottom: 12,
   },
   progressTrack: {
-    height: 4,
-    borderRadius: 2,
-    backgroundColor: 'rgba(255,255,255,0.1)',
+    height: 6,
+    borderRadius: 3,
+    backgroundColor: 'rgba(255,255,255,0.18)',
     overflow: 'hidden',
   },
   progressFill: {
     height: '100%',
-    borderRadius: 2,
+    borderRadius: 3,
   },
   bottomRow: {
     flexDirection: 'row',

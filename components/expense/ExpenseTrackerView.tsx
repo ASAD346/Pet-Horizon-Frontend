@@ -183,11 +183,13 @@ export function ExpenseTrackerView({
                 periodLabel={budget.periodLabel}
                 limitLabel={budget.hasBudget && budget.amountLimit !== undefined ? formatCurrency(budget.amountLimit) : 'No budget set'}
                 spentPercent={budget.spentPercent}
-                remainingLabel={budget.hasBudget && budget.remaining !== undefined ? `${formatCurrency(budget.remaining)} left` : 'Tap Edit Budget'}
+                remainingLabel={budget.hasBudget && budget.remaining !== undefined ? `${formatCurrency(budget.remaining)} left` : 'Tap Set to add budget'}
                 status={budget.status}
                 hasBudget={budget.hasBudget}
                 loading={budgetLoading || isInitialLoading}
                 isPremium={isPremium}
+                petName={pet?.name}
+                petAvatar={(pet as any)?.profilePicture || (pet as any)?.avatar}
                 onEditPress={canEditExpenses ? (isNew) => {
                   setIsNewBudget(!!isNew);
                   setBudgetSheetVisible(true);
@@ -204,6 +206,8 @@ export function ExpenseTrackerView({
               transactions={expenses}
               loading={expensesLoading || isInitialLoading}
               isPremium={isPremium}
+              selectedMonthLabel={selectedMonthLabel}
+              onMonthPress={() => setMonthPickerVisible(true)}
               onAddExpensePress={() => {
                 setEditingExpense(null);
                 setAddExpenseVisible(true);
