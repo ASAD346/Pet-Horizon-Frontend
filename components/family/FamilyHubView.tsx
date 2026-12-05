@@ -317,44 +317,17 @@ export function FamilyHubView() {
               }}
             />
 
-            {/* Daily Chores & Shared Care inline below Care Team */}
-            <FamilyTasksHub
-              token={token}
-              petId={activePetId ?? pet?._id ?? null}
-              currentUserId={user?._id}
-              isOwner={isOwner}
-              isPremium={isPremium}
-              familyName={familyName}
-              onUpgradePress={() => router.push('/profile/billing')}
-            />
-
-            {/* Join another family workspace via QR scan */}
-            {isOwner ? (
-              <>
-                <View style={styles.sectionHeader}>
-                  <AppText variant="body" weight="700" color="#2B2A28" style={styles.sectionTitle}>
-                    Collaborate
-                  </AppText>
-                </View>
-                <TouchableOpacity
-                  style={styles.joinFamilyCard}
-                  onPress={() => setQrScannerVisible(true)}
-                  activeOpacity={0.85}
-                >
-                  <View style={styles.joinIconBg}>
-                    <Ionicons name="qr-code-outline" size={22} color="#2D9D6E" />
-                  </View>
-                  <View style={styles.joinTextContainer}>
-                    <AppText variant="bodySmall" weight="700" color="#2B2A28">
-                      Join Another Family
-                    </AppText>
-                    <AppText variant="caption" color="#8A8178">
-                      Scan a QR invitation to co-manage another pet.
-                    </AppText>
-                  </View>
-                  <Ionicons name="chevron-forward" size={18} color="#B9AFA2" />
-                </TouchableOpacity>
-              </>
+            {/* Daily Chores & Shared Care inline below Care Team when a team exists (2+ members) */}
+            {displayMembers.length > 1 ? (
+              <FamilyTasksHub
+                token={token}
+                petId={activePetId ?? pet?._id ?? null}
+                currentUserId={user?._id}
+                isOwner={isOwner}
+                isPremium={isPremium}
+                familyName={familyName}
+                onUpgradePress={() => router.push('/profile/billing')}
+              />
             ) : null}
           </>
         ) : null}
@@ -368,6 +341,10 @@ export function FamilyHubView() {
         isPremium={isPremium}
         onInviteGenerated={(generated) => {
           setInvite(generated);
+        }}
+        onScanQrPress={() => {
+          setInviteSheetVisible(false);
+          setQrScannerVisible(true);
         }}
       />
 

@@ -35,6 +35,7 @@ interface InviteFamilySheetProps {
   token: string | null;
   isPremium?: boolean;
   onInviteGenerated?: (invite: GenerateInviteResponse) => void;
+  onScanQrPress?: () => void;
 }
 
 export function InviteFamilySheet({
@@ -44,6 +45,7 @@ export function InviteFamilySheet({
   token,
   isPremium = false,
   onInviteGenerated,
+  onScanQrPress,
 }: InviteFamilySheetProps) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -263,6 +265,20 @@ export function InviteFamilySheet({
           Scan to open the app and join family
         </AppText>
       </FormSection>
+
+      {onScanQrPress ? (
+        <TouchableOpacity
+          style={styles.scanJoinRow}
+          onPress={onScanQrPress}
+          activeOpacity={0.75}
+        >
+          <Ionicons name="scan-outline" size={18} color="#2D9D6E" />
+          <AppText variant="bodySmall" weight="600" color="#2D9D6E" style={styles.scanJoinText}>
+            Have an invite? Scan QR to join a family
+          </AppText>
+          <Ionicons name="chevron-forward" size={16} color="#B9AFA2" />
+        </TouchableOpacity>
+      ) : null}
     </FormSheetShell>
   );
 }
@@ -350,5 +366,17 @@ const styles = StyleSheet.create({
   qrCaption: {
     textAlign: 'center',
     marginBottom: Spacing.lg,
+  },
+  scanJoinRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    paddingVertical: 14,
+    borderTopWidth: StyleSheet.hairlineWidth,
+    borderTopColor: 'rgba(43, 42, 40, 0.12)',
+    marginTop: 4,
+  },
+  scanJoinText: {
+    flex: 1,
   },
 });

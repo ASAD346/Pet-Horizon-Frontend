@@ -270,12 +270,14 @@ export function FamilyTasksHub({
 
   return (
     <View style={styles.container}>
-      {/* Shared Walking Goal Card */}
-      <TeamGoalCard
-        stats={goalStats}
-        isOwner={isOwner}
-        onEditGoals={() => setEditGoalsModalVisible(true)}
-      />
+      <View style={styles.sectionHeaderRow}>
+        <AppText variant="body" weight="700" color="#2B2A28" style={styles.sectionTitle}>
+          Daily Chores
+        </AppText>
+        <AppText variant="caption" weight="500" color="#8A8178">
+          {tasks.length} {tasks.length === 1 ? 'chore' : 'chores'}
+        </AppText>
+      </View>
 
       {/* Active Swap Callout */}
       <ActiveSwapBanner pendingSwaps={pendingSwaps} onAcceptSwap={handleAcceptSwap} />
@@ -283,8 +285,9 @@ export function FamilyTasksHub({
       {/* Double Care Real-Time Lock Banner */}
       <DoubleCareBanner locks={activeLocks} />
 
-      {/* Sleek Filter Tabs Bar */}
-      <View style={styles.filterBarContainer}>
+      {/* Sleek Filter Tabs Bar (shown only when chores exist) */}
+      {tasks.length > 0 ? (
+        <View style={styles.filterBarContainer}>
         <ScrollView
           horizontal
           showsHorizontalScrollIndicator={false}
@@ -363,6 +366,7 @@ export function FamilyTasksHub({
           </TouchableOpacity>
         </ScrollView>
       </View>
+      ) : null}
 
       {/* Task Cards List */}
       {filteredTasks.length > 0 ? (
@@ -389,18 +393,15 @@ export function FamilyTasksHub({
         ))
       ) : (
         <View style={styles.emptyState}>
-          <MascotView mascot="schedule_empty" size={96} />
-          <AppText variant="body" weight="700" color="#2B2A28">
+          <MascotView mascot="schedule_empty" size={64} />
+          <AppText variant="bodySmall" weight="700" color="#2B2A28">
             No Chores for Today
           </AppText>
           <AppText variant="caption" color="#8A8178" style={styles.emptySubtitle}>
-            Scheduled tasks from your daily care calendar appear here automatically for family delegation and coverage.
+            Daily care tasks appear here for family delegation.
           </AppText>
         </View>
       )}
-
-      {/* Household Leaderboard */}
-      <HouseholdLeaderboard stats={goalStats} familyName={familyName} />
 
       {/* Modals */}
       <SwapRequestSheet
@@ -466,6 +467,16 @@ const styles = StyleSheet.create({
     marginTop: Spacing.sm,
     marginBottom: Spacing.lg,
   },
+  sectionHeaderRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    paddingHorizontal: Spacing.lg,
+    marginBottom: Spacing.sm,
+  },
+  sectionTitle: {
+    fontSize: 16,
+  },
   sectionHeader: {
     paddingHorizontal: Spacing.lg,
     marginBottom: Spacing.md,
@@ -519,11 +530,11 @@ const styles = StyleSheet.create({
   },
   emptyState: {
     alignItems: 'center',
-    paddingVertical: Spacing.xl + 4,
+    paddingVertical: Spacing.md,
     paddingHorizontal: Spacing.xl,
-    gap: 8,
+    gap: 6,
     marginHorizontal: Spacing.lg,
-    marginBottom: Spacing.md,
+    marginBottom: Spacing.sm,
   },
   emptySubtitle: {
     textAlign: 'center',
