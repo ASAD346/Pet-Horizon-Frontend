@@ -414,18 +414,18 @@ export function StickyActionFooter({
 
 const styles = StyleSheet.create({
   section: {
-    marginBottom: 20,
+    marginBottom: 12,
   },
   sectionHeader: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 8,
-    marginBottom: 14,
+    marginBottom: 10,
   },
   sectionIcon: {
-    width: 28,
-    height: 28,
-    borderRadius: 8,
+    width: 26,
+    height: 26,
+    borderRadius: 7,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -433,7 +433,7 @@ const styles = StyleSheet.create({
     letterSpacing: 0.8,
   },
   sectionBody: {
-    gap: 14,
+    gap: 10,
   },
   fieldContainer: {
     width: '100%',

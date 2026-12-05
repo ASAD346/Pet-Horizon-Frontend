@@ -1,4 +1,4 @@
-﻿import { getErrorMessage } from '@/lib/api/errors';
+import { getErrorMessage } from '@/lib/api/errors';
 import {
     addMinutesToTimeHHmm,
     dateToTimeHHmm,
@@ -352,8 +352,8 @@ export function LogFoodSheet({
               <Switch
                 value={repeatDaily}
                 onValueChange={setRepeatDaily}
-                trackColor={{ false: '#E2E8F0', true: '#FDE68A' }}
-                thumbColor={repeatDaily ? '#D97706' : '#94A3B8'}
+                trackColor={{ false: '#E2E8F0', true: '#DCE8DF' }}
+                thumbColor={repeatDaily ? '#1E4D35' : '#94A3B8'}
               />
             </View>
           ) : null}

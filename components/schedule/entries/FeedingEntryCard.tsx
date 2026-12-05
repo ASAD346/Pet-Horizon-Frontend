@@ -1,4 +1,4 @@
-﻿import React, { useState } from 'react';
+import React, { useState } from 'react';
 import { View, StyleSheet, TouchableOpacity, TextInput, Platform } from 'react-native';
 import { Ionicons, MaterialCommunityIcons, Feather } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
@@ -231,7 +231,7 @@ export function FeedingEntryCard({
                   disabled={isReadOnly || (parseFloat(entry.amount) || 0) <= 0.25}
                   activeOpacity={0.7}
                 >
-                  <Feather name="minus" size={16} color={accentColor} />
+                  <Feather name="minus" size={14} color={accentColor} />
                 </TouchableOpacity>
 
                 <TextInput
@@ -254,7 +254,7 @@ export function FeedingEntryCard({
                   disabled={isReadOnly}
                   activeOpacity={0.7}
                 >
-                  <Feather name="plus" size={16} color="#FFFDF9" />
+                  <Feather name="plus" size={14} color="#FFFDF9" />
                 </TouchableOpacity>
               </View>
             </View>
@@ -370,34 +370,34 @@ export function FeedingEntryCard({
 
 const styles = StyleSheet.create({
   formContainer: {
-    gap: 14,
+    gap: 8,
   },
   sectionCard: {
     backgroundColor: '#FFFDF9',
-    borderRadius: 16,
-    
+    borderRadius: 14,
     borderColor: '#ECEEF2',
-    padding: 16,
-    gap: 12,
+    paddingHorizontal: 12,
+    paddingVertical: 10,
+    gap: 8,
   },
   sectionHeaderRow: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 8,
-    marginBottom: 4,
+    marginBottom: 2,
   },
   sectionIconBadge: {
-    width: 28,
-    height: 28,
-    borderRadius: 8,
+    width: 26,
+    height: 26,
+    borderRadius: 7,
     alignItems: 'center',
     justifyContent: 'center',
   },
   sectionHeader: {
-    letterSpacing: 0.8,
+    letterSpacing: 0.7,
   },
   fieldGroup: {
-    gap: 6,
+    gap: 5,
   },
   fieldLabel: {
     letterSpacing: 0.4,
@@ -406,20 +406,20 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     flexWrap: 'wrap',
     justifyContent: 'space-between',
-    rowGap: 8,
+    rowGap: 6,
   },
   chipCard: {
     width: '48.5%',
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    gap: 6,
-    paddingVertical: 10,
+    gap: 5,
+    paddingVertical: 7,
     paddingHorizontal: 8,
-    borderRadius: 12,
-    
-    borderColor: '#E2E8F0',
-    backgroundColor: '#F6F1E7',
+    borderRadius: 10,
+    borderWidth: 1,
+    borderColor: '#E2E6E1',
+    backgroundColor: '#F5F7F4',
   },
   readOnlyChip: {
     opacity: 0.65,
@@ -453,12 +453,12 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   stepperContainer: {
-    height: 52,
-    backgroundColor: '#FCFCFD',
-    borderRadius: 14,
-    
-    borderColor: '#E1D7C7',
-    paddingHorizontal: 6,
+    height: 40,
+    backgroundColor: '#FFFFFF',
+    borderRadius: 10,
+    borderWidth: 1,
+    borderColor: '#DCE2DC',
+    paddingHorizontal: 5,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
@@ -468,9 +468,9 @@ const styles = StyleSheet.create({
     backgroundColor: '#F1F5F9',
   },
   stepperBtn: {
-    width: 38,
-    height: 38,
-    borderRadius: 10,
+    width: 28,
+    height: 28,
+    borderRadius: 8,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -481,7 +481,7 @@ const styles = StyleSheet.create({
     flex: 1,
     height: '100%',
     textAlign: 'center',
-    fontSize: 16,
+    fontSize: 15,
     fontWeight: '700',
     color: '#1E293B',
     paddingHorizontal: 4,
