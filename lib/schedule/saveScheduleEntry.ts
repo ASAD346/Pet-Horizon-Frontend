@@ -49,7 +49,7 @@ export async function saveScheduleEntry(
     | VaccinationEntryState
     | GroomingEntryState,
   options: { groomingVisible?: boolean; allowPastOrPresent?: boolean; isCompleted?: boolean } = {},
-): Promise<void> {
+): Promise<any> {
   const scheduleDateState = (entry as any).scheduleDate;
   let timeDate: Date | null = null;
   if (key === 'feeding') timeDate = (entry as FeedingEntryState).feedingTime;
@@ -74,20 +74,15 @@ export async function saveScheduleEntry(
 
   switch (key) {
     case 'feeding':
-      await saveFeedingEntry(token, petId, entry as FeedingEntryState, options);
-      return;
+      return saveFeedingEntry(token, petId, entry as FeedingEntryState, options);
     case 'walk':
-      await saveWalkEntry(token, petId, entry as WalkEntryState);
-      return;
+      return saveWalkEntry(token, petId, entry as WalkEntryState);
     case 'medicine':
-      await saveMedicineEntry(token, petId, entry as MedicineEntryState);
-      return;
+      return saveMedicineEntry(token, petId, entry as MedicineEntryState);
     case 'vaccination':
-      await saveVaccinationEntry(token, petId, entry as VaccinationEntryState);
-      return;
+      return saveVaccinationEntry(token, petId, entry as VaccinationEntryState);
     case 'grooming':
-      await saveGroomingEntry(token, petId, entry as GroomingEntryState, options.groomingVisible);
-      return;
+      return saveGroomingEntry(token, petId, entry as GroomingEntryState, options.groomingVisible);
     default:
       throw new Error('Unknown schedule type.');
   }
@@ -125,12 +120,13 @@ async function saveFeedingEntry(
 
   if (entry.scheduleId) {
     const saved = await updateFeedingSchedule(token, entry.scheduleId, body);
-    await scheduleLocalNotificationsForEntry({ ...entry, scheduleId: saved._id }, 'feeding', petId);
-    return;
+    void scheduleLocalNotificationsForEntry({ ...entry, scheduleId: saved._id }, 'feeding', petId).catch(() => {});
+    return saved;
   }
 
   const saved = await createFeedingSchedule(token, { petId, ...body });
-  await scheduleLocalNotificationsForEntry({ ...entry, scheduleId: saved._id }, 'feeding', petId);
+  void scheduleLocalNotificationsForEntry({ ...entry, scheduleId: saved._id }, 'feeding', petId).catch(() => {});
+  return saved;
 }
 
 async function saveWalkEntry(token: string, petId: string, entry: WalkEntryState) {
@@ -155,8 +151,8 @@ async function saveWalkEntry(token: string, petId: string, entry: WalkEntryState
 
   if (entry.scheduleId) {
     const saved = await updateWalkSchedule(token, entry.scheduleId, body);
-    await scheduleLocalNotificationsForEntry({ ...entry, scheduleId: saved._id }, 'walk', petId);
-    return;
+    void scheduleLocalNotificationsForEntry({ ...entry, scheduleId: saved._id }, 'walk', petId).catch(() => {});
+    return saved;
   }
 
   const saved = await createWalkSchedule(token, {
@@ -164,7 +160,8 @@ async function saveWalkEntry(token: string, petId: string, entry: WalkEntryState
     walkTime: entry.walkTime,
     ...body,
   });
-  await scheduleLocalNotificationsForEntry({ ...entry, scheduleId: saved._id }, 'walk', petId);
+  void scheduleLocalNotificationsForEntry({ ...entry, scheduleId: saved._id }, 'walk', petId).catch(() => {});
+  return saved;
 }
 
 async function saveMedicineEntry(token: string, petId: string, entry: MedicineEntryState) {
@@ -205,8 +202,8 @@ async function saveMedicineEntry(token: string, petId: string, entry: MedicineEn
       reminderTime,
       metadata: { totalPills },
     } as any);
-    await scheduleLocalNotificationsForEntry({ ...entry, scheduleId: saved._id }, 'medicine', petId);
-    return;
+    void scheduleLocalNotificationsForEntry({ ...entry, scheduleId: saved._id }, 'medicine', petId).catch(() => {});
+    return saved;
   }
 
   const saved = await createMedicineSchedule(token, {
@@ -224,7 +221,8 @@ async function saveMedicineEntry(token: string, petId: string, entry: MedicineEn
     reminderTime,
     totalPills,
   } as any);
-  await scheduleLocalNotificationsForEntry({ ...entry, scheduleId: saved._id }, 'medicine', petId);
+  void scheduleLocalNotificationsForEntry({ ...entry, scheduleId: saved._id }, 'medicine', petId).catch(() => {});
+  return saved;
 }
 
 async function saveVaccinationEntry(token: string, petId: string, entry: VaccinationEntryState) {
@@ -246,8 +244,8 @@ async function saveVaccinationEntry(token: string, petId: string, entry: Vaccina
       recurrenceInterval: entry.isRecurring ? entry.recurrenceInterval : undefined,
       notes: noteText || undefined,
     } as any);
-    await scheduleLocalNotificationsForEntry({ ...entry, scheduleId: saved._id }, 'vaccination', petId);
-    return;
+    void scheduleLocalNotificationsForEntry({ ...entry, scheduleId: saved._id }, 'vaccination', petId).catch(() => {});
+    return saved;
   }
 
   if (!datePayload.dueDate && entry.scheduleDate.mode === 'single') {
@@ -266,7 +264,8 @@ async function saveVaccinationEntry(token: string, petId: string, entry: Vaccina
     recurrenceInterval: entry.isRecurring ? entry.recurrenceInterval : undefined,
     notes: noteText || undefined,
   } as any);
-  await scheduleLocalNotificationsForEntry({ ...entry, scheduleId: saved._id }, 'vaccination', petId);
+  void scheduleLocalNotificationsForEntry({ ...entry, scheduleId: saved._id }, 'vaccination', petId).catch(() => {});
+  return saved;
 }
 
 async function saveGroomingEntry(
@@ -293,10 +292,11 @@ async function saveGroomingEntry(
 
   if (entry.recordId) {
     const saved = await updateGroomingRecord(token, entry.recordId, body);
-    await scheduleLocalNotificationsForEntry({ ...entry, recordId: saved._id }, 'grooming', petId);
-    return;
+    void scheduleLocalNotificationsForEntry({ ...entry, recordId: saved._id }, 'grooming', petId).catch(() => {});
+    return saved;
   }
 
   const saved = await createGroomingRecord(token, { petId, ...body });
-  await scheduleLocalNotificationsForEntry({ ...entry, recordId: saved._id }, 'grooming', petId);
+  void scheduleLocalNotificationsForEntry({ ...entry, recordId: saved._id }, 'grooming', petId).catch(() => {});
+  return saved;
 }

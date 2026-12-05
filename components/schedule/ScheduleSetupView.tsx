@@ -599,10 +599,62 @@ export function ScheduleSetupView({
     setEditorError(null);
 
     try {
-      await saveScheduleEntry(token, pet._id, editor.section.key, editor.entry, {
+      const saved = await saveScheduleEntry(token, pet._id, editor.section.key, editor.entry, {
         groomingVisible,
       });
-      queryClient.invalidateQueries({ queryKey: ['dashboard', pet._id] });
+
+      const savedId = saved?._id || saved?.id || (editor.entry as any).scheduleId || (editor.entry as any).recordId;
+      const sectionKey = editor.section.key;
+      const optimisticEntry: EditorEntry = {
+        ...(editor.entry as any),
+        ...(sectionKey === 'grooming'
+          ? { recordId: savedId }
+          : { scheduleId: savedId }),
+        isActive: true,
+      };
+
+      // Optimistically update local sections & React Query schedules cache immediately (0ms UI update)
+      setSections((prev) => {
+        const currentList = prev[sectionKey].entries;
+        const nextList =
+          editor.mode === 'add'
+            ? [optimisticEntry, ...currentList]
+            : currentList.map((item) =>
+                (scheduleEntryRemoteId(sectionKey, item) || (item as any)._id) === savedId
+                  ? optimisticEntry
+                  : item
+              );
+        const nextSections = {
+          ...prev,
+          [sectionKey]: { ...prev[sectionKey], entries: nextList },
+        };
+        queryClient.setQueryData(['schedules', pet._id], nextSections);
+        setCachedSchedules(pet._id, nextSections);
+        return nextSections;
+      });
+
+      // Optimistically upsert into Home Today dashboard cache too
+      if (saved && savedId) {
+        queryClient.setQueriesData({ queryKey: ['dashboard', pet._id] }, (prevDash: any) => {
+          if (!prevDash?.todaySchedules) return prevDash;
+          const catList = Array.isArray(prevDash.todaySchedules[sectionKey])
+            ? prevDash.todaySchedules[sectionKey]
+            : [];
+          const exists = catList.some((x: any) => (x._id || x.id) === savedId);
+          const nextCatList = exists
+            ? catList.map((x: any) => ((x._id || x.id) === savedId ? { ...x, ...saved } : x))
+            : [saved, ...catList];
+          return {
+            ...prevDash,
+            todaySchedules: {
+              ...prevDash.todaySchedules,
+              [sectionKey]: nextCatList,
+            },
+          };
+        });
+      }
+
+      void queryClient.invalidateQueries({ queryKey: ['dashboard', pet._id] });
       setEditorSaving(false);
       setEditor(null);
       const msg = editor.mode === 'add' ? 'Schedule added successfully.' : 'Schedule updated successfully.';
