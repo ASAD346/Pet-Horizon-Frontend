@@ -45,49 +45,11 @@ interface RecentTransactionsSectionProps {
 function filterTransactions(
   items: ExpenseTransaction[],
   categoryFilter: ExpenseTrackerCategory,
-  timeFilter: TimeFilter,
-  timezone: string,
 ): ExpenseTransaction[] {
-  let result = items;
-  if (categoryFilter !== 'all') {
-    result = result.filter((item) => item.category === categoryFilter);
+  if (categoryFilter === 'all') {
+    return items;
   }
-  if (timeFilter === 'month') {
-    return result;
-  }
-
-  const now = new Date();
-  const todayStr = formatInTimeZone(now, timezone, 'yyyy-MM-dd');
-
-  if (timeFilter === 'today') {
-    return result.filter((item) => {
-      if (!item.expenseDate) return false;
-      const itemDateStr = formatInTimeZone(item.expenseDate, timezone, 'yyyy-MM-dd');
-      return itemDateStr === todayStr;
-    });
-  }
-
-  if (timeFilter === 'week') {
-    // Start of week (Monday) in timezone
-    const dayOfWeek = now.getDay();
-    const diffToMonday = (dayOfWeek + 6) % 7;
-    const monday = new Date(now);
-    monday.setDate(now.getDate() - diffToMonday);
-    const mondayStr = formatInTimeZone(monday, timezone, 'yyyy-MM-dd');
-
-    // End of week (Sunday) in timezone
-    const sunday = new Date(monday);
-    sunday.setDate(monday.getDate() + 6);
-    const sundayStr = formatInTimeZone(sunday, timezone, 'yyyy-MM-dd');
-
-    return result.filter((item) => {
-      if (!item.expenseDate) return true;
-      const itemDateStr = formatInTimeZone(item.expenseDate, timezone, 'yyyy-MM-dd');
-      return itemDateStr >= mondayStr && itemDateStr <= sundayStr;
-    });
-  }
-
-  return result;
+  return items.filter((item) => item.category === categoryFilter);
 }
 
 export function RecentTransactionsSection({
@@ -107,26 +69,17 @@ export function RecentTransactionsSection({
   const { formatCurrency } = useLocalization();
   const { timezone } = useTimezone();
 
-  const [timeFilter, setTimeFilter] = useState<TimeFilter>('month');
   const [expanded, setExpanded] = useState(false);
 
   const filtered = useMemo(() => {
-    const list = filterTransactions(transactions, categoryFilter, timeFilter, timezone);
+    const list = filterTransactions(transactions, categoryFilter);
     return [...list].sort((a, b) => getExpenseTimestamp(b) - getExpenseTimestamp(a));
-  }, [transactions, categoryFilter, timeFilter, timezone]);
+  }, [transactions, categoryFilter]);
 
   const visibleItems = expanded ? filtered : filtered.slice(0, INITIAL_LIMIT);
   const overflowCount = filtered.length - INITIAL_LIMIT;
 
   const brandColor = '#2D9D6E';
-
-  const handleTimeFilterSelect = (tabId: TimeFilter) => {
-    if (Platform.OS !== 'web') {
-      void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
-    }
-    setTimeFilter(tabId);
-    setExpanded(false); // Reset expansion on filter change
-  };
 
   const handleToggleExpand = () => {
     if (Platform.OS !== 'web') {
@@ -135,19 +88,14 @@ export function RecentTransactionsSection({
     setExpanded((prev) => !prev);
   };
 
-  const emptyTitle = useMemo(() => {
-    if (timeFilter === 'today') return 'No expenses today';
-    if (timeFilter === 'week') return 'No expenses this week';
-    return 'No expenses this month';
-  }, [timeFilter]);
+  const emptyTitle = 'No expenses this month';
 
   const emptyDescription = useMemo(() => {
-    const timeLabel = timeFilter === 'today' ? 'today' : timeFilter === 'week' ? 'this week' : 'this month';
     if (categoryFilter === 'all') {
-      return `No expenses recorded ${timeLabel}. Tap below to log one.`;
+      return `No expenses recorded${selectedMonthLabel ? ` for ${selectedMonthLabel}` : ''}. Tap below to log one.`;
     }
-    return `No ${categoryFilter} expenses recorded ${timeLabel}. Tap below to log one.`;
-  }, [categoryFilter, timeFilter]);
+    return `No ${categoryFilter} expenses recorded${selectedMonthLabel ? ` for ${selectedMonthLabel}` : ''}.`;
+  }, [categoryFilter, selectedMonthLabel]);
 
   return (
     <View style={styles.section}>
@@ -181,31 +129,6 @@ export function RecentTransactionsSection({
             </TouchableOpacity>
           ) : null}
         </View>
-
-        {/* Time Slab Pills (Today / This Week / This Month) */}
-        <View style={styles.timePillsRow}>
-          {TIME_FILTERS.map((tab) => {
-            const active = timeFilter === tab.id;
-            return (
-              <TouchableOpacity
-                key={tab.id}
-                onPress={() => handleTimeFilterSelect(tab.id)}
-                style={[styles.timePill, active && styles.timePillActive]}
-                activeOpacity={0.8}
-              >
-                <AppText
-                  variant="caption"
-                  weight={active ? '700' : '500'}
-                  color={active ? '#2D9D6E' : '#8A8178'}
-                  numberOfLines={1}
-                  style={styles.timePillText}
-                >
-                  {tab.label}
-                </AppText>
-              </TouchableOpacity>
-            );
-          })}
-        </View>
       </View>
 
       {/* Scrollable Transaction Cards List */}
@@ -213,6 +136,7 @@ export function RecentTransactionsSection({
         style={styles.scrollList}
         contentContainerStyle={[
           styles.scrollContent,
+          filtered.length === 0 && styles.scrollContentEmpty,
           { paddingBottom: contentPaddingBottom },
         ]}
         showsVerticalScrollIndicator={false}
@@ -380,6 +304,10 @@ const styles = StyleSheet.create({
   },
   scrollList: {
     flex: 1,
+  },
+  scrollContentEmpty: {
+    flexGrow: 1,
+    justifyContent: 'center',
   },
   scrollContent: {
     paddingTop: 2,

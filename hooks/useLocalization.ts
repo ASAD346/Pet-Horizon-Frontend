@@ -118,30 +118,33 @@ export function useLocalization() {
     }
   }, []);
 
+  const currencySymbol = CURRENCY_SYMBOLS[currency] || '$';
+
   const formatCurrency = useCallback((amount: number | string): string => {
     const numericAmount = typeof amount === 'string' ? parseFloat(amount) || 0 : amount;
-    const symbol = CURRENCY_SYMBOLS[globalCurrency] || '$';
+    const symbol = CURRENCY_SYMBOLS[currency] || '$';
     
-    if (globalCurrency === 'CAD') {
+    if (currency === 'CAD') {
       return `${symbol}${numericAmount.toFixed(2)} CAD`;
     }
-    if (globalCurrency === 'AUD') {
+    if (currency === 'AUD') {
       return `${symbol}${numericAmount.toFixed(2)} AUD`;
     }
     return `${symbol}${numericAmount.toFixed(2)}`;
-  }, []);
+  }, [currency]);
 
   const formatWeight = useCallback((weightInKg: number | string): string => {
     const kg = typeof weightInKg === 'string' ? parseFloat(weightInKg) || 0 : weightInKg;
-    if (globalUnitSystem === 'imperial') {
+    if (unitSystem === 'imperial') {
       const lbs = kg * 2.20462;
       return `${lbs.toFixed(1)} lbs`;
     }
     return `${kg.toFixed(1)} kg`;
-  }, []);
+  }, [unitSystem]);
 
   return {
     currency,
+    currencySymbol,
     unitSystem,
     setCurrency,
     setUnitSystem,

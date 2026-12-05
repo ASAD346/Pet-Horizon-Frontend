@@ -44,18 +44,9 @@ export function EditBudgetSheet({
   periodEnd,
   autoRenew: initialAutoRenew = true,
 }: EditBudgetSheetProps) {
-  const { currency } = useLocalization();
+  const { currency, currencySymbol } = useLocalization();
   const { canEdit, loading: permissionsLoading } = usePermissionGuard(petId, 'expenses');
   const resolvedReadOnly = !canEdit;
-
-  const CURRENCY_SYMBOLS: Record<string, string> = {
-    USD: '$',
-    GBP: '£',
-    CAD: '$',
-    AUD: '$',
-    EUR: '€',
-  };
-  const currencySymbol = CURRENCY_SYMBOLS[currency] || '$';
 
   const [amount, setAmount] = useState('');
   const [periodType, setPeriodType] = useState<'weekly' | 'monthly'>(initialPeriodType);

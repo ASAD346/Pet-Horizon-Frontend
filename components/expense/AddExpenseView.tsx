@@ -58,21 +58,12 @@ export function AddExpenseView({
   isPremium = false,
   initialExpense = null,
 }: AddExpenseViewProps) {
-  const { currency } = useLocalization();
+  const { currencySymbol } = useLocalization();
   const { showToast } = useToast();
   const isEdit = Boolean(initialExpense?._id);
 
   const { canEdit, loading: permissionsLoading } = usePermissionGuard(petId, 'expenses');
   const resolvedReadOnly = !canEdit;
-
-  const CURRENCY_SYMBOLS: Record<string, string> = {
-    USD: '$',
-    GBP: '£',
-    CAD: '$',
-    AUD: '$',
-    EUR: '€',
-  };
-  const currencySymbol = CURRENCY_SYMBOLS[currency] || '$';
 
   const [category, setCategory] = useState<string>('food');
   const [amount, setAmount] = useState('');

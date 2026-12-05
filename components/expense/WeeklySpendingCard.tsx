@@ -93,14 +93,12 @@ export function WeeklySpendingCard({
             )}
             {onEditPress && (
               <TouchableOpacity
-                style={styles.budgetPillBtn}
+                style={styles.budgetIconBtn}
                 activeOpacity={0.8}
                 onPress={() => onEditPress(!hasBudget)}
+                accessibilityLabel={hasBudget ? 'Edit budget' : 'Set budget'}
               >
-                <Ionicons name={hasBudget ? 'add' : 'wallet-outline'} size={13} color="#FFFFFF" />
-                <AppText variant="caption" weight="700" color="#FFFFFF" style={styles.budgetPillText}>
-                  {hasBudget ? 'Budget' : 'Set'}
-                </AppText>
+                <Ionicons name={hasBudget ? 'create-outline' : 'add'} size={16} color="#FFFFFF" />
               </TouchableOpacity>
             )}
           </View>
@@ -270,19 +268,13 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 8,
   },
-  budgetPillBtn: {
-    flexDirection: 'row',
+  budgetIconBtn: {
+    width: 30,
+    height: 30,
+    borderRadius: 15,
+    backgroundColor: 'rgba(255, 255, 255, 0.16)',
     alignItems: 'center',
-    gap: 3,
-    backgroundColor: 'rgba(255, 255, 255, 0.20)',
-    paddingHorizontal: 10,
-    paddingVertical: 5,
-    borderRadius: Radius.full,
-    borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.22)',
-  },
-  budgetPillText: {
-    fontSize: 11,
+    justifyContent: 'center',
   },
   statusTag: {
     flexDirection: 'row',
