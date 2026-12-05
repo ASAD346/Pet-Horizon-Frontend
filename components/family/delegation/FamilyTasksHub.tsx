@@ -1,5 +1,6 @@
-import React, { useState, useEffect, useCallback, useMemo } from 'react';
-import { View, StyleSheet, TouchableOpacity, ActivityIndicator, Platform, ScrollView } from 'react-native';
+import React, { useState, useCallback, useMemo } from 'react';
+import { View, StyleSheet, TouchableOpacity, Platform, ScrollView } from 'react-native';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Ionicons } from '@expo/vector-icons';
 import { AppText } from '@/components/ui/AppText';
 import { MascotView } from '@/components/ui/MascotView';
@@ -57,12 +58,48 @@ export function FamilyTasksHub({
   onUpgradePress,
 }: FamilyTasksHubProps) {
   const { showToast, showErrorToast } = useToast();
+  const queryClient = useQueryClient();
+  const delegationKey = useMemo(() => ['familyDelegation', petId] as const, [petId]);
 
-  const [loading, setLoading] = useState(true);
   const [filter, setFilter] = useState<FilterTab>('all');
-  const [tasks, setTasks] = useState<DelegationTask[]>([]);
-  const [caretakers, setCaretakers] = useState<FamilyCaretaker[]>([]);
-  const [goalStats, setGoalStats] = useState<FamilyGoalStats | null>(null);
+
+  const { data: delegationData } = useQuery({
+    queryKey: delegationKey,
+    enabled: Boolean(token && petId),
+    staleTime: 1000 * 60 * 2,
+    refetchInterval: 30000,
+    queryFn: async () => {
+      const [fetchedTasks, fetchedCaretakers, fetchedStats] = await Promise.all([
+        fetchDelegationTasks(token!, petId!),
+        fetchCaretakers(token!, petId!),
+        fetchFamilyGoalsAndStats(token!, petId!).catch(() => null),
+      ]);
+      return {
+        tasks: fetchedTasks,
+        caretakers: fetchedCaretakers,
+        goalStats: fetchedStats,
+      };
+    },
+  });
+
+  const tasks = delegationData?.tasks ?? [];
+  const caretakers = delegationData?.caretakers ?? [];
+  const goalStats = delegationData?.goalStats ?? null;
+
+  const setTasks = useCallback(
+    (updater: (prev: DelegationTask[]) => DelegationTask[]) => {
+      queryClient.setQueryData<{
+        tasks: DelegationTask[];
+        caretakers: FamilyCaretaker[];
+        goalStats: FamilyGoalStats | null;
+      }>(delegationKey, (old) => (old ? { ...old, tasks: updater(old.tasks) } : old));
+    },
+    [queryClient, delegationKey]
+  );
+
+  const loadData = useCallback(() => {
+    void queryClient.invalidateQueries({ queryKey: delegationKey });
+  }, [queryClient, delegationKey]);
 
   // Active modal states
   const [selectedTask, setSelectedTask] = useState<DelegationTask | null>(null);
@@ -72,33 +109,6 @@ export function FamilyTasksHub({
   const [completeModalVisible, setCompleteModalVisible] = useState(false);
   const [editGoalsModalVisible, setEditGoalsModalVisible] = useState(false);
   const [actionLoading, setActionLoading] = useState(false);
-
-  // Load delegation data
-  const loadData = useCallback(async () => {
-    if (!token || !petId) return;
-    try {
-      const [fetchedTasks, fetchedCaretakers, fetchedStats] = await Promise.all([
-        fetchDelegationTasks(token, petId),
-        fetchCaretakers(token, petId),
-        fetchFamilyGoalsAndStats(token, petId).catch(() => null),
-      ]);
-      setTasks(fetchedTasks);
-      setCaretakers(fetchedCaretakers);
-      if (fetchedStats) setGoalStats(fetchedStats);
-    } catch (err: any) {
-      // If error is 403 not premium, handled gracefully
-      console.log('[FamilyTasksHub] load error', err?.message);
-    } finally {
-      setLoading(false);
-    }
-  }, [token, petId]);
-
-  useEffect(() => {
-    loadData();
-    // Poll every 30s to keep anti-collision locks & swap requests fresh
-    const interval = setInterval(loadData, 30000);
-    return () => clearInterval(interval);
-  }, [loadData]);
 
   // Derived arrays
   const pendingSwaps = useMemo(

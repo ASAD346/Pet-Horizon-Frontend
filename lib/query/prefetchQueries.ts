@@ -7,6 +7,11 @@ import { fetchJournalEntries } from '@/services/journal/journalApi';
 import { fetchGroomingTypes } from '@/services/grooming/groomingApi';
 import { fetchPetHealthCard } from '@/services/pets/healthCardApi';
 import { fetchBreeds, fetchSpecies } from '@/services/pets/petApi';
+import {
+  fetchCaretakers,
+  fetchDelegationTasks,
+  fetchFamilyGoalsAndStats,
+} from '@/services/family/delegationApi';
 import type { ApiPet } from '@/types/pet';
 
 /** Prefetches unified dashboard queries and preloads images to make transitions feel instant */
@@ -106,6 +111,24 @@ export async function prefetchAllPetTabData(
         staleTime: 1000 * 60 * 30,
       });
     }
+  } catch {
+    // Ignore prefetch failure
+  }
+
+  // 7. Family Daily Chores / Delegation prefetch
+  try {
+    void queryClient.prefetchQuery({
+      queryKey: ['familyDelegation', petId],
+      staleTime: 1000 * 60 * 2,
+      queryFn: async () => {
+        const [tasks, caretakers, goalStats] = await Promise.all([
+          fetchDelegationTasks(token, petId),
+          fetchCaretakers(token, petId),
+          fetchFamilyGoalsAndStats(token, petId).catch(() => null),
+        ]);
+        return { tasks, caretakers, goalStats };
+      },
+    });
   } catch {
     // Ignore prefetch failure
   }

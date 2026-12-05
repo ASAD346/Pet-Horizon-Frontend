@@ -278,129 +278,84 @@ export function FamilyHubView() {
 
         {pet ? (
           <>
-            {/* Top Hub Navigation: Care Team vs Daily Chores */}
-            <View style={styles.topSegmentContainer}>
-              <TouchableOpacity
-                style={[styles.topSegmentButton, activeTab === 'team' && styles.topSegmentActive]}
-                onPress={() => setActiveTab('team')}
-                activeOpacity={0.8}
-              >
-                <Ionicons
-                  name={activeTab === 'team' ? 'people' : 'people-outline'}
-                  size={17}
-                  color={activeTab === 'team' ? '#2D9D6E' : '#8A8178'}
-                />
-                <AppText
-                  variant="bodySmall"
-                  weight={activeTab === 'team' ? '700' : '500'}
-                  color={activeTab === 'team' ? '#2D9D6E' : '#8A8178'}
-                >
-                  Care Team
-                </AppText>
-              </TouchableOpacity>
+            <FamilyOverviewCard
+              familyName={familyName}
+              memberCount={displayMembers.length}
+              petCount={1}
+              isPremium={isPremium}
+              joinCode={joinCode}
+              loadingInvite={false}
+              canInvite={canInvite}
+              showInviteSection={isOwner}
+              onShareCode={handleShareCode}
+              onInvitePress={handleInvitePress}
+              onUpgradePress={() => dispatch(showUpgradePromptAction({ feature: 'family' }))}
+            />
 
-              <TouchableOpacity
-                style={[styles.topSegmentButton, activeTab === 'chores' && styles.topSegmentActive]}
-                onPress={() => setActiveTab('chores')}
-                activeOpacity={0.8}
-              >
-                <Ionicons
-                  name={activeTab === 'chores' ? 'checkbox' : 'checkbox-outline'}
-                  size={17}
-                  color={activeTab === 'chores' ? '#2D9D6E' : '#8A8178'}
-                />
-                <AppText
-                  variant="bodySmall"
-                  weight={activeTab === 'chores' ? '700' : '500'}
-                  color={activeTab === 'chores' ? '#2D9D6E' : '#8A8178'}
-                >
-                  Daily Chores
-                </AppText>
-              </TouchableOpacity>
-            </View>
+            {!isPremium && (isOwner || userHasOwnedPet) ? (
+              <View style={styles.bannerWrap}>
+                <AuthInfoBanner message="Upgrade to Premium to generate invite links and add family members to care for your pet." />
+              </View>
+            ) : null}
 
-            {activeTab === 'team' ? (
+            <MembersListSection
+              members={displayMembers}
+              loading={membersLoading || guestLoading}
+              manageableIds={isOwner ? manageableMemberIds : []}
+              isPremium={isPremium}
+              isOwner={isOwner}
+              hostName={ownerName}
+              currentUserId={user?._id}
+              onMemberSettingsPress={(memberId) => {
+                const found = members.find(
+                  (m) => String(m.userId?._id || (m as any).id || (m as any)._id) === String(memberId)
+                );
+                if (found) {
+                  setSelectedMember(found);
+                  setPermissionsVisible(true);
+                }
+              }}
+            />
+
+            {/* Daily Chores & Shared Care inline below Care Team */}
+            <FamilyTasksHub
+              token={token}
+              petId={activePetId ?? pet?._id ?? null}
+              currentUserId={user?._id}
+              isOwner={isOwner}
+              isPremium={isPremium}
+              familyName={familyName}
+              onUpgradePress={() => router.push('/profile/billing')}
+            />
+
+            {/* Join another family workspace via QR scan */}
+            {isOwner ? (
               <>
-                <FamilyOverviewCard
-                  familyName={familyName}
-                  memberCount={displayMembers.length}
-                  petCount={1}
-                  isPremium={isPremium}
-                  joinCode={joinCode}
-                  loadingInvite={false}
-                  canInvite={canInvite}
-                  showInviteSection={isOwner}
-                  onShareCode={handleShareCode}
-                  onInvitePress={handleInvitePress}
-                  onUpgradePress={() => dispatch(showUpgradePromptAction({ feature: 'family' }))}
-                />
-
-                {!isPremium && (isOwner || userHasOwnedPet) ? (
-                  <View style={styles.bannerWrap}>
-                    <AuthInfoBanner message="Upgrade to Premium to generate invite links and add family members to care for your pet." />
+                <View style={styles.sectionHeader}>
+                  <AppText variant="body" weight="700" color="#2B2A28" style={styles.sectionTitle}>
+                    Collaborate
+                  </AppText>
+                </View>
+                <TouchableOpacity
+                  style={styles.joinFamilyCard}
+                  onPress={() => setQrScannerVisible(true)}
+                  activeOpacity={0.85}
+                >
+                  <View style={styles.joinIconBg}>
+                    <Ionicons name="qr-code-outline" size={22} color="#2D9D6E" />
                   </View>
-                ) : null}
-
-                <MembersListSection
-                  members={displayMembers}
-                  loading={membersLoading || guestLoading}
-                  manageableIds={isOwner ? manageableMemberIds : []}
-                  isPremium={isPremium}
-                  isOwner={isOwner}
-                  hostName={ownerName}
-                  currentUserId={user?._id}
-                  onMemberSettingsPress={(memberId) => {
-                    const found = members.find(
-                      (m) => String(m.userId?._id || (m as any).id || (m as any)._id) === String(memberId)
-                    );
-                    if (found) {
-                      setSelectedMember(found);
-                      setPermissionsVisible(true);
-                    }
-                  }}
-                />
-
-                {/* Join another family workspace via QR scan */}
-                {isOwner ? (
-                  <>
-                    <View style={styles.sectionHeader}>
-                      <AppText variant="body" weight="700" color="#2B2A28" style={styles.sectionTitle}>
-                        Collaborate
-                      </AppText>
-                    </View>
-                    <TouchableOpacity
-                      style={styles.joinFamilyCard}
-                      onPress={() => setQrScannerVisible(true)}
-                      activeOpacity={0.85}
-                    >
-                      <View style={styles.joinIconBg}>
-                        <Ionicons name="qr-code-outline" size={22} color="#2D9D6E" />
-                      </View>
-                      <View style={styles.joinTextContainer}>
-                        <AppText variant="bodySmall" weight="700" color="#2B2A28">
-                          Join Another Family
-                        </AppText>
-                        <AppText variant="caption" color="#8A8178">
-                          Scan a QR invitation to co-manage another pet.
-                        </AppText>
-                      </View>
-                      <Ionicons name="chevron-forward" size={18} color="#B9AFA2" />
-                    </TouchableOpacity>
-                  </>
-                ) : null}
+                  <View style={styles.joinTextContainer}>
+                    <AppText variant="bodySmall" weight="700" color="#2B2A28">
+                      Join Another Family
+                    </AppText>
+                    <AppText variant="caption" color="#8A8178">
+                      Scan a QR invitation to co-manage another pet.
+                    </AppText>
+                  </View>
+                  <Ionicons name="chevron-forward" size={18} color="#B9AFA2" />
+                </TouchableOpacity>
               </>
-            ) : (
-              /* Chore Delegation & Shared Care Hub in its own clean view */
-              <FamilyTasksHub
-                token={token}
-                petId={activePetId ?? pet?._id ?? null}
-                currentUserId={user?._id}
-                isOwner={isOwner}
-                isPremium={isPremium}
-                familyName={familyName}
-                onUpgradePress={() => router.push('/profile/billing')}
-              />
-            )}
+            ) : null}
           </>
         ) : null}
       </ScrollView>
