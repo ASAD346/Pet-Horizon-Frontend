@@ -9,6 +9,7 @@ import { Colors } from '@/constants/colors';
 import { Spacing } from '@/constants/spacing';
 import { Radius } from '@/constants/radius';
 import { useDebouncedCallback } from '@/hooks/useDebounce';
+import { useResponsiveLayout } from '@/hooks/useResponsiveLayout';
 
 interface ScreenHeaderProps {
   title: string;
@@ -36,6 +37,7 @@ export function ScreenHeader({
   showJournal = true,
 }: ScreenHeaderProps) {
   const insets = useSafeAreaInsets();
+  const { paddingLeft, paddingRight } = useResponsiveLayout();
 
   const debouncedBack = useDebouncedCallback(onBack, 450);
   const debouncedRightPress = useDebouncedCallback(onRightPress, 600);
@@ -47,7 +49,7 @@ export function ScreenHeader({
       end={{ x: 0, y: 1 }}
       style={[
         styles.container,
-        { paddingTop: Math.max(insets.top, Spacing.sm) },
+        { paddingTop: Math.max(insets.top, Spacing.sm), paddingLeft, paddingRight },
       ]}
     >
       <View style={styles.row}>

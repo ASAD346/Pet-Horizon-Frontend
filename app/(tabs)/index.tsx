@@ -71,6 +71,7 @@ import {
 } from '@/lib/journal/journalMappers';
 
 import { useTabBarLayout } from '@/hooks/useTabBarLayout';
+import { useResponsiveLayout } from '@/hooks/useResponsiveLayout';
 import { canAddAnotherPet } from '@/lib/premium/canAddPet';
 import { HomeTheme, Spacing } from '@/constants/theme';
 import { SkeletonDashboard } from '@/components/ui/skeletons';
@@ -111,6 +112,7 @@ export default function HomeScreen() {
   const isFocused = useIsFocused();
   const { timezone } = useTimezone();
   const { clearance: tabBarClearance } = useTabBarLayout();
+  const { paddingLeft, paddingRight, tabletConstraintStyle } = useResponsiveLayout();
   const insets = useSafeAreaInsets();
 
   const router = useDebouncedRouter();
@@ -646,7 +648,7 @@ export default function HomeScreen() {
       />
 
       {/* Fixed top dashboard cards; only Today's schedule items scroll */}
-      <View style={[styles.scroll, styles.content]}>
+      <View style={[styles.scroll, styles.content, { paddingLeft, paddingRight }, tabletConstraintStyle]}>
         {!petCardLoading && accessBannerMessage ? <AuthInfoBanner message={accessBannerMessage} /> : null}
 
         {!effectivePet && !petCardLoading ? (

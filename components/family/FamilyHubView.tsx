@@ -34,6 +34,7 @@ import { QrScannerModal } from '@/components/family/QrScannerModal';
 import { AcceptInviteModal } from '@/components/family/AcceptInviteModal';
 import { generatePetInvite } from '@/services/family/familyApi';
 import { usePremiumStatus } from '@/hooks/usePremiumStatus';
+import { useResponsiveLayout } from '@/hooks/useResponsiveLayout';
 import {
   buildFamilyMembersList,
   buildGuestMemberDisplay,
@@ -60,6 +61,7 @@ export function FamilyHubView() {
   const insets = useSafeAreaInsets();
   const router = useRouter();
   const { clearance: tabBarClearance } = useTabBarLayout();
+  const { tabletConstraintStyle } = useResponsiveLayout();
   const { notificationCount, onNotificationsPress } = useTabHeaderActions();
   const { token, user } = useAuth();
   const { activePetId } = usePetContext();
@@ -245,7 +247,7 @@ export function FamilyHubView() {
       />
 
       <ScrollView
-        contentContainerStyle={[styles.scrollContent, { paddingBottom: tabBarClearance }]}
+        contentContainerStyle={[styles.scrollContent, tabletConstraintStyle, { paddingBottom: tabBarClearance }]}
         showsVerticalScrollIndicator={false}
         refreshControl={
           <RefreshControl

@@ -47,6 +47,7 @@ function MyCustomTabBar({ state, descriptors, navigation }: BottomTabBarProps) {
   const insets = useSafeAreaInsets();
   const { user } = useAuth();
   const isPremium = user?.premiumStatus === 'premium';
+  const sideOffset = Math.max(insets.left, insets.right, 14);
 
   const activeColor = '#2D9D6E';
   const inactiveColor = '#8A958C';
@@ -67,6 +68,8 @@ function MyCustomTabBar({ state, descriptors, navigation }: BottomTabBarProps) {
           backgroundColor: '#FFFDF9',
           borderColor,
           bottom: Math.max(insets.bottom, 10),
+          left: sideOffset,
+          right: sideOffset,
         }
       ]}>
       <View style={styles.tabBarInner}>

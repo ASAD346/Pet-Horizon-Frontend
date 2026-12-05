@@ -7,6 +7,7 @@ import { Spacing } from '@/constants/theme';
 import { Colors } from '@/constants/colors';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useDebouncedCallback, useDebouncedRouter } from '@/hooks/useDebounce';
+import { useResponsiveLayout } from '@/hooks/useResponsiveLayout';
 
 interface ProfileScreenHeaderProps {
   title: string;
@@ -28,6 +29,7 @@ export function ProfileScreenHeader({
 }: ProfileScreenHeaderProps) {
   const router = useDebouncedRouter();
   const insets = useSafeAreaInsets();
+  const { paddingLeft, paddingRight } = useResponsiveLayout();
 
   const handleBack = () => {
     if (onBack) {
@@ -49,7 +51,7 @@ export function ProfileScreenHeader({
       end={{ x: 0, y: 1 }}
       style={[
         styles.container,
-        { paddingTop: insets.top + 10 },
+        { paddingTop: insets.top + 10, paddingLeft, paddingRight },
       ]}
     >
       <Pressable onPress={debouncedBack} hitSlop={12} style={styles.backBtn}>

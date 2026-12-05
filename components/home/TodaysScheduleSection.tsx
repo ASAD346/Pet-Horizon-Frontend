@@ -61,6 +61,7 @@ import { useAppDispatch, useAppSelector } from '@/redux/store';
 import { selectActivePetId } from '@/redux/reducer';
 import { showToastAction } from '@/redux/action';
 import { getErrorMessage } from '@/lib/api/errors';
+import { useResponsiveLayout } from '@/hooks/useResponsiveLayout';
 
 type ScheduleRow =
   | { kind: 'feeding'; item: FeedingScheduleItem }
@@ -587,6 +588,7 @@ export function TodaysScheduleSection({
   contentBottomPadding = Spacing.lg,
   refreshControl,
 }: TodaysScheduleSectionProps) {
+  const { isCompactHeight } = useResponsiveLayout();
   const todaySchedules = {
     feeding: feedingSchedules,
     walk: walkSchedules,
@@ -704,7 +706,7 @@ export function TodaysScheduleSection({
           <View style={styles.emptyTodayWrap}>
             <EmptyState
               mascot="home_today"
-              mascotSize={110}
+              mascotSize={isCompactHeight ? 72 : 88}
               compact
               icon="calendar-check-outline"
               title="A quiet day"

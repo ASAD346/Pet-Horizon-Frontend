@@ -9,6 +9,7 @@ import { useLocalization } from '@/hooks/useLocalization';
 import { useNotifications } from '@/hooks/useNotifications';
 import { usePetPermissions } from '@/hooks/usePetPermissions';
 import { useTabBarLayout } from '@/hooks/useTabBarLayout';
+import { useResponsiveLayout } from '@/hooks/useResponsiveLayout';
 import { Ionicons } from '@expo/vector-icons';
 import { useFocusEffect, useRouter } from 'expo-router';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
@@ -47,6 +48,7 @@ export function ExpenseTrackerView({
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const { clearance: tabBarClearance, fabBottom, fabClearance } = useTabBarLayout();
+  const { paddingLeft, paddingRight, tabletConstraintStyle } = useResponsiveLayout();
   const { token, user } = useAuth();
   const { pet, loading: petLoading } = useActivePet(token);
   const {
@@ -179,7 +181,7 @@ export function ExpenseTrackerView({
         onDatePress={() => setMonthPickerVisible(true)}
       />
 
-      <View style={styles.mainContainer}>
+      <View style={[styles.mainContainer, { paddingLeft, paddingRight }, tabletConstraintStyle]}>
         {!petLoading && !pet ? (
           <AuthInfoBanner message="Add a pet from the Home tab to start tracking their expenses and budget." />
         ) : null}
