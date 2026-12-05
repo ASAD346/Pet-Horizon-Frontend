@@ -88,14 +88,8 @@ export function RecentTransactionsSection({
     setExpanded((prev) => !prev);
   };
 
-  const emptyTitle = 'No expenses this month';
-
-  const emptyDescription = useMemo(() => {
-    if (categoryFilter === 'all') {
-      return `No expenses recorded${selectedMonthLabel ? ` for ${selectedMonthLabel}` : ''}. Tap below to log one.`;
-    }
-    return `No ${categoryFilter} expenses recorded${selectedMonthLabel ? ` for ${selectedMonthLabel}` : ''}.`;
-  }, [categoryFilter, selectedMonthLabel]);
+  const emptyTitle = 'No expenses found';
+  const emptyDescription = 'Tap below to log an expense for this month.';
 
   return (
     <View style={styles.section}>
