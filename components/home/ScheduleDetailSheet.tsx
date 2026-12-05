@@ -888,12 +888,12 @@ export function ScheduleDetailSheet({
             </View>
 
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-              {onDelete && id ? (
+              {onDelete && (item?._id || item?.id) ? (
                 <TouchableOpacity
                   style={[styles.closeBtn, { backgroundColor: 'rgba(180, 83, 75, 0.10)' }]}
                   onPress={() => {
                     onClose();
-                    void onDelete(id, row.kind);
+                    void onDelete(String(item._id || item.id), row.kind);
                   }}
                   activeOpacity={0.7}
                   hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}

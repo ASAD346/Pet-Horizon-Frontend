@@ -148,8 +148,24 @@ export function AddExpenseView({
     if (initialExpense) {
       setAmount(initialExpense.amount != null ? String(initialExpense.amount) : '');
       setCategory(initialExpense.category || 'food');
-      setNote(initialExpense.note || '');
-      setMerchant('');
+
+      const explicitMerchant = (initialExpense as any).merchant || (initialExpense as any).vendor || '';
+      const rawNote = (initialExpense.note || '').trim();
+
+      if (explicitMerchant) {
+        setMerchant(String(explicitMerchant));
+        setNote(rawNote);
+      } else if (rawNote.includes(' — ')) {
+        const idx = rawNote.indexOf(' — ');
+        setMerchant(rawNote.slice(0, idx).trim());
+        setNote(rawNote.slice(idx + 3).trim());
+      } else if (rawNote) {
+        setMerchant(rawNote);
+        setNote('');
+      } else {
+        setMerchant('');
+        setNote('');
+      }
       setError(null);
     } else {
       setAmount('');

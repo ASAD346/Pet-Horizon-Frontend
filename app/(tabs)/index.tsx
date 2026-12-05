@@ -74,10 +74,19 @@ import { useTabBarLayout } from '@/hooks/useTabBarLayout';
 import { canAddAnotherPet } from '@/lib/premium/canAddPet';
 import { HomeTheme, Spacing } from '@/constants/theme';
 import { SkeletonDashboard } from '@/components/ui/skeletons';
+import type { FeedingScheduleItem } from '@/types/feeding';
+import type { WalkScheduleItem } from '@/types/walk';
+import type { MedicineScheduleItem } from '@/types/medicine';
 import type { GroomingRecord } from '@/types/grooming';
+import type { VaccinationScheduleItem } from '@/types/vaccination';
 import type { ApiPet } from '@/types/pet';
 import { QrScannerModal } from '@/components/family/QrScannerModal';
 import { AcceptInviteModal } from '@/components/family/AcceptInviteModal';
+import { deleteFeedingSchedule } from '@/services/schedules/feedingApi';
+import { deleteWalkSchedule } from '@/services/schedules/walkApi';
+import { deleteMedicineSchedule } from '@/services/schedules/medicineApi';
+import { deleteGroomingRecord } from '@/services/grooming/groomingApi';
+import { deleteVaccinationSchedule } from '@/services/schedules/vaccinationApi';
 
 
 
@@ -216,32 +225,32 @@ export default function HomeScreen() {
   const effectiveDashboardData = dashboardData;
 
   const rawFeeding = (effectiveDashboardData?.todaySchedules?.feeding ?? []).filter(isDateWithinRange);
-  const feedingSchedules = useMemo(() => 
-    deduplicateByIdOrProps(rawFeeding, () => ''),
+  const feedingSchedules = useMemo(() =>
+    deduplicateByIdOrProps<FeedingScheduleItem>(rawFeeding, () => ''),
     [rawFeeding]
   );
 
   const rawWalk = (effectiveDashboardData?.todaySchedules?.walk ?? []).filter(isDateWithinRange);
-  const walkSchedules = useMemo(() => 
-    deduplicateByIdOrProps(rawWalk, () => ''),
+  const walkSchedules = useMemo(() =>
+    deduplicateByIdOrProps<WalkScheduleItem>(rawWalk, () => ''),
     [rawWalk]
   );
 
   const rawMedicine = (effectiveDashboardData?.todaySchedules?.medicine ?? []).filter(isDateWithinRange);
-  const medicineSchedules = useMemo(() => 
-    deduplicateByIdOrProps(rawMedicine, () => ''),
+  const medicineSchedules = useMemo(() =>
+    deduplicateByIdOrProps<MedicineScheduleItem>(rawMedicine, () => ''),
     [rawMedicine]
   );
 
   const rawGrooming = (effectiveDashboardData?.todaySchedules?.grooming ?? []).filter(isDateWithinRange);
-  const groomingRecords = useMemo(() => 
-    deduplicateByIdOrProps(rawGrooming, () => ''),
+  const groomingRecords = useMemo(() =>
+    deduplicateByIdOrProps<GroomingRecord>(rawGrooming, () => ''),
     [rawGrooming]
   );
 
   const rawVaccination = (effectiveDashboardData?.todaySchedules?.vaccination ?? []).filter(isDateWithinRange);
-  const vaccinationSchedules = useMemo(() => 
-    deduplicateByIdOrProps(rawVaccination, () => ''),
+  const vaccinationSchedules = useMemo(() =>
+    deduplicateByIdOrProps<VaccinationScheduleItem>(rawVaccination, () => ''),
     [rawVaccination]
   );
 
@@ -566,6 +575,39 @@ export default function HomeScreen() {
     await completeVaccination(scheduleId);
   }, [completeVaccination]);
 
+  const handleDeleteTodaySchedule = useCallback(
+    (id: string, kind: 'feeding' | 'walk' | 'medicine' | 'grooming' | 'vaccination') => {
+      if (!token) return;
+      Alert.alert(
+        'Delete Schedule?',
+        'This will permanently remove this schedule.',
+        [
+          { text: 'Cancel', style: 'cancel' },
+          {
+            text: 'Delete',
+            style: 'destructive',
+            onPress: () => {
+              void (async () => {
+                try {
+                  if (kind === 'feeding') await deleteFeedingSchedule(token, id);
+                  else if (kind === 'walk') await deleteWalkSchedule(token, id);
+                  else if (kind === 'medicine') await deleteMedicineSchedule(token, id);
+                  else if (kind === 'grooming') await deleteGroomingRecord(token, id);
+                  else if (kind === 'vaccination') await deleteVaccinationSchedule(token, id);
+                  showToast('Schedule deleted.');
+                  void refetchDashboard();
+                } catch (err) {
+                  showToast(getErrorMessage(err, 'Failed to delete schedule.'), 'error');
+                }
+              })();
+            },
+          },
+        ]
+      );
+    },
+    [token, refetchDashboard]
+  );
+
   const handleReopenTask = useCallback(async (id: string, kind: 'feeding' | 'walk' | 'medicine' | 'grooming' | 'vaccination') => {
     await reopenTask({ id, kind });
   }, [reopenTask]);
@@ -673,6 +715,7 @@ export default function HomeScreen() {
               onCompleteVaccination={canEdit('vaccination') ? handleCompleteVaccination : undefined}
               onReopenTask={handleReopenTask}
               onCancelWalk={handleCancelWalk}
+              onDeleteSchedule={handleDeleteTodaySchedule}
               isPremium={isPremium}
               onViewAll={() => router.push('/explore' as Href)}
               onSetUpSchedule={() => router.push('/explore' as Href)}
