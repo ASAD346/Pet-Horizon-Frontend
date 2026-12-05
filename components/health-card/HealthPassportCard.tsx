@@ -219,21 +219,9 @@ export function HealthPassportCard({
 
 const styles = StyleSheet.create({
   cardContainer: {
-    backgroundColor: '#FFFFFF',
-    borderRadius: 18,
-    padding: 14,
-    borderWidth: 1,
-    borderColor: '#DCE5DE',
+    backgroundColor: 'transparent',
+    paddingHorizontal: 2,
     marginBottom: Spacing.md,
-    ...Platform.select({
-      ios: {
-        shadowColor: '#2D9D6E',
-        shadowOffset: { width: 0, height: 4 },
-        shadowOpacity: 0.08,
-        shadowRadius: 12,
-      },
-      android: { elevation: 3 },
-    }),
   },
   patientHeader: {
     flexDirection: 'row',
@@ -298,11 +286,13 @@ const styles = StyleSheet.create({
   vitalsGrid: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#F8FAF7',
-    borderRadius: 12,
-    paddingVertical: 9,
-    paddingHorizontal: 4,
-    marginBottom: 8,
+    backgroundColor: 'transparent',
+    paddingVertical: 10,
+    paddingHorizontal: 0,
+    borderTopWidth: StyleSheet.hairlineWidth,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderColor: '#D6DDD4',
+    marginBottom: 6,
   },
   vitalCol: {
     flex: 1,

@@ -8,6 +8,7 @@ import {
   Platform,
   Pressable,
   Linking,
+  Share,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
@@ -45,12 +46,49 @@ export function ShowVetModal({ visible, onClose, pet, timeline }: ShowVetModalPr
   }, [pet.birthday, pet.age]);
 
   const displayWeight = formatPetWeight(pet.weight, pet.weightUnit);
+  const displaySpecies = pet.species
+    ? pet.species.charAt(0).toUpperCase() + pet.species.slice(1).toLowerCase()
+    : 'Companion';
 
   // Filter vaccines and active medicines
   const vaccines = timeline.filter((e) => e.category === 'vaccination');
   const activeMeds = timeline.filter(
     (e) => e.category === 'medicine' && (e.status === 'active' || e.status === 'scheduled')
   );
+
+  const handleExportSummary = async () => {
+    const lines: string[] = [
+      `VETERINARY CLINICAL SUMMARY — ${pet.name.toUpperCase()}`,
+      `Species: ${displaySpecies}${pet.breed ? ` • Breed: ${pet.breed}` : ''}`,
+      `Age: ${displayAge} • Weight: ${displayWeight} • Sex: ${pet.gender || '—'}`,
+      '',
+      `Allergies: ${pet.allergies || 'None reported'}`,
+      ...(pet.bloodGroup ? [`Blood Group: ${pet.bloodGroup}`] : []),
+      ...(pet.medicalNotes ? [`Clinical Notes: ${pet.medicalNotes}`] : []),
+      '',
+      `Primary Clinic: ${pet.vetClinic || 'Not specified'}`,
+      `Emergency Contact: ${pet.emergencyContact || 'Not specified'}`,
+      '',
+      `Active Medications (${activeMeds.length}):`,
+      ...(activeMeds.length > 0
+        ? activeMeds.map((m) => `- ${m.title}${m.dose ? ` (${m.dose})` : ''}`)
+        : ['- None recorded']),
+      '',
+      `Vaccination Records (${vaccines.length}):`,
+      ...(vaccines.length > 0
+        ? vaccines.map((v) => `- ${v.title} (${v.status})`)
+        : ['- None recorded']),
+    ];
+
+    try {
+      await Share.share({
+        title: `${pet.name} - Veterinary Summary`,
+        message: lines.join('\n'),
+      });
+    } catch {
+      // user cancelled or unavailable
+    }
+  };
 
   return (
     <Modal
@@ -86,14 +124,28 @@ export function ShowVetModal({ visible, onClose, pet, timeline }: ShowVetModalPr
               </View>
             </View>
 
-            <TouchableOpacity
-              style={styles.closeBtn}
-              onPress={onClose}
-              hitSlop={12}
-              accessibilityLabel="Close summary"
-            >
-              <Ionicons name="close" size={18} color="#2B2A28" />
-            </TouchableOpacity>
+            <View style={styles.headerActions}>
+              <TouchableOpacity
+                style={styles.exportBtn}
+                onPress={handleExportSummary}
+                hitSlop={10}
+                activeOpacity={0.8}
+                accessibilityLabel="Export or share summary"
+              >
+                <Ionicons name="download-outline" size={16} color="#2D9D6E" />
+                <AppText variant="caption" weight="700" color="#2D9D6E">
+                  Export
+                </AppText>
+              </TouchableOpacity>
+              <TouchableOpacity
+                style={styles.closeBtn}
+                onPress={onClose}
+                hitSlop={12}
+                accessibilityLabel="Close summary"
+              >
+                <Ionicons name="close" size={18} color="#2B2A28" />
+              </TouchableOpacity>
+            </View>
           </View>
 
           <View style={styles.divider} />
@@ -115,19 +167,12 @@ export function ShowVetModal({ visible, onClose, pet, timeline }: ShowVetModalPr
               </View>
 
               <View style={styles.patientDetails}>
-                <View style={styles.patientNameRow}>
-                  <AppText variant="h3" weight="800" color="#2B2A28">
-                    {pet.name}
-                  </AppText>
-                  <View style={styles.canineTag}>
-                    <AppText variant="caption" weight="800" color="#23825B">
-                      {pet.species ? pet.species.toUpperCase() : 'PATIENT'}
-                    </AppText>
-                  </View>
-                </View>
+                <AppText variant="h3" weight="800" color="#2B2A28">
+                  {pet.name}
+                </AppText>
 
                 <AppText variant="caption" weight="600" color="#64748B">
-                  Breed: <AppText variant="caption" weight="700" color="#1E293B">{pet.breed || 'Unspecified'}</AppText>
+                  {pet.breed ? `${pet.breed} • ${displaySpecies}` : displaySpecies}
                 </AppText>
 
                 {/* Patient Vitals Capsule Bar */}
@@ -153,7 +198,7 @@ export function ShowVetModal({ visible, onClose, pet, timeline }: ShowVetModalPr
                   <View style={styles.patientVitalItem}>
                     <AppText variant="caption" color="#64748B">Sex:</AppText>
                     <AppText variant="caption" weight="800" color="#2B2A28" style={{ marginLeft: 3 }}>
-                      {pet.gender ? pet.gender.charAt(0).toUpperCase() + pet.gender.slice(1) : 'â€”'}
+                      {pet.gender ? pet.gender.charAt(0).toUpperCase() + pet.gender.slice(1) : '—'}
                     </AppText>
                   </View>
                 </View>
@@ -211,8 +256,8 @@ export function ShowVetModal({ visible, onClose, pet, timeline }: ShowVetModalPr
             {/* PRIMARY CARE PROVIDER */}
             <View style={styles.sectionCard}>
               <View style={styles.sectionHeaderRow}>
-                <MaterialCommunityIcons name="hospital-building" size={18} color="#1565C0" />
-                <AppText variant="caption" weight="800" color="#1565C0" style={styles.sectionTitle}>
+                <MaterialCommunityIcons name="hospital-building" size={18} color="#2D9D6E" />
+                <AppText variant="caption" weight="800" color="#2D9D6E" style={styles.sectionTitle}>
                   PRIMARY CARE PROVIDER
                 </AppText>
               </View>
@@ -247,10 +292,7 @@ export function ShowVetModal({ visible, onClose, pet, timeline }: ShowVetModalPr
                     activeOpacity={0.8}
                     accessibilityLabel="Call emergency contact"
                   >
-                    <Ionicons name="call" size={14} color="#FFFDF9" />
-                    <AppText variant="caption" weight="800" color="#FFFDF9">
-                      Call Now
-                    </AppText>
+                    <Ionicons name="call" size={18} color="#FFFDF9" />
                   </TouchableOpacity>
                 ) : null}
               </View>
@@ -259,8 +301,8 @@ export function ShowVetModal({ visible, onClose, pet, timeline }: ShowVetModalPr
             {/* ONGOING MEDICATIONS & PRESCRIPTIONS */}
             <View style={styles.sectionCard}>
               <View style={styles.sectionHeaderRow}>
-                <MaterialCommunityIcons name="pill" size={18} color="#0D47A1" />
-                <AppText variant="caption" weight="800" color="#0D47A1" style={styles.sectionTitle}>
+                <MaterialCommunityIcons name="pill" size={18} color="#2D9D6E" />
+                <AppText variant="caption" weight="800" color="#2D9D6E" style={styles.sectionTitle}>
                   ACTIVE MEDICATIONS ({activeMeds.length})
                 </AppText>
               </View>
@@ -300,8 +342,8 @@ export function ShowVetModal({ visible, onClose, pet, timeline }: ShowVetModalPr
             {/* VACCINATION RECORDS */}
             <View style={styles.sectionCard}>
               <View style={styles.sectionHeaderRow}>
-                <MaterialCommunityIcons name="needle" size={18} color="#6A1B9A" />
-                <AppText variant="caption" weight="800" color="#6A1B9A" style={styles.sectionTitle}>
+                <MaterialCommunityIcons name="needle" size={18} color="#2D9D6E" />
+                <AppText variant="caption" weight="800" color="#2D9D6E" style={styles.sectionTitle}>
                   VACCINATION RECORDS ({vaccines.length})
                 </AppText>
               </View>
@@ -399,6 +441,20 @@ const styles = StyleSheet.create({
   },
   headerTitle: {
     fontSize: 17,
+  },
+  headerActions: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+  },
+  exportBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+    paddingHorizontal: 10,
+    paddingVertical: 6,
+    borderRadius: 999,
+    backgroundColor: '#D9F2E6',
   },
   closeBtn: {
     width: 34,
@@ -518,13 +574,12 @@ const styles = StyleSheet.create({
     marginTop: 4,
   },
   callBtn: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 4,
+    width: 38,
+    height: 38,
+    borderRadius: 19,
     backgroundColor: '#D32F2F',
-    paddingHorizontal: Spacing.md,
-    paddingVertical: 8,
-    borderRadius: Radius.full,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   recordRow: {
     borderTopWidth: StyleSheet.hairlineWidth,

@@ -92,7 +92,7 @@ export function HealthTimelineSection({
 
   const monthLabel = React.useMemo(() => {
     const d = selectedMonth ?? new Date();
-    return d.toLocaleDateString(undefined, { month: 'long', year: 'numeric' });
+    return d.toLocaleDateString(undefined, { month: 'short', year: 'numeric' });
   }, [selectedMonth]);
 
   const filteredEvents = React.useMemo(() => {
@@ -225,45 +225,39 @@ export function HealthTimelineSection({
 
   return (
     <View style={useScrollable ? styles.containerScrollable : styles.container}>
-      {/* Section Header */}
+      {/* Section Header with Inline Month Switcher */}
       <View style={styles.headerRow}>
         <AppText variant="h3" weight="700" color="#2B2A28">
           Clinical Care & History
         </AppText>
-        <AppText variant="caption" weight="600" color="#8A8178">
-          {filteredEvents.length} {filteredEvents.length === 1 ? 'record' : 'records'}
-        </AppText>
-      </View>
-
-      {/* Month Switcher */}
-      {selectedMonth ? (
-        <View style={styles.monthRow}>
-          <View style={styles.monthPill}>
-            <Ionicons name="calendar-outline" size={14} color="#2D9D6E" />
-            <AppText variant="bodySmall" weight="600" color="#2D9D6E">
-              {monthLabel}
-            </AppText>
-          </View>
-          <View style={styles.monthNav}>
+        {selectedMonth ? (
+          <View style={styles.inlineMonthSwitcher}>
             <TouchableOpacity
               style={styles.monthNavBtn}
               activeOpacity={0.7}
               onPress={onPrevMonth}
               accessibilityLabel="Previous month"
             >
-              <Ionicons name="chevron-back" size={16} color="#2B2A28" />
+              <Ionicons name="chevron-back" size={14} color="#2B2A28" />
             </TouchableOpacity>
+            <AppText variant="caption" weight="700" color="#2D9D6E" style={styles.inlineMonthText}>
+              {monthLabel}
+            </AppText>
             <TouchableOpacity
               style={styles.monthNavBtn}
               activeOpacity={0.7}
               onPress={onNextMonth}
               accessibilityLabel="Next month"
             >
-              <Ionicons name="chevron-forward" size={16} color="#2B2A28" />
+              <Ionicons name="chevron-forward" size={14} color="#2B2A28" />
             </TouchableOpacity>
           </View>
-        </View>
-      ) : null}
+        ) : (
+          <AppText variant="caption" weight="600" color="#8A8178">
+            {filteredEvents.length} {filteredEvents.length === 1 ? 'record' : 'records'}
+          </AppText>
+        )}
+      </View>
 
       {/* Filter Chips Bar */}
       <ScrollView
@@ -335,33 +329,25 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginBottom: Spacing.xs + 2,
-  },
-  monthRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
     marginBottom: Spacing.sm,
   },
-  monthPill: {
+  inlineMonthSwitcher: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 6,
-    backgroundColor: '#D9F2E6',
-    paddingHorizontal: 10,
-    paddingVertical: 5,
+    gap: 4,
+    backgroundColor: '#FFFFFF',
+    paddingHorizontal: 6,
+    paddingVertical: 3,
     borderRadius: 999,
   },
-  monthNav: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 6,
+  inlineMonthText: {
+    fontSize: 12,
+    paddingHorizontal: 2,
   },
   monthNavBtn: {
-    width: 28,
-    height: 28,
-    borderRadius: 14,
-    backgroundColor: '#FFFFFF',
+    width: 24,
+    height: 24,
+    borderRadius: 12,
     alignItems: 'center',
     justifyContent: 'center',
   },
