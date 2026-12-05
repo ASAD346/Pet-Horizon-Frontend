@@ -192,9 +192,8 @@ export function InviteFamilySheet({
           {INVITE_PERMISSION_OPTIONS.map((option) => {
             const enabled = modules.includes(option.id);
             const activeColor = '#2D9D6E';
-            const borderColor = enabled ? 'rgba(45, 157, 110, 0.18)' : 'transparent';
-            const backgroundColor = enabled ? 'rgba(45, 157, 110, 0.08)' : 'transparent';
-            const textColor = enabled ? '#2D9D6E' : '#6B6257';
+            const backgroundColor = enabled ? '#D9F2E6' : '#F3F5F2';
+            const textColor = enabled ? '#2D9D6E' : '#5F5B54';
             const iconBg = 'transparent';
             const iconColor = enabled ? '#2D9D6E' : '#8A8178';
 
@@ -204,10 +203,9 @@ export function InviteFamilySheet({
                 style={[
                   styles.permissionCard,
                   {
-                    borderColor,
                     backgroundColor,
+                    borderWidth: 0,
                   },
-                  enabled && styles.permissionCardActive,
                 ]}
                 onPress={() => toggleModule(option.id)}
                 activeOpacity={0.7}
@@ -254,7 +252,7 @@ export function InviteFamilySheet({
       <FormSection title="Scan QR Code" icon="qrcode-scan">
         <View style={styles.qrWrap}>
           {webLink ? (
-            <InviteQrCode value={webLink} size={180} />
+            <InviteQrCode value={webLink} size={156} />
           ) : (
             <View style={styles.qrPlaceholder}>
               <Ionicons name="qr-code-outline" size={48} color={HomeTheme.textMuted} />

@@ -355,11 +355,7 @@ export function FamilyTasksHub({
       </View>
 
       {/* Task Cards List */}
-      {loading ? (
-        <View style={styles.loadingWrap}>
-          <ActivityIndicator color={Palette.primary.base} size="small" />
-        </View>
-      ) : filteredTasks.length > 0 ? (
+      {filteredTasks.length > 0 ? (
         filteredTasks.map((task) => (
           <DelegationTaskCard
             key={task._id}
@@ -383,7 +379,7 @@ export function FamilyTasksHub({
         ))
       ) : (
         <View style={styles.emptyState}>
-          <MascotView mascot="calendar_empty" size={96} />
+          <MascotView mascot="schedule_empty" size={96} />
           <AppText variant="body" weight="700" color="#2B2A28">
             No Chores for Today
           </AppText>

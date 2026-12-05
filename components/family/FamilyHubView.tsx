@@ -484,7 +484,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#EDF2EA',
   },
   scrollContent: {
-    paddingTop: Spacing.lg,
+    paddingTop: Spacing.sm,
   },
   bannerWrap: {
     paddingHorizontal: Spacing.lg,
@@ -562,9 +562,10 @@ const styles = StyleSheet.create({
   },
   topSegmentContainer: {
     flexDirection: 'row',
-    backgroundColor: 'transparent',
-    padding: 0,
-    gap: 6,
+    backgroundColor: 'rgba(45, 157, 110, 0.09)',
+    padding: 4,
+    gap: 4,
+    borderRadius: 14,
     marginHorizontal: Spacing.lg,
     marginBottom: Spacing.md,
   },
@@ -573,12 +574,12 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    gap: 8,
-    paddingVertical: 10,
-    borderRadius: 12,
+    gap: 7,
+    paddingVertical: 9,
+    borderRadius: 11,
   },
   topSegmentActive: {
-    backgroundColor: 'rgba(45, 157, 110, 0.10)',
+    backgroundColor: '#FFFFFF',
   },
   proSmallBadge: {
     backgroundColor: '#FFFDF0',
