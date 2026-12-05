@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, StyleSheet, TouchableOpacity } from 'react-native';
+import { View, StyleSheet } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -61,17 +61,12 @@ export function ExpenseTrackerHeader({
             >
               Expenses
             </AppText>
-            <TouchableOpacity
-              activeOpacity={0.7}
-              onPress={onDatePress}
-              style={styles.monthRow}
-            >
+            <View style={styles.monthRow}>
               <MaterialCommunityIcons name="calendar-today" size={11} color={Colors.headerSubtitle} />
               <AppText variant="caption" weight="500" color={Colors.headerSubtitle} style={styles.dateText}>
                 {displayMonth}
               </AppText>
-              <MaterialCommunityIcons name="chevron-down" size={13} color={Colors.headerSubtitle} />
-            </TouchableOpacity>
+            </View>
           </View>
 
           <HeaderActionButtons
