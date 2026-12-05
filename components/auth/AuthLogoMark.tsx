@@ -1,4 +1,4 @@
-﻿import React from 'react';
+import React from 'react';
 import { View, StyleSheet, Platform, Image, type ViewStyle, type StyleProp } from 'react-native';
 import { LoginTheme, Radius } from '@/constants/theme';
 
