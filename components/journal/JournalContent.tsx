@@ -1,4 +1,4 @@
-﻿import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   Modal,
   RefreshControl,
@@ -57,9 +57,10 @@ import { AppConfirmModal } from '@/components/ui/AppConfirmModal';
 interface JournalContentProps {
   active?: boolean;
   onClose?: () => void;
+  createTrigger?: number;
 }
 
-export function JournalContent({ active = true, onClose }: JournalContentProps) {
+export function JournalContent({ active = true, createTrigger = 0 }: JournalContentProps) {
   const { token, user } = useAuth();
   const { pet, loading: petLoading } = useActivePet(token);
   const { canViewJournal, canEditJournal, accessBannerMessage } = usePetPermissions(
@@ -94,6 +95,12 @@ export function JournalContent({ active = true, onClose }: JournalContentProps) 
   const [uploadingPhoto, setUploadingPhoto] = useState(false);
   const [editEntryId, setEditEntryId] = useState<string | null>(null);
   const [createVisible, setCreateVisible] = useState(false);
+
+  useEffect(() => {
+    if (createTrigger > 0 && canEditJournal) {
+      setCreateVisible(true);
+    }
+  }, [createTrigger, canEditJournal]);
   const [activePhoto, setActivePhoto] = useState<JournalPhoto | null>(null);
   const [deleteConfirmPhoto, setDeleteConfirmPhoto] = useState<JournalPhoto | null>(null);
 
@@ -277,14 +284,14 @@ export function JournalContent({ active = true, onClose }: JournalContentProps) 
         </View>
       ) : null}
 
-      {canEditJournal ? (
+      {canEditJournal && createTrigger === 0 ? (
         <TouchableOpacity
           style={styles.addUpdateBtn}
           activeOpacity={0.85}
           onPress={() => setCreateVisible(true)}
         >
-          <Ionicons name="add-circle-outline" size={17} color="#FFFDF9" />
-          <AppText variant="caption" weight="800" color="#FFFDF9">
+          <Ionicons name="add-circle-outline" size={16} color="#FFFDF9" />
+          <AppText variant="caption" weight="700" color="#FFFDF9">
             Add Daily Update
           </AppText>
         </TouchableOpacity>

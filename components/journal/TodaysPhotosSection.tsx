@@ -1,4 +1,4 @@
-﻿import React from 'react';
+import React from 'react';
 import { View, StyleSheet, TouchableOpacity, ActivityIndicator } from 'react-native';
 import { Image } from 'expo-image';
 import { Ionicons } from '@expo/vector-icons';
@@ -56,7 +56,7 @@ export function TodaysPhotosSection({
           )}
         </View>
 
-        {canAddMore ? (
+        {hasPhotos && canAddMore ? (
           <TouchableOpacity
             style={[
               styles.headerAddBtn,
@@ -140,23 +140,20 @@ export function TodaysPhotosSection({
               </AppText>
             </View>
           ) : (
-            <>
-              <View style={[styles.emptyIconCircle, { backgroundColor: themeColor + '15' }]}>
-                <Ionicons name="camera" size={28} color={themeColor} />
+            <View style={styles.compactEmptyRow}>
+              <View style={[styles.emptyIconCircle, { backgroundColor: '#E3ECE5' }]}>
+                <Ionicons name="camera" size={22} color="#1E4D35" />
               </View>
-              <AppText variant="body" weight="700" color={JournalTheme.text} style={styles.emptyTitle}>
-                Add Todayâ€™s Photo
-              </AppText>
-              <AppText variant="caption" color={JournalTheme.textMuted} style={styles.emptySubtitle}>
-                Capture or select a memory from your gallery
-              </AppText>
-              <View style={[styles.emptyActionPill, { backgroundColor: themeColor }]}>
-                <Ionicons name="add" size={16} color="#FFFDF9" />
-                <AppText variant="caption" weight="700" color="#FFFDF9">
-                  Upload Photo
+              <View style={styles.compactEmptyText}>
+                <AppText variant="bodySmall" weight="700" color={JournalTheme.text}>
+                  {"Add Today's Photo"}
+                </AppText>
+                <AppText variant="caption" color={JournalTheme.textMuted}>
+                  Tap to capture or choose from gallery
                 </AppText>
               </View>
-            </>
+              <Ionicons name="add-circle" size={22} color="#1E4D35" />
+            </View>
           )}
         </TouchableOpacity>
       ) : (
@@ -278,27 +275,33 @@ const styles = StyleSheet.create({
   },
   emptySlotInteractive: {
     width: '100%',
-    minHeight: 140,
     borderRadius: Radius.lg,
-    backgroundColor: '#F6F1E7',
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingVertical: Spacing.lg,
+    backgroundColor: '#F4F7F3',
+    paddingVertical: 14,
     paddingHorizontal: Spacing.md,
-    
+    borderWidth: 1,
     borderStyle: 'dashed',
+  },
+  compactEmptyRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+    width: '100%',
+  },
+  compactEmptyText: {
+    flex: 1,
+    gap: 2,
   },
   uploadingContainer: {
     alignItems: 'center',
     justifyContent: 'center',
   },
   emptyIconCircle: {
-    width: 52,
-    height: 52,
-    borderRadius: 26,
+    width: 42,
+    height: 42,
+    borderRadius: 21,
     alignItems: 'center',
     justifyContent: 'center',
-    marginBottom: Spacing.xs,
   },
   emptyTitle: {
     fontSize: 15,

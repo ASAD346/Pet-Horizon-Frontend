@@ -1,4 +1,4 @@
-﻿import React, { useMemo } from 'react';
+import React, { useMemo, useState } from 'react';
 import { View, StyleSheet, Platform, TouchableOpacity } from 'react-native';
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { Image } from 'expo-image';
@@ -121,11 +121,14 @@ function TimelineRow({
   );
 }
 
+const INITIAL_VISIBLE_EVENTS = 4;
+
 export function ActivityTimelineSection({
   events,
   categoryFilter,
   onEventPress,
 }: ActivityTimelineSectionProps) {
+  const [expanded, setExpanded] = useState(false);
   const filtered = useMemo(() => {
     const rawFiltered = filterEvents(events, categoryFilter);
     const seen = new Set<string>();
@@ -138,6 +141,9 @@ export function ActivityTimelineSection({
       return true;
     });
   }, [events, categoryFilter]);
+
+  const hasOverflow = filtered.length > INITIAL_VISIBLE_EVENTS;
+  const visibleEvents = expanded ? filtered : filtered.slice(0, INITIAL_VISIBLE_EVENTS);
 
   return (
     <View style={styles.section}>
@@ -158,21 +164,42 @@ export function ActivityTimelineSection({
             </AppText>
           </View>
         ) : (
-          filtered.map((event, index) => (
-            <AnimatedStackItem
-              key={`${event.id}-${filtered.length}`}
-              index={index}
-              direction="up"
-              staggerMs={55}
-              distance={24}
-            >
-              <TimelineRow
-                event={event}
-                isLast={index === filtered.length - 1}
-                onPress={onEventPress}
-              />
-            </AnimatedStackItem>
-          ))
+          <>
+            {visibleEvents.map((event, index) => (
+              <AnimatedStackItem
+                key={`${event.id}-${visibleEvents.length}`}
+                index={index}
+                direction="up"
+                staggerMs={45}
+                distance={18}
+              >
+                <TimelineRow
+                  event={event}
+                  isLast={index === visibleEvents.length - 1}
+                  onPress={onEventPress}
+                />
+              </AnimatedStackItem>
+            ))}
+
+            {hasOverflow ? (
+              <TouchableOpacity
+                style={styles.seeMoreBtn}
+                activeOpacity={0.75}
+                onPress={() => setExpanded((prev) => !prev)}
+              >
+                <AppText variant="caption" weight="700" color="#1E4D35">
+                  {expanded
+                    ? 'Show less'
+                    : `See more (${filtered.length - INITIAL_VISIBLE_EVENTS} more)`}
+                </AppText>
+                <Ionicons
+                  name={expanded ? 'chevron-up' : 'chevron-down'}
+                  size={14}
+                  color="#1E4D35"
+                />
+              </TouchableOpacity>
+            ) : null}
+          </>
         )}
       </View>
     </View>
@@ -198,7 +225,17 @@ const styles = StyleSheet.create({
   },
   empty: {
     backgroundColor: 'transparent',
-    paddingVertical: Spacing.lg,
+    paddingVertical: Spacing.md,
+  },
+  seeMoreBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 5,
+    paddingVertical: 8,
+    marginTop: 4,
+    borderRadius: 10,
+    backgroundColor: '#E3ECE5',
   },
   row: {
     flexDirection: 'row',
