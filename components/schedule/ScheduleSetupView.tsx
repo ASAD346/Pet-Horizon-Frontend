@@ -377,8 +377,9 @@ export function ScheduleSetupView({
     entry: EditorEntry;
   } | null>(null);
   const [selectedCategory, setSelectedCategory] = useState<'all' | ScheduleSectionKey>('all');
-  const SCHEDULES_PAGE_SIZE = 5;
-  const [visibleCount, setVisibleCount] = useState(SCHEDULES_PAGE_SIZE);
+  const SCHEDULES_PAGE_SIZE = 10;
+  const [currentPage, setCurrentPage] = useState(1);
+  const scrollRef = useRef<ScrollView>(null);
   const [fabMenuVisible, setFabMenuVisible] = useState(false);
   const [selectedDetailRow, setSelectedDetailRow] = useState<ScheduleDetailRow | null>(null);
 
@@ -886,6 +887,7 @@ export function ScheduleSetupView({
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
       >
         <ScrollView
+          ref={scrollRef}
           style={styles.scroll}
           contentContainerStyle={[styles.content, { paddingBottom: fabClearance, flexGrow: 1 }]}
           showsVerticalScrollIndicator={false}
@@ -920,7 +922,7 @@ export function ScheduleSetupView({
                     brandBg={brandBg}
                     onPress={() => {
                       setSelectedCategory(chip.key);
-                      setVisibleCount(SCHEDULES_PAGE_SIZE);
+                      setCurrentPage(1);
                     }}
                   />
                 );
@@ -985,47 +987,89 @@ export function ScheduleSetupView({
                   }}
                   buttonVariant="success"
                 />
-              ) : (
-                <>
-                  {timelineItems.slice(0, visibleCount).map(({ key, entry, title, subtitle, sectionMeta }) => {
-                    const remoteId = scheduleEntryRemoteId(key, entry);
-                    const canEdit = canEditSchedule(key);
-                    return (
-                      <ScheduleEntrySummaryCard
-                        key={entry.id}
-                        title={title}
-                        subtitle={subtitle}
-                        accentColor={sectionMeta.color}
-                        accentBg={sectionMeta.bg}
-                        iconName={sectionMeta.icon}
-                        onPress={() => setSelectedDetailRow(entryToScheduleDetailRow(key, entry))}
-                        onEdit={() => openEditEditor(sectionMeta, entry)}
-                        onDelete={() => confirmDeleteEntry(sectionMeta, entry)}
-                        deleting={!!remoteId && deletingId === remoteId}
-                        readOnly={!canEdit}
-                        isPremium={isPremium}
-                      />
-                    );
-                  })}
-                  {timelineItems.length > SCHEDULES_PAGE_SIZE ? (
-                    <TouchableOpacity
-                      style={styles.paginationBtn}
-                      onPress={() =>
-                        setVisibleCount((prev) =>
-                          prev >= timelineItems.length ? SCHEDULES_PAGE_SIZE : prev + SCHEDULES_PAGE_SIZE
-                        )
-                      }
-                      activeOpacity={0.7}
-                    >
-                      <AppText variant="caption" weight="600" color="#2F6B4F">
-                        {visibleCount >= timelineItems.length
-                          ? 'Show Less'
-                          : `Show More (+${Math.min(SCHEDULES_PAGE_SIZE, timelineItems.length - visibleCount)} · ${timelineItems.length - visibleCount} left)`}
-                      </AppText>
-                    </TouchableOpacity>
-                  ) : null}
-                </>
-              )}
+              ) : (() => {
+                const totalPages = Math.max(1, Math.ceil(timelineItems.length / SCHEDULES_PAGE_SIZE));
+                const safePage = Math.min(currentPage, totalPages);
+                const startIdx = (safePage - 1) * SCHEDULES_PAGE_SIZE;
+                const pageItems = timelineItems.slice(startIdx, startIdx + SCHEDULES_PAGE_SIZE);
+
+                const goToPage = (next: number) => {
+                  setCurrentPage(next);
+                  scrollRef.current?.scrollTo({ y: 0, animated: true });
+                };
+
+                return (
+                  <>
+                    {pageItems.map(({ key, entry, title, subtitle, sectionMeta }) => {
+                      const remoteId = scheduleEntryRemoteId(key, entry);
+                      const canEdit = canEditSchedule(key);
+                      return (
+                        <ScheduleEntrySummaryCard
+                          key={entry.id}
+                          title={title}
+                          subtitle={subtitle}
+                          accentColor={sectionMeta.color}
+                          accentBg={sectionMeta.bg}
+                          iconName={sectionMeta.icon}
+                          onPress={() => setSelectedDetailRow(entryToScheduleDetailRow(key, entry))}
+                          onEdit={() => openEditEditor(sectionMeta, entry)}
+                          onDelete={() => confirmDeleteEntry(sectionMeta, entry)}
+                          deleting={!!remoteId && deletingId === remoteId}
+                          readOnly={!canEdit}
+                          isPremium={isPremium}
+                        />
+                      );
+                    })}
+                    {totalPages > 1 ? (
+                      <View style={styles.paginationBar}>
+                        <TouchableOpacity
+                          style={styles.pageNavBtn}
+                          onPress={() => goToPage(Math.max(1, safePage - 1))}
+                          disabled={safePage <= 1}
+                          activeOpacity={0.7}
+                        >
+                          <Ionicons
+                            name="chevron-back"
+                            size={15}
+                            color={safePage <= 1 ? '#C5BBAE' : '#2F6B4F'}
+                          />
+                          <AppText
+                            variant="caption"
+                            weight="600"
+                            color={safePage <= 1 ? '#C5BBAE' : '#2F6B4F'}
+                          >
+                            Prev
+                          </AppText>
+                        </TouchableOpacity>
+
+                        <AppText variant="caption" weight="600" color="#8A8178">
+                          {`Page ${safePage} of ${totalPages}`}
+                        </AppText>
+
+                        <TouchableOpacity
+                          style={styles.pageNavBtn}
+                          onPress={() => goToPage(Math.min(totalPages, safePage + 1))}
+                          disabled={safePage >= totalPages}
+                          activeOpacity={0.7}
+                        >
+                          <AppText
+                            variant="caption"
+                            weight="600"
+                            color={safePage >= totalPages ? '#C5BBAE' : '#2F6B4F'}
+                          >
+                            Next
+                          </AppText>
+                          <Ionicons
+                            name="chevron-forward"
+                            size={15}
+                            color={safePage >= totalPages ? '#C5BBAE' : '#2F6B4F'}
+                          />
+                        </TouchableOpacity>
+                      </View>
+                    ) : null}
+                  </>
+                );
+              })()}
             </View>
           )}
         </ScrollView>
@@ -1308,10 +1352,18 @@ const styles = StyleSheet.create({
     gap: 0,
     paddingBottom: 72,
   },
-  paginationBtn: {
+  paginationBar: {
+    flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'center',
-    paddingVertical: 10,
+    justifyContent: 'space-between',
+    paddingVertical: 12,
+  },
+  pageNavBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 3,
+    paddingVertical: 4,
+    paddingHorizontal: 6,
   },
   fab: {
     position: 'absolute',

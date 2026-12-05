@@ -50,7 +50,7 @@ interface FamilyTasksHubProps {
 
 type FilterTab = 'all' | 'mine' | 'unassigned';
 
-const CHORES_PAGE_SIZE = 5;
+const CHORES_PAGE_SIZE = 8;
 
 export function FamilyTasksHub({
   token,
@@ -68,11 +68,11 @@ export function FamilyTasksHub({
   const delegationKey = useMemo(() => ['familyDelegation', petId] as const, [petId]);
 
   const [filter, setFilter] = useState<FilterTab>('all');
-  const [visibleCount, setVisibleCount] = useState(CHORES_PAGE_SIZE);
+  const [currentPage, setCurrentPage] = useState(1);
 
   const handleFilterChange = useCallback((nextFilter: FilterTab) => {
     setFilter(nextFilter);
-    setVisibleCount(CHORES_PAGE_SIZE);
+    setCurrentPage(1);
   }, []);
 
   const { data: delegationData } = useQuery({
@@ -381,48 +381,85 @@ export function FamilyTasksHub({
       ) : null}
 
       {/* Task Cards List */}
-      {filteredTasks.length > 0 ? (
-        <>
-          {filteredTasks.slice(0, visibleCount).map((task) => (
-            <DelegationTaskCard
-              key={task._id}
-              task={task}
-              currentUserId={currentUserId}
-              onAssignPress={(t) => {
-                setSelectedTask(t);
-                setAssignModalVisible(true);
-              }}
-              onWindowPress={(t) => {
-                setSelectedTask(t);
-                setWindowModalVisible(true);
-              }}
-              onSwapPress={(t) => {
-                setSelectedTask(t);
-                setSwapModalVisible(true);
-              }}
-              onTakeChorePress={handleTakeChore}
-              onCompletePress={handleStartComplete}
-            />
-          ))}
-          {filteredTasks.length > CHORES_PAGE_SIZE ? (
-            <TouchableOpacity
-              style={styles.paginationBtn}
-              onPress={() =>
-                setVisibleCount((prev) =>
-                  prev >= filteredTasks.length ? CHORES_PAGE_SIZE : prev + CHORES_PAGE_SIZE
-                )
-              }
-              activeOpacity={0.7}
-            >
-              <AppText variant="caption" weight="600" color="#2F6B4F">
-                {visibleCount >= filteredTasks.length
-                  ? 'Show Less'
-                  : `Show More (+${Math.min(CHORES_PAGE_SIZE, filteredTasks.length - visibleCount)} · ${filteredTasks.length - visibleCount} left)`}
-              </AppText>
-            </TouchableOpacity>
-          ) : null}
-        </>
-      ) : (
+      {filteredTasks.length > 0 ? (() => {
+        const totalPages = Math.max(1, Math.ceil(filteredTasks.length / CHORES_PAGE_SIZE));
+        const safePage = Math.min(currentPage, totalPages);
+        const startIdx = (safePage - 1) * CHORES_PAGE_SIZE;
+        const pageTasks = filteredTasks.slice(startIdx, startIdx + CHORES_PAGE_SIZE);
+
+        return (
+          <>
+            {pageTasks.map((task) => (
+              <DelegationTaskCard
+                key={task._id}
+                task={task}
+                currentUserId={currentUserId}
+                onAssignPress={(t) => {
+                  setSelectedTask(t);
+                  setAssignModalVisible(true);
+                }}
+                onWindowPress={(t) => {
+                  setSelectedTask(t);
+                  setWindowModalVisible(true);
+                }}
+                onSwapPress={(t) => {
+                  setSelectedTask(t);
+                  setSwapModalVisible(true);
+                }}
+                onTakeChorePress={handleTakeChore}
+                onCompletePress={handleStartComplete}
+              />
+            ))}
+            {totalPages > 1 ? (
+              <View style={styles.paginationBar}>
+                <TouchableOpacity
+                  style={styles.pageNavBtn}
+                  onPress={() => setCurrentPage((p) => Math.max(1, p - 1))}
+                  disabled={safePage <= 1}
+                  activeOpacity={0.7}
+                >
+                  <Ionicons
+                    name="chevron-back"
+                    size={15}
+                    color={safePage <= 1 ? '#C5BBAE' : '#2F6B4F'}
+                  />
+                  <AppText
+                    variant="caption"
+                    weight="600"
+                    color={safePage <= 1 ? '#C5BBAE' : '#2F6B4F'}
+                  >
+                    Prev
+                  </AppText>
+                </TouchableOpacity>
+
+                <AppText variant="caption" weight="600" color="#8A8178">
+                  {`Page ${safePage} of ${totalPages}`}
+                </AppText>
+
+                <TouchableOpacity
+                  style={styles.pageNavBtn}
+                  onPress={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
+                  disabled={safePage >= totalPages}
+                  activeOpacity={0.7}
+                >
+                  <AppText
+                    variant="caption"
+                    weight="600"
+                    color={safePage >= totalPages ? '#C5BBAE' : '#2F6B4F'}
+                  >
+                    Next
+                  </AppText>
+                  <Ionicons
+                    name="chevron-forward"
+                    size={15}
+                    color={safePage >= totalPages ? '#C5BBAE' : '#2F6B4F'}
+                  />
+                </TouchableOpacity>
+              </View>
+            ) : null}
+          </>
+        );
+      })() : (
         <View style={styles.emptyState}>
           <MascotView mascot="family_chores" size={120} />
           <AppText variant="body" weight="700" color="#2B2A28" style={styles.emptyTitle}>
@@ -578,11 +615,19 @@ const styles = StyleSheet.create({
     fontSize: 11,
     lineHeight: 14,
   },
-  paginationBtn: {
+  paginationBar: {
+    flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'center',
-    paddingVertical: 10,
+    justifyContent: 'space-between',
+    paddingVertical: 12,
     marginHorizontal: Spacing.lg,
+  },
+  pageNavBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 3,
+    paddingVertical: 4,
+    paddingHorizontal: 6,
   },
   loadingWrap: {
     paddingVertical: Spacing.xl,
