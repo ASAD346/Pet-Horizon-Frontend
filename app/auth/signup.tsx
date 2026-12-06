@@ -125,13 +125,16 @@ export default function SignupScreen() {
     try {
       const result = await verifyEmail({ email, otp });
       log.ok('Signup', 'Email verified — go to login');
+      showToast(result.message || 'Email verified successfully! Please sign in.');
       router.replace({
         pathname: '/auth/login',
-        params: { verified: '1', message: result.message },
+        params: { verified: '1', email: email.trim(), message: result.message },
       });
     } catch (error) {
-      log.fail('Signup', 'Verify failed', getAuthVerifyEmailErrorMessage(error));
-      showToast(getAuthVerifyEmailErrorMessage(error));
+      const msg = getAuthVerifyEmailErrorMessage(error);
+      log.fail('Signup', 'Verify failed', msg);
+      setFieldErrors({ otp: msg });
+      showToast(msg);
     } finally {
       setLoading(false);
     }

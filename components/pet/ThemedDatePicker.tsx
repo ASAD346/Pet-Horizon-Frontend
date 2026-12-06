@@ -353,7 +353,6 @@ export function ThemedDatePicker({
                         ]}
                         onPress={() => {
                           setDisplayYear(y);
-                          setShowYearMonthPicker(false);
                         }}
                         activeOpacity={0.7}
                       >
@@ -621,7 +620,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#2D9D6E',
   },
   yearMonthPickerContainer: {
-    height: 270,
+    height: 300,
     flexDirection: 'row',
     marginVertical: 10,
     backgroundColor: '#F6F1E7',

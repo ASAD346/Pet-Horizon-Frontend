@@ -12,24 +12,40 @@ interface OtpInputProps {
 export function OtpInput({ value, onChange, length = 6, error }: OtpInputProps) {
   const inputs = useRef<Array<TextInput | null>>([]);
   const [focusedIndex, setFocusedIndex] = useState<number | null>(null);
+  const valueRef = useRef(value);
+
+  useEffect(() => {
+    valueRef.current = value;
+  }, [value]);
 
   // Split value into an array of characters
   const codeArray = value.split('').concat(Array(length).fill('')).slice(0, length);
 
   const handleChangeText = (text: string, index: number) => {
     const cleanText = text.replace(/\D/g, '');
+    const latestArray = valueRef.current.split('').concat(Array(length).fill('')).slice(0, length);
+
     if (cleanText.length > 1) {
-      const fullCode = cleanText.slice(0, length);
-      onChange(fullCode);
-      const focusTarget = Math.min(fullCode.length, length - 1);
+      // Handle paste or rapid multi-digit input starting from index (or 0 if full code)
+      const chars = cleanText.slice(0, length).split('');
+      const startAt = chars.length >= length ? 0 : index;
+      const nextArray = [...latestArray];
+      for (let i = 0; i < chars.length && startAt + i < length; i++) {
+        nextArray[startAt + i] = chars[i];
+      }
+      const nextCode = nextArray.join('').slice(0, length);
+      valueRef.current = nextCode;
+      onChange(nextCode);
+      const focusTarget = Math.min(startAt + chars.length, length - 1);
       inputs.current[focusTarget]?.focus();
       return;
     }
 
-    const newCodeArray = [...codeArray];
-    newCodeArray[index] = cleanText;
-    const newCode = newCodeArray.join('');
-    onChange(newCode);
+    const nextArray = [...latestArray];
+    nextArray[index] = cleanText;
+    const nextCode = nextArray.join('');
+    valueRef.current = nextCode;
+    onChange(nextCode);
 
     if (cleanText !== '' && index < length - 1) {
       inputs.current[index + 1]?.focus();
@@ -38,10 +54,13 @@ export function OtpInput({ value, onChange, length = 6, error }: OtpInputProps) 
 
   const handleKeyPress = (e: NativeSyntheticEvent<TextInputKeyPressEventData>, index: number) => {
     if (e.nativeEvent.key === 'Backspace') {
-      if (codeArray[index] === '' && index > 0) {
-        const newCodeArray = [...codeArray];
-        newCodeArray[index - 1] = '';
-        onChange(newCodeArray.join(''));
+      const latestArray = valueRef.current.split('').concat(Array(length).fill('')).slice(0, length);
+      if (latestArray[index] === '' && index > 0) {
+        const nextArray = [...latestArray];
+        nextArray[index - 1] = '';
+        const nextCode = nextArray.join('');
+        valueRef.current = nextCode;
+        onChange(nextCode);
         inputs.current[index - 1]?.focus();
       }
     }
@@ -67,7 +86,7 @@ export function OtpInput({ value, onChange, length = 6, error }: OtpInputProps) 
           onFocus={() => setFocusedIndex(index)}
           onBlur={() => setFocusedIndex(null)}
           keyboardType="number-pad"
-          maxLength={index === 0 ? length : 1}
+          maxLength={length}
           selectTextOnFocus
           textAlign="center"
           autoFocus={index === 0}

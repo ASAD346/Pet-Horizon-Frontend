@@ -182,7 +182,7 @@ export function WalkEntryCard({
         />
 
         <FormToggleRow
-          label="Remind me before walk"
+          label="Walk reminder"
           value={entry.notificationsOn}
           onValueChange={(notificationsOn) => onChange({ ...entry, notificationsOn })}
           icon="notifications-outline"

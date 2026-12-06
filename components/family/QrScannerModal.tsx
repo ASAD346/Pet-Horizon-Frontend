@@ -21,7 +21,17 @@ export function QrScannerModal({ visible, onClose, onScanSuccess }: QrScannerMod
   const [permission, requestPermission] = useCameraPermissions();
   const [scanned, setScanned] = useState(false);
   const [torch, setTorch] = useState(false);
+  const [cameraReady, setCameraReady] = useState(false);
   const { showErrorToast } = useToast();
+
+  React.useEffect(() => {
+    if (!visible || !permission?.granted) {
+      setCameraReady(false);
+      return;
+    }
+    const timer = setTimeout(() => setCameraReady(true), 150);
+    return () => clearTimeout(timer);
+  }, [visible, permission?.granted]);
 
   const handleBarCodeScanned = ({ data }: { data: string }) => {
     if (scanned) return;
@@ -47,6 +57,7 @@ export function QrScannerModal({ visible, onClose, onScanSuccess }: QrScannerMod
       visible={visible}
       animationType="slide"
       presentationStyle="fullScreen"
+      onShow={() => setCameraReady(true)}
       onRequestClose={onClose}
     >
       <View style={styles.container}>
@@ -90,15 +101,21 @@ export function QrScannerModal({ visible, onClose, onScanSuccess }: QrScannerMod
           </View>
         ) : (
           <View style={styles.cameraContainer}>
-            <CameraView
-              style={StyleSheet.absoluteFillObject}
-              facing="back"
-              enableTorch={torch}
-              barcodeScannerSettings={{
-                barcodeTypes: ['qr'],
-              }}
-              onBarcodeScanned={scanned ? undefined : handleBarCodeScanned}
-            />
+            {cameraReady ? (
+              <CameraView
+                style={StyleSheet.absoluteFillObject}
+                facing="back"
+                enableTorch={torch}
+                barcodeScannerSettings={{
+                  barcodeTypes: ['qr'],
+                }}
+                onBarcodeScanned={scanned ? undefined : handleBarCodeScanned}
+              />
+            ) : (
+              <View style={styles.centered}>
+                <ActivityIndicator size="large" color="#2D9D6E" />
+              </View>
+            )}
 
             {/* Custom Overlay Mask */}
             <View style={styles.maskContainer}>

@@ -82,7 +82,7 @@ export function LogFoodSheet({
   const [entry, setEntry] = useState<FeedingEntryState>(() => (initialEntry ? { ...initialEntry } : {
     id: 'draft',
     mealType: '',
-    amount: '2',
+    amount: '1',
     unit: '',
     feedingTime: defaultFeedingTimeForMode(),
     scheduleDate: createDefaultScheduleDate('single'),
@@ -99,7 +99,7 @@ export function LogFoodSheet({
       setEntry({
         id: 'draft',
         mealType: '',
-        amount: '2',
+        amount: '1',
         unit: '',
         feedingTime: defaultFeedingTimeForMode(),
         scheduleDate: createDefaultScheduleDate('single'),
