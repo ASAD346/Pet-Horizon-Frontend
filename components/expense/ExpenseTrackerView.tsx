@@ -9,6 +9,7 @@ import { useLocalization } from '@/hooks/useLocalization';
 import { useTimezone } from '@/hooks/useTimezone';
 import { useQueryClient } from '@tanstack/react-query';
 import { getExpenseTimestamp, mapExpenseToTransaction } from '@/lib/expense/expenseMappers';
+import { formatInTimeZone, parseSafeDate } from '@/lib/timezone';
 import { useNotifications } from '@/hooks/useNotifications';
 import { usePetPermissions } from '@/hooks/usePetPermissions';
 import { useTabBarLayout } from '@/hooks/useTabBarLayout';
@@ -113,6 +114,49 @@ export function ExpenseTrackerView({
     pet?._id,
     selectedMonth,
   );
+
+  // Reconcile wallet spent & remaining directly from live period expenses when periodStart is in selectedMonth
+  // so adding, editing, or deleting an expense never snaps back to a stale server remaining figure.
+  const liveBudget = useMemo(() => {
+    if (!budget.hasBudget || budget.amountLimit === undefined) {
+      return budget;
+    }
+
+    const startDay = budget.periodStart
+      ? formatInTimeZone(parseSafeDate(budget.periodStart), timezone, 'yyyy-MM-dd')
+      : null;
+    const endDay = budget.periodEnd
+      ? formatInTimeZone(parseSafeDate(budget.periodEnd), timezone, 'yyyy-MM-dd')
+      : null;
+
+    if (!startDay || !endDay || !startDay.startsWith(selectedMonth)) {
+      return budget;
+    }
+
+    const periodSpent = expenses.reduce((sum, item) => {
+      const rawDate = item.expenseDate || item.createdAt;
+      if (!rawDate) return sum;
+      const itemDay = formatInTimeZone(parseSafeDate(rawDate), timezone, 'yyyy-MM-dd');
+      if (itemDay >= startDay && itemDay <= endDay) {
+        return sum + (Number(item.amountVal) || 0);
+      }
+      return sum;
+    }, 0);
+
+    const remaining = Math.max(0, budget.amountLimit - periodSpent);
+    const spentPercent =
+      budget.amountLimit > 0
+        ? Math.min(100, Math.round((periodSpent / budget.amountLimit) * 100))
+        : 0;
+
+    return {
+      ...budget,
+      totalSpent: periodSpent,
+      remaining,
+      spentPercent,
+      status: periodSpent > budget.amountLimit ? 'Over budget' : 'On track',
+    };
+  }, [budget, expenses, selectedMonth, timezone]);
   const { showErrorToast } = useToast();
 
   useEffect(() => {
@@ -231,12 +275,12 @@ export function ExpenseTrackerView({
           <>
             <View style={styles.fixedTopSection}>
               <WeeklySpendingCard
-                periodLabel={budget.periodLabel}
-                limitLabel={budget.hasBudget && budget.amountLimit !== undefined ? formatCurrency(budget.amountLimit) : 'No budget set'}
-                spentPercent={budget.spentPercent}
-                remainingLabel={budget.hasBudget && budget.remaining !== undefined ? `${formatCurrency(Math.max(0, budget.remaining))} left` : 'Tap Set to add budget'}
-                status={budget.status}
-                hasBudget={budget.hasBudget}
+                periodLabel={liveBudget.periodLabel}
+                limitLabel={liveBudget.hasBudget && liveBudget.amountLimit !== undefined ? formatCurrency(liveBudget.amountLimit) : 'No budget set'}
+                spentPercent={liveBudget.spentPercent}
+                remainingLabel={liveBudget.hasBudget && liveBudget.remaining !== undefined ? `${formatCurrency(Math.max(0, liveBudget.remaining))} left` : 'Tap Set to add budget'}
+                status={liveBudget.status}
+                hasBudget={liveBudget.hasBudget}
                 loading={budgetLoading || isInitialLoading}
                 isPremium={isPremium}
                 petName={pet?.name}
@@ -317,8 +361,8 @@ export function ExpenseTrackerView({
           token={token}
           isPremium={isPremium}
           initialExpense={editingExpense}
-          hasBudget={budget.hasBudget}
-          budgetRemaining={budget.remaining}
+          hasBudget={liveBudget.hasBudget}
+          budgetRemaining={liveBudget.remaining}
           onUpdateBudgetPress={() => {
             setIsNewBudget(!budget.hasBudget);
             setBudgetSheetVisible(true);
