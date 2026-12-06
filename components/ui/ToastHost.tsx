@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useRef } from 'react';
 import {
   Animated,
   PanResponder,
+  Platform,
   StyleSheet,
   View,
 } from 'react-native';
@@ -21,11 +22,67 @@ import { useAppDispatch, useAppSelector } from '@/redux/store';
  * 2. The toast card itself responds to swipe-up and tap gestures to dismiss immediately.
  * 3. Automatically slides out after 3 seconds.
  */
-export function ToastHost() {
+// Track open SafeModals so strictly ONE ToastHost renders at any time:
+// the topmost open SafeModal when any modal is visible, or the root ToastHost otherwise.
+const openModalStack: string[] = [];
+const modalStackListeners = new Set<() => void>();
+
+function notifyModalStackListeners() {
+  modalStackListeners.forEach((fn) => fn());
+}
+
+export function registerOpenModal(id: string) {
+  if (!openModalStack.includes(id)) {
+    openModalStack.push(id);
+    notifyModalStackListeners();
+  }
+}
+
+export function unregisterOpenModal(id: string) {
+  const idx = openModalStack.indexOf(id);
+  if (idx !== -1) {
+    openModalStack.splice(idx, 1);
+    notifyModalStackListeners();
+  }
+}
+
+function useTopModalId(): string | null {
+  const [topId, setTopId] = React.useState<string | null>(
+    openModalStack.length > 0 ? openModalStack[openModalStack.length - 1] : null,
+  );
+
+  useEffect(() => {
+    const sync = () => {
+      setTopId(openModalStack.length > 0 ? openModalStack[openModalStack.length - 1] : null);
+    };
+    sync();
+    modalStackListeners.add(sync);
+    return () => {
+      modalStackListeners.delete(sync);
+    };
+  }, []);
+
+  return topId;
+}
+
+interface ToastHostProps {
+  inModal?: boolean;
+  modalId?: string;
+}
+
+export function ToastHost({ inModal = false, modalId }: ToastHostProps = {}) {
   const insets = useSafeAreaInsets();
   const dispatch = useAppDispatch();
   const message = useAppSelector(selectToastMessage);
   const type = useAppSelector(selectToastType);
+  const topModalId = useTopModalId();
+
+  // Only ONE ToastHost should render visually:
+  // - Root ToastHost renders only when no SafeModal is open (topModalId === null)
+  // - Modal ToastHost renders only if it belongs to the topmost open SafeModal
+  const isActiveHost = inModal
+    ? Boolean(modalId && topModalId === modalId)
+    : topModalId === null;
 
   const translateY = useRef(new Animated.Value(-150)).current;
   const opacity = useRef(new Animated.Value(0)).current;
@@ -87,9 +144,11 @@ export function ToastHost() {
             bounciness: 4,
           }).start();
 
-          hideTimer.current = setTimeout(() => {
-            dismissToast();
-          }, 3000);
+          if (!inModal) {
+            hideTimer.current = setTimeout(() => {
+              dismissToast();
+            }, 3000);
+          }
         }
       },
     })
@@ -124,18 +183,25 @@ export function ToastHost() {
       }),
     ]).start();
 
-    hideTimer.current = setTimeout(() => {
-      dismissToast();
-    }, 3000);
+    if (!inModal) {
+      hideTimer.current = setTimeout(() => {
+        dismissToast();
+      }, 3000);
+    }
 
     return () => {
       if (hideTimer.current) clearTimeout(hideTimer.current);
     };
-  }, [message, translateY, opacity, dismissToast]);
+  }, [message, inModal, translateY, opacity, dismissToast]);
 
-  if (!message) {
+  if (!message || !isActiveHost) {
     return null;
   }
+
+  const topOffset =
+    inModal && Platform.OS === 'android'
+      ? 12
+      : Math.max(insets.top, 12);
 
   // --- colour theme per type ---
   let title = 'Pet Horizon';
@@ -154,14 +220,14 @@ export function ToastHost() {
     <View style={styles.overlay} pointerEvents="box-none">
       <Animated.View
         {...panResponder.panHandlers}
-        style={[
-          styles.toastContainer,
-          {
-            opacity,
-            transform: [{ translateY }],
-            top: Math.max(insets.top, 12),
-          },
-        ]}
+          style={[
+            styles.toastContainer,
+            {
+              opacity,
+              transform: [{ translateY }],
+              top: topOffset,
+            },
+          ]}
       >
         <View style={styles.notificationCard}>
           <View style={styles.headerRow}>

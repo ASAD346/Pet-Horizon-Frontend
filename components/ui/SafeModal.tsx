@@ -1,5 +1,6 @@
-import React from 'react';
+import React, { useEffect, useId } from 'react';
 import { Modal } from 'react-native';
+import { registerOpenModal, ToastHost, unregisterOpenModal } from './ToastHost';
 
 interface SafeModalProps {
   visible: boolean;
@@ -16,6 +17,17 @@ export function SafeModal({
   transparent = true,
   animationType = 'none',
 }: SafeModalProps) {
+  const modalId = useId();
+
+  useEffect(() => {
+    if (visible) {
+      registerOpenModal(modalId);
+      return () => unregisterOpenModal(modalId);
+    }
+    unregisterOpenModal(modalId);
+    return undefined;
+  }, [visible, modalId]);
+
   return (
     <Modal
       visible={visible}
@@ -24,6 +36,7 @@ export function SafeModal({
       onRequestClose={onRequestClose}
     >
       {children}
+      <ToastHost inModal modalId={modalId} />
     </Modal>
   );
 }

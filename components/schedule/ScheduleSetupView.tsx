@@ -926,13 +926,48 @@ export function ScheduleSetupView({
       });
     });
 
+    const getNextScheduledTs = (key: ScheduleSectionKey, entry: any, entryTime: Date): number => {
+      const todayStart = new Date();
+      todayStart.setHours(0, 0, 0, 0);
+
+      let targetDay = new Date(todayStart);
+      const dateMode = entry?.scheduleDate?.mode;
+
+      if (dateMode === 'single' && entry?.scheduleDate?.singleDate) {
+        const parsed = new Date(entry.scheduleDate.singleDate);
+        if (!Number.isNaN(parsed.getTime())) {
+          parsed.setHours(0, 0, 0, 0);
+          targetDay = parsed;
+        }
+      } else if (dateMode === 'range' && entry?.scheduleDate?.startDate) {
+        const parsed = new Date(entry.scheduleDate.startDate);
+        if (!Number.isNaN(parsed.getTime())) {
+          parsed.setHours(0, 0, 0, 0);
+          targetDay = parsed > todayStart ? parsed : todayStart;
+        }
+      } else if (key === 'vaccination' && (entry?.nextDueDate || entry?.date)) {
+        const parsed = new Date(entry.nextDueDate || entry.date);
+        if (!Number.isNaN(parsed.getTime())) {
+          parsed.setHours(0, 0, 0, 0);
+          targetDay = parsed;
+        }
+      } else if (key === 'grooming' && (entry?.date || entry?.scheduledAt)) {
+        const parsed = new Date(entry.date || entry.scheduledAt);
+        if (!Number.isNaN(parsed.getTime())) {
+          parsed.setHours(0, 0, 0, 0);
+          targetDay = parsed;
+        }
+      }
+
+      const minutes = entryTime.getHours() * 60 + entryTime.getMinutes();
+      return targetDay.getTime() + minutes * 60_000;
+    };
+
     return list.sort((a, b) => {
-      const rawA = (a.entry as any).rawItem || (a.entry as any);
-      const rawB = (b.entry as any).rawItem || (b.entry as any);
-      const tsA = rawA?.updatedAt || rawA?.createdAt ? new Date(rawA.updatedAt || rawA.createdAt).getTime() : 0;
-      const tsB = rawB?.updatedAt || rawB?.createdAt ? new Date(rawB.updatedAt || rawB.createdAt).getTime() : 0;
-      if (Number.isFinite(tsA) && Number.isFinite(tsB) && tsB !== tsA) {
-        return tsB - tsA;
+      const schedA = getNextScheduledTs(a.key, a.entry, a.time);
+      const schedB = getNextScheduledTs(b.key, b.entry, b.time);
+      if (schedA !== schedB) {
+        return schedA - schedB;
       }
       const timeA = a.time.getHours() * 60 + a.time.getMinutes();
       const timeB = b.time.getHours() * 60 + b.time.getMinutes();
