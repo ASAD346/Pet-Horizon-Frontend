@@ -58,7 +58,6 @@ const MODULE_ALIASES: Record<string, AppModuleId> = {
   wallet: 'expenses',
   health: 'health',
   health_passport: 'health',
-  medical: 'health',
 };
 
 export function normalizeModuleId(moduleId: string | null | undefined): AppModuleId | null {
@@ -112,6 +111,8 @@ export interface PetAccessControls {
   canEditJournal: boolean;
   canViewExpenses: boolean;
   canEditExpenses: boolean;
+  canViewHealth: boolean;
+  canEditHealth: boolean;
   accessBannerMessage: string | null;
   ownerName: string | null;
 }
