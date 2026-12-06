@@ -1,5 +1,47 @@
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { dateToApiDateString, formatDateLabel } from '@/lib/grooming/groomingForm';
 import { apiDateStringToDate } from '@/lib/feeding/feedingForm';
+
+const SCHEDULE_DATE_OVERRIDES_KEY = '@pethorizon_schedule_date_overrides_v1';
+const scheduleDateOverrides = new Map<string, ScheduleDateState>();
+
+void AsyncStorage.getItem(SCHEDULE_DATE_OVERRIDES_KEY)
+  .then((raw) => {
+    if (!raw) return;
+    const parsed = JSON.parse(raw) as Record<
+      string,
+      { mode: ScheduleDateMode; singleDate?: string | null; startDate?: string | null; endDate?: string | null }
+    >;
+    Object.entries(parsed).forEach(([id, val]) => {
+      scheduleDateOverrides.set(id, {
+        mode: val.mode,
+        singleDate: val.singleDate ? new Date(val.singleDate) : null,
+        startDate: val.startDate ? new Date(val.startDate) : null,
+        endDate: val.endDate ? new Date(val.endDate) : null,
+      });
+    });
+  })
+  .catch(() => {});
+
+export function saveScheduleDateOverride(scheduleId: string | undefined, state: ScheduleDateState) {
+  if (!scheduleId) return;
+  scheduleDateOverrides.set(scheduleId, {
+    mode: state.mode,
+    singleDate: state.singleDate ? new Date(state.singleDate) : null,
+    startDate: state.startDate ? new Date(state.startDate) : null,
+    endDate: state.endDate ? new Date(state.endDate) : null,
+  });
+  const serialized: Record<string, any> = {};
+  scheduleDateOverrides.forEach((v, k) => {
+    serialized[k] = {
+      mode: v.mode,
+      singleDate: v.singleDate ? v.singleDate.toISOString() : null,
+      startDate: v.startDate ? v.startDate.toISOString() : null,
+      endDate: v.endDate ? v.endDate.toISOString() : null,
+    };
+  });
+  void AsyncStorage.setItem(SCHEDULE_DATE_OVERRIDES_KEY, JSON.stringify(serialized)).catch(() => {});
+}
 
 export type ScheduleDateMode = 'single' | 'range' | 'ongoing';
 
@@ -18,6 +60,7 @@ export interface ScheduleDateApiFields {
 }
 
 export interface ScheduleDateApiInput {
+  scheduleId?: string;
   date?: string | null;
   scheduleDate?: string | null;
   startDate?: string | null;
@@ -57,6 +100,16 @@ export function createDefaultScheduleDate(mode: ScheduleDateMode = 'ongoing'): S
 }
 
 export function parseScheduleDateFromApi(input: ScheduleDateApiInput = {}): ScheduleDateState {
+  if (input.scheduleId && scheduleDateOverrides.has(input.scheduleId)) {
+    const saved = scheduleDateOverrides.get(input.scheduleId)!;
+    return {
+      mode: saved.mode,
+      singleDate: saved.singleDate ? new Date(saved.singleDate) : null,
+      startDate: saved.startDate ? new Date(saved.startDate) : null,
+      endDate: saved.endDate ? new Date(saved.endDate) : null,
+    };
+  }
+
   const explicitDate = apiDateStringToDate(input.date ?? input.scheduleDate ?? undefined);
   const start = apiDateStringToDate(input.startDate ?? undefined);
   const end = apiDateStringToDate(input.endDate ?? undefined);
@@ -202,18 +255,25 @@ export function validateFutureSchedule(
 export function buildScheduleDatePayload(state: ScheduleDateState): ScheduleDateApiFields {
   if (state.mode === 'single' && state.singleDate) {
     const date = dateToApiDateString(state.singleDate);
-    return { date, scheduleDate: date };
+    return { date, scheduleDate: date, startDate: date, endDate: date };
   }
 
   if (state.mode === 'range' && state.startDate && state.endDate) {
     return {
       startDate: dateToApiDateString(state.startDate),
       endDate: dateToApiDateString(state.endDate),
+      date: null as any,
+      scheduleDate: null as any,
     };
   }
 
   if (state.mode === 'ongoing' && state.startDate) {
-    return { startDate: dateToApiDateString(state.startDate) };
+    return {
+      startDate: dateToApiDateString(state.startDate),
+      endDate: null as any,
+      date: null as any,
+      scheduleDate: null as any,
+    };
   }
 
   return {};

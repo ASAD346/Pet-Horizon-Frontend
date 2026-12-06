@@ -25,6 +25,7 @@ import {
   buildGroomingDatePayload,
   buildScheduleDatePayload,
   buildVaccinationDatePayload,
+  saveScheduleDateOverride,
   validateScheduleDate,
   validateFutureSchedule,
 } from '@/lib/schedule/scheduleDate';
@@ -72,20 +73,32 @@ export async function saveScheduleEntry(
     throw new Error(futureError);
   }
 
+  let saved: any;
   switch (key) {
     case 'feeding':
-      return saveFeedingEntry(token, petId, entry as FeedingEntryState, options);
+      saved = await saveFeedingEntry(token, petId, entry as FeedingEntryState, options);
+      break;
     case 'walk':
-      return saveWalkEntry(token, petId, entry as WalkEntryState);
+      saved = await saveWalkEntry(token, petId, entry as WalkEntryState);
+      break;
     case 'medicine':
-      return saveMedicineEntry(token, petId, entry as MedicineEntryState);
+      saved = await saveMedicineEntry(token, petId, entry as MedicineEntryState);
+      break;
     case 'vaccination':
-      return saveVaccinationEntry(token, petId, entry as VaccinationEntryState);
+      saved = await saveVaccinationEntry(token, petId, entry as VaccinationEntryState);
+      break;
     case 'grooming':
-      return saveGroomingEntry(token, petId, entry as GroomingEntryState, options.groomingVisible);
+      saved = await saveGroomingEntry(token, petId, entry as GroomingEntryState, options.groomingVisible);
+      break;
     default:
       throw new Error('Unknown schedule type.');
   }
+
+  const savedId = saved?._id || saved?.id || (entry as any).scheduleId || (entry as any).recordId;
+  if (savedId && scheduleDateState) {
+    saveScheduleDateOverride(savedId, scheduleDateState);
+  }
+  return saved;
 }
 
 async function saveFeedingEntry(

@@ -85,6 +85,7 @@ export function mapFeedingItem(item: FeedingScheduleItem): FeedingEntryState {
     unit,
     feedingTime: timeHHmmToDate(timeStr),
     scheduleDate: parseScheduleDateFromApi({
+      scheduleId: item._id,
       date: (item as any).date ?? meta.date,
       startDate: (item as any).startDate ?? meta.startDate,
       endDate: (item as any).endDate ?? meta.endDate,
@@ -110,6 +111,7 @@ export function mapWalkItem(item: WalkScheduleItem): WalkEntryState {
     duration: durationVal,
     walkClockTime: timeHHmmToDate(timeStr),
     scheduleDate: parseScheduleDateFromApi({
+      scheduleId: item._id,
       date: (item as any).date ?? meta.date,
       startDate: (item as any).startDate ?? meta.startDate,
       endDate: (item as any).endDate ?? meta.endDate,
@@ -139,6 +141,7 @@ export function mapMedicineItem(item: MedicineScheduleItem): MedicineEntryState 
     daysOfWeek: meta.daysOfWeek ?? (item as any).daysOfWeek ?? [],
     medicineTime: timeHHmmToDate(timeStr),
     scheduleDate: parseScheduleDateFromApi({
+      scheduleId: item._id,
       date: (item as any).date ?? meta.date,
       startDate: item.startDate ?? meta.startDate,
       endDate: item.endDate ?? meta.endDate,
@@ -172,6 +175,7 @@ export function mapVaccinationItem(item: VaccinationScheduleItem): VaccinationEn
     scheduleId: item._id,
     vaccineName: meta.vaccineName ?? (item as any).vaccineName ?? (item as any).name ?? item.title ?? '',
     scheduleDate: parseScheduleDateFromApi({
+      scheduleId: item._id,
       date: dueRaw ?? undefined,
       startDate: item.startDate ?? meta.startDate,
       endDate: item.endDate ?? meta.endDate,
@@ -194,6 +198,7 @@ export function mapGroomingItem(item: GroomingRecord): GroomingEntryState {
     recordId: item._id,
     groomingType: item.groomingType ?? (item as any).type ?? '',
     scheduleDate: parseScheduleDateFromApi({
+      scheduleId: item._id,
       date: item.scheduledDate ?? item.date ?? undefined,
       startDate: item.startDate ?? undefined,
       endDate: item.endDate ?? undefined,
