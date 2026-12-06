@@ -28,6 +28,7 @@ export interface ApiPet {
   ownerUserId?: string | null;
   familyId?: string | null;
   disabledCategories?: string[];
+  isLockedByPlan?: boolean;
 }
 
 export interface CreatePetRequest {

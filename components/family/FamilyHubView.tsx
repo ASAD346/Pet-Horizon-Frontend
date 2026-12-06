@@ -345,17 +345,38 @@ export function FamilyHubView() {
             </TouchableOpacity>
 
             {/* Daily Chores directly on the Family screen */}
-            <FamilyTasksHub
-              token={token}
-              petId={activePetId ?? pet?._id ?? null}
-              currentUserId={user?._id}
-              isOwner={isOwner}
-              isPremium={isPremium}
-              familyName={familyName}
-              memberCount={displayMembers.length}
-              onUpgradePress={() => router.push('/profile/billing')}
-              onInvitePress={handleInvitePress}
-            />
+            {!isPremium ? (
+              <TouchableOpacity
+                style={styles.pausedBanner}
+                onPress={() => router.push('/profile/premium' as any)}
+                activeOpacity={0.8}
+              >
+                <Ionicons name="lock-closed-outline" size={16} color="#8A8178" />
+                <View style={styles.pausedBannerText}>
+                  <AppText variant="caption" weight="700" color="#2B2A28">
+                    Family sharing paused on Free plan
+                  </AppText>
+                  <AppText variant="caption" color="#8A8178">
+                    Connected members are saved. Renew Premium to assign or share tasks.
+                  </AppText>
+                </View>
+                <AppText variant="caption" weight="700" color="#2F6B4F">
+                  Renew
+                </AppText>
+              </TouchableOpacity>
+            ) : (
+              <FamilyTasksHub
+                token={token}
+                petId={activePetId ?? pet?._id ?? null}
+                currentUserId={user?._id}
+                isOwner={isOwner}
+                isPremium={isPremium}
+                familyName={familyName}
+                memberCount={displayMembers.length}
+                onUpgradePress={() => router.push('/profile/billing')}
+                onInvitePress={handleInvitePress}
+              />
+            )}
           </>
         ) : null}
       </ScrollView>
@@ -611,5 +632,19 @@ const styles = StyleSheet.create({
     paddingHorizontal: 10,
     paddingVertical: 5,
     borderRadius: Radius.full,
+  },
+  pausedBanner: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+    marginHorizontal: Spacing.lg,
+    marginTop: Spacing.md,
+    paddingVertical: 12,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderBottomColor: 'rgba(43, 42, 40, 0.10)',
+  },
+  pausedBannerText: {
+    flex: 1,
+    gap: 2,
   },
 });

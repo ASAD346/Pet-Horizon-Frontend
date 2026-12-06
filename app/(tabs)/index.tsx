@@ -503,6 +503,10 @@ export default function HomeScreen() {
       setPetSwitcherVisible(false);
 
       const nextPet = directPet || pets.find((p) => p._id === petId) || null;
+      if (nextPet?.isLockedByPlan) {
+        dispatch(showUpgradePromptAction({ feature: 'pets' }));
+        return;
+      }
 
       // Prefetch multi-tab queries immediately in background
       if (nextPet) {

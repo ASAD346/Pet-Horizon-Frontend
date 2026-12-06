@@ -51,7 +51,7 @@ export function PetSwitcherSheet({
   React.useEffect(() => {
     if (visible && token && pets.length) {
       pets.forEach((p) => {
-        if (p._id !== activePetId) {
+        if (p._id !== activePetId && !p.isLockedByPlan) {
           void prefetchAllPetTabData(queryClient, token, p);
         }
       });
@@ -89,10 +89,11 @@ export function PetSwitcherSheet({
                 {pets.map((pet) => {
                   const active = pet._id === activePetId;
                   const busy = switchingId === pet._id;
+                  const locked = Boolean(pet.isLockedByPlan);
                   return (
                     <TouchableOpacity
                       key={pet._id}
-                      style={styles.row}
+                      style={[styles.row, locked && styles.lockedRow]}
                       onPress={() => onSelectPet(pet._id, pet)}
                       disabled={busy || active}
                     >
@@ -104,21 +105,34 @@ export function PetSwitcherSheet({
                         />
                       ) : (
                         <View style={[styles.avatar, styles.placeholderAvatar]}>
-                          <Ionicons name="paw" size={20} color="#2D9D6E" />
+                          <Ionicons name="paw" size={20} color={locked ? '#8A8178' : '#2D9D6E'} />
                         </View>
                       )}
                       <View style={styles.info}>
-                        <AppText variant="body" weight="700" color={active ? '#2D9D6E' : '#2B2A28'}>
+                        <AppText
+                          variant="body"
+                          weight="700"
+                          color={active ? '#2D9D6E' : locked ? '#6B6257' : '#2B2A28'}
+                        >
                           {pet.name}
                         </AppText>
                         <AppText variant="caption" color="#8A8178">
-                          {pet.ownerUserId && currentUserId && pet.ownerUserId !== currentUserId
-                            ? 'Shared with you'
-                            : pet.breed || pet.species || 'Pet'}
+                          {locked
+                            ? 'Locked on Free plan · Tap to unlock'
+                            : pet.ownerUserId && currentUserId && pet.ownerUserId !== currentUserId
+                              ? 'Shared with you'
+                              : pet.breed || pet.species || 'Pet'}
                         </AppText>
                       </View>
                       {busy ? (
                         <ActivityIndicator size="small" color="#2D9D6E" />
+                      ) : locked ? (
+                        <View style={styles.lockBadge}>
+                          <Ionicons name="lock-closed" size={14} color="#8A8178" />
+                          <AppText variant="caption" weight="600" color="#8A8178">
+                            Pro
+                          </AppText>
+                        </View>
                       ) : active ? (
                         <Ionicons name="checkmark-circle" size={22} color="#2D9D6E" />
                       ) : (
@@ -200,6 +214,18 @@ const styles = StyleSheet.create({
   },
   rowActive: {
     backgroundColor: 'transparent',
+  },
+  lockedRow: {
+    opacity: 0.72,
+  },
+  lockBadge: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+    paddingHorizontal: 8,
+    paddingVertical: 3,
+    borderRadius: 10,
+    backgroundColor: 'rgba(138, 129, 120, 0.12)',
   },
   avatar: {
     width: 46,
