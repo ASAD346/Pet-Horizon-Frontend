@@ -117,6 +117,7 @@ export function HealthTimelineSection({
   };
 
   const useScrollable = scrollable && filteredEvents.length > 0;
+  const displayedEvents = isPremium ? filteredEvents : filteredEvents.slice(0, 3);
 
   const timelineBody =
     filteredEvents.length === 0 ? (
@@ -133,12 +134,12 @@ export function HealthTimelineSection({
       </View>
     ) : (
       <View style={styles.timelineList}>
-        {(isPremium ? filteredEvents : filteredEvents.slice(0, 3)).map((item, index) => {
+        {displayedEvents.map((item, index) => {
           const itemKey = String(item.id || index);
           const cfg = getCategoryConfig(item.category);
           const sStyle = getStatusStyle(item.status);
           const isExpanded = Boolean(expandedIds[itemKey]);
-          const hasNotes = Boolean(item.notes || item.description || item.dose || item.administeredBy);
+          const hasNotes = Boolean(item.notes || item.description || item.administeredBy);
           const dateObj = new Date(item.date);
           const dateStr = !isNaN(dateObj.getTime())
             ? dateObj.toLocaleDateString(undefined, {
@@ -155,7 +156,7 @@ export function HealthTimelineSection({
                 <View style={[styles.iconCircle, { backgroundColor: cfg.bg }]}>
                   <MaterialCommunityIcons name={cfg.icon as any} size={15} color={cfg.color} />
                 </View>
-                {index < filteredEvents.length - 1 && <View style={styles.verticalLine} />}
+                {index < displayedEvents.length - 1 && <View style={styles.verticalLine} />}
               </View>
 
               {/* Right Event Card */}
@@ -240,12 +241,12 @@ export function HealthTimelineSection({
             activeOpacity={0.85}
           >
             <View style={styles.blurredPreviewRows} pointerEvents="none">
-              {filteredEvents.slice(3, 5).map((item, i) => (
+              {filteredEvents.slice(3, 4).map((item, i) => (
                 <View key={`locked-${item.id}-${i}`} style={styles.blurredRow}>
                   <View style={styles.blurredDot} />
-                  <View style={{ flex: 1, gap: 6 }}>
-                    <View style={[styles.blurredBar, { width: i === 0 ? '68%' : '54%' }]} />
-                    <View style={[styles.blurredBarSub, { width: '40%' }]} />
+                  <View style={{ flex: 1, gap: 5 }}>
+                    <View style={[styles.blurredBar, { width: '62%' }]} />
+                    <View style={[styles.blurredBarSub, { width: '38%' }]} />
                   </View>
                 </View>
               ))}
@@ -463,11 +464,11 @@ const styles = StyleSheet.create({
     fontSize: 12,
   },
   timelineList: {
-    marginTop: Spacing.xs,
+    marginTop: 2,
   },
   timelineItem: {
     flexDirection: 'row',
-    marginBottom: Spacing.md,
+    marginBottom: 6,
   },
   leftColumn: {
     alignItems: 'center',
@@ -492,7 +493,7 @@ const styles = StyleSheet.create({
     backgroundColor: 'transparent',
     paddingHorizontal: 0,
     paddingVertical: 2,
-    paddingBottom: 14,
+    paddingBottom: 8,
     borderBottomWidth: StyleSheet.hairlineWidth,
     borderBottomColor: '#E1D7C7',
   },
@@ -500,7 +501,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'flex-start',
-    marginBottom: 4,
+    marginBottom: 2,
   },
   titleArea: {
     flex: 1,
@@ -607,16 +608,16 @@ const styles = StyleSheet.create({
   },
   blurredGateWrap: {
     position: 'relative',
-    marginTop: 4,
+    marginTop: 2,
     borderRadius: 12,
     overflow: 'hidden',
-    minHeight: 96,
+    minHeight: 62,
     justifyContent: 'center',
   },
   blurredPreviewRows: {
     opacity: 0.25,
-    paddingVertical: 8,
-    gap: 10,
+    paddingVertical: 6,
+    gap: 6,
   },
   blurredRow: {
     flexDirection: 'row',
