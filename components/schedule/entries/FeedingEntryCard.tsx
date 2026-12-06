@@ -101,10 +101,20 @@ export function FeedingEntryCard({
     label: o.label,
   }));
 
+  const getUnitStepperConfig = (unit: string) => {
+    const u = (unit || '').toLowerCase();
+    if (u === 'g' || u === 'gram' || u === 'grams') {
+      return { step: 10, min: 5 };
+    }
+    return { step: 0.25, min: 0.25 };
+  };
+
+  const { step: amountStep, min: minAmount } = getUnitStepperConfig(entry.unit);
+
   const handleDecrement = () => {
     if (isReadOnly) return;
     const current = parseFloat(entry.amount) || 0;
-    const next = Math.max(0.25, Math.round((current - 0.5) * 100) / 100);
+    const next = Math.max(minAmount, Math.round((current - amountStep) * 100) / 100);
     const formatted = String(next);
     onChange({ ...entry, amount: formatted });
     if (Platform.OS !== 'web') {
@@ -115,7 +125,7 @@ export function FeedingEntryCard({
   const handleIncrement = () => {
     if (isReadOnly) return;
     const current = parseFloat(entry.amount) || 0;
-    const next = Math.round((current + 0.5) * 100) / 100;
+    const next = Math.round((current + amountStep) * 100) / 100;
     const formatted = String(next);
     onChange({ ...entry, amount: formatted });
     if (Platform.OS !== 'web') {
@@ -224,10 +234,10 @@ export function FeedingEntryCard({
                   style={[
                     styles.stepperBtn,
                     { backgroundColor: accentBg },
-                    (isReadOnly || (parseFloat(entry.amount) || 0) <= 0.25) && styles.stepperBtnDisabled,
+                    (isReadOnly || (parseFloat(entry.amount) || 0) <= minAmount) && styles.stepperBtnDisabled,
                   ]}
                   onPress={handleDecrement}
-                  disabled={isReadOnly || (parseFloat(entry.amount) || 0) <= 0.25}
+                  disabled={isReadOnly || (parseFloat(entry.amount) || 0) <= minAmount}
                   activeOpacity={0.7}
                 >
                   <Feather name="minus" size={14} color={accentColor} />

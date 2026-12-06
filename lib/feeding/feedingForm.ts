@@ -108,8 +108,13 @@ export function pickDefaultUnit(units: string[]): string {
 export function formatUnitLabel(unit: string): string {
   const u = unit.toLowerCase();
   if (u === 'gram' || u === 'grams' || u === 'g') return 'g';
+  if (u === 'ounce' || u === 'ounces' || u === 'oz') return 'oz';
   if (u === 'cups' || u === 'cup') return 'cup';
+  if (u === 'scoops' || u === 'scoop') return 'scoop';
+  if (u === 'cans' || u === 'can') return 'can';
+  if (u === 'pouches' || u === 'pouch') return 'pouch';
   if (u === 'tablespoon' || u === 'tablespoons' || u === 'tbsp') return 'tbsp';
+  if (u === 'teaspoon' || u === 'teaspoons' || u === 'tsp') return 'tsp';
   return unit;
 }
 

@@ -14,14 +14,14 @@ const FEEDING_MEAL_TYPES: Record<string, string[]> = {
 };
 
 const INVENTORY_UNITS: Record<string, string[]> = {
-  Dog: ['g', 'kg', 'lb', 'cup'],
-  Cat: ['g', 'kg', 'lb', 'cup'],
-  Bird: ['g'],
-  Fish: ['g', 'pinch'],
-  Hamster: ['g', 'tbsp'],
-  Rabbit: ['g', 'kg', 'lb', 'cup'],
-  Reptile: ['g', 'kg', 'cup'],
-  Other: ['g', 'kg', 'lb', 'cup'],
+  Dog: ['g', 'oz', 'cup', 'scoop', 'can', 'pouch', 'tbsp', 'kg', 'lb'],
+  Cat: ['g', 'oz', 'cup', 'scoop', 'can', 'pouch', 'tbsp', 'kg', 'lb'],
+  Bird: ['g', 'oz', 'tbsp', 'tsp'],
+  Fish: ['g', 'pinch', 'tsp'],
+  Hamster: ['g', 'tbsp', 'tsp'],
+  Rabbit: ['g', 'oz', 'cup', 'tbsp', 'kg', 'lb'],
+  Reptile: ['g', 'oz', 'cup', 'tbsp', 'kg'],
+  Other: ['g', 'oz', 'cup', 'scoop', 'can', 'pouch', 'tbsp', 'kg', 'lb'],
 };
 
 const GROOMING_TYPES: Record<string, string[]> = {
