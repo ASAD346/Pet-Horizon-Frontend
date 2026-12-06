@@ -24,7 +24,10 @@ export async function fetchExpenses(
   log.info(SCOPE, 'GET /expenses', { petId, month });
   try {
     const query = `?petId=${encodeURIComponent(petId)}&month=${encodeURIComponent(month)}`;
-    const data = await apiRequest<ApiExpense[]>(`${API_ENDPOINTS.expenses.list}${query}`, { token });
+    const data = await apiRequest<ApiExpense[]>(`${API_ENDPOINTS.expenses.list}${query}`, {
+      token,
+      headers: { 'Cache-Control': 'no-cache', Pragma: 'no-cache' },
+    });
     log.ok(SCOPE, 'Expenses loaded', { count: data.length });
     return data;
   } catch (error) {
@@ -136,7 +139,10 @@ export async function fetchRemainingBudget(
     }
     const data = await apiRequest<BudgetRemainingResponse>(
       `${API_ENDPOINTS.budget.remaining}${query}`,
-      { token },
+      {
+        token,
+        headers: { 'Cache-Control': 'no-cache', Pragma: 'no-cache' },
+      },
     );
     log.ok(SCOPE, 'Remaining budget loaded');
     return data;

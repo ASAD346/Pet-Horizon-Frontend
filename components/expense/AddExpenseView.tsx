@@ -133,9 +133,10 @@ export function AddExpenseView({
     setSaving(true);
     setError(null);
     try {
-      const now = new Date();
-      const pad = (n: number) => String(n).padStart(2, '0');
-      const localDate = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+      const expenseTimestamp =
+        isEdit && initialExpense?.expenseDate
+          ? initialExpense.expenseDate
+          : new Date().toISOString();
 
       const data = isEdit && initialExpense?._id
         ? null
@@ -144,7 +145,7 @@ export function AddExpenseView({
             category: category ?? 'other',
             amount: baseAmount,
             note: [merchant.trim(), note.trim()].filter(Boolean).join(' — ') || undefined,
-            date: localDate,
+            date: expenseTimestamp,
           });
 
       if (isEdit && initialExpense?._id) {
@@ -152,7 +153,7 @@ export function AddExpenseView({
           amount: baseAmount,
           category: category ?? 'other',
           note: [merchant.trim(), note.trim()].filter(Boolean).join(' — '),
-          date: localDate,
+          date: expenseTimestamp,
         });
         showToast('Expense updated successfully!');
         onSaved?.(saved);
