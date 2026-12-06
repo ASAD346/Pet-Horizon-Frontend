@@ -14,20 +14,20 @@ const SECTIONS = [
     body: 'You must be at least 13 years of age (or the minimum legal age in your territory) to create an account. You may register using Google Sign-In or email credentials. You are responsible for safeguarding your login credentials and for all activities conducted under your account. You agree to notify us immediately of any unauthorized access or breach of security.',
   },
   {
-    title: '3. Subscriptions, In-App Purchases & Google Play Billing',
-    body: '• Billing Mechanism: All digital purchases, monthly plans, and annual premium subscriptions within PetHorizon are processed exclusively through Google Play In-App Billing.\n\n• Payment & Taxes: Payment will be charged to your Google Play account at confirmation of purchase. Prices are subject to applicable local taxes, managed and collected directly by Google Play.\n\n• Automatic Renewal: Subscriptions automatically renew unless auto-renew is cancelled at least 24 hours prior to the end of the current billing cycle.\n\n• Cancellation: You can manage or cancel your subscription at any time via your Google Play Store account settings (Google Play Store > Subscriptions > PetHorizon). Uninstalling or deleting the app does not automatically cancel your Google Play subscription.',
+    title: '3. Subscriptions, Free Tier & Google Play Billing',
+    body: '• Free vs. Premium Access: Free accounts include 1 pet profile and core care tracking. PetHorizon Premium unlocks unlimited pet profiles, family & chore delegation, shareable pet health cards & insights, an expanded photo journal, and recurring smart reminders.\n\n• Billing Mechanism: All digital purchases, monthly plans, and annual premium subscriptions within PetHorizon are processed exclusively through Google Play In-App Billing.\n\n• Payment & Taxes: Payment will be charged to your Google Play account at confirmation of purchase. Prices are subject to applicable local taxes, managed and collected directly by Google Play.\n\n• Automatic Renewal & Grace Period: Subscriptions automatically renew unless auto-renew is cancelled at least 24 hours prior to the end of the current billing cycle. If a subscription expires, a short grace period may apply before Premium features lock; afterward, your primary pet profile remains active while additional pet profiles and Premium-only tools are locked until renewal.\n\n• Cancellation: You can manage or cancel your subscription at any time via your Google Play Store account settings (Google Play Store > Subscriptions > PetHorizon). Uninstalling or deleting the app does not automatically cancel your Google Play subscription.',
   },
   {
     title: '4. Refund Policy',
     body: 'Refund requests and billing disputes are governed by Google Play Store Refund Policies and must be submitted directly through Google Play customer support. PetHorizon does not directly handle payment information or process cash refunds.',
   },
   {
-    title: '5. Veterinary & Medical Information Disclaimer',
-    body: 'PetHorizon provides tools for pet tracking, medication logging, scheduling, care reminders, and budget management. ALL CONTENT, LOGGING RECOMMENDATIONS, AND NOTIFICATIONS PROVIDED BY PETHORIZON ARE FOR INFORMATIONAL PURPOSES ONLY AND DO NOT CONSTITUTE LICENSED VETERINARY ADVICE, MEDICAL DIAGNOSIS, OR TREATMENT. Always seek the advice of a qualified veterinarian regarding your pet\'s health, symptoms, or medical conditions.',
+    title: '5. Veterinary, Health Insights & Currency Disclaimer',
+    body: 'PetHorizon provides tools for pet care tracking, health cards, weight and activity trend insights, medication logging, recurring schedules, care reminders, and wallet/budget management. ALL CONTENT, HEALTH INSIGHTS, LOGGING RECOMMENDATIONS, AND NOTIFICATIONS PROVIDED BY PETHORIZON ARE FOR INFORMATIONAL PURPOSES ONLY AND DO NOT CONSTITUTE LICENSED VETERINARY ADVICE, MEDICAL DIAGNOSIS, OR TREATMENT. Always seek the advice of a qualified veterinarian regarding your pet\'s health, symptoms, or medical conditions.\n\nDisplayed currency conversions in the wallet and expense tracker use cached or public reference exchange rates for convenience and may differ slightly from actual bank or payment-processor rates.',
   },
   {
-    title: '6. User Content & Acceptable Use',
-    body: 'You retain ownership of any photos, notes, or pet information you upload. By uploading content, you grant PetHorizon a non-exclusive license to host, store, and display such content solely to provide the services to you. You agree not to upload unlawful, offensive, harassing, or copyright-infringing material. We reserve the right to remove content or suspend accounts violating these standards.',
+    title: '6. Family Sharing, User Content & Acceptable Use',
+    body: 'You retain ownership of any photos, notes, or pet information you upload. By uploading content, you grant PetHorizon a non-exclusive license to host, store, and display such content solely to provide the services to you. When you invite family members or caregivers via link or QR code, you are responsible for managing their view and edit permissions and may revoke access at any time.\n\nYou agree not to upload unlawful, offensive, harassing, or copyright-infringing material. We reserve the right to remove content or suspend accounts violating these standards.',
   },
   {
     title: '7. Account Deletion & Termination',
@@ -58,7 +58,7 @@ export function TermsAndConditionsSheet({ visible, onClose }: TermsAndConditions
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.content}>
         <View style={styles.introBanner}>
           <AppText variant="bodySmall" weight="600" color="#6B6257" style={styles.introTitle}>
-            Last updated: September 2026
+            Last updated: December 2026
           </AppText>
           <AppText variant="caption" color="#8A8178" style={styles.introSub}>
             Please read these Terms & Conditions carefully before using PetHorizon.
