@@ -174,44 +174,101 @@ export function FamilyTasksHub({
   // Actions
   const handleAssignMember = async (targetUserId: string | null) => {
     if (!token || !petId || !selectedTask) return;
-    setActionLoading(true);
+    const targetTask = selectedTask;
+    const prevSnapshot = tasks;
+    const assignee = targetUserId
+      ? caretakers.find((c) => c.userId === targetUserId)
+      : null;
+
+    setTasks((prev) =>
+      prev.map((t) =>
+        t._id === targetTask._id
+          ? {
+              ...t,
+              assignment: {
+                userId: targetUserId,
+                name: assignee?.name || (targetUserId ? 'Family Member' : 'Open to Family'),
+                avatarUrl: assignee?.avatarUrl || '',
+              },
+              isMyTask: Boolean(currentUserId && targetUserId === currentUserId),
+            }
+          : t
+      )
+    );
+    setAssignModalVisible(false);
+    setSelectedTask(null);
+    showToast(targetUserId ? 'Chore assigned successfully!' : 'Chore is now open to all members.');
+
     try {
-      const updated = await assignTaskApi(token, petId, selectedTask._id, targetUserId);
+      const updated = await assignTaskApi(token, petId, targetTask._id, targetUserId);
       setTasks((prev) => prev.map((t) => (t._id === updated._id ? { ...t, ...updated } : t)));
-      setAssignModalVisible(false);
-      setSelectedTask(null);
-      showToast(targetUserId ? 'Chore assigned successfully!' : 'Chore is now open to all members.');
     } catch (err: any) {
+      setTasks(() => prevSnapshot);
       showErrorToast(err?.message || 'Failed to assign chore');
-    } finally {
-      setActionLoading(false);
     }
   };
 
   const handleTakeChore = async (task: DelegationTask) => {
     if (!token || !petId || !currentUserId) return;
+    const prevSnapshot = tasks;
+    const me = caretakers.find((c) => c.userId === currentUserId);
+
+    setTasks((prev) =>
+      prev.map((t) =>
+        t._id === task._id
+          ? {
+              ...t,
+              assignment: {
+                userId: currentUserId,
+                name: me?.name || 'You',
+                avatarUrl: me?.avatarUrl || '',
+              },
+              isMyTask: true,
+            }
+          : t
+      )
+    );
+    showToast('You took this chore! 🐾');
+
     try {
       const updated = await assignTaskApi(token, petId, task._id, currentUserId);
       setTasks((prev) => prev.map((t) => (t._id === updated._id ? { ...t, ...updated } : t)));
-      showToast('You took this chore! 🐾');
     } catch (err: any) {
+      setTasks(() => prevSnapshot);
       showErrorToast(err?.message || 'Failed to take chore');
     }
   };
 
   const handleSendSwapRequest = async (targetUserId: string | null, note: string) => {
     if (!token || !petId || !selectedTask) return;
-    setActionLoading(true);
+    const targetTask = selectedTask;
+    const prevSnapshot = tasks;
+
+    setTasks((prev) =>
+      prev.map((t) =>
+        t._id === targetTask._id
+          ? {
+              ...t,
+              activeSwap: {
+                ...(t.activeSwap || {}),
+                isRequested: true,
+                status: 'pending',
+                note,
+              } as any,
+            }
+          : t
+      )
+    );
+    setSwapModalVisible(false);
+    setSelectedTask(null);
+    showToast('Swap request sent to household!');
+
     try {
-      const updated = await requestSwapApi(token, petId, selectedTask._id, { targetUserId, note });
+      const updated = await requestSwapApi(token, petId, targetTask._id, { targetUserId, note });
       setTasks((prev) => prev.map((t) => (t._id === updated._id ? { ...t, ...updated } : t)));
-      setSwapModalVisible(false);
-      setSelectedTask(null);
-      showToast('Swap request sent to household!');
     } catch (err: any) {
+      setTasks(() => prevSnapshot);
       showErrorToast(err?.message || 'Failed to send swap request');
-    } finally {
-      setActionLoading(false);
     }
   };
 
@@ -265,21 +322,47 @@ export function FamilyTasksHub({
     notes?: string
   ) => {
     if (!token || !petId || !selectedTask) return;
-    setActionLoading(true);
+    const targetTask = selectedTask;
+    const prevSnapshot = tasks;
+    const nowIso = new Date().toISOString();
+    const me = caretakers.find((c) => c.userId === currentUserId);
+
+    setTasks((prev) =>
+      prev.map((t) =>
+        t._id === targetTask._id
+          ? {
+              ...t,
+              completion: {
+                isCompleted: true,
+                completedAt: nowIso,
+                performedBy: {
+                  userId: currentUserId || '',
+                  name: me?.name || 'You',
+                  avatarUrl: me?.avatarUrl || '',
+                },
+                wasCovered: Boolean(
+                  t.assignment?.userId && currentUserId && t.assignment.userId !== currentUserId
+                ),
+                notes: notes || '',
+              },
+              updatedAt: nowIso,
+            } as any
+          : t
+      )
+    );
+    setCompleteModalVisible(false);
+    setSelectedTask(null);
+    showToast('Chore completed & logged for the family! 🎉');
+
     try {
-      const updated = await completeTaskApi(token, petId, selectedTask._id, { walkMetrics, notes, status: 'done' });
-      const nowIso = new Date().toISOString();
+      const updated = await completeTaskApi(token, petId, targetTask._id, { walkMetrics, notes, status: 'done' });
       setTasks((prev) =>
         prev.map((t) => (t._id === updated._id ? { ...t, ...updated, updatedAt: (updated as any).updatedAt || nowIso } : t))
       );
-      setCompleteModalVisible(false);
-      setSelectedTask(null);
-      showToast('Chore completed & logged for the family! 🎉');
       loadData();
     } catch (err: any) {
+      setTasks(() => prevSnapshot);
       showErrorToast(err?.message || 'Failed to complete chore');
-    } finally {
-      setActionLoading(false);
     }
   };
 

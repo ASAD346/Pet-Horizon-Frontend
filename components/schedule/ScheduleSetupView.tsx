@@ -589,6 +589,78 @@ export function ScheduleSetupView({
     setEditorError(null);
   };
 
+  const applySavedScheduleToCaches = useCallback(
+    (sectionKey: ScheduleSectionKey, saved: any, entry: EditorEntry) => {
+      if (!pet?._id) return;
+      const savedId =
+        saved?._id || saved?.id || (entry as any).scheduleId || (entry as any).recordId;
+      const nowIso = new Date().toISOString();
+      const existingRaw = (entry as any).rawItem || {};
+      const optimisticEntry: EditorEntry = {
+        ...(entry as any),
+        ...(sectionKey === 'grooming'
+          ? { recordId: savedId }
+          : { scheduleId: savedId }),
+        isActive: true,
+        rawItem: {
+          ...existingRaw,
+          ...(saved || {}),
+          createdAt: (saved as any)?.createdAt || existingRaw.createdAt || nowIso,
+          updatedAt: (saved as any)?.updatedAt || nowIso,
+        },
+      };
+
+      const isEdit = Boolean((entry as any).scheduleId || (entry as any).recordId);
+
+      setSections((prev) => {
+        const currentList = prev[sectionKey].entries;
+        const nextList = isEdit
+          ? currentList.map((item) =>
+              (scheduleEntryRemoteId(sectionKey, item) || (item as any)._id) === savedId
+                ? optimisticEntry
+                : item
+            )
+          : [optimisticEntry, ...currentList];
+        const nextSections = {
+          ...prev,
+          [sectionKey]: { ...prev[sectionKey], entries: nextList },
+        };
+        queryClient.setQueryData(['schedules', pet._id], nextSections);
+        setCachedSchedules(pet._id, nextSections);
+        return nextSections;
+      });
+
+      if (saved && savedId) {
+        const dashItem = {
+          ...saved,
+          createdAt: saved.createdAt || nowIso,
+          updatedAt: saved.updatedAt || nowIso,
+        };
+        queryClient.setQueriesData({ queryKey: ['dashboard', pet._id] }, (prevDash: any) => {
+          if (!prevDash?.todaySchedules) return prevDash;
+          const catList = Array.isArray(prevDash.todaySchedules[sectionKey])
+            ? prevDash.todaySchedules[sectionKey]
+            : [];
+          const exists = catList.some((x: any) => (x._id || x.id) === savedId);
+          const nextCatList = exists
+            ? catList.map((x: any) => ((x._id || x.id) === savedId ? { ...x, ...dashItem } : x))
+            : [dashItem, ...catList];
+          return {
+            ...prevDash,
+            todaySchedules: {
+              ...prevDash.todaySchedules,
+              [sectionKey]: nextCatList,
+            },
+          };
+        });
+      }
+
+      void queryClient.invalidateQueries({ queryKey: ['dashboard', pet._id] });
+      void reloadSchedules(pet._id);
+    },
+    [pet?._id, queryClient, reloadSchedules],
+  );
+
   const handleEditorSave = async () => {
     if (!editor || !token || !pet?._id || editorSaving) return;
 
@@ -1177,9 +1249,13 @@ export function ScheduleSetupView({
           mealTypeOptions={mealTypeOptions}
           unitOptions={unitOptions}
           initialEntry={editor.entry as FeedingEntryState}
-          onSaved={() => {
-            queryClient.invalidateQueries({ queryKey: ['dashboard', pet?._id] });
-            if (pet?._id) void reloadSchedules(pet._id);
+          onSaved={(saved, savedEntry) => {
+            if (savedEntry) {
+              applySavedScheduleToCaches('feeding', saved, savedEntry);
+            } else {
+              queryClient.invalidateQueries({ queryKey: ['dashboard', pet?._id] });
+              if (pet?._id) void reloadSchedules(pet._id);
+            }
           }}
           onClose={closeEditor}
           hasPermission={canEditSchedule('feeding')}
@@ -1192,9 +1268,13 @@ export function ScheduleSetupView({
           petId={pet?._id ?? null}
           token={token}
           initialEntry={editor.entry as WalkEntryState}
-          onSaved={() => {
-            queryClient.invalidateQueries({ queryKey: ['dashboard', pet?._id] });
-            if (pet?._id) void reloadSchedules(pet._id);
+          onSaved={(saved, savedEntry) => {
+            if (savedEntry) {
+              applySavedScheduleToCaches('walk', saved, savedEntry);
+            } else {
+              queryClient.invalidateQueries({ queryKey: ['dashboard', pet?._id] });
+              if (pet?._id) void reloadSchedules(pet._id);
+            }
           }}
           onClose={closeEditor}
           isReadOnly={!canEditSchedule('walk')}
@@ -1207,9 +1287,13 @@ export function ScheduleSetupView({
           petId={pet?._id ?? null}
           token={token}
           initialEntry={editor.entry as MedicineEntryState}
-          onSaved={() => {
-            queryClient.invalidateQueries({ queryKey: ['dashboard', pet?._id] });
-            if (pet?._id) void reloadSchedules(pet._id);
+          onSaved={(saved, savedEntry) => {
+            if (savedEntry) {
+              applySavedScheduleToCaches('medicine', saved, savedEntry);
+            } else {
+              queryClient.invalidateQueries({ queryKey: ['dashboard', pet?._id] });
+              if (pet?._id) void reloadSchedules(pet._id);
+            }
           }}
           onClose={closeEditor}
           isReadOnly={!canEditSchedule('medicine')}
@@ -1222,9 +1306,13 @@ export function ScheduleSetupView({
           petId={pet?._id ?? null}
           token={token}
           initialEntry={editor.entry as VaccinationEntryState}
-          onSaved={() => {
-            queryClient.invalidateQueries({ queryKey: ['dashboard', pet?._id] });
-            if (pet?._id) void reloadSchedules(pet._id);
+          onSaved={(saved, savedEntry) => {
+            if (savedEntry) {
+              applySavedScheduleToCaches('vaccination', saved, savedEntry);
+            } else {
+              queryClient.invalidateQueries({ queryKey: ['dashboard', pet?._id] });
+              if (pet?._id) void reloadSchedules(pet._id);
+            }
           }}
           onClose={closeEditor}
           isReadOnly={!canEditSchedule('vaccination')}
@@ -1239,9 +1327,13 @@ export function ScheduleSetupView({
           typeOptions={groomingTypeOptions}
           groomingVisible={groomingVisible}
           initialEntry={editor.entry as GroomingEntryState}
-          onSaved={() => {
-            queryClient.invalidateQueries({ queryKey: ['dashboard', pet?._id] });
-            if (pet?._id) void reloadSchedules(pet._id);
+          onSaved={(saved, savedEntry) => {
+            if (savedEntry) {
+              applySavedScheduleToCaches('grooming', saved, savedEntry);
+            } else {
+              queryClient.invalidateQueries({ queryKey: ['dashboard', pet?._id] });
+              if (pet?._id) void reloadSchedules(pet._id);
+            }
           }}
           onClose={closeEditor}
           isReadOnly={!canEditSchedule('grooming')}

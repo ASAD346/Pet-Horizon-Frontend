@@ -36,7 +36,7 @@ interface LogFoodSheetProps {
   onClose: () => void;
   petId: string | null;
   token: string | null;
-  onSaved?: () => void;
+  onSaved?: (saved?: any, entry?: FeedingEntryState) => void;
   initialEntry?: FeedingEntryState | null;
   mealTypeOptions?: { value: string; label: string }[];
   unitOptions?: { value: string; label: string }[];
@@ -238,7 +238,7 @@ export function LogFoodSheet({
             : (repeatDaily ? createDefaultScheduleDate('ongoing') : createDefaultScheduleDate('single'))),
       };
       const shouldComplete = !isScheduleMode && !isEdit;
-      await saveScheduleEntry(token, petId, 'feeding', entryToSave, {
+      const saved = await saveScheduleEntry(token, petId, 'feeding', entryToSave, {
         isCompleted: shouldComplete,
         allowPastOrPresent: isScheduleMode ? false : (allowPastOrPresent || shouldComplete),
       });
@@ -251,7 +251,7 @@ export function LogFoodSheet({
           : (repeatDaily ? 'Meal logged & daily schedule created!' : 'Meal logged successfully!'),
       );
       setSaving(false);
-      onSaved?.();
+      onSaved?.(saved, entryToSave);
       onClose();
     } catch (e) {
       setSaving(false);

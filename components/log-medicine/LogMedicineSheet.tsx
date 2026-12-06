@@ -32,7 +32,7 @@ interface LogMedicineSheetProps {
   onClose: () => void;
   petId: string | null;
   token: string | null;
-  onSaved?: () => void;
+  onSaved?: (saved?: any, entry?: MedicineEntryState) => void;
   initialEntry?: MedicineEntryState | null;
   isReadOnly?: boolean;
 }
@@ -133,7 +133,7 @@ export function LogMedicineSheet({
 
     setSaving(true);
     try {
-      await saveScheduleEntry(token, petId, 'medicine', entry);
+      const saved = await saveScheduleEntry(token, petId, 'medicine', entry);
       const isEdit = Boolean(entry.scheduleId);
       log.ok('LogMedicine', isEdit ? 'Medicine schedule updated' : 'Medicine schedule saved', {
         medicineName: name,
@@ -143,7 +143,7 @@ export function LogMedicineSheet({
       });
       showToast(isEdit ? 'Medicine schedule updated successfully!' : 'Medicine schedule created successfully!');
       setSaving(false);
-      onSaved?.();
+      onSaved?.(saved, entry);
       onClose();
     } catch (e) {
       setSaving(false);

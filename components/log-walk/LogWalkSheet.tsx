@@ -32,7 +32,7 @@ interface LogWalkSheetProps {
   onClose: () => void;
   petId: string | null;
   token: string | null;
-  onSaved?: () => void;
+  onSaved?: (saved?: any, entry?: WalkEntryState) => void;
   initialEntry?: WalkEntryState | null;
   isReadOnly?: boolean;
 }
@@ -115,12 +115,12 @@ export function LogWalkSheet({
 
     setSaving(true);
     try {
-      await saveScheduleEntry(token, petId, 'walk', entry);
+      const saved = await saveScheduleEntry(token, petId, 'walk', entry);
       const isEdit = Boolean(entry.scheduleId);
       log.ok('LogWalk', isEdit ? 'Walk schedule updated' : 'Walk schedule saved', { walkTime: entry.walkTime, time: timeHHmm, duration: durationMinutes });
       showToast(isEdit ? 'Walk schedule updated successfully!' : 'Walk schedule created successfully!');
       setSaving(false);
-      onSaved?.();
+      onSaved?.(saved, entry);
       onClose();
     } catch (e) {
       setSaving(false);

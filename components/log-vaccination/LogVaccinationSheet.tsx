@@ -33,7 +33,7 @@ interface LogVaccinationSheetProps {
   onClose: () => void;
   petId: string | null;
   token: string | null;
-  onSaved?: () => void;
+  onSaved?: (saved?: any, entry?: VaccinationEntryState) => void;
   initialEntry?: VaccinationEntryState | null;
   isReadOnly?: boolean;
 }
@@ -137,14 +137,14 @@ export function LogVaccinationSheet({
 
     setSaving(true);
     try {
-      await saveScheduleEntry(token, petId, 'vaccination', entry);
+      const saved = await saveScheduleEntry(token, petId, 'vaccination', entry);
       const isEdit = Boolean(entry.scheduleId);
       log.ok('LogVaccination', isEdit ? 'Vaccination schedule updated' : 'Vaccination schedule saved', {
         vaccineName: entry.vaccineName.trim(),
       });
       showToast(isEdit ? 'Vaccination schedule updated successfully!' : 'Vaccination schedule created successfully!');
       setSaving(false);
-      onSaved?.();
+      onSaved?.(saved, entry);
       void loadHistory();
       onClose();
     } catch (e) {

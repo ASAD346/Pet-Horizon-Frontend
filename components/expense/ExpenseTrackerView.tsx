@@ -6,6 +6,9 @@ import { useAuth } from '@/hooks/useAuth';
 import { useBudget } from '@/hooks/useBudget';
 import { useExpenses } from '@/hooks/useExpenses';
 import { useLocalization } from '@/hooks/useLocalization';
+import { useTimezone } from '@/hooks/useTimezone';
+import { useQueryClient } from '@tanstack/react-query';
+import { getExpenseTimestamp, mapExpenseToTransaction } from '@/lib/expense/expenseMappers';
 import { useNotifications } from '@/hooks/useNotifications';
 import { usePetPermissions } from '@/hooks/usePetPermissions';
 import { useTabBarLayout } from '@/hooks/useTabBarLayout';
@@ -57,7 +60,9 @@ export function ExpenseTrackerView({
     canViewJournal,
     accessBannerMessage,
   } = usePetPermissions(token, pet, user?._id);
-  const { formatCurrency } = useLocalization();
+  const { formatCurrency, currency } = useLocalization();
+  const { timezone } = useTimezone();
+  const queryClient = useQueryClient();
 
   const [selectedMonth, setSelectedMonth] = useState(() => {
     const now = new Date();
@@ -147,17 +152,23 @@ export function ExpenseTrackerView({
 
   const handleConfirmDelete = useCallback(async () => {
     if (!token || !deleteTarget) return;
-    setDeleting(true);
+    const targetId = deleteTarget.id;
+    const expensesKey = ['expenses', pet?._id, selectedMonth, currency];
+    const prevExpenses = queryClient.getQueryData(expensesKey);
+    queryClient.setQueryData(expensesKey, (prev: ExpenseTransaction[] | undefined) =>
+      Array.isArray(prev) ? prev.filter((item) => item.id !== targetId) : prev
+    );
+    setDeleteTarget(null);
     try {
-      await deleteExpense(token, deleteTarget.id);
-      setDeleteTarget(null);
-      await Promise.all([reloadExpenses(), reloadBudget()]);
+      await deleteExpense(token, targetId);
+      void Promise.all([reloadExpenses(), reloadBudget()]);
     } catch (err) {
+      if (prevExpenses !== undefined) {
+        queryClient.setQueryData(expensesKey, prevExpenses);
+      }
       showErrorToast(getErrorMessage(err));
-    } finally {
-      setDeleting(false);
     }
-  }, [token, deleteTarget, reloadExpenses, reloadBudget, showErrorToast]);
+  }, [token, deleteTarget, pet?._id, selectedMonth, currency, queryClient, reloadExpenses, reloadBudget, showErrorToast]);
 
   const handleRefresh = async () => {
     setRefreshing(true);
@@ -300,7 +311,19 @@ export function ExpenseTrackerView({
                 }
               : undefined
           }
-          onSaved={() => {
+          onSaved={(savedExpense?: ApiExpense) => {
+            if (savedExpense && pet?._id) {
+              const mapped = mapExpenseToTransaction(savedExpense, timezone, currency);
+              const expensesKey = ['expenses', pet._id, selectedMonth, currency];
+              queryClient.setQueryData(expensesKey, (prev: ExpenseTransaction[] | undefined) => {
+                const list = Array.isArray(prev) ? prev : [];
+                const exists = list.some((x) => x.id === mapped.id);
+                const next = exists
+                  ? list.map((x) => (x.id === mapped.id ? mapped : x))
+                  : [mapped, ...list];
+                return next.sort((a, b) => getExpenseTimestamp(b) - getExpenseTimestamp(a));
+              });
+            }
             setAddExpenseVisible(false);
             setEditingExpense(null);
             setEditingTransaction(null);

@@ -37,7 +37,7 @@ interface LogGroomingSheetProps {
   petId: string | null;
   token: string | null;
   species?: string;
-  onSaved?: () => void;
+  onSaved?: (saved?: any, entry?: GroomingEntryState) => void;
   initialEntry?: GroomingEntryState | null;
   typeOptions?: GroomingTypeOption[];
   groomingVisible?: boolean;
@@ -205,14 +205,14 @@ export function LogGroomingSheet({
 
     setSaving(true);
     try {
-      await saveScheduleEntry(token, petId, 'grooming', entry, { groomingVisible });
+      const saved = await saveScheduleEntry(token, petId, 'grooming', entry, { groomingVisible });
       const isEdit = Boolean(entry.recordId);
       log.ok('LogGrooming', isEdit ? 'Grooming record updated' : 'Grooming record saved', {
         type: entry.groomingType,
       });
       showToast(isEdit ? 'Grooming schedule updated successfully!' : 'Grooming schedule created successfully!');
       setSaving(false);
-      onSaved?.();
+      onSaved?.(saved, entry);
       onClose();
     } catch (e) {
       setSaving(false);
