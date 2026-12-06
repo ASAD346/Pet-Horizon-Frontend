@@ -44,7 +44,7 @@ export function EditBudgetSheet({
   periodEnd,
   autoRenew: initialAutoRenew = true,
 }: EditBudgetSheetProps) {
-  const { currency, currencySymbol } = useLocalization();
+  const { currency, currencySymbol, convertToDisplay, convertToBase } = useLocalization();
   const { canEdit, loading: permissionsLoading } = usePermissionGuard(petId, 'expenses');
   const resolvedReadOnly = !canEdit;
 
@@ -59,12 +59,16 @@ export function EditBudgetSheet({
 
   useEffect(() => {
     if (visible) {
-      setAmount(currentLimit != null && currentLimit > 0 ? String(currentLimit) : '');
+      setAmount(
+        currentLimit != null && currentLimit > 0
+          ? String(Number(convertToDisplay(currentLimit).toFixed(2)))
+          : ''
+      );
       setPeriodType(initialPeriodType);
       setAutoRenew(initialAutoRenew ?? true);
       setError(null);
     }
-  }, [visible, currentLimit, initialPeriodType, initialAutoRenew]);
+  }, [visible, currentLimit, initialPeriodType, initialAutoRenew, convertToDisplay]);
 
   const handleSave = async () => {
     if (!canEdit) {
@@ -82,10 +86,11 @@ export function EditBudgetSheet({
     setSaving(true);
     setError(null);
     try {
+      const baseLimit = Number(convertToBase(limit).toFixed(4));
       if (budgetId) {
-        await updateBudget(token, budgetId, { amountLimit: limit, periodType, autoRenew });
+        await updateBudget(token, budgetId, { amountLimit: baseLimit, periodType, autoRenew });
       } else {
-        await setBudget(token, { petId, amountLimit: limit, periodType, autoRenew });
+        await setBudget(token, { petId, amountLimit: baseLimit, periodType, autoRenew });
       }
       showToast('Budget configured successfully!');
       onSaved(periodType);

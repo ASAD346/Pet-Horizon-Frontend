@@ -60,7 +60,7 @@ export function AddExpenseView({
   isPremium = false,
   initialExpense = null,
 }: AddExpenseViewProps) {
-  const { currencySymbol } = useLocalization();
+  const { currencySymbol, convertToDisplay, convertToBase } = useLocalization();
   const { showToast } = useToast();
   const isEdit = Boolean(initialExpense?._id);
 
@@ -105,19 +105,21 @@ export function AddExpenseView({
       const pad = (n: number) => String(n).padStart(2, '0');
       const localDate = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
 
+      const baseAmount = Number(convertToBase(value).toFixed(4));
+
       const data = isEdit && initialExpense?._id
         ? null
         : await createExpense(token, {
             petId,
             category: category ?? 'other',
-            amount: value,
+            amount: baseAmount,
             note: [merchant.trim(), note.trim()].filter(Boolean).join(' — ') || undefined,
             date: localDate,
           });
 
       if (isEdit && initialExpense?._id) {
         const saved = await updateExpense(token, initialExpense._id, {
-          amount: value,
+          amount: baseAmount,
           category: category ?? 'other',
           note: [merchant.trim(), note.trim()].filter(Boolean).join(' — '),
           date: localDate,
@@ -146,7 +148,11 @@ export function AddExpenseView({
   React.useEffect(() => {
     if (!visible) return;
     if (initialExpense) {
-      setAmount(initialExpense.amount != null ? String(initialExpense.amount) : '');
+      setAmount(
+        initialExpense.amount != null
+          ? String(Number(convertToDisplay(initialExpense.amount).toFixed(2)))
+          : ''
+      );
       setCategory(initialExpense.category || 'food');
 
       const explicitMerchant = (initialExpense as any).merchant || (initialExpense as any).vendor || '';
