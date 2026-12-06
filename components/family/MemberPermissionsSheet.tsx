@@ -51,6 +51,21 @@ const MODULE_CONFIG = [
     label: 'Vaccination',
     icon: 'needle' as const,
   },
+  {
+    id: 'health',
+    label: 'Health Passport',
+    icon: 'card-account-details-outline' as const,
+  },
+  {
+    id: 'expenses',
+    label: 'Budget & Expenses',
+    icon: 'wallet-outline' as const,
+  },
+  {
+    id: 'journal',
+    label: 'Journal',
+    icon: 'book-open-outline' as const,
+  },
 ] as const;
 
 // ─── Avatar Component ──────────────────────────────────────────────────────────
@@ -123,8 +138,9 @@ export function MemberPermissionsSheet({
     medicine: false,
     grooming: false,
     vaccination: false,
-    journal: true,
-    expenses: true,
+    health: false,
+    expenses: false,
+    journal: false,
   });
   const [removing, setRemoving] = useState(false);
   const [deleteConfirmVisible, setDeleteConfirmVisible] = useState(false);
@@ -176,8 +192,9 @@ export function MemberPermissionsSheet({
         medicine: check('medicine'),
         grooming: check('grooming'),
         vaccination: check('vaccination'),
-        journal: true,
-        expenses: true,
+        health: check('health'),
+        expenses: check('expenses'),
+        journal: check('journal'),
       };
 
       setLocalPermissions(initialPerms);
@@ -201,15 +218,11 @@ export function MemberPermissionsSheet({
   const mutation = useMutation({
     mutationFn: async (permsObj: Record<string, boolean>) => {
       if (!token || !petId || !member) throw new Error('Required variables missing');
-      const allowedModules = [
-        ...Object.keys(permsObj).filter((k) => permsObj[k]),
-        'journal',
-        'expenses',
-      ];
+      const allowedModules = Object.keys(permsObj).filter((k) => permsObj[k]);
       return await updatePetMemberPermissions(token, petId, targetUserId, {
         accessLevel,
         allowedModules,
-        permissions: { ...permsObj, journal: true, expenses: true },
+        permissions: permsObj,
       } as any);
     },
     onMutate: async (permsObj) => {
@@ -221,16 +234,12 @@ export function MemberPermissionsSheet({
 
       queryClient.setQueryData(['family-permissions', targetUserId], permsObj);
 
-      const allowedModules = [
-        ...Object.keys(permsObj).filter((k) => permsObj[k]),
-        'journal',
-        'expenses',
-      ];
+      const allowedModules = Object.keys(permsObj).filter((k) => permsObj[k]);
       queryClient.setQueryData(['petMembers', petId], (old: any) => {
         if (!old || !Array.isArray(old)) return old;
         return old.map((m: any) =>
           String(m._id || m.id || m.userId?._id) === String(targetUserId)
-            ? { ...m, permissions: { ...permsObj, journal: true, expenses: true }, allowedModules, accessLevel }
+            ? { ...m, permissions: permsObj, allowedModules, accessLevel }
             : m,
         );
       });
@@ -238,7 +247,7 @@ export function MemberPermissionsSheet({
       dispatch(
         updateMemberPermissionsSuccess({
           memberId: targetUserId,
-          permissions: { ...permsObj, journal: true, expenses: true },
+          permissions: permsObj,
         })
       );
 
@@ -459,7 +468,7 @@ export function MemberPermissionsSheet({
         <View style={styles.infoBox}>
           <Ionicons name="information-circle-outline" size={15} color="#8A8178" />
           <AppText style={styles.infoText}>
-            Journal and Expenses modules are always enabled for all family members.
+            Only enabled modules are visible to this caretaker. View Only restricts editing and logging.
           </AppText>
         </View>
       </View>

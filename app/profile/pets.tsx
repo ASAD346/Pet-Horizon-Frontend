@@ -406,13 +406,16 @@ export default function ManagePetsScreen() {
 
   const handleAddPet = useCallback(() => {
     void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
-    const allowed = canAddAnotherPet(pets.length, isPremium);
+    const ownedCount = pets.filter(
+      (p) => !p.ownerUserId || !user?._id || p.ownerUserId === user._id,
+    ).length;
+    const allowed = canAddAnotherPet(ownedCount, isPremium);
     if (!allowed) {
       dispatch(showUpgradePromptAction({ feature: 'pets' }));
       return;
     }
     router.navigate({ pathname: '/pet/register', params: { mode: 'add' } } as any);
-  }, [pets.length, isPremium, router, dispatch]);
+  }, [pets, user?._id, isPremium, router, dispatch]);
 
   const handleSelectActive = useCallback(
     async (pet: ApiPet) => {

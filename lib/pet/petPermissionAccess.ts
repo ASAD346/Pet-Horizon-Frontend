@@ -10,7 +10,8 @@ export type AppModuleId =
   | 'grooming'
   | 'vaccination'
   | 'journal'
-  | 'expenses';
+  | 'expenses'
+  | 'health';
 
 export const ALL_APP_MODULES: AppModuleId[] = [
   'feeding',
@@ -20,6 +21,7 @@ export const ALL_APP_MODULES: AppModuleId[] = [
   'vaccination',
   'journal',
   'expenses',
+  'health',
 ];
 
 export const SCHEDULE_SECTION_TO_MODULE: Record<ScheduleSectionKey, AppModuleId> = {
@@ -54,6 +56,9 @@ const MODULE_ALIASES: Record<string, AppModuleId> = {
   expenses: 'expenses',
   expense: 'expenses',
   wallet: 'expenses',
+  health: 'health',
+  health_passport: 'health',
+  medical: 'health',
 };
 
 export function normalizeModuleId(moduleId: string | null | undefined): AppModuleId | null {
@@ -160,14 +165,13 @@ export function buildPetAccessControls(params: {
 
   const canView = (moduleId: AppModuleId): boolean => {
     if (!isSpeciesModuleVisible(moduleId, species, remoteHidden)) return false;
-    return true;
+    if (isOwner) return true;
+    return evaluateModuleAccess(permissions, moduleId, moduleId);
   };
 
   const canEdit = (moduleId: AppModuleId): boolean => {
     if (!canView(moduleId)) return false;
     if (isOwner) return true;
-    if (moduleId === 'journal' || moduleId === 'expenses') return true;
-
     return canEditAccessLevel(accessLevel) && evaluateModuleAccess(permissions, moduleId, moduleId);
   };
 
@@ -181,6 +185,7 @@ export function buildPetAccessControls(params: {
     (moduleId) =>
       moduleId !== 'journal' &&
       moduleId !== 'expenses' &&
+      moduleId !== 'health' &&
       canView(moduleId),
   );
 
@@ -202,6 +207,8 @@ export function buildPetAccessControls(params: {
     canEditJournal: canEdit('journal'),
     canViewExpenses: canView('expenses'),
     canEditExpenses: canEdit('expenses'),
+    canViewHealth: canView('health'),
+    canEditHealth: canEdit('health'),
     accessBannerMessage,
     ownerName,
   };

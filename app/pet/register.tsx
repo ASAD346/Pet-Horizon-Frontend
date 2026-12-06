@@ -91,7 +91,10 @@ export default function RegisterPetScreen() {
         const existingPets = await fetchPets(token);
         if (!mounted) return;
         const isPremium = user?.premiumStatus === 'premium';
-        if (!canAddAnotherPet(existingPets.length, isPremium)) {
+        const ownedCount = existingPets.filter(
+          (p: any) => !p.ownerUserId || !user?._id || p.ownerUserId === user._id,
+        ).length;
+        if (!canAddAnotherPet(ownedCount, isPremium)) {
           dispatch(
             showUpgradePromptAction({
               feature: 'pets',
@@ -303,7 +306,10 @@ export default function RegisterPetScreen() {
         return;
       }
       const isPremium = user?.premiumStatus === 'premium';
-      if (!canAddAnotherPet(existingPets.length, isPremium)) {
+      const ownedCount = existingPets.filter(
+        (p: any) => !p.ownerUserId || !user?._id || p.ownerUserId === user._id,
+      ).length;
+      if (!canAddAnotherPet(ownedCount, isPremium)) {
         dispatch(
           showUpgradePromptAction({
             feature: 'pets',

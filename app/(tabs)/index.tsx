@@ -538,14 +538,17 @@ export default function HomeScreen() {
   );
 
   const handleAddPet = useCallback(() => {
-    if (pets.length > 0 && !canAddAnotherPet(pets.length, isPremium)) {
+    const ownedPetsCount = pets.filter(
+      (p) => !p.ownerUserId || !user?._id || p.ownerUserId === user._id,
+    ).length;
+    if (ownedPetsCount > 0 && !canAddAnotherPet(ownedPetsCount, isPremium)) {
       setPetSwitcherVisible(false);
       dispatch(showUpgradePromptAction({ feature: 'pets' }));
       return;
     }
     setPetSwitcherVisible(false);
-    router.push({ pathname: '/pet/register', params: pets.length > 0 ? { mode: 'add' } : undefined });
-  }, [pets.length, isPremium, router, dispatch]);
+    router.push({ pathname: '/pet/register', params: ownedPetsCount > 0 ? { mode: 'add' } : undefined });
+  }, [pets, user?._id, isPremium, router, dispatch]);
 
 
 
