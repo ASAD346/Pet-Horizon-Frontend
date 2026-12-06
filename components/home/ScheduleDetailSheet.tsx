@@ -780,6 +780,22 @@ export function ScheduleDetailSheet({
       }
     }
 
+    const completedRaw = item.completedAt || item.performedAt;
+    if (isDone && completedRaw) {
+      const completedDate = new Date(completedRaw);
+      if (!isNaN(completedDate.getTime())) {
+        fields.push({
+          label: 'Completed At',
+          value: completedDate.toLocaleTimeString('en-US', {
+            hour: 'numeric',
+            minute: '2-digit',
+            hour12: true,
+          }),
+          icon: 'checkmark-circle-outline',
+        });
+      }
+    }
+
     const notes = item.notes || itemMeta.notes || item.description || itemMeta.instructions || itemMeta.description;
 
     return (
@@ -788,13 +804,13 @@ export function ScheduleDetailSheet({
           {fields.map((field, idx) => (
             <View key={idx} style={styles.gridItem}>
               <View style={styles.gridIconWrap}>
-                <Ionicons name={field.icon} size={16} color={meta.color} />
+                <Ionicons name={field.icon} size={15} color={meta.color} />
               </View>
               <View style={styles.gridTextWrap}>
-                <AppText style={styles.fieldLabel} weight="500" color="#8A8178">
+                <AppText style={styles.fieldLabel} weight="500" color="#8A8178" numberOfLines={1}>
                   {field.label}
                 </AppText>
-                <AppText style={styles.fieldValue} weight="600" color="#2B2A28">
+                <AppText style={styles.fieldValue} weight="600" color="#2B2A28" numberOfLines={2}>
                   {field.value}
                 </AppText>
               </View>
@@ -1133,8 +1149,8 @@ const styles = StyleSheet.create({
   header: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginTop: 6,
-    marginBottom: 12,
+    marginTop: 4,
+    marginBottom: 10,
     gap: 12,
   },
   headerIconBadge: {
@@ -1195,33 +1211,38 @@ const styles = StyleSheet.create({
   divider: {
     height: StyleSheet.hairlineWidth,
     backgroundColor: '#E6DCCD',
-    marginBottom: 10,
+    marginBottom: 8,
   },
   scrollArea: {
-    maxHeight: 420,
+    maxHeight: 380,
   },
   scrollContent: {
-    paddingBottom: 8,
+    paddingBottom: 4,
   },
   detailContainer: {
-    gap: 10,
+    gap: 6,
   },
   grid: {
-    flexDirection: 'column',
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'space-between',
+    rowGap: 2,
   },
   gridItem: {
+    width: '48%',
     flexDirection: 'row',
-    alignItems: 'center',
-    gap: 10,
+    alignItems: 'flex-start',
+    gap: 8,
     backgroundColor: 'transparent',
     paddingHorizontal: 2,
-    paddingVertical: 10,
+    paddingVertical: 8,
     borderBottomWidth: StyleSheet.hairlineWidth,
     borderBottomColor: '#EFE6D8',
   },
   gridIconWrap: {
-    width: 22,
-    height: 22,
+    width: 20,
+    height: 20,
+    marginTop: 1,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -1235,15 +1256,16 @@ const styles = StyleSheet.create({
     color: '#8A8178',
   },
   fieldValue: {
-    fontSize: 14,
+    fontSize: 13.5,
+    lineHeight: 18,
     letterSpacing: -0.2,
     color: '#2B2A28',
   },
   notesBox: {
     backgroundColor: 'transparent',
     paddingHorizontal: 2,
-    paddingVertical: 10,
-    gap: 6,
+    paddingVertical: 8,
+    gap: 4,
     marginTop: 2,
   },
   notesHeader: {
@@ -1252,7 +1274,7 @@ const styles = StyleSheet.create({
     gap: 6,
   },
   notesLabel: {
-    fontSize: 12.5,
+    fontSize: 12,
   },
   notesText: {
     fontSize: 12.5,
@@ -1262,10 +1284,10 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 10,
-    paddingTop: 14,
+    paddingTop: 12,
     borderTopWidth: StyleSheet.hairlineWidth,
     borderTopColor: '#E6DCCD',
-    marginTop: 6,
+    marginTop: 4,
   },
   skipBtn: {
     flex: 0.4,
@@ -1330,7 +1352,9 @@ const styles = StyleSheet.create({
   },
   reopenBtn: {
     flex: 1,
-    height: 44,
+    height: 42,
+    borderRadius: 14,
+    backgroundColor: 'rgba(45, 157, 110, 0.08)',
     alignItems: 'center',
     justifyContent: 'center',
   },
