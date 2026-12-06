@@ -442,14 +442,8 @@ export function ScheduleSetupView({
     [queryClient, refetchSchedules],
   );
 
-  const focusReload = useCallback(() => {
-    const currentPet = petRef.current;
-    if (currentPet?._id) {
-      void refetchSchedules();
-    }
-  }, [refetchSchedules]);
-
-  useFocusReload(focusReload, Boolean(token && pet?._id));
+  // React Query handles background refreshes based on staleTime and explicit invalidation;
+  // avoid forcing a full refetch on every tab focus so navigation is 0ms instant.
 
   useEffect(() => {
     if (!token || !pet?._id || pet._id === 'fallback-pet-id-123') {

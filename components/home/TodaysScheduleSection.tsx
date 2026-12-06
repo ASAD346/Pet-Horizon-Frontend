@@ -730,63 +730,49 @@ export function TodaysScheduleSection({
             </View>
           ) : null}
 
-          {visibleItems.map((row, index) => (
-            <AnimatedStackItem
+          {visibleItems.map((row) => (
+            <ScheduleRowCard
               key={`${row.kind}-${rowId(row)}`}
-              index={index}
-              direction="up"
-              staggerMs={55}
-              distance={24}
-            >
-              <ScheduleRowCard
-                row={row}
-                onOpenDetail={setSelectedDetailRow}
-                onCompleteFeeding={onCompleteFeeding}
-                onSkipFeeding={onSkipFeeding}
-                onCompleteWalk={onCompleteWalk}
-                onSkipWalk={onSkipWalk}
-                onCompleteMedicine={onCompleteMedicine}
-                onSkipMedicine={onSkipMedicine}
-                onCompleteGrooming={onCompleteGrooming}
-                onManageGrooming={onManageGrooming}
-                onCompleteVaccination={onCompleteVaccination}
-                onCancelWalk={onCancelWalk}
-                isPremium={isPremium}
-                currentUserId={currentUserId}
-                token={token}
-              />
-            </AnimatedStackItem>
+              row={row}
+              onOpenDetail={setSelectedDetailRow}
+              onCompleteFeeding={onCompleteFeeding}
+              onSkipFeeding={onSkipFeeding}
+              onCompleteWalk={onCompleteWalk}
+              onSkipWalk={onSkipWalk}
+              onCompleteMedicine={onCompleteMedicine}
+              onSkipMedicine={onSkipMedicine}
+              onCompleteGrooming={onCompleteGrooming}
+              onManageGrooming={onManageGrooming}
+              onCompleteVaccination={onCompleteVaccination}
+              onCancelWalk={onCancelWalk}
+              isPremium={isPremium}
+              currentUserId={currentUserId}
+              token={token}
+            />
           ))}
           {completedItems.length > 0 ? (
             <View style={styles.completedSection}>
               <SectionHeader title="Completed today" />
 
-              {visibleCompletedItems.map((row, index) => (
-                <AnimatedStackItem
+              {visibleCompletedItems.map((row) => (
+                <ScheduleRowCard
                   key={`completed-${row.kind}-${rowId(row)}`}
-                  index={index}
-                  direction="up"
-                  staggerMs={40}
-                  distance={16}
-                >
-                  <ScheduleRowCard
-                    row={row}
-                    onOpenDetail={setSelectedDetailRow}
-                    onCompleteFeeding={onCompleteFeeding}
-                    onSkipFeeding={onSkipFeeding}
-                    onCompleteWalk={onCompleteWalk}
-                    onSkipWalk={onSkipWalk}
-                    onCompleteMedicine={onCompleteMedicine}
-                    onSkipMedicine={onSkipMedicine}
-                    onCompleteGrooming={onCompleteGrooming}
-                    onManageGrooming={onManageGrooming}
-                    onCompleteVaccination={onCompleteVaccination}
-                    onCancelWalk={onCancelWalk}
-                    isPremium={isPremium}
-                    currentUserId={currentUserId}
-                    token={token}
-                  />
-                </AnimatedStackItem>
+                  row={row}
+                  onOpenDetail={setSelectedDetailRow}
+                  onCompleteFeeding={onCompleteFeeding}
+                  onSkipFeeding={onSkipFeeding}
+                  onCompleteWalk={onCompleteWalk}
+                  onSkipWalk={onSkipWalk}
+                  onCompleteMedicine={onCompleteMedicine}
+                  onSkipMedicine={onSkipMedicine}
+                  onCompleteGrooming={onCompleteGrooming}
+                  onManageGrooming={onManageGrooming}
+                  onCompleteVaccination={onCompleteVaccination}
+                  onCancelWalk={onCancelWalk}
+                  isPremium={isPremium}
+                  currentUserId={currentUserId}
+                  token={token}
+                />
               ))}
 
               {completedItems.length > COMPLETED_PREVIEW && onViewJournal ? (
