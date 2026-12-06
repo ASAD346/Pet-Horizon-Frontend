@@ -1,9 +1,7 @@
 import React, { useCallback, useEffect, useRef } from 'react';
 import {
   Animated,
-  Modal,
   PanResponder,
-  Platform,
   StyleSheet,
   View,
 } from 'react-native';
@@ -153,40 +151,32 @@ export function ToastHost() {
   }
 
   return (
-    <Modal
-      visible={Boolean(message)}
-      transparent
-      statusBarTranslucent
-      animationType="none"
-      onRequestClose={() => dismissToast()}
-    >
-      <View style={styles.overlay} pointerEvents="box-none">
-        <Animated.View
-          {...panResponder.panHandlers}
-          style={[
-            styles.toastContainer,
-            {
-              opacity,
-              transform: [{ translateY }],
-              top: Math.max(insets.top, 12),
-            },
-          ]}
-        >
-          <View style={styles.notificationCard}>
-            <View style={styles.headerRow}>
-              <View style={[styles.statusDot, { backgroundColor: badgeColor }]} />
-              <AppText variant="bodySmall" weight="600" color="#2B2A28" style={styles.titleText}>
-                {title}
-              </AppText>
-              <Ionicons name="chevron-up" size={14} color="#B9AFA2" />
-            </View>
-            <AppText variant="caption" weight="500" color="#6B6257" style={styles.bodyText}>
-              {message}
+    <View style={styles.overlay} pointerEvents="box-none">
+      <Animated.View
+        {...panResponder.panHandlers}
+        style={[
+          styles.toastContainer,
+          {
+            opacity,
+            transform: [{ translateY }],
+            top: Math.max(insets.top, 12),
+          },
+        ]}
+      >
+        <View style={styles.notificationCard}>
+          <View style={styles.headerRow}>
+            <View style={[styles.statusDot, { backgroundColor: badgeColor }]} />
+            <AppText variant="bodySmall" weight="600" color="#2B2A28" style={styles.titleText}>
+              {title}
             </AppText>
+            <Ionicons name="chevron-up" size={14} color="#B9AFA2" />
           </View>
-        </Animated.View>
-      </View>
-    </Modal>
+          <AppText variant="caption" weight="500" color="#6B6257" style={styles.bodyText}>
+            {message}
+          </AppText>
+        </View>
+      </Animated.View>
+    </View>
   );
 }
 
