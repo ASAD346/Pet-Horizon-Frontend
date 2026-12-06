@@ -78,7 +78,7 @@ export default function RegisterPetScreen() {
 
   const cachedEditPet = isEditMode && activePet?._id === editPetId ? activePet : null;
   const cachedSpecies = queryClient.getQueryData<{ species?: string[] }>(['species'])?.species ?? [];
-  const initialSpecies = cachedEditPet?.species ?? cachedSpecies[0] ?? '';
+  const initialSpecies = cachedEditPet?.species ?? '';
   const cachedBreeds = initialSpecies
     ? queryClient.getQueryData<{ breeds?: string[] }>(['breeds', initialSpecies])?.breeds ?? []
     : [];
@@ -209,9 +209,6 @@ export default function RegisterPetScreen() {
 
         const list = data.species ?? [];
         setSpeciesList(list);
-        if (list.length > 0) {
-          setSpecies((current) => current || list[0]);
-        }
       } catch (error) {
         if (mounted) {
           showErrorToast(getErrorMessage(error, 'Unable to load species.'));
@@ -252,7 +249,7 @@ export default function RegisterPetScreen() {
 
         const list = data.breeds ?? [];
         setBreeds(list);
-        setBreed((current) => (current && list.includes(current) ? current : list[0] ?? ''));
+        setBreed((current) => (current && list.includes(current) ? current : ''));
       } catch (error) {
         if (mounted) {
           setBreeds([]);
