@@ -18,6 +18,8 @@ interface HealthTimelineSectionProps {
   selectedMonth?: Date;
   onSelectMonth?: (date: Date) => void;
   petName?: string;
+  isPremium?: boolean;
+  onUpgradePress?: () => void;
   scrollable?: boolean;
   contentBottomPadding?: number;
   refreshControl?: React.ReactElement<RefreshControlProps>;
@@ -84,6 +86,8 @@ export function HealthTimelineSection({
   selectedMonth,
   onSelectMonth,
   petName = 'your pet',
+  isPremium = true,
+  onUpgradePress,
   scrollable = false,
   contentBottomPadding = Spacing.lg,
   refreshControl,
@@ -129,7 +133,7 @@ export function HealthTimelineSection({
       </View>
     ) : (
       <View style={styles.timelineList}>
-        {filteredEvents.map((item, index) => {
+        {(isPremium ? filteredEvents : filteredEvents.slice(0, 3)).map((item, index) => {
           const itemKey = String(item.id || index);
           const cfg = getCategoryConfig(item.category);
           const sStyle = getStatusStyle(item.status);
@@ -228,6 +232,34 @@ export function HealthTimelineSection({
             </View>
           );
         })}
+
+        {!isPremium && filteredEvents.length > 3 ? (
+          <TouchableOpacity
+            style={styles.blurredGateWrap}
+            onPress={onUpgradePress}
+            activeOpacity={0.85}
+          >
+            <View style={styles.blurredPreviewRows} pointerEvents="none">
+              {filteredEvents.slice(3, 5).map((item, i) => (
+                <View key={`locked-${item.id}-${i}`} style={styles.blurredRow}>
+                  <View style={styles.blurredDot} />
+                  <View style={{ flex: 1, gap: 6 }}>
+                    <View style={[styles.blurredBar, { width: i === 0 ? '68%' : '54%' }]} />
+                    <View style={[styles.blurredBarSub, { width: '40%' }]} />
+                  </View>
+                </View>
+              ))}
+            </View>
+            <View style={styles.blurredOverlay}>
+              <View style={styles.blurredPill}>
+                <Ionicons name="lock-closed" size={14} color="#2F6B4F" />
+                <AppText variant="caption" weight="700" color="#2F6B4F">
+                  {`Unlock ${filteredEvents.length - 3} more record${filteredEvents.length - 3 === 1 ? '' : 's'} · Upgrade to Pro`}
+                </AppText>
+              </View>
+            </View>
+          </TouchableOpacity>
+        ) : null}
       </View>
     );
 
@@ -572,5 +604,56 @@ const styles = StyleSheet.create({
   },
   monthGridCellActive: {
     backgroundColor: '#2D9D6E',
+  },
+  blurredGateWrap: {
+    position: 'relative',
+    marginTop: 4,
+    borderRadius: 12,
+    overflow: 'hidden',
+    minHeight: 96,
+    justifyContent: 'center',
+  },
+  blurredPreviewRows: {
+    opacity: 0.25,
+    paddingVertical: 8,
+    gap: 10,
+  },
+  blurredRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+    paddingHorizontal: 4,
+  },
+  blurredDot: {
+    width: 28,
+    height: 28,
+    borderRadius: 14,
+    backgroundColor: '#B9AFA2',
+  },
+  blurredBar: {
+    height: 12,
+    borderRadius: 6,
+    backgroundColor: '#A39A8E',
+  },
+  blurredBarSub: {
+    height: 9,
+    borderRadius: 5,
+    backgroundColor: '#C5BBAE',
+  },
+  blurredOverlay: {
+    ...StyleSheet.absoluteFillObject,
+    backgroundColor: 'rgba(237, 242, 234, 0.72)',
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingHorizontal: 16,
+  },
+  blurredPill: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    paddingHorizontal: 14,
+    paddingVertical: 8,
+    borderRadius: 16,
+    backgroundColor: 'rgba(45, 157, 110, 0.12)',
   },
 });

@@ -16,6 +16,8 @@ import { MascotView } from '@/components/ui/MascotView';
 import { useAuth } from '@/hooks/useAuth';
 import { useActivePet } from '@/hooks/useActivePet';
 import { usePremiumStatus } from '@/hooks/usePremiumStatus';
+import { useAppDispatch } from '@/redux/store';
+import { showUpgradePromptAction } from '@/redux/action';
 import { useDebouncedRouter } from '@/hooks/useDebounce';
 import { usePetHealthCard } from '@/hooks/usePetHealthCard';
 import { Radius, Spacing } from '@/constants/theme';
@@ -32,8 +34,35 @@ export default function PetHealthCardScreen() {
   const router = useDebouncedRouter();
   const insets = useSafeAreaInsets();
   const { token, user } = useAuth();
+  const dispatch = useAppDispatch();
   const { pet: activePet } = useActivePet(token);
   const { isPremium } = usePremiumStatus();
+
+  const handleShowVetPress = useCallback(() => {
+    if (!isPremium) {
+      dispatch(
+        showUpgradePromptAction({
+          feature: 'general',
+          title: 'Unlock Vet Summary Mode',
+          message:
+            'Share a complete vet-ready health summary and full medical timeline with PetHorizon Premium.',
+        })
+      );
+      return;
+    }
+    setShowVetModalVisible(true);
+  }, [isPremium, dispatch]);
+
+  const handleUpgradeTimelinePress = useCallback(() => {
+    dispatch(
+      showUpgradePromptAction({
+        feature: 'general',
+        title: 'Unlock Full Health Timeline',
+        message:
+          'Free accounts include your latest 3 health records. Upgrade to PetHorizon Premium for full medical history and Vet Summary Mode.',
+      })
+    );
+  }, [dispatch]);
 
   const [showVetModalVisible, setShowVetModalVisible] = useState(false);
   const [editVitalsVisible, setEditVitalsVisible] = useState(false);
@@ -175,12 +204,12 @@ export default function PetHealthCardScreen() {
 
             {/* Right Action: Show Vet Mode Button */}
             <TouchableOpacity
-              onPress={() => setShowVetModalVisible(true)}
+              onPress={handleShowVetPress}
               style={styles.rightActionBtn}
               hitSlop={12}
               accessibilityLabel="Show vet summary view"
             >
-              <Ionicons name="medkit" size={16} color="#2D9D6E" />
+              <Ionicons name={isPremium ? 'medkit' : 'lock-closed'} size={16} color={isPremium ? '#2D9D6E' : '#8A8178'} />
             </TouchableOpacity>
           </View>
         </LinearGradient>
@@ -213,7 +242,7 @@ export default function PetHealthCardScreen() {
             pet={effectivePet}
             stats={effectiveStats}
             isPremium={isPremium}
-            onShowVet={() => setShowVetModalVisible(true)}
+            onShowVet={handleShowVetPress}
             onEditVitals={() => setEditVitalsVisible(true)}
           />
 
@@ -226,6 +255,8 @@ export default function PetHealthCardScreen() {
             selectedMonth={selectedMonth}
             onSelectMonth={setSelectedMonth}
             petName={effectivePet.name}
+            isPremium={isPremium}
+            onUpgradePress={handleUpgradeTimelinePress}
             scrollable
             contentBottomPadding={Math.max(insets.bottom, Spacing.lg) + 12}
             refreshControl={
