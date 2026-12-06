@@ -17,7 +17,7 @@ export type CurrencyType = string;
 export type UnitSystemType = 'metric' | 'imperial';
 
 const CURRENCY_KEY = '@pethorizon_currency';
-const BASE_CURRENCY_KEY = '@pethorizon_base_currency';
+const BASE_CURRENCY_KEY = '@pethorizon_base_currency_v2';
 const UNIT_SYSTEM_KEY = '@pethorizon_unit_system';
 
 // Module-level global state to sync across all hook instances immediately
@@ -68,7 +68,7 @@ const initializeSettings = async () => {
     const detectedCurrency = getCountryInfo(detectedCountry).currencyCode;
 
     globalCurrency = storedCurrency || detectedCurrency;
-    globalBaseCurrency = storedBaseCurrency || storedCurrency || detectedCurrency;
+    globalBaseCurrency = storedBaseCurrency || detectedCurrency;
 
     if (!storedBaseCurrency) {
       void AsyncStorage.setItem(BASE_CURRENCY_KEY, globalBaseCurrency);

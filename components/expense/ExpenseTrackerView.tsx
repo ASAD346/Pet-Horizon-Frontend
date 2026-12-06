@@ -153,11 +153,33 @@ export function ExpenseTrackerView({
   const handleConfirmDelete = useCallback(async () => {
     if (!token || !deleteTarget) return;
     const targetId = deleteTarget.id;
+    const deletedAmount = Number(deleteTarget.amountVal || 0);
     const expensesKey = ['expenses', pet?._id, selectedMonth, currency];
     const prevExpenses = queryClient.getQueryData(expensesKey);
     queryClient.setQueryData(expensesKey, (prev: ExpenseTransaction[] | undefined) =>
       Array.isArray(prev) ? prev.filter((item) => item.id !== targetId) : prev
     );
+    if (pet?._id && deletedAmount > 0) {
+      const budgetKeys = [
+        ['budget', pet._id, selectedMonth],
+        ['budget', pet._id, 'current'],
+      ];
+      budgetKeys.forEach((bKey) => {
+        queryClient.setQueryData(bKey, (prev: any[] | undefined) => {
+          if (!Array.isArray(prev)) return prev;
+          return prev.map((b) => {
+            const nextSpent = Math.max(0, Number(b.totalSpent || 0) - deletedAmount);
+            const nextRemaining = Math.max(0, Number(b.amountLimit || 0) - nextSpent);
+            return {
+              ...b,
+              totalSpent: nextSpent,
+              remaining: nextRemaining,
+              isOverBudget: nextRemaining <= 0 && nextSpent > Number(b.amountLimit || 0),
+            };
+          });
+        });
+      });
+    }
     setDeleteTarget(null);
     try {
       await deleteExpense(token, targetId);
@@ -212,7 +234,7 @@ export function ExpenseTrackerView({
                 periodLabel={budget.periodLabel}
                 limitLabel={budget.hasBudget && budget.amountLimit !== undefined ? formatCurrency(budget.amountLimit) : 'No budget set'}
                 spentPercent={budget.spentPercent}
-                remainingLabel={budget.hasBudget && budget.remaining !== undefined ? `${formatCurrency(budget.remaining)} left` : 'Tap Set to add budget'}
+                remainingLabel={budget.hasBudget && budget.remaining !== undefined ? `${formatCurrency(Math.max(0, budget.remaining))} left` : 'Tap Set to add budget'}
                 status={budget.status}
                 hasBudget={budget.hasBudget}
                 loading={budgetLoading || isInitialLoading}
@@ -295,6 +317,12 @@ export function ExpenseTrackerView({
           token={token}
           isPremium={isPremium}
           initialExpense={editingExpense}
+          hasBudget={budget.hasBudget}
+          budgetRemaining={budget.remaining}
+          onUpdateBudgetPress={() => {
+            setIsNewBudget(!budget.hasBudget);
+            setBudgetSheetVisible(true);
+          }}
           onClose={() => {
             setAddExpenseVisible(false);
             setEditingExpense(null);
@@ -313,6 +341,30 @@ export function ExpenseTrackerView({
           }
           onSaved={(savedExpense?: ApiExpense) => {
             if (savedExpense && pet?._id) {
+              const prevAmount = editingExpense ? Number(editingExpense.amount || 0) : 0;
+              const deltaBase = Number(savedExpense.amount || 0) - prevAmount;
+              if (deltaBase !== 0) {
+                const budgetKeys = [
+                  ['budget', pet._id, selectedMonth],
+                  ['budget', pet._id, 'current'],
+                ];
+                budgetKeys.forEach((bKey) => {
+                  queryClient.setQueryData(bKey, (prev: any[] | undefined) => {
+                    if (!Array.isArray(prev)) return prev;
+                    return prev.map((b) => {
+                      const nextSpent = Math.max(0, Number(b.totalSpent || 0) + deltaBase);
+                      const nextRemaining = Math.max(0, Number(b.amountLimit || 0) - nextSpent);
+                      return {
+                        ...b,
+                        totalSpent: nextSpent,
+                        remaining: nextRemaining,
+                        isOverBudget: nextRemaining <= 0 && nextSpent > Number(b.amountLimit || 0),
+                      };
+                    });
+                  });
+                });
+              }
+
               const mapped = mapExpenseToTransaction(savedExpense, timezone, currency);
               const expensesKey = ['expenses', pet._id, selectedMonth, currency];
               queryClient.setQueryData(expensesKey, (prev: ExpenseTransaction[] | undefined) => {

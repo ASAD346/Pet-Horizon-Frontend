@@ -19,6 +19,7 @@ import { FormSheetShell, FormTextInput, useAppThemeColor } from '../sheets';
 import { useToast } from '@/hooks/useToast';
 import { usePermissionGuard } from '@/hooks/usePermissionGuard';
 import { Skeleton } from '@/components/ui/Skeleton';
+import { AppConfirmModal } from '@/components/ui/AppConfirmModal';
 
 import type { ApiExpense } from '@/types/expense';
 
@@ -31,6 +32,9 @@ interface AddExpenseViewProps {
   onDelete?: () => void;
   isPremium?: boolean;
   initialExpense?: ApiExpense | null;
+  hasBudget?: boolean;
+  budgetRemaining?: number;
+  onUpdateBudgetPress?: () => void;
 }
 
 const CATEGORY_ITEMS: {
@@ -59,8 +63,11 @@ export function AddExpenseView({
   onDelete,
   isPremium = false,
   initialExpense = null,
+  hasBudget = false,
+  budgetRemaining,
+  onUpdateBudgetPress,
 }: AddExpenseViewProps) {
-  const { currencySymbol, convertToDisplay, convertToBase } = useLocalization();
+  const { currencySymbol, convertToDisplay, convertToBase, formatCurrency } = useLocalization();
   const { showToast } = useToast();
   const isEdit = Boolean(initialExpense?._id);
 
@@ -73,6 +80,7 @@ export function AddExpenseView({
   const [note, setNote] = useState('');
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [balanceAlert, setBalanceAlert] = useState<{ title: string; message: string } | null>(null);
 
   const amountRef = useRef<TextInput>(null);
   const { accentColor } = useAppThemeColor();
@@ -98,14 +106,36 @@ export function AddExpenseView({
       return;
     }
 
+    const baseAmount = Number(convertToBase(value).toFixed(4));
+    if (hasBudget && budgetRemaining !== undefined) {
+      const availableBase =
+        Math.max(0, budgetRemaining) +
+        (isEdit && initialExpense?.amount ? Number(initialExpense.amount) : 0);
+
+      if (availableBase <= 0.005) {
+        setBalanceAlert({
+          title: 'Wallet Balance Empty',
+          message:
+            'Your wallet balance is 0. Please update your budget first before making a new transaction.',
+        });
+        return;
+      }
+
+      if (baseAmount - availableBase > 0.01) {
+        setBalanceAlert({
+          title: 'Insufficient Wallet Balance',
+          message: `This transaction (${formatCurrency(baseAmount)}) exceeds your remaining wallet balance (${formatCurrency(availableBase)}). Please update your budget or enter a smaller amount.`,
+        });
+        return;
+      }
+    }
+
     setSaving(true);
     setError(null);
     try {
       const now = new Date();
       const pad = (n: number) => String(n).padStart(2, '0');
       const localDate = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
-
-      const baseAmount = Number(convertToBase(value).toFixed(4));
 
       const data = isEdit && initialExpense?._id
         ? null
@@ -293,6 +323,23 @@ export function AddExpenseView({
           />
         </View>
       </View>
+
+      <AppConfirmModal
+        visible={Boolean(balanceAlert)}
+        title={balanceAlert?.title ?? 'Insufficient Balance'}
+        message={balanceAlert?.message ?? ''}
+        confirmLabel={onUpdateBudgetPress ? 'Update Budget' : 'OK'}
+        cancelLabel="Cancel"
+        variant="warning"
+        onConfirm={() => {
+          setBalanceAlert(null);
+          if (onUpdateBudgetPress) {
+            onClose();
+            onUpdateBudgetPress();
+          }
+        }}
+        onCancel={() => setBalanceAlert(null)}
+      />
     </FormSheetShell>
   );
 }
