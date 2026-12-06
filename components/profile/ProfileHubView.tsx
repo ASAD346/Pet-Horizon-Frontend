@@ -426,6 +426,7 @@ export function ProfileHubView() {
         confirmLabel="Log out"
         cancelLabel="Cancel"
         variant="warning"
+        mascot="modal_signout"
         onConfirm={async () => {
           setLogoutConfirmVisible(false);
           await logout();

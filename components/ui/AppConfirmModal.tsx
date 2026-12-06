@@ -4,7 +4,8 @@ import { SafeModal } from './SafeModal';
 import { AppButton } from './AppButton';
 import { AppText } from './AppText';
 import { HomeTheme, Radius, Spacing, Palette } from '@/constants/theme';
-import { Ionicons } from '@expo/vector-icons';
+import { MascotView } from './MascotView';
+import type { MascotKey } from '@/constants/mascots';
 
 interface AppConfirmModalProps {
   visible: boolean;
@@ -13,6 +14,7 @@ interface AppConfirmModalProps {
   confirmLabel?: string;
   cancelLabel?: string;
   variant?: 'danger' | 'warning' | 'primary' | 'success';
+  mascot?: MascotKey;
   onConfirm: () => void;
   onCancel: () => void;
   loading?: boolean;
@@ -25,50 +27,39 @@ export function AppConfirmModal({
   confirmLabel = 'Confirm',
   cancelLabel = 'Cancel',
   variant = 'primary',
+  mascot,
   onConfirm,
   onCancel,
   loading = false,
 }: AppConfirmModalProps) {
 
-  const getIconAndColors = () => {
+  const getVariantConfig = () => {
     switch (variant) {
       case 'danger':
         return {
-          iconName: 'trash-outline' as const,
-          iconColor: '#B4534B',
-          iconBg: '#F7E7E4',
+          defaultMascot: 'modal_delete' as MascotKey,
           btnBg: '#B4534B',
           btnText: '#FFFDF9',
         };
       case 'warning':
         return {
-          iconName: 'alert-circle-outline' as const,
-          iconColor: '#8A8178',
-          iconBg: '#F3EDE2',
+          defaultMascot: 'warning' as MascotKey,
           btnBg: '#2D9D6E',
           btnText: '#FFFDF9',
         };
       case 'success':
-        return {
-          iconName: 'checkmark-circle-outline' as const,
-          iconColor: '#2D9D6E',
-          iconBg: '#D9F2E6',
-          btnBg: '#2D9D6E',
-          btnText: '#FFFDF9',
-        };
       case 'primary':
       default:
         return {
-          iconName: 'information-circle-outline' as const,
-          iconColor: '#2D9D6E',
-          iconBg: '#D9F2E6',
+          defaultMascot: 'modal_confirm' as MascotKey,
           btnBg: '#2D9D6E',
           btnText: '#FFFDF9',
         };
     }
   };
 
-  const { iconName, iconColor, iconBg, btnBg, btnText } = getIconAndColors();
+  const { defaultMascot, btnBg, btnText } = getVariantConfig();
+  const resolvedMascot = mascot ?? defaultMascot;
 
   const scaleAnim = React.useRef(new Animated.Value(0.85)).current;
   const opacityAnim = React.useRef(new Animated.Value(0)).current;
@@ -106,8 +97,8 @@ export function AppConfirmModal({
           ]}
         >
           <Pressable style={{ width: '100%', alignItems: 'center' }} onPress={(e) => e.stopPropagation()}>
-            <View style={[styles.iconWrap, { backgroundColor: iconBg }]}>
-              <Ionicons name={iconName} size={30} color={iconColor} />
+            <View style={styles.mascotWrap}>
+              <MascotView mascot={resolvedMascot} size={96} />
             </View>
 
             <AppText variant="h3" weight="700" color="#2B2A28" style={styles.title}>
@@ -158,13 +149,10 @@ const styles = StyleSheet.create({
     paddingBottom: Spacing.lg,
     alignItems: 'center',
   },
-  iconWrap: {
-    width: 56,
-    height: 56,
-    borderRadius: 28,
+  mascotWrap: {
     alignItems: 'center',
     justifyContent: 'center',
-    marginBottom: Spacing.md,
+    marginBottom: Spacing.sm,
   },
   title: {
     textAlign: 'center',

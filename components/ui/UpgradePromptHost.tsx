@@ -1,8 +1,8 @@
 import React, { useCallback, useMemo } from 'react';
 import { StyleSheet, View, Animated, Pressable } from 'react-native';
 import { router, type Href } from 'expo-router';
-import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { SafeModal } from '@/components/ui/SafeModal';
+import { MascotView } from '@/components/ui/MascotView';
 import { AppButton } from '@/components/ui/AppButton';
 import { AppText } from '@/components/ui/AppText';
 import { HomeTheme, Radius, Spacing } from '@/constants/theme';
@@ -131,8 +131,8 @@ export function UpgradePromptHost() {
           ]}
         >
           <Pressable style={styles.innerPressable} onPress={(e) => e.stopPropagation()}>
-            <View style={styles.iconCircle}>
-              <MaterialCommunityIcons name="crown" size={32} color="#D8C8A8" />
+            <View style={styles.mascotWrap}>
+              <MascotView mascot="modal_premium" size={96} />
             </View>
 
             <AppText variant="h3" weight="800" color="#2B2A28" style={styles.title}>
@@ -193,16 +193,10 @@ const styles = StyleSheet.create({
     width: '100%',
     alignItems: 'center',
   },
-  iconCircle: {
-    width: 68,
-    height: 68,
-    borderRadius: 34,
-    backgroundColor: '#FFF9E6',
-    
-    borderColor: 'rgba(212, 160, 23, 0.4)',
+  mascotWrap: {
     alignItems: 'center',
     justifyContent: 'center',
-    marginBottom: Spacing.md,
+    marginBottom: Spacing.sm,
   },
   title: {
     textAlign: 'center',
