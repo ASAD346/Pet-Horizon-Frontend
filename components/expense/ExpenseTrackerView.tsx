@@ -129,7 +129,26 @@ export function ExpenseTrackerView({
       ? formatInTimeZone(parseSafeDate(budget.periodEnd), timezone, 'yyyy-MM-dd')
       : null;
 
-    if (!startDay || !endDay || !startDay.startsWith(selectedMonth)) {
+    const todayDay = formatInTimeZone(new Date(), timezone, 'yyyy-MM-dd');
+    const isServerPeriodExpired = Boolean(endDay && endDay < todayDay);
+
+    // If the server period is still in the selected month, use [startDay, endDay].
+    // If the server period is expired (e.g. stuck on an older month), roll forward to the current month/week.
+    let activeStart = startDay;
+    let activeEnd = endDay;
+
+    if (isServerPeriodExpired || !startDay || !endDay) {
+      if (budget.periodType === 'monthly') {
+        activeStart = `${selectedMonth}-01`;
+        activeEnd = `${selectedMonth}-31`;
+      } else {
+        const now = new Date();
+        const weekAgo = new Date(now);
+        weekAgo.setDate(now.getDate() - 6);
+        activeStart = formatInTimeZone(weekAgo, timezone, 'yyyy-MM-dd');
+        activeEnd = todayDay;
+      }
+    } else if (!startDay.startsWith(selectedMonth)) {
       return budget;
     }
 
@@ -137,7 +156,7 @@ export function ExpenseTrackerView({
       const rawDate = item.expenseDate || item.createdAt;
       if (!rawDate) return sum;
       const itemDay = formatInTimeZone(parseSafeDate(rawDate), timezone, 'yyyy-MM-dd');
-      if (itemDay >= startDay && itemDay <= endDay) {
+      if (activeStart && activeEnd && itemDay >= activeStart && itemDay <= activeEnd) {
         return sum + (Number(item.amountVal) || 0);
       }
       return sum;

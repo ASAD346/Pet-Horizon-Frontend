@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useRef } from 'react';
-import { StyleSheet, View, Switch, TouchableOpacity, TextInput, Platform, Pressable } from 'react-native';
+import { StyleSheet, View, TouchableOpacity, TextInput, Platform, Pressable } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { AppText } from '@/components/ui/AppText';
 import {
@@ -14,7 +14,6 @@ import { useLocalization } from '@/hooks/useLocalization';
 import { useToast } from '@/hooks/useToast';
 import { usePermissionGuard } from '@/hooks/usePermissionGuard';
 import { Skeleton } from '@/components/ui/Skeleton';
-import { formatDate } from '@/lib/pet/birthdayUtils';
 
 interface EditBudgetSheetProps {
   visible: boolean;
@@ -50,7 +49,6 @@ export function EditBudgetSheet({
 
   const [amount, setAmount] = useState('');
   const [periodType, setPeriodType] = useState<'weekly' | 'monthly'>(initialPeriodType);
-  const [autoRenew, setAutoRenew] = useState(true);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [isAmountFocused, setIsAmountFocused] = useState(false);
@@ -65,10 +63,9 @@ export function EditBudgetSheet({
           : ''
       );
       setPeriodType(initialPeriodType);
-      setAutoRenew(initialAutoRenew ?? true);
       setError(null);
     }
-  }, [visible, currentLimit, initialPeriodType, initialAutoRenew, convertToDisplay]);
+  }, [visible, currentLimit, initialPeriodType, convertToDisplay]);
 
   const handleSave = async () => {
     if (!canEdit) {
@@ -87,10 +84,26 @@ export function EditBudgetSheet({
     setError(null);
     try {
       const baseLimit = Number(convertToBase(limit).toFixed(4));
+      const now = new Date();
+      const pad = (n: number) => String(n).padStart(2, '0');
+      const todayStr = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+      const isExpired = periodEnd ? new Date(periodEnd).getTime() < new Date(todayStr).getTime() : false;
+
       if (budgetId) {
-        await updateBudget(token, budgetId, { amountLimit: baseLimit, periodType, autoRenew });
+        await updateBudget(token, budgetId, {
+          amountLimit: baseLimit,
+          periodType,
+          autoRenew: true,
+          ...(isExpired ? { startDate: todayStr } : {}),
+        });
       } else {
-        await setBudget(token, { petId, amountLimit: baseLimit, periodType, autoRenew });
+        await setBudget(token, {
+          petId,
+          amountLimit: baseLimit,
+          periodType,
+          startDate: todayStr,
+          autoRenew: true,
+        });
       }
       showToast('Budget configured successfully!');
       onSaved(periodType);
@@ -118,15 +131,6 @@ export function EditBudgetSheet({
       compact
     >
       <View style={styles.formContainer}>
-        {periodStart && periodEnd ? (
-          <View style={styles.activePeriodBox}>
-            <Ionicons name="calendar-outline" size={13} color="#8A8178" />
-            <AppText variant="caption" weight="500" color="#8A8178">
-              Active period: {formatDate(periodStart)} – {formatDate(periodEnd)}
-            </AppText>
-          </View>
-        ) : null}
-
         {/* Period Card */}
         <View style={styles.sectionCard}>
           <AppText variant="caption" weight="600" color="#8A8178" style={styles.sectionHeader}>
@@ -197,47 +201,6 @@ export function EditBudgetSheet({
             </View>
           ) : null}
         </View>
-
-        {/* Auto-renew card */}
-        <TouchableOpacity
-          activeOpacity={0.85}
-          onPress={() => setAutoRenew(!autoRenew)}
-          disabled={resolvedReadOnly}
-          style={styles.autoRenewCard}
-        >
-          <View style={styles.autoRenewIconBadge}>
-            <Ionicons
-              name="refresh"
-              size={18}
-              color={autoRenew ? '#2D9D6E' : '#A39A8E'}
-            />
-          </View>
-
-          <View style={styles.autoRenewTextCol}>
-            <AppText variant="bodySmall" weight="700" color="#2B2A28">
-              Auto-renew budget
-            </AppText>
-            <AppText
-              variant="caption"
-              weight="500"
-              color="#8A8178"
-              style={styles.autoRenewSub}
-            >
-              {autoRenew
-                ? `Resets every ${periodType === 'weekly' ? 'week' : 'month'} automatically`
-                : 'One-time budget — expires after this period'}
-            </AppText>
-          </View>
-
-          <Switch
-            value={autoRenew}
-            onValueChange={setAutoRenew}
-            trackColor={{ false: '#E3DED4', true: 'rgba(45, 157, 110, 0.35)' }}
-            thumbColor={autoRenew ? '#2D9D6E' : '#FFFFFF'}
-            ios_backgroundColor="#E3DED4"
-            disabled={resolvedReadOnly}
-          />
-        </TouchableOpacity>
       </View>
     </FormSheetShell>
   );
