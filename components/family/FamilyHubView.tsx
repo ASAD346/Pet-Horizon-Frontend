@@ -12,7 +12,6 @@ import { Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { AuthInfoBanner } from '@/components/auth/AuthInfoBanner';
 import { AppText } from '@/components/ui/AppText';
-import { MascotView } from '@/components/ui/MascotView';
 import { useToast } from '@/hooks/useToast';
 import { FamilyHubHeader } from './FamilyHubHeader';
 import { FamilyOverviewCard } from '@/components/family/FamilyOverviewCard';
@@ -21,6 +20,7 @@ import { CareTeamSheet } from '@/components/family/CareTeamSheet';
 import { MemberPermissionsSheet } from '@/components/family/MemberPermissionsSheet';
 import { MembersListSection } from '@/components/family/MembersListSection';
 import { FamilyTasksHub } from '@/components/family/delegation';
+import { FamilyProLiveShowcase } from '@/components/family/FamilyProLiveShowcase';
 import { HomeTheme, Spacing, Radius, Palette } from '@/constants/theme';
 import { SkeletonFamilyHub } from '@/components/ui/skeletons';
 import { useStaleLoadScope } from '@/hooks/useStaleLoadScope';
@@ -348,78 +348,65 @@ export function FamilyHubView() {
             {/* Daily Chores directly on the Family screen */}
             {!isPremium ? (
               <View style={styles.proTeaserWrap}>
-                <MascotView mascot="family_chores" size={108} />
-
-                <AppText variant="h3" weight="800" color="#2B2A28" style={styles.proTeaserTitle}>
-                  Share the Care with Your Circle
-                </AppText>
-                <AppText variant="bodySmall" color="#6B6257" style={styles.proTeaserSubtitle}>
-                  Your connected care team is saved. Upgrade to Premium to assign chores, swap duties, and track every walk & meal live.
-                </AppText>
-
-                {/* Blurred Live Preview of Daily Chores */}
-                <TouchableOpacity
-                  style={styles.teaserPreviewWrap}
-                  onPress={() => router.push('/profile/premium' as any)}
-                  activeOpacity={0.85}
-                >
-                  <View style={styles.teaserPreviewRows} pointerEvents="none">
-                    <View style={styles.teaserRow}>
-                      <View style={[styles.teaserDot, { backgroundColor: '#FFF3E0' }]}>
-                        <Ionicons name="paw-outline" size={14} color="#E65100" />
-                      </View>
-                      <View style={{ flex: 1 }}>
-                        <AppText variant="bodySmall" weight="600" color="#2B2A28">
-                          Morning Walk · 08:00 AM
-                        </AppText>
-                        <AppText variant="caption" color="#2F6B4F">
-                          Assigned: Caretaker
-                        </AppText>
-                      </View>
-                      <AppText variant="caption" weight="700" color="#2F6B4F">
-                        ✓ Done
-                      </AppText>
-                    </View>
-                    <View style={[styles.teaserRow, { borderBottomWidth: 0 }]}>
-                      <View style={[styles.teaserDot, { backgroundColor: '#FFEBEE' }]}>
-                        <Ionicons name="restaurant-outline" size={14} color="#D32F2F" />
-                      </View>
-                      <View style={{ flex: 1 }}>
-                        <AppText variant="bodySmall" weight="600" color="#2B2A28">
-                          Evening Feeding · 07:00 PM
-                        </AppText>
-                        <AppText variant="caption" color="#8A8178">
-                          Tap to claim or swap
-                        </AppText>
-                      </View>
-                      <AppText variant="caption" weight="600" color="#8A8178">
-                        Swap
-                      </AppText>
-                    </View>
+                <View style={styles.teaserHeaderRow}>
+                  <AppText variant="body" weight="700" color="#2B2A28" style={{ fontSize: 16 }}>
+                    Daily Chores
+                  </AppText>
+                  <View style={styles.previewTag}>
+                    <Ionicons name="lock-closed" size={11} color="#2F6B4F" />
+                    <AppText variant="caption" weight="600" color="#2F6B4F" style={{ fontSize: 11 }}>
+                      Preview · Pro
+                    </AppText>
                   </View>
+                </View>
 
-                  <View style={styles.teaserPreviewOverlay}>
-                    <View style={styles.teaserLockPill}>
-                      <Ionicons name="lock-closed" size={13} color="#2F6B4F" />
-                      <AppText variant="caption" weight="700" color="#2F6B4F">
-                        Live Daily Chores · Pro Feature
-                      </AppText>
-                    </View>
-                  </View>
-                </TouchableOpacity>
+                {/* Animated Cartoon Mascot + Live Handoff Showcase */}
+                <FamilyProLiveShowcase onPress={() => router.push('/profile/premium' as any)} />
 
-                {/* 3 Crisp Flat Value Highlights */}
+                {/* 4 Vibrant Flat Capability Rows */}
                 <View style={styles.teaserBullets}>
                   {[
-                    { icon: 'swap-horizontal-outline' as const, text: 'Assign & swap walks, meals, and meds in one tap' },
-                    { icon: 'notifications-outline' as const, text: 'Real-time updates when someone completes a task' },
-                    { icon: 'shield-checkmark-outline' as const, text: 'Custom Health, Budget & Journal permissions per member' },
+                    {
+                      icon: 'swap-horizontal' as const,
+                      color: '#1565C0',
+                      bg: '#E3F2FD',
+                      title: 'Assign & Swap Duties',
+                      desc: 'Delegate walks, meals & meds in one tap',
+                    },
+                    {
+                      icon: 'sync' as const,
+                      color: '#2D9D6E',
+                      bg: '#D9F2E6',
+                      title: 'Live Care Sync',
+                      desc: 'Everyone sees completed tasks in real time',
+                    },
+                    {
+                      icon: 'trophy-outline' as const,
+                      color: '#6A1B9A',
+                      bg: '#F3E5F5',
+                      title: 'Family Walk Goals & Streaks',
+                      desc: 'Track weekly walking targets & care leaderboard',
+                    },
+                    {
+                      icon: 'shield-checkmark-outline' as const,
+                      color: '#E65100',
+                      bg: '#FFF3E0',
+                      title: 'Custom Member Access',
+                      desc: 'Control Health, Budget & Journal per person',
+                    },
                   ].map((item) => (
-                    <View key={item.text} style={styles.teaserBulletRow}>
-                      <Ionicons name={item.icon} size={16} color="#2D9D6E" />
-                      <AppText variant="caption" weight="500" color="#5F5B54" style={{ flex: 1, lineHeight: 17 }}>
-                        {item.text}
-                      </AppText>
+                    <View key={item.title} style={styles.teaserBulletRow}>
+                      <View style={[styles.teaserBulletIcon, { backgroundColor: item.bg }]}>
+                        <Ionicons name={item.icon} size={16} color={item.color} />
+                      </View>
+                      <View style={{ flex: 1 }}>
+                        <AppText variant="bodySmall" weight="700" color="#2B2A28" style={{ fontSize: 13 }}>
+                          {item.title}
+                        </AppText>
+                        <AppText variant="caption" color="#6B6257" style={{ fontSize: 11.5 }}>
+                          {item.desc}
+                        </AppText>
+                      </View>
                     </View>
                   ))}
                 </View>
@@ -429,11 +416,14 @@ export function FamilyHubView() {
                   onPress={() => router.push('/profile/premium' as any)}
                   activeOpacity={0.85}
                 >
-                  <Ionicons name="sparkles" size={16} color="#FFFFFF" />
+                  <Ionicons name="lock-open-outline" size={15} color="#FFFFFF" />
                   <AppText variant="bodySmall" weight="700" color="#FFFFFF">
                     Unlock Family Sharing
                   </AppText>
                 </TouchableOpacity>
+                <AppText variant="caption" color="#8A8178" style={styles.reassuranceText}>
+                  Unlimited caretakers · Real-time sync · Cancel anytime
+                </AppText>
               </View>
             ) : (
               <FamilyTasksHub
@@ -705,87 +695,122 @@ const styles = StyleSheet.create({
     borderRadius: Radius.full,
   },
   proTeaserWrap: {
-    alignItems: 'center',
     paddingHorizontal: Spacing.lg,
-    paddingTop: Spacing.md,
-    paddingBottom: Spacing.xl,
+    paddingTop: Spacing.sm + 2,
+    paddingBottom: Spacing.md,
   },
-  proTeaserTitle: {
-    textAlign: 'center',
-    marginTop: 4,
-    letterSpacing: -0.2,
+  teaserHeaderRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginBottom: 4,
   },
-  proTeaserSubtitle: {
-    textAlign: 'center',
-    lineHeight: 19,
-    marginTop: 4,
-    maxWidth: 320,
+  previewTag: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+    paddingHorizontal: 8,
+    paddingVertical: 3,
+    borderRadius: 999,
+    backgroundColor: 'rgba(45, 157, 110, 0.10)',
   },
   teaserPreviewWrap: {
     width: '100%',
-    position: 'relative',
-    marginTop: Spacing.md,
-    borderRadius: 14,
-    overflow: 'hidden',
-    borderWidth: StyleSheet.hairlineWidth,
-    borderColor: '#D8CDBC',
+    marginTop: 2,
+    borderTopWidth: StyleSheet.hairlineWidth,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderColor: '#E1D7C7',
   },
   teaserPreviewRows: {
-    opacity: 0.35,
-    paddingHorizontal: 12,
+    opacity: 0.88,
   },
   teaserRow: {
     flexDirection: 'row',
-    alignItems: 'center',
+    alignItems: 'flex-start',
     gap: 10,
     paddingVertical: 10,
     borderBottomWidth: StyleSheet.hairlineWidth,
     borderBottomColor: '#E1D7C7',
   },
   teaserDot: {
-    width: 28,
-    height: 28,
-    borderRadius: 14,
+    width: 30,
+    height: 30,
+    borderRadius: 15,
     alignItems: 'center',
     justifyContent: 'center',
+    marginTop: 1,
   },
-  teaserPreviewOverlay: {
-    ...StyleSheet.absoluteFillObject,
-    backgroundColor: 'rgba(237, 242, 234, 0.58)',
-    alignItems: 'center',
-    justifyContent: 'center',
+  teaserRowBody: {
+    flex: 1,
+    gap: 3,
   },
-  teaserLockPill: {
+  teaserTopLine: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 6,
-    paddingHorizontal: 14,
-    paddingVertical: 7,
-    borderRadius: 16,
-    backgroundColor: 'rgba(255, 253, 249, 0.92)',
-    borderWidth: StyleSheet.hairlineWidth,
-    borderColor: '#D8CDBC',
+    justifyContent: 'space-between',
+    gap: 8,
+  },
+  teaserTimeRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 3,
+  },
+  teaserMetaLine: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 5,
+  },
+  teaserAvatarDot: {
+    width: 16,
+    height: 16,
+    borderRadius: 8,
+    backgroundColor: '#2F6B4F',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  teaserActionLine: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginTop: 4,
+  },
+  teaserInlineBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
   },
   teaserBullets: {
     width: '100%',
-    gap: 8,
-    marginTop: Spacing.md,
-    paddingHorizontal: 4,
+    gap: 12,
+    marginTop: Spacing.md + 4,
   },
   teaserBulletRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 9,
+    gap: 12,
+  },
+  teaserBulletIcon: {
+    width: 34,
+    height: 34,
+    borderRadius: 17,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   teaserCtaBtn: {
-    width: '100%',
+    alignSelf: 'center',
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    gap: 8,
+    gap: 7,
     backgroundColor: '#2D9D6E',
-    paddingVertical: 13,
-    borderRadius: 16,
+    paddingHorizontal: 26,
+    paddingVertical: 11,
+    borderRadius: 999,
     marginTop: Spacing.lg,
+  },
+  reassuranceText: {
+    textAlign: 'center',
+    marginTop: 8,
+    fontSize: 11,
   },
 });
