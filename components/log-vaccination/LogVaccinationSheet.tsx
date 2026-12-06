@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
+import { ScheduleAssigneeField } from '@/components/schedule/ScheduleAssigneeField';
 import { View } from 'react-native';
 import { useToast } from '@/hooks/useToast';
 import { FormSection, FormSheetShell, formSheetStyles } from '../sheets';
@@ -208,6 +209,12 @@ export function LogVaccinationSheet({
         embeddedInSheet
         onChange={setEntry}
         onRemove={() => {}}
+      />
+      <ScheduleAssigneeField
+        petId={petId}
+        value={entry.assignedToUserId ?? entry.rawItem?.assignedToUserId ?? null}
+        onChange={(userId) => setEntry((prev) => ({ ...prev, assignedToUserId: userId }))}
+        disabled={resolvedReadOnly}
       />
       {history.length > 0 && (
         <View style={{ marginTop: 16 }}>

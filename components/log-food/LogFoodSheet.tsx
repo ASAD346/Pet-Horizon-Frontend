@@ -1,4 +1,5 @@
 import { getErrorMessage } from '@/lib/api/errors';
+import { ScheduleAssigneeField } from '@/components/schedule/ScheduleAssigneeField';
 import {
     addMinutesToTimeHHmm,
     dateToTimeHHmm,
@@ -337,6 +338,13 @@ export function LogFoodSheet({
             hideScheduleDate={!entry.scheduleId && !isScheduleMode}
             onChange={setEntry}
             onRemove={() => {}}
+          />
+
+          <ScheduleAssigneeField
+            petId={petId}
+            value={entry.assignedToUserId ?? entry.rawItem?.assignedToUserId ?? null}
+            onChange={(userId) => setEntry((prev) => ({ ...prev, assignedToUserId: userId }))}
+            disabled={resolvedReadOnly}
           />
 
           {!entry.scheduleId && !isScheduleMode ? (

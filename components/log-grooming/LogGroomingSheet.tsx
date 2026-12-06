@@ -1,4 +1,5 @@
 import { getErrorMessage } from '@/lib/api/errors';
+import { ScheduleAssigneeField } from '@/components/schedule/ScheduleAssigneeField';
 import {
   defaultScheduledDate,
 } from '@/lib/grooming/groomingForm';
@@ -261,17 +262,25 @@ export function LogGroomingSheet({
           </AppText>
         </View>
       ) : (
-        <GroomingEntryCard
-          entry={entry}
-          index={0}
-          accentColor={GROOMING_THEME.color}
-          accentBg={GROOMING_THEME.bg}
-          typeOptions={typeOptions}
-          canRemove={false}
-          embeddedInSheet
-          onChange={setEntry}
-          onRemove={() => {}}
-        />
+        <>
+          <GroomingEntryCard
+            entry={entry}
+            index={0}
+            accentColor={GROOMING_THEME.color}
+            accentBg={GROOMING_THEME.bg}
+            typeOptions={typeOptions}
+            canRemove={false}
+            embeddedInSheet
+            onChange={setEntry}
+            onRemove={() => {}}
+          />
+          <ScheduleAssigneeField
+            petId={petId}
+            value={entry.assignedToUserId ?? entry.rawItem?.assignedToUserId ?? null}
+            onChange={(userId) => setEntry((prev) => ({ ...prev, assignedToUserId: userId }))}
+            disabled={resolvedReadOnly}
+          />
+        </>
       )}
     </FormSheetShell>
   );

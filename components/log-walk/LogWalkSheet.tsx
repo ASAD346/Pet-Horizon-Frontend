@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
+import { ScheduleAssigneeField } from '@/components/schedule/ScheduleAssigneeField';
 import { useToast } from '@/hooks/useToast';
 import { getErrorMessage } from '@/lib/api/errors';
 import { log } from '@/lib/log';
@@ -182,6 +183,12 @@ export function LogWalkSheet({
         embeddedInSheet
         onChange={setEntry}
         onRemove={() => {}}
+      />
+      <ScheduleAssigneeField
+        petId={petId}
+        value={entry.assignedToUserId ?? entry.rawItem?.assignedToUserId ?? null}
+        onChange={(userId) => setEntry((prev) => ({ ...prev, assignedToUserId: userId }))}
+        disabled={resolvedReadOnly}
       />
     </FormSheetShell>
   );

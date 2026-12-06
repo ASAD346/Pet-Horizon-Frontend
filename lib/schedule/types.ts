@@ -17,6 +17,7 @@ export interface FeedingEntryState {
   notes: string;
   status?: string;
   isComplete?: boolean;
+  assignedToUserId?: string | null;
   rawItem?: any;
 }
 
@@ -32,6 +33,7 @@ export interface WalkEntryState {
   notes: string;
   status?: string;
   isComplete?: boolean;
+  assignedToUserId?: string | null;
   rawItem?: any;
 }
 
@@ -51,6 +53,7 @@ export interface MedicineEntryState {
   notes: string;
   status?: string;
   isComplete?: boolean;
+  assignedToUserId?: string | null;
   rawItem?: any;
 }
 
@@ -67,6 +70,7 @@ export interface VaccinationEntryState {
   notes: string;
   status?: string;
   isComplete?: boolean;
+  assignedToUserId?: string | null;
   rawItem?: any;
 }
 
@@ -80,6 +84,7 @@ export interface GroomingEntryState {
   status?: string;
   isComplete?: boolean;
   performedAt?: string;
+  assignedToUserId?: string | null;
   rawItem?: any;
 }
 

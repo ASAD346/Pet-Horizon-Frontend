@@ -115,6 +115,7 @@ async function saveFeedingEntry(
       : undefined,
     isCompleted: options.isCompleted,
     allowPast: options.allowPastOrPresent || options.isCompleted,
+    ...(entry.assignedToUserId !== undefined ? { assignedToUserId: entry.assignedToUserId } : {}),
     ...buildScheduleDatePayload(entry.scheduleDate),
   };
 
@@ -146,6 +147,7 @@ async function saveWalkEntry(token: string, petId: string, entry: WalkEntryState
     reminderTime: entry.notificationsOn
       ? addMinutesToTimeHHmm(timeHHmm, entry.reminderMinutes)
       : undefined,
+    ...(entry.assignedToUserId !== undefined ? { assignedToUserId: entry.assignedToUserId } : {}),
     ...buildScheduleDatePayload(entry.scheduleDate),
   };
 
@@ -200,6 +202,7 @@ async function saveMedicineEntry(token: string, petId: string, entry: MedicineEn
       reminder: entry.reminderOn,
       reminderMinutes: entry.reminderOn ? entry.reminderMinutes : undefined,
       reminderTime,
+      ...(entry.assignedToUserId !== undefined ? { assignedToUserId: entry.assignedToUserId } : {}),
       metadata: { totalPills },
     } as any);
     void scheduleLocalNotificationsForEntry({ ...entry, scheduleId: saved._id }, 'medicine', petId).catch(() => {});
@@ -219,6 +222,7 @@ async function saveMedicineEntry(token: string, petId: string, entry: MedicineEn
     reminder: entry.reminderOn,
     reminderMinutes: entry.reminderOn ? entry.reminderMinutes : undefined,
     reminderTime,
+    ...(entry.assignedToUserId !== undefined ? { assignedToUserId: entry.assignedToUserId } : {}),
     totalPills,
   } as any);
   void scheduleLocalNotificationsForEntry({ ...entry, scheduleId: saved._id }, 'medicine', petId).catch(() => {});
@@ -242,6 +246,7 @@ async function saveVaccinationEntry(token: string, petId: string, entry: Vaccina
       reminderTime,
       isRecurring: entry.isRecurring,
       recurrenceInterval: entry.isRecurring ? entry.recurrenceInterval : undefined,
+      ...(entry.assignedToUserId !== undefined ? { assignedToUserId: entry.assignedToUserId } : {}),
       notes: noteText || undefined,
     } as any);
     void scheduleLocalNotificationsForEntry({ ...entry, scheduleId: saved._id }, 'vaccination', petId).catch(() => {});
@@ -262,6 +267,7 @@ async function saveVaccinationEntry(token: string, petId: string, entry: Vaccina
     reminderTime,
     isRecurring: entry.isRecurring,
     recurrenceInterval: entry.isRecurring ? entry.recurrenceInterval : undefined,
+    ...(entry.assignedToUserId !== undefined ? { assignedToUserId: entry.assignedToUserId } : {}),
     notes: noteText || undefined,
   } as any);
   void scheduleLocalNotificationsForEntry({ ...entry, scheduleId: saved._id }, 'vaccination', petId).catch(() => {});
@@ -287,6 +293,7 @@ async function saveGroomingEntry(
     type: entry.groomingType,
     ...datePayload,
     reminder: entry.reminderOn,
+    ...(entry.assignedToUserId !== undefined ? { assignedToUserId: entry.assignedToUserId } : {}),
     notes: noteText || undefined,
   };
 
