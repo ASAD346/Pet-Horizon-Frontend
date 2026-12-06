@@ -33,7 +33,7 @@ import { useToast } from '@/hooks/useToast';
 import { getErrorMessage } from '@/lib/api/errors';
 import { resolveMediaUrl } from '@/lib/mediaUrl';
 import { activatePetSession } from '@/lib/pet/activatePetSession';
-import { prefetchAllPetTabData } from '@/lib/pet/prefetchPetData';
+import { prefetchAllPetTabData } from '@/lib/query/prefetchQueries';
 import { clearActivePetCache } from '@/lib/pet/activePetCache';
 import { calculatePetAge } from '@/lib/pet/birthdayUtils';
 import { fetchAccessiblePets } from '@/lib/pet/fetchAccessiblePets';
