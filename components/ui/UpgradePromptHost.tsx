@@ -6,9 +6,12 @@ import { SafeModal } from '@/components/ui/SafeModal';
 import { AppButton } from '@/components/ui/AppButton';
 import { AppText } from '@/components/ui/AppText';
 import { HomeTheme, Radius, Spacing } from '@/constants/theme';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useAppDispatch, useAppSelector } from '@/redux/store';
 import { selectUpgradeModal } from '@/redux/reducer';
-import { hideUpgradePromptAction } from '@/redux/action';
+import { hideUpgradePromptAction, showUpgradePromptAction } from '@/redux/action';
+import { useAuth } from '@/hooks/useAuth';
+import { usePremiumStatus } from '@/hooks/usePremiumStatus';
 
 const FEATURE_CONFIG = {
   pets: {
@@ -35,8 +38,36 @@ const FEATURE_CONFIG = {
 
 export function UpgradePromptHost() {
   const dispatch = useAppDispatch();
+  const { token, user } = useAuth();
+  const { isPremium, inGracePeriod, graceDaysLeft } = usePremiumStatus();
   const { visible, title: customTitle, message: customMessage, feature, onCancelRedirectBack } =
     useAppSelector(selectUpgradeModal);
+
+  React.useEffect(() => {
+    if (!token || !user?._id || !isPremium || !inGracePeriod || visible) return;
+
+    const now = new Date();
+    const localDate = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+    const storageKey = `@grace_modal_shown_${user._id}_${localDate}`;
+
+    let cancelled = false;
+    void AsyncStorage.getItem(storageKey).then((alreadyShown) => {
+      if (cancelled || alreadyShown) return;
+      void AsyncStorage.setItem(storageKey, '1');
+      const dayText = graceDaysLeft === 1 ? '1 day' : `${Math.max(1, graceDaysLeft)} days`;
+      dispatch(
+        showUpgradePromptAction({
+          feature: 'general',
+          title: 'Your Premium Plan Ended',
+          message: `You have ${dayText} left in your 3-day grace period before Pro features lock. Renew now to keep uninterrupted access.`,
+        })
+      );
+    });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [token, user?._id, isPremium, inGracePeriod, graceDaysLeft, visible, dispatch]);
 
   const scaleAnim = React.useRef(new Animated.Value(0.85)).current;
   const opacityAnim = React.useRef(new Animated.Value(0)).current;

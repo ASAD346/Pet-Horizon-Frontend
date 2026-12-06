@@ -16,7 +16,10 @@ export function usePremiumStatus() {
 
   return {
     premiumStatus: data || null,
-    isPremium: data?.isPremium ?? user?.premiumStatus === 'premium',
+    isPremium: data ? Boolean(data.isPremium) : user?.premiumStatus === 'premium',
+    inGracePeriod: Boolean(data?.inGracePeriod),
+    graceDaysLeft: data?.graceDaysLeft ?? 0,
+    graceEndsAt: data?.graceEndsAt ?? null,
     isLoading,
     refetch,
   };

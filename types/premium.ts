@@ -8,6 +8,9 @@ export interface PremiumPlan {
 
 export interface PremiumStatusResponse {
   isPremium: boolean;
+  inGracePeriod?: boolean;
+  graceDaysLeft?: number;
+  graceEndsAt?: string | null;
   plan: string | null;
   expiresAt: string | null;
   autoRenew: boolean;
