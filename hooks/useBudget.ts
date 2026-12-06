@@ -21,9 +21,9 @@ export function useBudget(
       
       const now = new Date();
       const pad = (n: number) => String(n).padStart(2, '0');
-      const clientDate = month
-        ? `${month}-15`
-        : `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+      const currentMonth = `${now.getFullYear()}-${pad(now.getMonth() + 1)}`;
+      const todayStr = `${currentMonth}-${pad(now.getDate())}`;
+      const clientDate = !month || month === currentMonth ? todayStr : `${month}-15`;
 
       const data = await fetchRemainingBudget(token, petId, clientDate);
       const rows = data.budgets ?? [];
