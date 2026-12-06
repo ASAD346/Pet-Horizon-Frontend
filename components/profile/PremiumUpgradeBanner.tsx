@@ -30,7 +30,7 @@ export function PremiumUpgradeBanner({ onUpgradePress }: PremiumUpgradeBannerPro
           </AppText>
           
           <AppText variant="caption" color="rgba(255, 255, 255, 0.65)" style={styles.description}>
-            Includes unlimited pets, family sharing, and smart reminders.
+            Includes unlimited pets, family chore delegation, health cards & smart reminders.
           </AppText>
         </View>
 

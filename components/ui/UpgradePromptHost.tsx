@@ -17,22 +17,22 @@ const FEATURE_CONFIG = {
   pets: {
     title: 'Unlock Multi-Pet Profiles',
     message:
-      'Free accounts can register 1 pet profile. Upgrade to PetHorizon Premium for unlimited pet profiles, instant profile switching, and complete care tracking for your entire pack.',
+      'Free accounts can register 1 pet profile. Upgrade to PetHorizon Premium for unlimited pet profiles, one-tap profile switching, and complete care tracking for your entire pack.',
   },
   family: {
-    title: 'Unlock Family Collaboration',
+    title: 'Unlock Family & Chore Delegation',
     message:
-      'Invite family members, co-owners, and caregivers to help care for your pets. Upgrade to Premium for family invitations, task delegation, and shared logs.',
+      'Invite family members and caregivers via link or QR, assign and swap daily chores, and track live household care activity with PetHorizon Premium.',
   },
   photos: {
     title: 'Upgrade for More Photos',
     message:
-      "You've reached the daily photo limit for free accounts. Upgrade to PetHorizon Premium to capture and store even more memories in your pet's photo journal.",
+      "You've reached the daily photo limit for free accounts. Upgrade to PetHorizon Premium for an expanded photo journal and memory galleries for every pet.",
   },
   general: {
     title: 'Upgrade to PetHorizon Premium',
     message:
-      'This feature requires a PetHorizon Premium subscription. Upgrade now to unlock unlimited pets, family sharing, and full access.',
+      'Unlock unlimited pets, family chore delegation, shareable health cards & insights, expanded photo journals, and recurring smart reminders.',
   },
 };
 

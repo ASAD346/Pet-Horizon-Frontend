@@ -44,22 +44,27 @@ import type { PaymentInvoice, PremiumStatusResponse } from '@/types/premium';
 const PREMIUM_PERKS = [
   {
     title: 'Unlimited Pet Profiles',
-    description: 'Register all your pets and switch between profiles with a single tap.',
+    description: 'Register all your pets beyond the 1-pet free limit and switch profiles in one tap.',
     icon: 'paw',
   },
   {
-    title: 'Expanded Photo Journal',
-    description: 'Capture daily memories and store high-resolution pet photo galleries.',
-    icon: 'camera-outline',
-  },
-  {
-    title: 'Family & Caregiver Circle',
-    description: 'Invite family members, assign care chores, and sync daily routines.',
+    title: 'Family & Chore Delegation',
+    description: 'Invite caregivers via link or QR, assign and swap chores, and track live household activity.',
     icon: 'account-group-outline',
   },
   {
-    title: 'Priority Smart Reminders',
-    description: 'Custom alerts for meals, medications, walks, and vet appointments.',
+    title: 'Pet Health Card & Insights',
+    description: 'Unlock shareable health cards, weight & activity trend alerts, and proactive care prompts.',
+    icon: 'heart-pulse',
+  },
+  {
+    title: 'Expanded Photo Journal',
+    description: 'Save more daily photos and build high-resolution memory galleries for every pet.',
+    icon: 'camera-outline',
+  },
+  {
+    title: 'Recurring Smart Reminders',
+    description: 'Set daily or weekly meal, walk, and medication schedules with timely alerts.',
     icon: 'bell-ring-outline',
   },
 ];
