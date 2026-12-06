@@ -9,6 +9,7 @@ import { Spacing } from '../../constants/theme';
 import { useDebouncedCallback } from '@/hooks/useDebounce';
 
 interface PetProfileCardProps {
+  petId?: string;
   name?: string;
   breed?: string;
   species?: string;
@@ -28,6 +29,7 @@ interface PetProfileCardProps {
 }
 
 export function PetProfileCard({
+  petId,
   name = 'Your pet',
   breed = '—',
   age = '—',
@@ -56,10 +58,12 @@ export function PetProfileCard({
 
       {displayImage ? (
         <Image
+          key={imageUrl || 'no-image'}
+          recyclingKey={petId || imageUrl || 'no-image'}
           source={displayImage}
           style={StyleSheet.absoluteFill}
           contentFit="cover"
-          transition={200}
+          transition={180}
           cachePolicy="memory-disk"
         />
       ) : null}

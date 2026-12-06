@@ -523,9 +523,9 @@ export default function HomeScreen() {
             nextPet,
           });
         }
-        // Reload active pet, pet list, and dashboard in sync
+        // Reload pet list and dashboard in sync (activatePetSession already updated activePet in Redux)
         await Promise.all([
-          reloadPet(true),
+          nextPet ? Promise.resolve() : reloadPet(true),
           reloadPets(),
           refetchDashboard(),
         ]);
@@ -675,6 +675,8 @@ export default function HomeScreen() {
         ) : (
           <>
             <PetProfileCard
+              key={effectivePet?._id || 'empty-pet'}
+              petId={effectivePet?._id}
               {...(profile ?? {})}
               imageUrl={petImageUrl}
               loading={false}

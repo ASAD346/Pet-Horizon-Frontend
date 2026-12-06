@@ -12,6 +12,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { Image } from 'expo-image';
+import { BlurView } from 'expo-blur';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useQueryClient } from '@tanstack/react-query';
 import * as Haptics from 'expo-haptics';
@@ -32,6 +33,7 @@ import { useToast } from '@/hooks/useToast';
 import { getErrorMessage } from '@/lib/api/errors';
 import { resolveMediaUrl } from '@/lib/mediaUrl';
 import { activatePetSession } from '@/lib/pet/activatePetSession';
+import { prefetchAllPetTabData } from '@/lib/pet/prefetchPetData';
 import { clearActivePetCache } from '@/lib/pet/activePetCache';
 import { calculatePetAge } from '@/lib/pet/birthdayUtils';
 import { fetchAccessiblePets } from '@/lib/pet/fetchAccessiblePets';
@@ -81,9 +83,11 @@ interface PetCardItemProps {
   index: number;
   isActive: boolean;
   isBusy: boolean;
+  isLocked?: boolean;
   currentUserId?: string;
   sharedPetIds?: string[];
   onSelectActive: (pet: ApiPet) => void;
+  onUnlockPress?: () => void;
   onEdit: (pet: ApiPet) => void;
   onDelete: (pet: ApiPet) => void;
 }
@@ -93,9 +97,11 @@ function PetCardItem({
   index,
   isActive,
   isBusy,
+  isLocked = false,
   currentUserId,
   sharedPetIds = [],
   onSelectActive,
+  onUnlockPress,
   onEdit,
   onDelete,
 }: PetCardItemProps) {
@@ -158,9 +164,16 @@ function PetCardItem({
       ]}
     >
       <View style={[styles.petCard, isActive ? styles.petCardActive : styles.petCardInactive]}>
-        {/* Top Right Badges: Role (Owner / Member) */}
+        {/* Top Right Badges: Role (Owner / Member) or Locked */}
         <View style={styles.topRightBadges}>
-          {isOwner ? (
+          {isLocked ? (
+            <View style={styles.lockedRoleBadge}>
+              <Ionicons name="lock-closed" size={10} color="#6B6257" />
+              <AppText variant="caption" weight="600" color="#6B6257" style={styles.roleBadgeText}>
+                Pro · Locked
+              </AppText>
+            </View>
+          ) : isOwner ? (
             <View style={styles.ownerRoleBadge}>
               <Ionicons name="shield-checkmark" size={10} color="#8A8178" />
               <AppText variant="caption" weight="500" color="#8A8178" style={styles.roleBadgeText}>
@@ -179,17 +192,19 @@ function PetCardItem({
 
         {/* Card Header & Content */}
         <TouchableOpacity
-          style={styles.cardHeaderArea}
-          onPress={() => onSelectActive(pet)}
+          style={[styles.cardHeaderArea, isLocked && styles.cardHeaderLocked]}
+          onPress={() => (isLocked ? onUnlockPress?.() : onSelectActive(pet))}
           onPressIn={handlePressIn}
           onPressOut={handlePressOut}
-          disabled={isActive || isBusy}
+          disabled={!isLocked && (isActive || isBusy)}
           activeOpacity={0.88}
         >
           {/* Circular Pet Avatar */}
           <View style={styles.avatarContainer}>
             {showRealImage ? (
               <Image
+                key={resolvedUri}
+                recyclingKey={pet._id}
                 source={{ uri: resolvedUri }}
                 style={[
                   styles.avatar,
@@ -279,63 +294,84 @@ function PetCardItem({
               )}
             </View>
           </View>
+
+          {isLocked ? (
+            <BlurView intensity={24} tint="light" style={styles.lockedBlurOverlay} pointerEvents="none">
+              <View style={styles.lockedOverlayTint} />
+            </BlurView>
+          ) : null}
         </TouchableOpacity>
 
         {/* Card Footer Actions */}
         <View style={styles.cardFooter}>
-          {/* Left Action: Set as Active if not active */}
-          <View style={styles.footerLeft}>
-            {!isActive ? (
-              <TouchableOpacity
-                style={styles.setActiveBtn}
-                onPress={() => onSelectActive(pet)}
-                disabled={isBusy}
-                activeOpacity={0.75}
-              >
-                {isBusy ? (
-                  <ActivityIndicator size="small" color="#2D9D6E" />
-                ) : (
-                  <>
-                    <Ionicons name="swap-horizontal" size={14} color="#2D9D6E" />
-                    <AppText variant="caption" weight="600" color="#2D9D6E">
-                      Set as Active
-                    </AppText>
-                  </>
-                )}
-              </TouchableOpacity>
-            ) : (
-              <View style={styles.activeStatusHint}>
-                <Ionicons name="checkmark-circle" size={16} color="#2D9D6E" />
-                <AppText variant="caption" weight="600" color="#2D9D6E">
-                  Currently Selected
-                </AppText>
-              </View>
-            )}
-          </View>
-
-          {/* Right Action: Edit & Delete Buttons */}
-          <View style={styles.footerRight}>
+          {isLocked ? (
             <TouchableOpacity
-              style={styles.editBtn}
-              onPress={() => onEdit(pet)}
-              hitSlop={6}
+              style={styles.unlockFooterBtn}
+              onPress={onUnlockPress}
               activeOpacity={0.75}
             >
-              <Ionicons name="create-outline" size={14} color="#8A8178" />
-              <AppText variant="caption" weight="500" color="#8A8178" style={{ marginLeft: 4 }}>
-                Edit
+              <Ionicons name="lock-closed" size={13} color="#2D9D6E" />
+              <AppText variant="caption" weight="700" color="#2D9D6E">
+                Upgrade to Unlock
               </AppText>
             </TouchableOpacity>
+          ) : (
+            <>
+              {/* Left Action: Set as Active if not active */}
+              <View style={styles.footerLeft}>
+                {!isActive ? (
+                  <TouchableOpacity
+                    style={styles.setActiveBtn}
+                    onPress={() => onSelectActive(pet)}
+                    disabled={isBusy}
+                    activeOpacity={0.75}
+                  >
+                    {isBusy ? (
+                      <ActivityIndicator size="small" color="#2D9D6E" />
+                    ) : (
+                      <>
+                        <Ionicons name="swap-horizontal" size={14} color="#2D9D6E" />
+                        <AppText variant="caption" weight="600" color="#2D9D6E">
+                          Set as Active
+                        </AppText>
+                      </>
+                    )}
+                  </TouchableOpacity>
+                ) : (
+                  <View style={styles.activeStatusHint}>
+                    <Ionicons name="checkmark-circle" size={16} color="#2D9D6E" />
+                    <AppText variant="caption" weight="600" color="#2D9D6E">
+                      Currently Selected
+                    </AppText>
+                  </View>
+                )}
+              </View>
 
-            <TouchableOpacity
-              style={styles.deleteBtn}
-              onPress={() => onDelete(pet)}
-              hitSlop={6}
-              activeOpacity={0.75}
-            >
-              <Ionicons name="trash-outline" size={14} color="#EF4444" />
-            </TouchableOpacity>
-          </View>
+              {/* Right Action: Edit & Delete Buttons */}
+              <View style={styles.footerRight}>
+                <TouchableOpacity
+                  style={styles.editBtn}
+                  onPress={() => onEdit(pet)}
+                  hitSlop={6}
+                  activeOpacity={0.75}
+                >
+                  <Ionicons name="create-outline" size={14} color="#8A8178" />
+                  <AppText variant="caption" weight="500" color="#8A8178" style={{ marginLeft: 4 }}>
+                    Edit
+                  </AppText>
+                </TouchableOpacity>
+
+                <TouchableOpacity
+                  style={styles.deleteBtn}
+                  onPress={() => onDelete(pet)}
+                  hitSlop={6}
+                  activeOpacity={0.75}
+                >
+                  <Ionicons name="trash-outline" size={14} color="#EF4444" />
+                </TouchableOpacity>
+              </View>
+            </>
+          )}
         </View>
       </View>
     </Animated.View>
@@ -420,8 +456,13 @@ export default function ManagePetsScreen() {
   const handleSelectActive = useCallback(
     async (pet: ApiPet) => {
       if (!token || pet._id === activePetId || switchingId) return;
+      if (pet.isLockedByPlan) {
+        dispatch(showUpgradePromptAction({ feature: 'pets' }));
+        return;
+      }
       void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
       setSwitchingId(pet._id);
+      void prefetchAllPetTabData(queryClient, token, pet);
       try {
         await activatePetSession({
           token,
@@ -431,14 +472,13 @@ export default function ManagePetsScreen() {
           nextPet: pet,
         });
         showSuccessToast(`${pet.name} is now your active pet!`);
-        void queryClient.invalidateQueries();
       } catch (err) {
         showErrorToast(getErrorMessage(err));
       } finally {
         setSwitchingId(null);
       }
     },
-    [token, activePetId, switchingId, user, setSession, showSuccessToast, showErrorToast, queryClient],
+    [token, activePetId, switchingId, user, setSession, showSuccessToast, showErrorToast, queryClient, dispatch],
   );
 
   const handleEditPet = useCallback(
@@ -551,20 +591,32 @@ export default function ManagePetsScreen() {
           </View>
         ) : (
           <View style={styles.petsList}>
-            {pets.map((pet, index) => (
-              <PetCardItem
-                key={pet._id}
-                pet={pet}
-                index={index}
-                isActive={pet._id === activePetId}
-                isBusy={switchingId === pet._id}
-                currentUserId={user?._id}
-                sharedPetIds={sharedPetIds}
-                onSelectActive={handleSelectActive}
-                onEdit={handleEditPet}
-                onDelete={handleDeletePress}
-              />
-            ))}
+            {(() => {
+              let ownedSeen = 0;
+              return pets.map((pet, index) => {
+                const isOwned = checkIsPetOwner(pet, user?._id, sharedPetIds);
+                const isExtraOwnedLocked = isOwned && !isPremium && ownedSeen > 0;
+                if (isOwned) ownedSeen += 1;
+                const isLocked = Boolean(pet.isLockedByPlan) || isExtraOwnedLocked;
+
+                return (
+                  <PetCardItem
+                    key={pet._id}
+                    pet={pet}
+                    index={index}
+                    isActive={pet._id === activePetId}
+                    isBusy={switchingId === pet._id}
+                    isLocked={isLocked}
+                    currentUserId={user?._id}
+                    sharedPetIds={sharedPetIds}
+                    onSelectActive={handleSelectActive}
+                    onUnlockPress={() => dispatch(showUpgradePromptAction({ feature: 'pets' }))}
+                    onEdit={handleEditPet}
+                    onDelete={handleDeletePress}
+                  />
+                );
+              });
+            })()}
           </View>
         )}
       </ScrollView>
@@ -742,6 +794,40 @@ const styles = StyleSheet.create({
   cardHeaderArea: {
     flexDirection: 'row',
     alignItems: 'center',
+  },
+  cardHeaderLocked: {
+    position: 'relative',
+    overflow: 'hidden',
+    borderRadius: 12,
+    paddingVertical: 4,
+    paddingHorizontal: 4,
+  },
+  lockedBlurOverlay: {
+    ...StyleSheet.absoluteFillObject,
+    borderRadius: 12,
+    overflow: 'hidden',
+  },
+  lockedOverlayTint: {
+    flex: 1,
+    backgroundColor: 'rgba(255, 253, 249, 0.35)',
+  },
+  lockedRoleBadge: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+    paddingHorizontal: 8,
+    paddingVertical: 3,
+    borderRadius: 999,
+    backgroundColor: 'rgba(107, 98, 87, 0.12)',
+  },
+  unlockFooterBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 5,
+    paddingVertical: 4,
+    paddingHorizontal: 10,
+    borderRadius: 999,
+    backgroundColor: 'rgba(45, 157, 110, 0.10)',
   },
   avatarContainer: {
     marginRight: Spacing.md,
