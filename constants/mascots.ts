@@ -27,6 +27,10 @@ export const MascotImages = {
   species_reptile: require('@/assets/images/mascots/species_reptile.png'),
   species_hamster: require('@/assets/images/mascots/species_hamster.png'),
   species_other: require('@/assets/images/mascots/species_other.png'),
+  modal_signout: require('@/assets/images/mascots/modal_signout.png'),
+  modal_delete: require('@/assets/images/mascots/modal_delete.png'),
+  modal_premium: require('@/assets/images/mascots/modal_premium.png'),
+  modal_confirm: require('@/assets/images/mascots/modal_confirm.png'),
 } as const;
 
 export type MascotKey =
@@ -58,7 +62,11 @@ export type MascotKey =
   | 'species_fish'
   | 'species_reptile'
   | 'species_hamster'
-  | 'species_other';
+  | 'species_other'
+  | 'modal_signout'
+  | 'modal_delete'
+  | 'modal_premium'
+  | 'modal_confirm';
 
 /**
  * Resolves semantic mascot keys to their bundled 3D image assets
@@ -118,6 +126,14 @@ export function getMascotSource(key: MascotKey): ImageSourcePropType {
       return MascotImages.species_hamster;
     case 'species_other':
       return MascotImages.species_other;
+    case 'modal_signout':
+      return MascotImages.modal_signout;
+    case 'modal_delete':
+      return MascotImages.modal_delete;
+    case 'modal_premium':
+      return MascotImages.modal_premium;
+    case 'modal_confirm':
+      return MascotImages.modal_confirm;
     default:
       return MascotImages.family_duo;
   }
