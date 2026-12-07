@@ -165,11 +165,11 @@ function PlanOptionCard({
       </View>
 
       <View style={styles.selectorRight}>
-        <AppText variant="h3" weight="800" color="#0F172A">
+        <AppText variant="body" weight="800" color="#0F172A" numberOfLines={1} style={styles.priceInline}>
           {price}
-        </AppText>
-        <AppText variant="caption" color="#64748B" style={{ fontSize: 11 }}>
-          {period}
+          <AppText variant="caption" weight="600" color="#64748B" style={styles.periodInline}>
+            {period}
+          </AppText>
         </AppText>
       </View>
     </TouchableOpacity>
@@ -639,7 +639,7 @@ export default function BillingScreen() {
           <PlanOptionCard
             title="Yearly Subscription"
             price="$49.99"
-            period="/ year"
+            period="/year"
             subPrice="$4.16 / mo · Billed annually"
             badge="SAVE 17%"
             selected={selectedPlanTier === 'yearly'}
@@ -650,7 +650,7 @@ export default function BillingScreen() {
           <PlanOptionCard
             title="Monthly Subscription"
             price="$4.99"
-            period="/ month"
+            period="/month"
             subPrice="Flexible · Billed monthly"
             selected={selectedPlanTier === 'monthly'}
             isCurrentActive={isMonthlyActive}
@@ -876,6 +876,7 @@ const styles = StyleSheet.create({
   },
   selectorCenter: {
     flex: 1,
+    minWidth: 0,
   },
   selectorTitleRow: {
     flexDirection: 'row',
@@ -893,6 +894,14 @@ const styles = StyleSheet.create({
   },
   selectorRight: {
     alignItems: 'flex-end',
+    justifyContent: 'center',
+    flexShrink: 0,
+  },
+  priceInline: {
+    fontSize: 16,
+  },
+  periodInline: {
+    fontSize: 11.5,
   },
 
   /* Actions */
