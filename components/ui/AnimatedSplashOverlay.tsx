@@ -11,7 +11,6 @@ import Animated, {
   useSharedValue,
   withTiming,
 } from 'react-native-reanimated';
-import { Ionicons } from '@expo/vector-icons';
 import { AppText } from '@/components/ui/AppText';
 import { useAuth } from '@/hooks/useAuth';
 import { useAppSelector } from '@/redux/store';
@@ -35,7 +34,7 @@ interface AnimatedSplashOverlayProps {
 }
 
 export function AnimatedSplashOverlay({
-  durationMs = 5000,
+  durationMs = 5500,
 }: AnimatedSplashOverlayProps) {
   const insets = useSafeAreaInsets();
   const queryClient = useQueryClient();
@@ -47,9 +46,8 @@ export function AnimatedSplashOverlay({
 
   const overlayOpacity = useSharedValue(1);
   const contentOpacity = useSharedValue(0);
-  const contentTranslateY = useSharedValue(12);
+  const contentTranslateY = useSharedValue(10);
   const progress = useSharedValue(0);
-  const statusOpacity = useSharedValue(1);
 
   const handleDismiss = React.useCallback(() => {
     overlayOpacity.value = withTiming(
@@ -64,15 +62,14 @@ export function AnimatedSplashOverlay({
   }, [overlayOpacity]);
 
   useEffect(() => {
-    // Hand off from the static native splash screen smoothly
     void SplashScreen.hideAsync().catch(() => {});
 
     contentOpacity.value = withTiming(1, {
-      duration: 420,
+      duration: 400,
       easing: Easing.out(Easing.ease),
     });
     contentTranslateY.value = withTiming(0, {
-      duration: 420,
+      duration: 400,
       easing: Easing.out(Easing.cubic),
     });
 
@@ -80,7 +77,7 @@ export function AnimatedSplashOverlay({
       1,
       {
         duration: durationMs,
-        easing: Easing.inOut(Easing.cubic),
+        easing: Easing.linear,
       },
       (finished) => {
         if (finished) {
@@ -97,20 +94,13 @@ export function AnimatedSplashOverlay({
   }, [token, activePet, queryClient]);
 
   useEffect(() => {
-    const stepMs = Math.max(700, Math.floor(durationMs / STATUS_MESSAGES.length));
+    const stepMs = Math.max(800, Math.floor(durationMs / STATUS_MESSAGES.length));
     const interval = setInterval(() => {
-      statusOpacity.value = withTiming(0, { duration: 150 }, (finished) => {
-        if (finished) {
-          runOnJS(setStatusIndex)((prev: number) =>
-            prev < STATUS_MESSAGES.length - 1 ? prev + 1 : prev,
-          );
-          statusOpacity.value = withTiming(1, { duration: 200 });
-        }
-      });
+      setStatusIndex((prev) => (prev < STATUS_MESSAGES.length - 1 ? prev + 1 : prev));
     }, stepMs);
 
     return () => clearInterval(interval);
-  }, [durationMs, statusOpacity]);
+  }, [durationMs]);
 
   const overlayStyle = useAnimatedStyle(() => ({
     opacity: overlayOpacity.value,
@@ -125,10 +115,6 @@ export function AnimatedSplashOverlay({
     width: progress.value * PROGRESS_BAR_WIDTH,
   }));
 
-  const statusTextStyle = useAnimatedStyle(() => ({
-    opacity: statusOpacity.value,
-  }));
-
   if (dismissed) {
     return null;
   }
@@ -137,14 +123,9 @@ export function AnimatedSplashOverlay({
 
   return (
     <Animated.View style={[styles.container, overlayStyle]}>
-      {/* Soft ambient background accents */}
-      <View style={styles.bgGlowTop} pointerEvents="none" />
-      <View style={styles.bgGlowBottom} pointerEvents="none" />
-
       <Animated.View style={[styles.centerContent, contentStyle]}>
-        {/* Lottie Pet Animation */}
+        {/* Lottie Pet Animation (clean, no card or halo) */}
         <View style={styles.lottieStage}>
-          <View style={styles.lottieHalo} pointerEvents="none" />
           <LottieView
             source={require('@/assets/animations/splash_pet.json')}
             autoPlay
@@ -154,34 +135,26 @@ export function AnimatedSplashOverlay({
           />
         </View>
 
-        {/* Brand Identity */}
+        {/* Exact PetHorizon Wordmark matching Login screen */}
         <View style={styles.brandBlock}>
-          <View style={styles.brandBadge}>
-            <Ionicons name="paw" size={14} color="#2D9D6E" />
-            <AppText variant="caption" weight="700" color="#2D9D6E" style={styles.badgeText}>
-              PET CARE COMPANION
-            </AppText>
+          <View style={styles.titleRow}>
+            <AppText style={styles.brandPet}>Pet</AppText>
+            <AppText style={styles.brandHorizon}>Horizon</AppText>
           </View>
-
-          <AppText variant="h1" weight="800" color="#1B5E4A" style={styles.brandTitle}>
-            PetHorizon
-          </AppText>
-          <AppText variant="bodySmall" weight="500" color="#6B6257" style={styles.brandSubtitle}>
-            Track meals, health, walks & memories in one place.
+          <AppText variant="caption" weight="700" color="#8A8178" style={styles.tagline}>
+            Where every paw finds its path.
           </AppText>
         </View>
       </Animated.View>
 
-      {/* Bottom Progress Bar */}
-      <View style={[styles.progressContainer, { bottom: Math.max(insets.bottom + 36, 48) }]}>
+      {/* Bottom Progress Bar + Rotating Status Lines */}
+      <View style={[styles.progressContainer, { bottom: Math.max(insets.bottom + 40, 52) }]}>
         <View style={styles.progressTrack}>
           <Animated.View style={[styles.progressFill, progressFillStyle]} />
         </View>
-        <Animated.View style={statusTextStyle}>
-          <AppText variant="caption" weight="500" color="#8A8178" style={styles.loadingLabel}>
-            {STATUS_MESSAGES[statusIndex]}
-          </AppText>
-        </Animated.View>
+        <AppText variant="caption" weight="600" color="#6B6257" style={styles.loadingLabel}>
+          {STATUS_MESSAGES[statusIndex]}
+        </AppText>
       </View>
     </Animated.View>
   );
@@ -196,73 +169,49 @@ const styles = StyleSheet.create({
     zIndex: 99999,
     elevation: 99999,
   },
-  bgGlowTop: {
-    position: 'absolute',
-    top: -100,
-    right: -70,
-    width: 260,
-    height: 260,
-    borderRadius: 130,
-    backgroundColor: 'rgba(45, 157, 110, 0.08)',
-  },
-  bgGlowBottom: {
-    position: 'absolute',
-    bottom: -110,
-    left: -80,
-    width: 280,
-    height: 280,
-    borderRadius: 140,
-    backgroundColor: 'rgba(45, 157, 110, 0.06)',
-  },
   centerContent: {
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: 24,
-    marginBottom: 40,
+    marginBottom: 48,
   },
   lottieStage: {
     alignItems: 'center',
     justifyContent: 'center',
-    marginBottom: 18,
-    position: 'relative',
-  },
-  lottieHalo: {
-    position: 'absolute',
-    width: 210,
-    height: 210,
-    borderRadius: 105,
-    backgroundColor: 'rgba(45, 157, 110, 0.08)',
+    marginBottom: 14,
   },
   brandBlock: {
     alignItems: 'center',
-    gap: 6,
   },
-  brandBadge: {
+  titleRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 5,
-    paddingHorizontal: 10,
-    paddingVertical: 4,
-    borderRadius: 999,
-    backgroundColor: 'rgba(45, 157, 110, 0.10)',
-    marginBottom: 4,
+    justifyContent: 'center',
   },
-  badgeText: {
-    fontSize: 10,
-    letterSpacing: 0.8,
+  brandPet: {
+    fontSize: 32,
+    fontWeight: '300',
+    color: '#2D9D6E',
+    letterSpacing: -0.5,
   },
-  brandTitle: {
-    fontSize: 34,
-    letterSpacing: -0.6,
+  brandHorizon: {
+    fontSize: 32,
+    fontWeight: '800',
+    color: '#2B2A28',
+    letterSpacing: -0.5,
   },
-  brandSubtitle: {
+  tagline: {
+    fontSize: 13.5,
+    marginTop: 6,
+    color: '#8A8178',
+    fontStyle: 'italic',
     textAlign: 'center',
-    fontSize: 14,
   },
   progressContainer: {
     position: 'absolute',
     alignItems: 'center',
     gap: 10,
+    paddingHorizontal: 24,
   },
   progressTrack: {
     width: PROGRESS_BAR_WIDTH,
@@ -277,6 +226,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#2D9D6E',
   },
   loadingLabel: {
-    fontSize: 11.5,
+    fontSize: 12.5,
+    textAlign: 'center',
   },
 });
