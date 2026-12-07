@@ -122,7 +122,7 @@ export function AnimatedSplashOverlay({
             PetHorizon
           </AppText>
           <AppText variant="bodySmall" weight="500" color="#6B6257" style={styles.brandSubtitle}>
-            Every paw, every moment, cared for.
+            Track meals, health, walks & memories in one place.
           </AppText>
         </View>
       </Animated.View>
