@@ -190,7 +190,7 @@ export function AnimatedSplashOverlay({
 const styles = StyleSheet.create({
   container: {
     ...StyleSheet.absoluteFillObject,
-    backgroundColor: '#FBF9F4',
+    backgroundColor: '#EDF2EA',
     alignItems: 'center',
     justifyContent: 'center',
     zIndex: 99999,
@@ -203,7 +203,7 @@ const styles = StyleSheet.create({
     width: 260,
     height: 260,
     borderRadius: 130,
-    backgroundColor: 'rgba(45, 157, 110, 0.07)',
+    backgroundColor: 'rgba(45, 157, 110, 0.08)',
   },
   bgGlowBottom: {
     position: 'absolute',
@@ -212,7 +212,7 @@ const styles = StyleSheet.create({
     width: 280,
     height: 280,
     borderRadius: 140,
-    backgroundColor: 'rgba(242, 184, 109, 0.10)',
+    backgroundColor: 'rgba(45, 157, 110, 0.06)',
   },
   centerContent: {
     alignItems: 'center',
@@ -268,7 +268,7 @@ const styles = StyleSheet.create({
     width: PROGRESS_BAR_WIDTH,
     height: 6,
     borderRadius: 999,
-    backgroundColor: '#E8E2D6',
+    backgroundColor: '#D5E2D4',
     overflow: 'hidden',
   },
   progressFill: {
