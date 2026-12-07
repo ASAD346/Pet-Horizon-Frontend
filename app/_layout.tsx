@@ -10,6 +10,7 @@ import { PushNotificationRegistrar } from '@/components/PushNotificationRegistra
 import * as NavigationBar from 'expo-navigation-bar';
 import { ToastHost } from '@/components/ui/ToastHost';
 import { UpgradePromptHost } from '@/components/ui/UpgradePromptHost';
+import { AnimatedSplashOverlay } from '@/components/ui/AnimatedSplashOverlay';
 import { ensureNotificationHandler } from '@/lib/push/notificationSetup';
 import { store } from '@/redux/store';
 import { useColorScheme } from '../hooks/use-color-scheme';
@@ -107,6 +108,7 @@ export default function RootLayout() {
               <InnerLayout />
               <ToastHost />
               <UpgradePromptHost />
+              <AnimatedSplashOverlay pinForPreview />
             </ActiveWalkProvider>
           </NotificationProvider>
         </SafeAreaProvider>
