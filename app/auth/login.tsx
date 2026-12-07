@@ -78,6 +78,9 @@ export default function LoginScreen() {
 
   const navigateAfterLogin = useCallback(
     (activePetId?: string | null) => {
+      if (router.canDismiss()) {
+        router.dismissAll();
+      }
       if (redirectPath) {
         router.replace(redirectPath as Parameters<typeof router.replace>[0]);
         return;

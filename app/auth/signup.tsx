@@ -126,6 +126,9 @@ export default function SignupScreen() {
       const result = await verifyEmail({ email, otp });
       log.ok('Signup', 'Email verified — go to login');
       showToast(result.message || 'Email verified successfully! Please sign in.');
+      if (router.canDismiss()) {
+        router.dismissAll();
+      }
       router.replace({
         pathname: '/auth/login',
         params: { verified: '1', email: email.trim(), message: result.message },

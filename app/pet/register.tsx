@@ -471,31 +471,16 @@ export default function RegisterPetScreen() {
         }}
         onSuccess={() => {
           // Navigate to dashboard after joining
+          if (router.canDismiss()) {
+            router.dismissAll();
+          }
           router.replace('/(tabs)');
         }}
       />
 
-      {/* â”€â”€â”€ Track-selection landing (only on first launch, not add/edit mode) â”€â”€â”€ */}
+      {/* ——— Track-selection landing (only on first launch, not add/edit mode) ——— */}
       {chosenTrack === 'none' ? (
         <SafeAreaView style={styles.safeArea} edges={['top', 'bottom']}>
-          {router.canGoBack() && (
-            <View style={styles.trackTopBar}>
-              <TouchableOpacity
-                onPress={() => {
-                  if (router.canGoBack()) {
-                    router.back();
-                  } else {
-                    router.replace('/(tabs)');
-                  }
-                }}
-                style={styles.backButtonOnLight}
-                hitSlop={{ top: 12, bottom: 12, left: 12, right: 12 }}
-                accessibilityLabel="Go back"
-              >
-                <Ionicons name="chevron-back" size={16} color="#2D9D6E" />
-              </TouchableOpacity>
-            </View>
-          )}
           <View style={styles.trackContainer}>
             <View style={styles.trackHeader}>
               <AppText variant="h2" weight="800" align="center" color="#2B2A28" style={styles.trackTitle}>
@@ -557,7 +542,7 @@ export default function RegisterPetScreen() {
               style={[styles.headerOuter, { paddingTop: insets.top + 10 }]}
             >
               <View style={styles.headerRow}>
-                {(isEditMode || isAddMode || !hasEditPermission || chosenTrack === 'add' || router.canGoBack()) && (
+                {(isEditMode || isAddMode || !hasEditPermission || chosenTrack === 'add') && (
                   <TouchableOpacity
                     onPress={() => {
                       if (chosenTrack === 'add' && !isEditMode && !isAddMode) {
