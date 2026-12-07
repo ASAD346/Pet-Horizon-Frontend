@@ -3,6 +3,7 @@ import { Dimensions, StyleSheet, View } from 'react-native';
 import * as SplashScreen from 'expo-splash-screen';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import LottieView from 'lottie-react-native';
+import { useQueryClient } from '@tanstack/react-query';
 import Animated, {
   Easing,
   runOnJS,
@@ -12,9 +13,21 @@ import Animated, {
 } from 'react-native-reanimated';
 import { Ionicons } from '@expo/vector-icons';
 import { AppText } from '@/components/ui/AppText';
+import { useAuth } from '@/hooks/useAuth';
+import { useAppSelector } from '@/redux/store';
+import { selectActivePet } from '@/redux/reducer';
+import { prefetchAllPetTabData } from '@/lib/query/prefetchQueries';
 
 const { width: SCREEN_WIDTH } = Dimensions.get('window');
 const PROGRESS_BAR_WIDTH = Math.min(SCREEN_WIDTH - 96, 220);
+
+const STATUS_MESSAGES = [
+  'Waking up your pet companions...',
+  'Syncing care schedules & reminders...',
+  'Loading health cards & activity logs...',
+  'Checking pet wallet & family updates...',
+  "Everything is ready — let's go!",
+];
 
 interface AnimatedSplashOverlayProps {
   /** Total time (ms) before the progress bar finishes and reveals the next screen. */
@@ -22,15 +35,21 @@ interface AnimatedSplashOverlayProps {
 }
 
 export function AnimatedSplashOverlay({
-  durationMs = 3000,
+  durationMs = 5000,
 }: AnimatedSplashOverlayProps) {
   const insets = useSafeAreaInsets();
+  const queryClient = useQueryClient();
+  const { token } = useAuth();
+  const activePet = useAppSelector(selectActivePet);
+
   const [dismissed, setDismissed] = useState(false);
+  const [statusIndex, setStatusIndex] = useState(0);
 
   const overlayOpacity = useSharedValue(1);
   const contentOpacity = useSharedValue(0);
   const contentTranslateY = useSharedValue(12);
   const progress = useSharedValue(0);
+  const statusOpacity = useSharedValue(1);
 
   const handleDismiss = React.useCallback(() => {
     overlayOpacity.value = withTiming(
@@ -71,6 +90,28 @@ export function AnimatedSplashOverlay({
     );
   }, [contentOpacity, contentTranslateY, durationMs, handleDismiss, progress]);
 
+  useEffect(() => {
+    if (token && activePet?._id) {
+      void prefetchAllPetTabData(queryClient, token, activePet);
+    }
+  }, [token, activePet, queryClient]);
+
+  useEffect(() => {
+    const stepMs = Math.max(700, Math.floor(durationMs / STATUS_MESSAGES.length));
+    const interval = setInterval(() => {
+      statusOpacity.value = withTiming(0, { duration: 150 }, (finished) => {
+        if (finished) {
+          runOnJS(setStatusIndex)((prev: number) =>
+            prev < STATUS_MESSAGES.length - 1 ? prev + 1 : prev,
+          );
+          statusOpacity.value = withTiming(1, { duration: 200 });
+        }
+      });
+    }, stepMs);
+
+    return () => clearInterval(interval);
+  }, [durationMs, statusOpacity]);
+
   const overlayStyle = useAnimatedStyle(() => ({
     opacity: overlayOpacity.value,
   }));
@@ -82,6 +123,10 @@ export function AnimatedSplashOverlay({
 
   const progressFillStyle = useAnimatedStyle(() => ({
     width: progress.value * PROGRESS_BAR_WIDTH,
+  }));
+
+  const statusTextStyle = useAnimatedStyle(() => ({
+    opacity: statusOpacity.value,
   }));
 
   if (dismissed) {
@@ -132,9 +177,11 @@ export function AnimatedSplashOverlay({
         <View style={styles.progressTrack}>
           <Animated.View style={[styles.progressFill, progressFillStyle]} />
         </View>
-        <AppText variant="caption" weight="500" color="#8A8178" style={styles.loadingLabel}>
-          Preparing your pet dashboard...
-        </AppText>
+        <Animated.View style={statusTextStyle}>
+          <AppText variant="caption" weight="500" color="#8A8178" style={styles.loadingLabel}>
+            {STATUS_MESSAGES[statusIndex]}
+          </AppText>
+        </Animated.View>
       </View>
     </Animated.View>
   );
