@@ -65,31 +65,37 @@ async function normalizeUri(uri: string): Promise<string> {
   }
 }
 
-// ─── Size check & recompression ───────────────────────────────────────────────
+// ─── Compression & resize ─────────────────────────────────────────────────────
 
 /**
- * If the image at `uri` exceeds MAX_UPLOAD_BYTES, recompress via
- * expo-image-manipulator. Returns the (possibly new) URI safe to upload.
+ * Compresses and optionally downscales an image via expo-image-manipulator
+ * without upscaling smaller images.
  */
-async function ensureWithinSizeLimit(uri: string): Promise<string> {
-  if (Platform.OS === 'web') return uri;
+async function compressImage(
+  uri: string,
+  dimensions?: { width?: number; height?: number }
+): Promise<string> {
+  const dims =
+    dimensions?.width && dimensions?.height
+      ? { width: dimensions.width, height: dimensions.height }
+      : await getImageDimensions(uri);
 
-  try {
-    const file = new File(uri);
-    const size = file.size;
-
-    if (size > 0 && size <= MAX_UPLOAD_BYTES) return uri;
-
-    // Recompress via manipulateAsync (still fully supported in SDK 54)
-    const result = await manipulateAsync(
-      uri,
-      [{ resize: { width: MAX_DIMENSION } }],
-      { compress: RECOMPRESS_QUALITY, format: SaveFormat.JPEG }
-    );
-    return result.uri;
-  } catch {
-    return uri;
+  const actions: Array<{ resize: { width?: number; height?: number } }> = [];
+  if (dims) {
+    if (dims.width >= dims.height && dims.width > MAX_DIMENSION) {
+      actions.push({ resize: { width: MAX_DIMENSION } });
+    } else if (dims.height > dims.width && dims.height > MAX_DIMENSION) {
+      actions.push({ resize: { height: MAX_DIMENSION } });
+    }
+  } else {
+    actions.push({ resize: { width: MAX_DIMENSION } });
   }
+
+  const result = await manipulateAsync(uri, actions, {
+    compress: RECOMPRESS_QUALITY,
+    format: SaveFormat.JPEG,
+  });
+  return result.uri;
 }
 
 // ─── Filename helper ──────────────────────────────────────────────────────────
@@ -155,8 +161,7 @@ export async function prepareImageForUpload(
   }
 
   const safeUri = await normalizeUri(localUri);
-  const finalUri = await ensureWithinSizeLimit(safeUri);
-  const mime = guessMimeFromExtension(finalUri);
-  const name = buildFileName(finalUri, filePrefix, mime);
-  return { uri: finalUri, name, type: mime };
+  const mime = guessMimeFromExtension(safeUri);
+  const name = buildFileName(safeUri, filePrefix, mime);
+  return { uri: safeUri, name, type: mime };
 }
