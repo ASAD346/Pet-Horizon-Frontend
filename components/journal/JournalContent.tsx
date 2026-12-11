@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
+  AppState,
   Modal,
   RefreshControl,
   ScrollView,
@@ -40,6 +41,13 @@ import {
 import { parseSafeDate } from '@/lib/timezone';
 import { resolveMediaUrl } from '@/lib/mediaUrl';
 import { getErrorMessage } from '@/lib/api/errors';
+import {
+  enqueueSyncJob,
+  isRetryableNetworkError,
+  persistImageForQueue,
+  processSyncQueue,
+} from '@/lib/syncQueue';
+import { prepareImageForUpload } from '@/lib/uploadUtils';
 import { createJournalEntry, deleteJournalEntry, updateJournalEntry } from '@/services/journal/journalApi';
 import { uploadJournalImage } from '@/services/journal/uploadJournalImage';
 import { ActivityTimelineSection } from './ActivityTimelineSection';
