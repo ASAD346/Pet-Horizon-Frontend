@@ -8,57 +8,19 @@
  * ──────────────────────────────────────────────────────────────────────────────
  */
 
-import { Platform } from 'react-native';
+import { Image, Platform } from 'react-native';
 import { File, Paths } from 'expo-file-system';
 import { manipulateAsync, SaveFormat } from 'expo-image-manipulator';
 
 // ─── Constants ────────────────────────────────────────────────────────────────
 
-/** Max file size in bytes before we re-compress (5 MB) */
-const MAX_UPLOAD_BYTES = 5 * 1024 * 1024;
-
-/** Quality to use when re-compressing an oversized image */
+/** Quality to use when compressing images for upload */
 const RECOMPRESS_QUALITY = 0.72;
 
 /** Max dimension (width or height) to resize an oversized image to */
 const MAX_DIMENSION = 1200;
 
-// ─── MIME detection ───────────────────────────────────────────────────────────
-
-/**
- * Reads the first few bytes of a local file and returns MIME type from
- * magic-byte signatures. Falls back to extension-based guessing on failure.
- */
-async function detectMimeType(localUri: string): Promise<string> {
-  if (Platform.OS === 'web') return guessMimeFromExtension(localUri);
-
-  try {
-    // Use the new File API to read a small chunk for magic-byte detection
-    const file = new File(localUri);
-    const buffer = await file.arrayBuffer();
-    const bytes = new Uint8Array(buffer, 0, Math.min(12, buffer.byteLength));
-
-    // JPEG: FF D8 FF
-    if (bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff) {
-      return 'image/jpeg';
-    }
-    // PNG: 89 50 4E 47
-    if (bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4e && bytes[3] === 0x47) {
-      return 'image/png';
-    }
-    // WebP: 52 49 46 46 ?? ?? ?? ?? 57 45 42 50
-    if (
-      bytes[0] === 0x52 && bytes[1] === 0x49 && bytes[2] === 0x46 && bytes[3] === 0x46 &&
-      bytes[8] === 0x57 && bytes[9] === 0x45 && bytes[10] === 0x42 && bytes[11] === 0x50
-    ) {
-      return 'image/webp';
-    }
-  } catch {
-    // Fallback to extension if File API can't read (e.g. content:// without copy)
-  }
-
-  return guessMimeFromExtension(localUri);
-}
+// ─── MIME & dimension helpers ─────────────────────────────────────────────────
 
 function guessMimeFromExtension(uri: string): string {
   const lower = uri.toLowerCase().split('?')[0];
@@ -66,6 +28,16 @@ function guessMimeFromExtension(uri: string): string {
   if (lower.endsWith('.webp')) return 'image/webp';
   if (lower.endsWith('.heic') || lower.endsWith('.heif')) return 'image/heic';
   return 'image/jpeg';
+}
+
+function getImageDimensions(uri: string): Promise<{ width: number; height: number } | null> {
+  return new Promise((resolve) => {
+    Image.getSize(
+      uri,
+      (width, height) => resolve({ width, height }),
+      () => resolve(null)
+    );
+  });
 }
 
 // ─── URI normalisation ────────────────────────────────────────────────────────
@@ -163,9 +135,28 @@ export async function prepareImageForUpload(
   localUri: string,
   filePrefix: string = 'image'
 ): Promise<PreparedImageFile> {
+  if (Platform.OS !== 'web') {
+    try {
+      // Native resize + JPEG compression runs off the JS thread, handles content:// URIs,
+      // and avoids reading the full file into JS memory.
+      const result = await manipulateAsync(
+        localUri,
+        [{ resize: { width: MAX_DIMENSION } }],
+        { compress: RECOMPRESS_QUALITY, format: SaveFormat.JPEG }
+      );
+      return {
+        uri: result.uri,
+        name: buildFileName(result.uri, filePrefix, 'image/jpeg'),
+        type: 'image/jpeg',
+      };
+    } catch {
+      // Fall back to normalization + extension-based MIME if manipulateAsync fails
+    }
+  }
+
   const safeUri = await normalizeUri(localUri);
   const finalUri = await ensureWithinSizeLimit(safeUri);
-  const mime = await detectMimeType(finalUri);
+  const mime = guessMimeFromExtension(finalUri);
   const name = buildFileName(finalUri, filePrefix, mime);
   return { uri: finalUri, name, type: mime };
 }

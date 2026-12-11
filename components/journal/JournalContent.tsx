@@ -265,8 +265,8 @@ export function JournalContent({
         });
       }
       await uploadJournalImage(token, target._id, result.assets[0].uri);
-      await queryClient.invalidateQueries({ queryKey: ['journalEntries', pet?._id] });
-      await queryClient.invalidateQueries({ queryKey: ['dashboard', pet?._id] });
+      void queryClient.invalidateQueries({ queryKey: ['journalEntries', pet?._id] });
+      void queryClient.invalidateQueries({ queryKey: ['dashboard', pet?._id] });
     } catch (err) {
       showErrorToast(getErrorMessage(err));
     } finally {
