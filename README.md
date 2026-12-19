@@ -1,18 +1,45 @@
-# Pet Horizon Frontend 🐾
+<div align="center">
 
-Mobile frontend for **Pet Horizon**, built with **Expo (SDK 54)**, **React Native**, **Expo Router**, and **TypeScript**.
+# 🐾 Pet Horizon — Frontend App
+
+**Your all-in-one companion app to track, manage, and share your pet's daily life.**
+
+Built with **Expo (SDK 54)** · **React Native** · **Expo Router** · **TypeScript**
+
+</div>
+
+---
+
+## ✨ What Pet Horizon Does (Core Features)
+
+- **🏠 Dashboard & Daily Overview (`app/(tabs)`):**
+  - View your pet's daily summary, upcoming tasks, and recent activity at a glance.
+- **🐶 Pet Profiles (`app/pet`):**
+  - Create and manage profiles for your pets, including photos, details, and permissions.
+- **📓 Activity Journal & Photo Logging (`app/journal`):**
+  - Log daily activities (walks, meals, general notes, etc.) on a date-by-date timeline.
+  - Upload journal photos with **instant native JPEG compression** (`lib/uploadUtils.ts`) and **automatic offline background sync** (`lib/syncQueue.ts`) so photos never get lost on weak Wi-Fi or mobile data.
+- **💰 Expense Tracking (`app/expense`):**
+  - Track and manage pet-related expenses (vet visits, food, supplies, etc.).
+- **👨‍👩‍👧‍👦 Family & Caregiver Sharing (`app/invite`, `app/join`):**
+  - Invite family members or caregivers via shareable links/QR codes and manage who can view or update your pet's journal and tasks.
+- **🔔 Notifications (`app/notifications.tsx`):**
+  - Stay updated with push notifications and reminders for pet care.
+- **🔐 Authentication & Profile (`app/auth`, `app/profile`):**
+  - Sign in with Google (`@react-native-google-signin/google-signin`) or email, and manage your user profile and subscription/premium features (`expo-iap`).
 
 ---
 
 ## 🛠️ Tech Stack
 
-- **Framework:** Expo (`~54.0.36`) & React Native (`0.81.5`)
-- **Routing:** Expo Router (`~6.0.24`)
-- **Language:** TypeScript (`~5.9.2`)
-- **State & Data:** Redux Toolkit (`@reduxjs/toolkit`), TanStack React Query (`@tanstack/react-query`), Apollo Client (`@apollo/client`)
-- **Storage & Media:** `AsyncStorage`, `expo-secure-store`, `expo-file-system`, `expo-image`, `expo-image-picker`, `expo-image-manipulator`
-- **Auth & Monetization:** `@react-native-google-signin/google-signin`, `expo-iap`
-- **Notifications & Background:** `expo-notifications`, `expo-background-fetch`, `expo-task-manager`
+| Category | Technologies |
+| --- | --- |
+| **Framework** | Expo (`~54.0.36`), React Native (`0.81.5`), Expo Router (`~6.0.24`) |
+| **Language** | TypeScript (`~5.9.2`) |
+| **State & Data** | Redux Toolkit, TanStack React Query, Apollo Client (GraphQL) |
+| **Media & Storage** | `expo-image`, `expo-image-picker`, `expo-image-manipulator`, `expo-file-system`, `AsyncStorage`, `expo-secure-store` |
+| **Auth & Payments** | Google Sign-In, `expo-iap` |
+| **Background & Alerts** | `expo-notifications`, `expo-background-fetch`, `expo-task-manager` |
 
 ---
 
@@ -20,22 +47,22 @@ Mobile frontend for **Pet Horizon**, built with **Expo (SDK 54)**, **React Nativ
 
 ```text
 PetHorizon_App/
-├── app/                # Expo Router screens & layouts
-├── assets/             # Images, fonts, and mascot assets
-├── components/         # Reusable UI & feature components (e.g. journal, auth, ui)
-├── constants/          # API endpoints, theme colors, spacing, and config
+├── app/                # Expo Router screens (tabs, auth, pet, journal, expense, invite, join, profile)
+├── assets/             # App icons, fonts, and mascot illustrations
+├── components/         # Reusable UI & feature components (journal, auth, skeletons, modals)
+├── constants/          # API endpoints, theme colors, spacing, and configuration
 ├── context/            # React Context providers
-├── hooks/              # Custom hooks (e.g. useJournalEntries)
-├── lib/                # Utilities (uploadUtils, syncQueue, api errors, logging, timezone)
+├── hooks/              # Custom React hooks (e.g. useJournalEntries)
+├── lib/                # Core utilities (uploadUtils, syncQueue, API errors, logging, timezone)
 ├── plugins/            # Custom Expo config plugins
 ├── redux/              # Redux store, slices, and actions
-├── scripts/            # PowerShell & Node build/utility scripts
-├── services/           # API service modules (e.g. journal, image upload)
+├── scripts/            # PowerShell & Node scripts for Android builds & Google SHA-1
+├── services/           # API service modules (journal API, image upload)
 ├── src/                # Additional app source modules
 ├── types/              # Shared TypeScript interfaces & types
 ├── android/            # Native Android project
 ├── app.json            # Expo app configuration
-├── eas.json            # EAS Build profiles
+├── eas.json            # EAS Build profiles (preview, production)
 └── package.json        # Dependencies & npm scripts
 ```
 
@@ -55,7 +82,7 @@ npm install
 ```
 
 ### 3. Environment Setup
-Copy `.env.example` to `.env` and fill in the required environment variables (API URL, Google Sign-In client IDs, invite host, etc.).
+Copy `.env.example` to `.env` and configure your environment variables (`EXPO_PUBLIC_API_URL`, Google Sign-In client IDs, `EXPO_PUBLIC_INVITE_WEB_HOST`, etc.).
 
 ### 4. Run the App
 ```bash
@@ -84,14 +111,6 @@ npm run web        # Run in web browser
 | `npm run build:release:local` | Local Android release build |
 | `npm run google:sha1` | Print Google Sign-In SHA-1 fingerprint |
 | `npm run google:sync-android` | Run `expo prebuild --platform android --no-install` |
-
----
-
-## 🖼️ Image Compression & Offline Sync
-
-- **Fast Native Compression (`lib/uploadUtils.ts`):** Images are compressed and downscaled off the JS thread via `expo-image-manipulator` (JPEG, `0.72` quality, max `1200px`) before upload.
-- **Upload Timeout (`services/journal/uploadJournalImage.ts`):** Journal image uploads use a 25-second `AbortController` timeout so weak or dead connections fail fast instead of hanging.
-- **Offline Sync Queue (`lib/syncQueue.ts`):** Failed network/timeout uploads are persisted in `AsyncStorage` (with compressed images saved in `Paths.document`) and automatically synced when connectivity returns.
 
 ---
 
