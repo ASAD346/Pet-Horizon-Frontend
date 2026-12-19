@@ -98,3 +98,20 @@ Pull latest code
 git pull origin main
 Push code
 git push
+
+## 📦 Android & Play Store Builds
+
+- **EAS Cloud AAB (Play Store Production):**
+  ```powershell
+  npm run build:aab:prod
+  ```
+- **Local AAB Build:**
+  ```powershell
+  npm run build:aab:local
+  ```
+
+## 🖼️ Image Compression & Offline Sync
+
+- **Fast Native Compression (`lib/uploadUtils.ts`):** Images are compressed and downscaled off the JS thread via `expo-image-manipulator` (JPEG, `0.72` quality, max `1200px`) before upload.
+- **Upload Timeout (`services/journal/uploadJournalImage.ts`):** Journal image uploads use a 25-second `AbortController` timeout so weak connections fail fast instead of hanging.
+- **Offline Sync Queue (`lib/syncQueue.ts`):** Failed network/timeout uploads are persisted in `AsyncStorage` (with compressed images saved in `Paths.document`) and automatically synced when connectivity returns.
