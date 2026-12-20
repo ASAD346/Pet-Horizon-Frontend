@@ -54,7 +54,9 @@ function InnerLayout() {
 
   useEffect(() => {
     if (Platform.OS === 'android') {
-      // Edge-to-edge: keep the system nav icons dark so they stay visible on the sage UI.
+      // Edge-to-edge: make system navigation bar transparent and keep icons dark.
+      NavigationBar.setPositionAsync('absolute').catch(() => {});
+      NavigationBar.setBackgroundColorAsync('transparent').catch(() => {});
       NavigationBar.setButtonStyleAsync('dark').catch(() => {});
     }
   }, []);

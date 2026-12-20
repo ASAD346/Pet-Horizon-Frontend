@@ -67,7 +67,7 @@ function MyCustomTabBar({ state, descriptors, navigation }: BottomTabBarProps) {
         {
           backgroundColor: '#FFFDF9',
           borderColor,
-          bottom: Math.max(insets.bottom, 10),
+          bottom: Math.max(insets.bottom + 8, 16),
           left: sideOffset,
           right: sideOffset,
         }
