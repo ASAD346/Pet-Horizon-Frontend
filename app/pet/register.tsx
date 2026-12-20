@@ -484,7 +484,7 @@ export default function RegisterPetScreen() {
           <View style={styles.trackContainer}>
             <View style={styles.trackHeader}>
               <AppText variant="h2" weight="800" align="center" color="#2B2A28" style={styles.trackTitle}>
-                Welcome! ðŸ¾
+                Welcome! 🐾
               </AppText>
               <AppText variant="bodySmall" align="center" color="#64748B" style={styles.trackSubtitle}>
                 How would you like to get started?
