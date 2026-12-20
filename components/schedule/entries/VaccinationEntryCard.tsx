@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { View, StyleSheet, TouchableOpacity } from 'react-native';
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { AppText } from '@/components/ui/AppText';
+import { ReminderSelector } from './ReminderSelector';
 import {
   FormSegmentedControl,
   FormTimeInput,
@@ -92,11 +93,14 @@ export function VaccinationEntryCard({
           accentColor={accentColor}
         />
 
-        <FormToggleRow
+        <ReminderSelector
+          enabled={entry.reminderOn}
+          minutes={entry.reminderMinutes ?? 15}
+          timing={entry.reminderTiming ?? 'before'}
+          onToggle={(reminderOn) => onChange({ ...entry, reminderOn })}
+          onChangeMinutes={(reminderMinutes) => onChange({ ...entry, reminderMinutes })}
+          onChangeTiming={(reminderTiming) => onChange({ ...entry, reminderTiming })}
           label="Remind me before due date"
-          value={entry.reminderOn}
-          onValueChange={(reminderOn) => onChange({ ...entry, reminderOn })}
-          icon="notifications-outline"
           accentColor={accentColor}
         />
 

@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { View, StyleSheet, TouchableOpacity } from 'react-native';
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { AppText } from '@/components/ui/AppText';
+import { ReminderSelector } from './ReminderSelector';
 import {
   FormTimeInput,
   FormNumberInput,
@@ -181,22 +182,16 @@ export function WalkEntryCard({
           accentColor={accentColor}
         />
 
-        <FormToggleRow
+        <ReminderSelector
+          enabled={entry.notificationsOn}
+          minutes={entry.reminderMinutes}
+          timing={entry.reminderTiming ?? 'before'}
+          onToggle={(notificationsOn) => onChange({ ...entry, notificationsOn })}
+          onChangeMinutes={(reminderMinutes) => onChange({ ...entry, reminderMinutes })}
+          onChangeTiming={(reminderTiming) => onChange({ ...entry, reminderTiming })}
           label="Walk reminder"
-          value={entry.notificationsOn}
-          onValueChange={(notificationsOn) => onChange({ ...entry, notificationsOn })}
-          icon="notifications-outline"
           accentColor={accentColor}
         />
-
-        {entry.notificationsOn ? (
-          <FormSelectInput
-            label="Reminder Timing"
-            valueLabel={getReminderMinutesLabel(entry.reminderMinutes)}
-            icon="notifications-outline"
-            onPress={() => setReminderPickerVisible(true)}
-          />
-        ) : null}
       </View>
 
       {/* Notes Card */}

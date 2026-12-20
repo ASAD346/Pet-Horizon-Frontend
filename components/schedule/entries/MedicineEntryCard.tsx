@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { View, StyleSheet, TouchableOpacity } from 'react-native';
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { AppText } from '@/components/ui/AppText';
+import { ReminderSelector } from './ReminderSelector';
 import {
   FormSegmentedControl,
   FormTimeInput,
@@ -281,14 +282,16 @@ export function MedicineEntryCard({
           </View>
         </View>
 
-        {entry.reminderOn ? (
-          <FormSelectInput
-            label="Reminder Delay"
-            valueLabel={getReminderMinutesLabel(entry.reminderMinutes)}
-            icon="notifications-outline"
-            onPress={() => setReminderPickerVisible(true)}
-          />
-        ) : null}
+        <ReminderSelector
+          enabled={entry.reminderOn}
+          minutes={entry.reminderMinutes}
+          timing={entry.reminderTiming ?? 'before'}
+          onToggle={(reminderOn) => onChange({ ...entry, reminderOn })}
+          onChangeMinutes={(reminderMinutes) => onChange({ ...entry, reminderMinutes })}
+          onChangeTiming={(reminderTiming) => onChange({ ...entry, reminderTiming })}
+          label="Medicine reminder"
+          accentColor={accentColor}
+        />
       </View>
 
       {/* Notes Card */}

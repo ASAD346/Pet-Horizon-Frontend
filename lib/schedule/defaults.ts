@@ -41,6 +41,7 @@ export function createFeedingEntry(
     scheduleDate: createDefaultScheduleDate('single'),
     notificationsOn: true,
     reminderMinutes: DEFAULT_REMINDER_MINUTES,
+    reminderTiming: 'before',
     notes: '',
   };
 }
@@ -54,6 +55,7 @@ export function createWalkEntry(): WalkEntryState {
     scheduleDate: createDefaultScheduleDate('single'),
     notificationsOn: true,
     reminderMinutes: DEFAULT_REMINDER_MINUTES,
+    reminderTiming: 'before',
     notes: '',
   };
 }
@@ -70,6 +72,7 @@ export function createMedicineEntry(): MedicineEntryState {
     scheduleDate: createDefaultScheduleDate('single'),
     reminderOn: true,
     reminderMinutes: DEFAULT_REMINDER_MINUTES,
+    reminderTiming: 'before',
     notes: '',
   };
 }
@@ -80,6 +83,8 @@ export function createVaccinationEntry(): VaccinationEntryState {
     vaccineName: '',
     scheduleDate: createDefaultScheduleDate('single'),
     reminderOn: true,
+    reminderMinutes: DEFAULT_REMINDER_MINUTES,
+    reminderTiming: 'before',
     frequency: '1_day',
     reminderTime: defaultReminderTimeDate(),
     isRecurring: false,
@@ -94,6 +99,8 @@ export function createGroomingEntry(groomingType = ''): GroomingEntryState {
     groomingType,
     scheduleDate: createDefaultScheduleDate('single'),
     reminderOn: true,
+    reminderMinutes: DEFAULT_REMINDER_MINUTES,
+    reminderTiming: 'before',
     notes: '',
   };
 }

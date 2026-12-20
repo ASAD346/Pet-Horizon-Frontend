@@ -3,6 +3,7 @@ import type { VaccinationRecurrenceInterval, VaccinationReminderFrequency } from
 import type { ScheduleDateState } from '@/lib/schedule/scheduleDate';
 
 export type ScheduleSectionKey = 'feeding' | 'walk' | 'medicine' | 'vaccination' | 'grooming';
+export type ReminderTiming = 'before' | 'after';
 
 export interface FeedingEntryState {
   id: string;
@@ -14,6 +15,7 @@ export interface FeedingEntryState {
   scheduleDate: ScheduleDateState;
   notificationsOn: boolean;
   reminderMinutes: number;
+  reminderTiming?: ReminderTiming;
   notes: string;
   status?: string;
   isComplete?: boolean;
@@ -30,6 +32,7 @@ export interface WalkEntryState {
   scheduleDate: ScheduleDateState;
   notificationsOn: boolean;
   reminderMinutes: number;
+  reminderTiming?: ReminderTiming;
   notes: string;
   status?: string;
   isComplete?: boolean;
@@ -50,6 +53,7 @@ export interface MedicineEntryState {
   totalPills?: string;
   reminderOn: boolean;
   reminderMinutes: number;
+  reminderTiming?: ReminderTiming;
   notes: string;
   status?: string;
   isComplete?: boolean;
@@ -63,6 +67,8 @@ export interface VaccinationEntryState {
   vaccineName: string;
   scheduleDate: ScheduleDateState;
   reminderOn: boolean;
+  reminderMinutes?: number;
+  reminderTiming?: ReminderTiming;
   frequency: VaccinationReminderFrequency;
   reminderTime: Date;
   isRecurring: boolean;
@@ -80,6 +86,8 @@ export interface GroomingEntryState {
   groomingType: string;
   scheduleDate: ScheduleDateState;
   reminderOn: boolean;
+  reminderMinutes?: number;
+  reminderTiming?: ReminderTiming;
   notes: string;
   status?: string;
   isComplete?: boolean;

@@ -3,6 +3,7 @@ import { View, StyleSheet, TouchableOpacity, TextInput, Platform } from 'react-n
 import { Ionicons, MaterialCommunityIcons, Feather } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
 import { AppText } from '@/components/ui/AppText';
+import { ReminderSelector } from './ReminderSelector';
 import {
   FormTimeInput,
   FormNumberInput,
@@ -309,23 +310,18 @@ export function FeedingEntryCard({
             />
           </View>
           <View style={styles.halfCol}>
-            <FormToggleRow
+            <ReminderSelector
+              enabled={entry.notificationsOn}
+              minutes={entry.reminderMinutes}
+              timing={entry.reminderTiming ?? 'before'}
+              onToggle={(notificationsOn) => onChange({ ...entry, notificationsOn })}
+              onChangeMinutes={(reminderMinutes) => onChange({ ...entry, reminderMinutes })}
+              onChangeTiming={(reminderTiming) => onChange({ ...entry, reminderTiming })}
               label="Remind me"
-              value={entry.notificationsOn}
-              onValueChange={(notificationsOn) => onChange({ ...entry, notificationsOn })}
               accentColor={accentColor}
             />
           </View>
         </View>
-
-        {entry.notificationsOn ? (
-          <FormSelectInput
-            label="Reminder Timing"
-            valueLabel={getReminderMinutesLabel(entry.reminderMinutes)}
-            icon="notifications-outline"
-            onPress={() => setReminderPickerVisible(true)}
-          />
-        ) : null}
       </View>
 
       {/* Notes Card */}

@@ -246,7 +246,7 @@ export async function acquireDevicePushToken(requestIfMissing = false): Promise<
     // Safety timeout: Native token retrieval might hang if FCM credentials are misconfigured
     const tokenResult = await Promise.race([
       Notifications.getDevicePushTokenAsync(),
-      new Promise<null>((_, reject) => setTimeout(() => reject(new Error('FCM token request timed out after 5s')), 5000))
+      new Promise<null>((_, reject) => setTimeout(() => reject(new Error('FCM token request timed out after 15s')), 15000))
     ]);
 
     const token = tokenResult?.data?.trim() ?? '';
@@ -324,10 +324,7 @@ export async function scheduleLocalNotificationsForEntry(
     const scheduleId = entry.scheduleId || entry.recordId || entry.id;
     await cancelTaskNotifications(scheduleId, entry.metadata);
 
-    const notificationsOn = entry.notificationsOn || entry.reminderOn || false;
-    if (!notificationsOn) {
-      return [];
-    }
+    const reminderEnabled = Boolean(entry.notificationsOn || entry.reminderOn);
 
     // Contextual permission prompt: If user enabled reminders for this entry, prompt now
     const permStatus = await Notifications.getPermissionsAsync();
@@ -370,82 +367,96 @@ export async function scheduleLocalNotificationsForEntry(
       body = `${entry.groomingType || 'Grooming'} is scheduled.`;
     }
 
-    const reminderMinutes = entry.reminderMinutes || 0;
-    // Apply reminder offset minutes
-    const triggerTime = new Date(baseTime);
-    triggerTime.setMinutes(triggerTime.getMinutes() + reminderMinutes);
+    const reminderMinutes = Math.max(0, Number(entry.reminderMinutes) || 0);
+    const reminderTiming: 'before' | 'after' = entry.reminderTiming === 'after' ? 'after' : 'before';
+    const offsetsToSchedule: Array<{ tag: string; offsetMinutes: number; bodyText: string }> = [
+      { tag: 'exact', offsetMinutes: 0, bodyText: body },
+    ];
+    if (reminderEnabled && reminderMinutes > 0) {
+      const signedOffset = reminderTiming === 'before' ? -reminderMinutes : reminderMinutes;
+      const timingLabel = reminderTiming === 'before' ? `${reminderMinutes} min before` : `${reminderMinutes} min after`;
+      offsetsToSchedule.push({
+        tag: 'reminder',
+        offsetMinutes: signedOffset,
+        bodyText: `${body} (${timingLabel})`,
+      });
+    }
 
     const scheduleDateState = entry.scheduleDate;
     const mode = scheduleDateState?.mode || 'single';
     const notificationIds: string[] = [];
 
-    if (mode === 'single') {
-      const singleDateVal = scheduleDateState?.singleDate;
-      const finalTrigger = new Date(triggerTime);
-      if (singleDateVal) {
-        const d = new Date(singleDateVal as any);
-        if (!Number.isNaN(d.getTime())) {
-          finalTrigger.setFullYear(d.getFullYear(), d.getMonth(), d.getDate());
+    for (const item of offsetsToSchedule) {
+      const triggerTime = new Date(baseTime);
+      triggerTime.setMinutes(triggerTime.getMinutes() + item.offsetMinutes);
+
+      if (mode === 'single') {
+        const singleDateVal = scheduleDateState?.singleDate;
+        const finalTrigger = new Date(triggerTime);
+        if (singleDateVal) {
+          const d = new Date(singleDateVal as any);
+          if (!Number.isNaN(d.getTime())) {
+            finalTrigger.setFullYear(d.getFullYear(), d.getMonth(), d.getDate());
+          }
         }
-      }
-      if (finalTrigger > new Date()) {
-        const notifId = await Notifications.scheduleNotificationAsync({
-          identifier: `${key}-${scheduleId}-${notificationIds.length}`,
-          content: {
-            title,
-            body,
-            data: { relatedScheduleItemId: scheduleId, id: scheduleId, petId, type: key },
-            categoryIdentifier: 'care-alert',
-          },
-          trigger: finalTrigger as any,
-        });
-        notificationIds.push(notifId);
-      }
-    } else if (mode === 'ongoing') {
-      const startDateVal = scheduleDateState?.startDate;
-      const startDay = startDateVal ? new Date(startDateVal as any) : null;
-      const todayMidnight = new Date();
-      todayMidnight.setHours(0, 0, 0, 0);
-      if (
-        startDay &&
-        !Number.isNaN(startDay.getTime()) &&
-        startDay.getTime() > todayMidnight.getTime()
-      ) {
-        // Schedule starts in the future — do not turn on a daily trigger yet.
-        const firstTrigger = new Date(triggerTime);
-        firstTrigger.setFullYear(startDay.getFullYear(), startDay.getMonth(), startDay.getDate());
-        if (firstTrigger > new Date()) {
+        if (finalTrigger > new Date()) {
           const notifId = await Notifications.scheduleNotificationAsync({
-            identifier: `${key}-${scheduleId}-start`,
+            identifier: `${key}-${scheduleId}-${item.tag}-${notificationIds.length}`,
             content: {
               title,
-              body,
+              body: item.bodyText,
               data: { relatedScheduleItemId: scheduleId, id: scheduleId, petId, type: key },
               categoryIdentifier: 'care-alert',
             },
-            trigger: firstTrigger as any,
+            trigger: finalTrigger as any,
           });
           notificationIds.push(notifId);
         }
-      } else {
-        // Recurring daily (already started)
-        const notifId = await Notifications.scheduleNotificationAsync({
-          identifier: `${key}-${scheduleId}-daily`,
-          content: {
-            title,
-            body,
-            data: { relatedScheduleItemId: scheduleId, id: scheduleId, petId, type: key },
-            categoryIdentifier: 'care-alert',
-          },
-          trigger: {
-            type: Notifications.SchedulableTriggerInputTypes.DAILY,
-            hour: triggerTime.getHours(),
-            minute: triggerTime.getMinutes(),
-          },
-        });
-        notificationIds.push(notifId);
-      }
-    } else if (mode === 'range') {
+      } else if (mode === 'ongoing') {
+        const startDateVal = scheduleDateState?.startDate;
+        const startDay = startDateVal ? new Date(startDateVal as any) : null;
+        const todayMidnight = new Date();
+        todayMidnight.setHours(0, 0, 0, 0);
+        if (
+          startDay &&
+          !Number.isNaN(startDay.getTime()) &&
+          startDay.getTime() > todayMidnight.getTime()
+        ) {
+          // Schedule starts in the future — do not turn on a daily trigger yet.
+          const firstTrigger = new Date(triggerTime);
+          firstTrigger.setFullYear(startDay.getFullYear(), startDay.getMonth(), startDay.getDate());
+          if (firstTrigger > new Date()) {
+            const notifId = await Notifications.scheduleNotificationAsync({
+              identifier: `${key}-${scheduleId}-${item.tag}-start`,
+              content: {
+                title,
+                body: item.bodyText,
+                data: { relatedScheduleItemId: scheduleId, id: scheduleId, petId, type: key },
+                categoryIdentifier: 'care-alert',
+              },
+              trigger: firstTrigger as any,
+            });
+            notificationIds.push(notifId);
+          }
+        } else {
+          // Recurring daily (already started)
+          const notifId = await Notifications.scheduleNotificationAsync({
+            identifier: `${key}-${scheduleId}-${item.tag}-daily`,
+            content: {
+              title,
+              body: item.bodyText,
+              data: { relatedScheduleItemId: scheduleId, id: scheduleId, petId, type: key },
+              categoryIdentifier: 'care-alert',
+            },
+            trigger: {
+              type: Notifications.SchedulableTriggerInputTypes.DAILY,
+              hour: triggerTime.getHours(),
+              minute: triggerTime.getMinutes(),
+            },
+          });
+          notificationIds.push(notifId);
+        }
+      } else if (mode === 'range') {
       const startDateStr = scheduleDateState?.startDate;
       const endDateStr = scheduleDateState?.endDate;
       if (startDateStr && endDateStr) {
@@ -474,6 +485,7 @@ export async function scheduleLocalNotificationsForEntry(
           count++;
         }
       }
+    }
     }
     log.ok(SCOPE, `Scheduled ${notificationIds.length} local notifications for schedule ${scheduleId}`);
     return notificationIds;
